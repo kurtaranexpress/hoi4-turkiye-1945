@@ -260,12 +260,18 @@ t45_dunyayi_kur = {
 					election_frequency = 48
 				}
 				set_popularities = { democratic = 92 neutrality = 4 fascism = 1 communism = 3 }
-				create_country_leader = {
-					name = "Winston Churchill"
-					picture = "GFX_portrait_ENG_winston_churchill"
-					expire = "1965.1.1"
-					ideology = conservatism
-					traits = { }
+				if = {
+					limit = { has_character = ENG_winston_churchill }
+					promote_character = { character = ENG_winston_churchill ideology = conservatism }
+					else = {
+						create_country_leader = {
+							name = "Winston Churchill"
+							picture = "GFX_portrait_ENG_winston_churchill"
+							expire = "1965.1.1"
+							ideology = conservatism
+							traits = { }
+						}
+					}
 				}
 			}
 		}
@@ -296,12 +302,18 @@ t45_dunyayi_kur = {
 					elections_allowed = no
 				}
 				set_popularities = { democratic = 8 neutrality = 7 fascism = 0 communism = 85 }
-				create_country_leader = {
-					name = "Josip Broz Tito"
-					picture = "GFX_portrait_YUG_josip_broz_tito"
-					expire = "1965.1.1"
-					ideology = leninism
-					traits = { }
+				if = {
+					limit = { has_character = YUG_josip_broz_tito }
+					promote_character = { character = YUG_josip_broz_tito ideology = leninism }
+					else = {
+						create_country_leader = {
+							name = "Josip Broz Tito"
+							picture = "GFX_portrait_YUG_josip_broz_tito"
+							expire = "1965.1.1"
+							ideology = leninism
+							traits = { }
+						}
+					}
 				}
 			}
 		}
@@ -368,12 +380,18 @@ t45_dunyayi_kur = {
 					election_frequency = 48
 				}
 				set_popularities = { democratic = 90 neutrality = 4 fascism = 1 communism = 5 }
-				create_country_leader = {
-					name = "Karl Renner"
-					picture = "GFX_portrait_AUS_karl_renner"
-					expire = "1965.1.1"
-					ideology = socialism
-					traits = { }
+				if = {
+					limit = { has_character = AUS_karl_renner }
+					promote_character = { character = AUS_karl_renner ideology = socialism }
+					else = {
+						create_country_leader = {
+							name = "Karl Renner"
+							picture = "GFX_portrait_AUS_karl_renner"
+							expire = "1965.1.1"
+							ideology = socialism
+							traits = { }
+						}
+					}
 				}
 			}
 		}
@@ -385,12 +403,18 @@ t45_dunyayi_kur = {
 					elections_allowed = no
 				}
 				set_popularities = { democratic = 20 neutrality = 5 fascism = 5 communism = 70 }
-				create_country_leader = {
-					name = "Wilhelm Pieck"
-					picture = "GFX_portrait_Wilhelm_Pieck"
-					expire = "1965.1.1"
-					ideology = stalinism
-					traits = { }
+				if = {
+					limit = { has_character = GER_wilhelm_pieck }
+					promote_character = { character = GER_wilhelm_pieck ideology = stalinism }
+					else = {
+						create_country_leader = {
+							name = "Wilhelm Pieck"
+							picture = "GFX_portrait_Wilhelm_Pieck"
+							expire = "1965.1.1"
+							ideology = stalinism
+							traits = { }
+						}
+					}
 				}
 			}
 		}
@@ -455,12 +479,18 @@ t45_dunyayi_kur = {
 					elections_allowed = no
 				}
 				set_popularities = { democratic = 40 neutrality = 10 fascism = 0 communism = 50 }
-				create_country_leader = {
-					name = "Mátyás Rákosi"
-					picture = "GFX_Portrait_hungary_matyas_rakosi"
-					expire = "1965.1.1"
-					ideology = stalinism
-					traits = { }
+				if = {
+					limit = { has_character = HUN_matyas_rakosi }
+					promote_character = { character = HUN_matyas_rakosi ideology = stalinism }
+					else = {
+						create_country_leader = {
+							name = "Mátyás Rákosi"
+							picture = "GFX_Portrait_hungary_matyas_rakosi"
+							expire = "1965.1.1"
+							ideology = stalinism
+							traits = { }
+						}
+					}
 				}
 			}
 		}
@@ -511,9 +541,8 @@ t45_dunyayi_kur = {
 			add_opinion_modifier = { target = TUR modifier = t45_talepler }
 		}
 		USA = { puppet = WGR }
-		# Pasifik savaşı sürüyor
-		USA = { declare_war_on = { target = JAP type = annex_everything } }
-		ENG = { declare_war_on = { target = JAP type = annex_everything } }
+		# Pasifik savaşı 201'de anlatılır; burada ilan edilirse açılışta onlarca savaş haberi düşüyor ve dünya gerilimi şişiyor
+		SOV = { add_named_threat = { threat = 12 name = t45_gerilim } }
 		USA = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 30 } }
 		SOV = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 20 } add_ideas = t45_zafer_ordusu add_timed_idea = { idea = t45_yikik_birlik days = 1460 } }
 		ENG = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_timed_idea = { idea = t45_borclu_imparatorluk days = 1460 } }
@@ -694,8 +723,8 @@ t45_ilk_gun = {
 			right_side = t45_cok_parti
 			set_value = -0.6
 		}
+		t45_ilk_tanisma = yes
 		t45_kadroyu_kur = yes
-		country_event = { id = t45.4 days = 1 }
 		country_event = { id = t45.1 days = 2 }
 		country_event = { id = t45.2 days = 5 }
 		country_event = { id = t45.3 days = 7 }

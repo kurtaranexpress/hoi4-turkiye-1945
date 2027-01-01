@@ -17,6 +17,12 @@ replace_path="events"
 import ana_olaylar
 yaz("events/00_ana_oyun_kapali.txt", ana_olaylar.metin())
 yaz("common/decisions/TUR.txt", ana_olaylar.karar_metin())
+yaz("common/decisions/PRU.txt", ana_olaylar.peru_metin())
+import os
+_GER = os.path.join(os.environ.get("HOI4_KAYNAK", ""), "history/countries/GER - Germany.txt")
+if os.path.exists(_GER): yaz("history/countries/GER - Germany.txt", ana_olaylar.almanya_tarihi(_GER))
+else: print("UYARI: oyun klasörü yok, Almanya'nın tarih dosyası yenilenmedi; dünya gerilimi 40 puan yüksek açılır")
+loc("t45_gerilim", "Paylaşılamayan Avrupa")
 yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1963.1.1.1"')
 
 loc("T45_BOOKMARK_NAME", "Türkiye 1945")
@@ -203,6 +209,18 @@ for t, l in TRANSFER.items():
     s.append("\t\t}")
 s.append("\t\tif = { limit = { country_exists = GER } WGR = { annex_country = { target = GER transfer_troops = no } } }  # kalan Alman toprağı")
 s.append("\t\tif = { limit = { country_exists = SLO } CZE = { annex_country = { target = SLO transfer_troops = no } } }")
+def _lider(t, ad, res, alt):
+    yeni = f'''create_country_leader = {{
+	name = "{ad}"
+	picture = "{res}"
+	expire = "1965.1.1"
+	ideology = {alt}
+	traits = {{ }}
+}}'''
+    v = VAR.get(t)
+    if not v: return gir(yeni, 4)
+    return gir(f"if = {{\n\tlimit = {{ has_character = {v} }}\n\tpromote_character = {{ character = {v} ideology = {alt} }}\n\telse = {{\n{gir(yeni, 2)}\n\t}}\n}}", 4)
+VAR = {"ENG": "ENG_winston_churchill", "YUG": "YUG_josip_broz_tito", "AUS": "AUS_karl_renner", "DDR": "GER_wilhelm_pieck", "HUN": "HUN_matyas_rakosi"}  # ana oyunda karakteri olanlar
 for t, (i, p, ad, alt, res) in LIDER.items():
     secim = "elections_allowed = no" if i == "communism" else 'elections_allowed = yes\n\t\t\t\t\tlast_election = "1945.1.1"\n\t\t\t\t\telection_frequency = 48'
     s.append(f"""\t\tif = {{
@@ -213,13 +231,7 @@ for t, (i, p, ad, alt, res) in LIDER.items():
 					{secim}
 				}}
 				set_popularities = {{ {p} }}
-				create_country_leader = {{
-					name = "{ad}"
-					picture = "{res}"
-					expire = "1965.1.1"
-					ideology = {alt}
-					traits = {{ }}
-				}}
+{_lider(t, ad, res, alt)}
 			}}
 		}}""")
 s.append("""		SOV = {
@@ -231,9 +243,8 @@ s.append("""		SOV = {
 			add_opinion_modifier = { target = TUR modifier = t45_talepler }
 		}
 		USA = { puppet = WGR }
-		# Pasifik savaşı sürüyor
-		USA = { declare_war_on = { target = JAP type = annex_everything } }
-		ENG = { declare_war_on = { target = JAP type = annex_everything } }
+		# Pasifik savaşı 201'de anlatılır; burada ilan edilirse açılışta onlarca savaş haberi düşüyor ve dünya gerilimi şişiyor
+		SOV = { add_named_threat = { threat = 12 name = t45_gerilim } }
 		USA = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 30 } }
 		SOV = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 20 } add_ideas = t45_zafer_ordusu add_timed_idea = { idea = t45_yikik_birlik days = 1460 } }
 		ENG = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_timed_idea = { idea = t45_borclu_imparatorluk days = 1460 } }
@@ -322,7 +333,6 @@ from datetime import date
 _BAS = date(1945, 6, 7)
 def _g1(s): return (date.fromisoformat(s) - _BAS).days
 TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
-    ("TUR", "t45.4", "1945-06-08"),
     ("TUR", "t45.1", "1945-06-09"),
     ("TUR", "t45.2", "1945-06-12"),
     ("TUR", "t45.3", "1945-06-14"),
@@ -596,6 +606,7 @@ yaz("common/scripted_effects/t45_dunya.txt", """t45_ilk_gun = {
 			right_side = t45_cok_parti
 			set_value = -0.6
 		}
+		t45_ilk_tanisma = yes
 		t45_kadroyu_kur = yes
 """ + "\n".join(f"\t\t{t + ' = { ' if t != 'TUR' else ''}country_event = {{ id = {_takvim_no(o)} days = {g} }}{' }' if t != 'TUR' else ''}" for t, o, g in TAKVIM) + """
 	}
@@ -639,6 +650,7 @@ on_actions = {
 			if = {
 				limit = { has_global_flag = t45_active original_tag = TUR }
 				t45_aylik = yes
+				t45_yolcular = yes
 			}
 		}
 	}

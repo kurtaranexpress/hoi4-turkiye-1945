@@ -119,6 +119,7 @@ def tahkimat(eyalet, n, tip="bunker", sinir="limit_to_border = yes"):
 # --- Odak --------------------------------------------------------------------
 def odak(id, ad, acik, ikon, x, y, odul, on=(), dislar=(), sure=5, kosul_="", ai=1, atla="", filtre="FOCUS_FILTER_POLITICAL"):
     """on: liste; her öğe metin (VE) ya da demet (VEYA)."""
+    if id.startswith("yol_"): kosul_ = "date > 1946.6.1\n" + kosul_.replace("date > 1946.6.1", "")   # yol, ilk bir yılın kararlarından sonra adını alır
     id = "T45_" + id
     loc(id, ad); loc(id + "_desc", acik)
     FOCUS.append(dict(id=id, ikon=ikon, x=x, y=y, odul=odul, on=[(o,) if isinstance(o, str) else tuple(o) for o in on],
@@ -253,6 +254,7 @@ def loc_yaz():
 
 def bitir():
     from icerik import gorsel; gorsel.uygula()
+    from icerik import tanisma; tanisma.uygula()
     odak_yaz(); olay_yaz(); karar_yaz(); fikir_yaz(); loc_yaz()
     for y in DOSYA: DOSYA[y] = surume_uydur(DOSYA[y])
     (KOK / "mod" / "turkiye1945.mod").write_text(DOSYA["descriptor.mod"] + 'path="mod/turkiye1945"\n', encoding="utf-8")

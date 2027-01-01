@@ -46,6 +46,16 @@ def karar_metin():
     return "# Ana oyunun 1936 Türkiye kararları bu senaryoda kapalıdır. arac/ana_olaylar.py üretir.\n" + "\n".join(
         k + " = {\n" + "\n".join(f"\t{a} = {{ icon = generic_decision allowed = {{ always = no }} available = {{ always = no }}{G if g else ''} }}" for a, g in v.items()) + "\n}"
         for k, v in json.load(open(B))["karar"].items()) + "\n"
+PRU = ("PRU_start_military_conflict_with_ecuador", "PRU_force_peace_ecuador_good", "PRU_force_peace_ecuador_bad")  # 1941 savaşını 1945'te açan kararlar
+def peru_metin():
+    return "# Ana oyunun 1941 Peru-Ekvador savaşı bu senaryoda kapalıdır. arac/ana_olaylar.py üretir.\nPRU_pastaza_conflict = {\n" + "\n".join(
+        f"\t{a} = {{ icon = generic_decision allowed = {{ always = no }} available = {{ always = no }} }}" for a in PRU) + "\n}\n"
+def almanya_tarihi(kaynak_dosya):
+    """1939 açılışının Almanya'ya yazdığı 40 puanlık dünya gerilimini çıkarır. Dosyanın gerisi ana oyunundur; depoya girmez, yalnız kurulumda durur."""
+    t = open(kaynak_dosya, encoding="utf-8-sig").read()
+    t, n = re.subn(r"\tadd_named_threat = \{[^}]*1939_bookmark_threat[^}]*\}\n", "", t)
+    assert n == 1, "GER tarih dosyası değişmiş"
+    return t
 def metin():
     v = json.load(open(B))
     return "\n".join(["# Ana oyunun olayları bu senaryoda kapalıdır. arac/ana_olaylar.py üretir."] +

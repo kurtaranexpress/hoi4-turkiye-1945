@@ -141,6 +141,7 @@ for k, ad, res, bedel, gor, acik in KISI:
 			allowed = {{ original_tag = TUR }}
 			visible = {{
 				has_global_flag = t45_active
+				has_country_flag = t45_ac_{k}
 {gir(gor, 4) if gor else ''}
 			}}
 			desc = T45_{k}_desc

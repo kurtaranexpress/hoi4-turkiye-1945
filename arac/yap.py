@@ -7,5 +7,6 @@ import dsl
 import icerik.temel, icerik.kadro, icerik.odaklar, icerik.olaylar, icerik.ek, icerik.kirilma, icerik.imparatorluk, icerik.plan, icerik.sovyet, icerik.dunya, icerik.muhacir, icerik.sahneler, icerik.iki_pasa, icerik.birlik, icerik.hayat, icerik.duzen, icerik.defter, icerik.uydu, icerik.onyil, icerik.dert, icerik.surec, icerik.yasam, icerik.koltuk, icerik.omur, icerik.itiraz, icerik.refah, icerik.milli, icerik.kararlar
 import harita
 harita.yaz()
+import icerik.tanisma
 import icerik.metin  # metin cilası: en son içe aktarılır, yalnız metni değiştirir
 dsl.bitir()

@@ -11,13 +11,6 @@ def durust_secim():
             "\n\telse = { set_politics = { ruling_party = neutrality elections_allowed = yes } " + INONU + " }\n}\n")
 DEM = "power_balance_value = { id = t45_rejim value > 0 }"
 
-O("t45.4", "Bu Hikâyeyi Kim Anlatıyor?", "1945'te aynı sokakta yürüyen dört insan dört ayrı Türkiye görüyordu. Bu modda olaylar herkes için aynıdır: aynı gün, aynı rakam, aynı ölüler. Değişen, olayın altına düşülen nottur.\\n\\nSeçimini Anlatıcı kararlarından istediğin zaman değiştirebilirsin; seçtiğin anlatı, yürüyeceğin yolu bağlamaz.", [
-    ("Tarihçi: kahramana değil şartlara bak.", "", 10),
-    ("Atatürkçü anlatı: devrim yarım kaldı.", bayrak("t45_anlati_kemalist"), 1),
-    ("Muhafazakâr anlatı: millet kendi evinde misafirdi.", bayrak("t45_anlati_muhafazakar"), 1),
-    ("Türkçü anlatı: soydaş sustu, devlet de sustu.", bayrak("t45_anlati_turkcu"), 1),
-    ("Sol anlatı: yoksula sormadılar.", bayrak("t45_anlati_sol"), 1)], YAZ)
-
 O("t45.1", "Kremlin'de Bir Akşam", "Molotov, Büyükelçi Selim Sarper'i kabul etti. Yeni bir dostluk antlaşması için iki şart koştu: Türk-Sovyet sınırının Kars ve Ardahan'ı içine alacak biçimde düzeltilmesi ve Boğazlar'ın Sovyetler'e verilecek üslerle ortak savunulması. Sarper, toprak konusunu görüşmeyeceğini söyledi.", [
     ("Toprak da yok, üs de yok.", sov(4) + sd(0.08) + bati(3) + pp(25), 15),
     ("Kapıyı kapatma. Zaman kazan.", sov(-4) + bati(-3), 5),
@@ -137,7 +130,7 @@ O("t45.20", "12 Mart 1947", "Truman Kongre'de konuştu: “Silahlı azınlıklar
     "s": "Yüz milyonun çoğu silahtı. Ekmek isteyen köye top geldi."}, )
 O("t45.21", "Fakültede Tasfiye", "Dil ve Tarih-Coğrafya Fakültesi'nde Pertev Naili Boratav, Behice Boran, Niyazi Berkes ve Muzaffer Şerif'in çevresi hedefte. Kürsülerin ödeneğinin kaldırılması konuşuluyor.", [
     ("Kürsüleri kapat.", fikir_ekle("t45_beyin_gocu") + rejim(-0.08) + pp(40), 10), ("Üniversite özerktir, dokunma.", rejim(0.1) + pp(-70) + bati(2) + "add_tech_bonus = { name = t45_ordprof bonus = 0.5 uses = 1 category = electronics }\n", 4),
-    ("Kürsü artık halkın. Kapatmaya kalkan, derlemecinin türkülerini de kapatır.", rejim(0.06) + pp(-25) + ist(0.02), 6, "has_country_flag = t45_boratav_kurtuldu")], YAZ, {
+    ("Kürsü halkın. Kapatan, derlenen türküleri de kapatmış olur.", rejim(0.06) + pp(-25) + ist(0.02), 6, "has_country_flag = t45_boratav_kurtuldu")], YAZ, {
     "n": "Üniversiteler bir ülkenin en yavaş büyüyen, en hızlı yıkılan kurumlarıdır. Yıkanların çoğu o gün memleketi kurtardığına gerçekten inanır.",
     "k": "Atatürk'ün “en hakiki mürşit” dediği kapı, onun partisinin eliyle kilitlendi.",
     "m": "Üniversiteyi fikir kavgasına meydan eden zihniyet, yıllarca dindarı zaten kapıdan almamıştı.",

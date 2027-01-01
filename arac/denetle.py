@@ -36,6 +36,7 @@ def gez(a, ust=()):
         if isinstance(v, list): yield from gez(v, ust + (k,))
 dosya = {}
 for p in sorted(MOD.rglob("*.txt")):
+    if p.name == "GER - Germany.txt": continue  # ana oyunun dosyası, yalnız bir satırı çıkarıldı
     b = p.read_bytes()
     if b[:3] == b"\xef\xbb\xbf": hata(p.name, "BOM olmamalı")
     dosya[str(p.relative_to(MOD))] = ayristir(belirtec(b.decode()), p.name)
@@ -76,6 +77,15 @@ for i, f in F.items():
         k = (al(f, "x")[0], al(f, "y")[0])
         if k in yer: hata("aynı yerde iki odak", i, yer[k])
         yer[k] = i
+# olay penceresi: seçenek ızgarası 206 pikselde dört satır alır, seçenek kutusu iki satır yazı
+COK = {"t45.15", "t45.29", "t45.255"}  # koşulları birbirini dışlıyor, aynı anda en çok dördü görünür
+for _ev in re.split(r"\n(?=country_event|news_event)", (MOD / "events/t45_olaylar.txt").read_text("utf-8")):
+    _i = re.search(r"id = (t45\.\d+)", _ev); _n = _ev.count("\n\toption = {")
+    if _i and _n > 4 and _i[1] not in COK: hata("seçenekler pencereye sığmaz", _i[1], _n)
+for _k, _v in re.findall(r'(?m)^ (t45_e\d+_[sd]\w*): "(.*)"', L.read_text("utf-8-sig")):
+    _u = len(re.sub(r"§.", "", _v))
+    if "_s_" in _k and _u > 72: hata("seçenek yazısı uzun", _k, _u)
+    if "_d" in _k and _u > 950: hata("olay metni uzun", _k, _u)
 # olaylar
 E = {}
 for t, k, v in gez(dosya["events/t45_olaylar.txt"]):

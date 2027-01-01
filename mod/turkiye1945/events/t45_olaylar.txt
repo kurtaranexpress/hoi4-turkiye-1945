@@ -2944,38 +2944,6 @@ country_event = {
 }
 
 country_event = {
-	id = t45.4
-	title = t45_e4_t
-	desc = t45_e4_d
-	picture = GFX_t45_olay_ankuzak
-	is_triggered_only = yes
-	option = {
-		name = t45_e4_s_a
-		ai_chance = { factor = 10 }
-	}
-	option = {
-		name = t45_e4_s_b
-		ai_chance = { factor = 1 }
-		set_country_flag = t45_anlati_kemalist
-	}
-	option = {
-		name = t45_e4_s_c
-		ai_chance = { factor = 1 }
-		set_country_flag = t45_anlati_muhafazakar
-	}
-	option = {
-		name = t45_e4_s_d
-		ai_chance = { factor = 1 }
-		set_country_flag = t45_anlati_turkcu
-	}
-	option = {
-		name = t45_e4_s_e
-		ai_chance = { factor = 1 }
-		set_country_flag = t45_anlati_sol
-	}
-}
-
-country_event = {
 	id = t45.1
 	title = t45_e1_t
 	desc = {
@@ -3000,6 +2968,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_molotov
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e1_s_a
 		ai_chance = { factor = 15 }
@@ -3072,6 +3047,16 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_koraltan
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_bayar value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_menderes value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_koraltan value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2_s_a
 		ai_chance = { factor = 5 }
@@ -3206,6 +3191,13 @@ country_event = {
 	desc = t45_e10_d
 	picture = GFX_t45_olay_p_demirag
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_demirag value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e10_s_a
 		ai_chance = { factor = 15 }
@@ -3232,6 +3224,15 @@ country_event = {
 	desc = t45_e6_d
 	picture = GFX_t45_olay_p_menderes
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_koraltan value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_yalman value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e6_s_a
 		ai_chance = { factor = 10 }
@@ -3351,6 +3352,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_baski
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sertel value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_necipfazil value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e9_s_a
 		ai_chance = { factor = 12 }
@@ -3460,6 +3469,15 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_bayar
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_bayar value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_koraltan value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e12_s_a
 		ai_chance = { factor = 15 }
@@ -3563,6 +3581,14 @@ country_event = {
 	desc = t45_e14_d
 	picture = GFX_t45_olay_eskimeclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_esatadil value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_husnu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e14_s_a
 		ai_chance = { factor = 8 }
@@ -3881,6 +3907,14 @@ country_event = {
 	desc = t45_e18_d
 	picture = GFX_t45_olay_gazeteci
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sabahattin value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_nesin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e18_s_a
 		ai_chance = { factor = 5 }
@@ -3923,6 +3957,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_eskimeclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_esatadil value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_husnu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e19_s_a
 		ai_chance = { factor = 12 }
@@ -4077,6 +4119,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_dtcf
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_boran value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_muzaffer_serif value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e21_s_a
 		ai_chance = { factor = 10 }
@@ -4115,6 +4165,14 @@ country_event = {
 	desc = t45_e22_d
 	picture = GFX_t45_olay_inonubayar
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_bayar value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e22_s_a
 		ai_chance = { factor = 15 }
@@ -4181,6 +4239,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_sabahattin
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sabahattin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e23_s_a
 		ai_chance = { factor = 10 }
@@ -4266,6 +4331,17 @@ country_event = {
 	desc = t45_e25_d
 	picture = GFX_t45_olay_p_cakmak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_bolukbasi value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_oner value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_hbayur value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_sadik_aldogan value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e25_s_a
 		ai_chance = { factor = 12 }
@@ -4361,6 +4437,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_cakmak_kabir
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e28_s_a
 		ai_chance = { factor = 8 }
@@ -4400,6 +4483,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ulusmeclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e29_s_a
 		trigger = {
@@ -4798,6 +4888,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_tugay
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_boran value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e31_s_a
 		ai_chance = { factor = 14 }
@@ -4920,6 +5017,13 @@ country_event = {
 	desc = t45_e33_d
 	picture = GFX_t45_olay_etnografya
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_emin_onat value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e33_s_a
 		ai_chance = { factor = 10 }
@@ -4953,6 +5057,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_nazim
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e34_s_a
 		ai_chance = { factor = 10 }
@@ -5056,6 +5167,13 @@ country_event = {
 	desc = t45_e36_d
 	picture = GFX_t45_olay_ulusgece
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_atsiz value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e36_s_a
 		ai_chance = { factor = 5 }
@@ -6175,6 +6293,13 @@ country_event = {
 	desc = t45_e136_d
 	picture = GFX_t45_olay_p_yucel
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e136_s_a
 		ai_chance = { factor = 4 }
@@ -6469,6 +6594,13 @@ country_event = {
 	desc = t45_e139_d
 	picture = GFX_t45_olay_p_togan
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_atsiz value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e139_s_a
 		ai_chance = { factor = 6 }
@@ -7196,6 +7328,14 @@ country_event = {
 	desc = t45_e102_d
 	picture = GFX_t45_olay_p_yucel
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_yucel value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_sabahattin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e102_s_a
 		ai_chance = { factor = 8 }
@@ -7271,6 +7411,13 @@ country_event = {
 	desc = t45_e106_d
 	picture = GFX_t45_olay_opera52
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e106_s_a
 		ai_chance = { factor = 8 }
@@ -7582,6 +7729,13 @@ country_event = {
 	desc = t45_e120_d
 	picture = GFX_t45_olay_p_killigil
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_killigil value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e120_s_a
 		ai_chance = { factor = 7 }
@@ -7638,6 +7792,13 @@ country_event = {
 	desc = t45_e122_d
 	picture = GFX_report_event_journalists_speech
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sureyya_agaoglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e122_s_a
 		ai_chance = { factor = 9 }
@@ -8021,6 +8182,13 @@ country_event = {
 	desc = t45_e40_d
 	picture = GFX_t45_olay_karabekir
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_karabekir value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e40_s_a
 		ai_chance = { factor = 12 }
@@ -8050,6 +8218,16 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_cakmak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_sertel value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_aras value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_cami value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e41_s_a
 		ai_chance = { factor = 12 }
@@ -8098,6 +8276,15 @@ country_event = {
 	desc = t45_e43_d
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_saka value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_nihaterim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e43_s_a
 		ai_chance = { factor = 12 }
@@ -8173,6 +8360,13 @@ country_event = {
 	desc = t45_e44_d
 	picture = GFX_t45_olay_stalin42
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e44_s_a
 		trigger = {
@@ -8250,6 +8444,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_kurtbek
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_kurtbek value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e150_s_a
 		ai_chance = { factor = 12 }
@@ -8441,6 +8642,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ankbanka
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nihaterim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e153_s_a
 		ai_chance = { factor = 14 }
@@ -8861,6 +9069,13 @@ country_event = {
 	desc = t45_e161_d
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e161_s_a
 		ai_chance = { factor = 5 }
@@ -8888,6 +9103,13 @@ country_event = {
 	desc = t45_e163_d
 	picture = GFX_t45_olay_anafartalar
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koc value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e163_s_a
 		ai_chance = { factor = 11 }
@@ -9289,6 +9511,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_nazim
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e177_s_a
 		ai_chance = { factor = 12 }
@@ -9481,6 +9710,15 @@ country_event = {
 	}
 	picture = GFX_report_event_soviet_purge_trial
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_husnu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_belli value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_zeki_bastimar value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e175_s_a
 		ai_chance = { factor = 12 }
@@ -9571,6 +9809,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_yalman
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_yalman value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e176_s_a
 		ai_chance = { factor = 11 }
@@ -9601,6 +9846,13 @@ country_event = {
 	desc = t45_e186_d
 	picture = GFX_t45_olay_p_sabahattin
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sabahattin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e186_s_a
 		ai_chance = { factor = 8 }
@@ -9829,6 +10081,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_killigil
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_killigil value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e213_s_a
 		trigger = {
@@ -10181,6 +10440,13 @@ country_event = {
 	desc = t45_e221_d
 	picture = GFX_report_event_india_protests
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_durrusehvar value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e221_s_a
 		ai_chance = { factor = 10 }
@@ -10278,6 +10544,13 @@ country_event = {
 	desc = t45_e228_d
 	picture = GFX_t45_olay_p_sazak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sazak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e228_s_a
 		ai_chance = { factor = 8 }
@@ -10307,6 +10580,13 @@ country_event = {
 	desc = t45_e232_d
 	picture = GFX_t45_olay_p_menderes
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_ahmet_hamdi_basar value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e232_s_a
 		ai_chance = { factor = 12 }
@@ -10329,6 +10609,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e230_s_a
 		ai_chance = { factor = 14 }
@@ -10380,6 +10667,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_uran
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_uran value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e229_s_a
 		ai_chance = { factor = 14 }
@@ -10412,6 +10706,13 @@ country_event = {
 	desc = t45_e231_d
 	picture = GFX_report_event_generic_stock_traders
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koraltan value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e231_s_a
 		ai_chance = { factor = 10 }
@@ -11947,6 +12248,13 @@ country_event = {
 	desc = t45_e269_d
 	picture = GFX_report_event_tur_kemalist_officers
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e269_s_a
 		ai_chance = { factor = 9 }
@@ -12706,6 +13014,13 @@ country_event = {
 	}
 	picture = GFX_report_event_gre_political_upheaval
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_belli value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e238_s_a
 		ai_chance = { factor = 8 }
@@ -13208,6 +13523,14 @@ country_event = {
 	}
 	picture = GFX_report_event_military_planning
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_resulzade value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_saidsamil value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e255_s_a
 		ai_chance = { factor = 10 }
@@ -13412,6 +13735,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_leninakan
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_resulzade value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_saidsamil value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e256_s_a
 		trigger = {
@@ -13515,6 +13846,13 @@ country_event = {
 	}
 	picture = GFX_report_event_tur_soviets
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_resulzade value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e258_s_a
 		ai_chance = { factor = 10 }
@@ -13639,6 +13977,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_genclik
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_tonguc value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e304_s_a
 		ai_chance = { factor = 5 }
@@ -13679,6 +14024,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_menderes38
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_menderes value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e300_s_a
 		ai_chance = { factor = 6 }
@@ -13752,6 +14104,13 @@ country_event = {
 	desc = t45_e301_d
 	picture = GFX_report_event_tur_industry
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_tokin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e301_s_a
 		ai_chance = { factor = 7 }
@@ -14062,6 +14421,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_karabekir2
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_karabekir value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e312_s_a
 		trigger = {
@@ -14139,6 +14505,13 @@ country_event = {
 	}
 	picture = GFX_report_event_tur_political_rally
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e311_s_a
 		ai_chance = { factor = 10 }
@@ -14156,6 +14529,14 @@ country_event = {
 	desc = t45_e315_d
 	picture = GFX_report_event_tur_political_rally
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_bolukbasi value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_oner value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e315_s_a
 		ai_chance = { factor = 8 }
@@ -14835,6 +15216,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_nazim
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e354_s_a
 		ai_chance = { factor = 10 }
@@ -15163,6 +15551,13 @@ country_event = {
 	desc = t45_e349_d
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e349_s_a
 		ai_chance = { factor = 9 }
@@ -15304,6 +15699,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_gaziens
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sureyya_agaoglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e340_s_a
 		ai_chance = { factor = 7 }
@@ -15990,6 +16392,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_bolukbasi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_bolukbasi value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e406_s_a
 		ai_chance = { factor = 10 }
@@ -16180,6 +16589,13 @@ country_event = {
 	}
 	picture = GFX_report_event_generic_ruins
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nesin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e408_s_a
 		ai_chance = { factor = 10 }
@@ -16711,6 +17127,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_kosk
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_ali_fuat_basgil value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2060_s_a
 		ai_chance = { factor = 4 }
@@ -16858,6 +17281,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_radyoevi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_turkes value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e417_s_a
 		trigger = {
@@ -16929,6 +17359,15 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_menderes
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_menderes value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_hasan_polatkan value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_fatin_rustu_zorlu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e418_s_a
 		ai_chance = { factor = 5 }
@@ -17268,6 +17707,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_demirag
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_demirag value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e436_s_a
 		ai_chance = { factor = 8 }
@@ -18299,6 +18745,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ulusgar
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e361_s_a
 		ai_chance = { factor = 8 }
@@ -18504,6 +18957,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_gerede
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e364_s_a
 		ai_chance = { factor = 8 }
@@ -18644,6 +19104,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_meclis2
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e367_s_a
 		ai_chance = { factor = 8 }
@@ -18749,6 +19216,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_refik_sevket_ince
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_samet_agaoglu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_refik_sevket_ince value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e369_s_a
 		ai_chance = { factor = 5 }
@@ -18807,6 +19282,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_etnografya
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_tezer_taskiran value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_adnan_otuken value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e370_s_a
 		ai_chance = { factor = 8 }
@@ -18858,6 +19341,17 @@ country_event = {
 	}
 	picture = GFX_t45_olay_gaziens
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_siddik_sami_onar value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_tevfik_saglam value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_enver_ziya_karal value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_hifzi_veldet_velidedeoglu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_ernst_hirsch value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e371_s_a
 		ai_chance = { factor = 8 }
@@ -18904,6 +19398,13 @@ country_event = {
 	}
 	picture = GFX_report_event_SOV_national_academy_of_sciences
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_muzaffer_serif value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e372_s_a
 		ai_chance = { factor = 8 }
@@ -18955,6 +19456,13 @@ country_event = {
 	}
 	picture = GFX_report_event_generic_ruins
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_halet_cambel value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e373_s_a
 		ai_chance = { factor = 8 }
@@ -19018,6 +19526,13 @@ country_event = {
 	desc = t45_e374_d
 	picture = GFX_t45_olay_radyoevi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_feridun_cemal_erkin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e374_s_a
 		ai_chance = { factor = 8 }
@@ -19140,6 +19655,13 @@ country_event = {
 	desc = t45_e377_d
 	picture = GFX_t45_olay_london48
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_vildan_asir_savasir value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e377_s_a
 		ai_chance = { factor = 8 }
@@ -19339,6 +19861,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_gazetebayi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sedat_simavi value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_nadir_nadi value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e382_s_a
 		ai_chance = { factor = 8 }
@@ -19399,6 +19929,13 @@ country_event = {
 	desc = t45_e383_d
 	picture = GFX_t45_olay_dizgi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nadir_nadi value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e383_s_a
 		ai_chance = { factor = 10 }
@@ -19413,6 +19950,15 @@ country_event = {
 	desc = t45_e384_d
 	picture = GFX_t45_olay_kayserimeydan
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sitki_yircali value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_ahmet_tahtakilic value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_yusuf_azizoglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e384_s_a
 		ai_chance = { factor = 8 }
@@ -19535,6 +20081,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_kurtkoy
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_avni_dogan value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e386_s_a
 		ai_chance = { factor = 8 }
@@ -19859,6 +20412,19 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_kazim_taskent
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_kazim_taskent value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_fethi_celikbas value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_ahmet_hamdi_basar value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_vedat_nedim_tor value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_bernar_nahum value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_nejat_eczacibasi value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_haci_omer_sabanci value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e392_s_a
 		ai_chance = { factor = 8 }
@@ -20016,6 +20582,13 @@ country_event = {
 	desc = t45_e394_d
 	picture = GFX_t45_olay_sergievi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_emin_onat value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e394_s_a
 		ai_chance = { factor = 8 }
@@ -20075,6 +20648,14 @@ country_event = {
 	desc = t45_e395_d
 	picture = GFX_t45_olay_dtcf
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cahit_arf value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_mustafa_inan value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e395_s_a
 		ai_chance = { factor = 8 }
@@ -20118,6 +20699,14 @@ country_event = {
 	desc = t45_e396_d
 	picture = GFX_t45_olay_hifzissihha
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_behcet_uz value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_resat_nuri_guntekin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e396_s_a
 		ai_chance = { factor = 8 }
@@ -20314,6 +20903,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_merkezbank
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_kemal_zaim_sunel value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e425_s_a
 		ai_chance = { factor = 9 }
@@ -20483,6 +21079,13 @@ country_event = {
 	desc = t45_e428_d
 	picture = GFX_t45_olay_p_bolukbasi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_bolukbasi value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e428_s_a
 		ai_chance = { factor = 5 }
@@ -20527,6 +21130,15 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_aras
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_saracoglu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_aras value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_cami value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e470_s_a
 		ai_chance = { factor = 6 }
@@ -20805,6 +21417,13 @@ country_event = {
 	}
 	picture = GFX_report_event_communists_cheer
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_esatadil value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e474_s_a
 		ai_chance = { factor = 5 }
@@ -20845,6 +21464,13 @@ country_event = {
 	}
 	picture = GFX_report_event_election_vote
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e475_s_a
 		ai_chance = { factor = 7 }
@@ -21029,6 +21655,13 @@ country_event = {
 	}
 	picture = GFX_report_event_gre_trial
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_dervis value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e482_s_a
 		ai_chance = { factor = 4 }
@@ -22021,6 +22654,13 @@ country_event = {
 	}
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_siddik_sami_onar value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e466_s_a
 		ai_chance = { factor = 10 }
@@ -22103,6 +22743,13 @@ country_event = {
 	}
 	picture = GFX_report_event_tur_military_affair
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_turkes value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e467_s_a
 		ai_chance = { factor = 10 }
@@ -22533,6 +23180,14 @@ country_event = {
 	}
 	picture = GFX_report_event_molotov_signing_pact
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_saracoglu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e496_s_a
 		ai_chance = { factor = 10 }
@@ -22565,6 +23220,13 @@ country_event = {
 	}
 	picture = GFX_report_event_tur_industry
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_aydemir value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e494_s_a
 		trigger = {
@@ -23415,6 +24077,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_meclis28
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_koraltan value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e530_s_a
 		ai_chance = { factor = 9 }
@@ -23784,6 +24454,13 @@ country_event = {
 	desc = t45_e541_d
 	picture = GFX_t45_olay_dtcf
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_boran value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e541_s_a
 		ai_chance = { factor = 10 }
@@ -25533,6 +26210,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_yucel
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_yucel value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_oner value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e631_s_a
 		ai_chance = { factor = 3 }
@@ -25809,6 +26494,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_aoc_sut
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_tonguc value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e638_s_a
 		ai_chance = { factor = 8 }
@@ -26057,6 +26749,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_sergievi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e656_s_a
 		ai_chance = { factor = 8 }
@@ -26875,6 +27574,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_merkezbank
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_fritz_neumark value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e691_s_a
 		ai_chance = { factor = 4 }
@@ -27812,6 +28518,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_nazim
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e710_s_a
 		ai_chance = { factor = 6 }
@@ -27886,6 +28599,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_nazim
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e711_s_a
 		ai_chance = { factor = 4 }
@@ -28215,6 +28935,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_sabahattin
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sabahattin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e720_s_a
 		ai_chance = { factor = 3 }
@@ -28620,6 +29347,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_demirag
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_demirag value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e731_s_a
 		ai_chance = { factor = 4 }
@@ -30161,6 +30895,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ballik
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_rustu_uzel value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e680_s_a
 		ai_chance = { factor = 4 }
@@ -30478,6 +31219,13 @@ country_event = {
 	desc = t45_e800_d
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e800_s_a
 		ai_chance = { factor = 4 }
@@ -30523,6 +31271,13 @@ country_event = {
 	desc = t45_e801_d
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e801_s_a
 		ai_chance = { factor = 4 }
@@ -30639,6 +31394,13 @@ country_event = {
 	desc = t45_e802_d
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e802_s_a
 		ai_chance = { factor = 8 }
@@ -30703,6 +31465,13 @@ country_event = {
 	desc = t45_e805_d
 	picture = GFX_t45_olay_p_saka
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_saka value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e805_s_a
 		ai_chance = { factor = 5 }
@@ -30749,6 +31518,13 @@ country_event = {
 	desc = t45_e806_d
 	picture = GFX_t45_olay_p_saka
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_saka value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e806_s_a
 		ai_chance = { factor = 5 }
@@ -30869,6 +31645,13 @@ country_event = {
 	desc = t45_e807_d
 	picture = GFX_t45_olay_p_saka
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_saka value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e807_s_a
 		ai_chance = { factor = 8 }
@@ -30936,6 +31719,13 @@ country_event = {
 	desc = t45_e810_d
 	picture = GFX_t45_olay_p_gunaltay
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e810_s_a
 		ai_chance = { factor = 5 }
@@ -30992,6 +31782,13 @@ country_event = {
 	desc = t45_e811_d
 	picture = GFX_t45_olay_p_gunaltay
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e811_s_a
 		ai_chance = { factor = 4 }
@@ -31103,6 +31900,13 @@ country_event = {
 	desc = t45_e812_d
 	picture = GFX_t45_olay_p_gunaltay
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e812_s_a
 		ai_chance = { factor = 8 }
@@ -31139,6 +31943,13 @@ country_event = {
 	desc = t45_e813_d
 	picture = GFX_t45_olay_p_gunaltay
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e813_s_a
 		ai_chance = { factor = 8 }
@@ -31166,6 +31977,13 @@ country_event = {
 	desc = t45_e815_d
 	picture = GFX_t45_olay_p_koprulu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e815_s_a
 		ai_chance = { factor = 5 }
@@ -31216,6 +32034,13 @@ country_event = {
 	desc = t45_e816_d
 	picture = GFX_t45_olay_p_koprulu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e816_s_a
 		ai_chance = { factor = 4 }
@@ -31674,6 +32499,13 @@ country_event = {
 	desc = t45_e825_d
 	picture = GFX_t45_olay_p_numan_menemencioglu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e825_s_a
 		ai_chance = { factor = 5 }
@@ -31742,6 +32574,13 @@ country_event = {
 	desc = t45_e826_d
 	picture = GFX_t45_olay_adana43c
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e826_s_a
 		ai_chance = { factor = 4 }
@@ -31910,6 +32749,13 @@ country_event = {
 	desc = t45_e828_d
 	picture = GFX_t45_olay_p_numan_menemencioglu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e828_s_a
 		ai_chance = { factor = 8 }
@@ -31947,6 +32793,13 @@ country_event = {
 	desc = t45_e830_d
 	picture = GFX_t45_olay_bevin
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_acikalin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e830_s_a
 		ai_chance = { factor = 4 }
@@ -32002,6 +32855,13 @@ country_event = {
 	desc = t45_e831_d
 	picture = GFX_t45_olay_trumanmarshall
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_acikalin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e831_s_a
 		ai_chance = { factor = 5 }
@@ -32123,6 +32983,13 @@ country_event = {
 	desc = t45_e832_d
 	picture = GFX_t45_olay_yamut52
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_acikalin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e832_s_a
 		ai_chance = { factor = 8 }
@@ -32163,6 +33030,13 @@ country_event = {
 	desc = t45_e833_d
 	picture = GFX_t45_olay_disisleri
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_acikalin value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e833_s_a
 		ai_chance = { factor = 8 }
@@ -32194,6 +33068,13 @@ country_event = {
 	desc = t45_e835_d
 	picture = GFX_t45_olay_p_fatin_rustu_zorlu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_fatin_rustu_zorlu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e835_s_a
 		ai_chance = { factor = 4 }
@@ -32253,6 +33134,13 @@ country_event = {
 	desc = t45_e836_d
 	picture = GFX_t45_olay_lefkosa
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_fatin_rustu_zorlu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e836_s_a
 		ai_chance = { factor = 5 }
@@ -32424,6 +33312,13 @@ country_event = {
 	desc = t45_e838_d
 	picture = GFX_t45_olay_p_fatin_rustu_zorlu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_fatin_rustu_zorlu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e838_s_a
 		ai_chance = { factor = 8 }
@@ -33111,6 +34006,13 @@ country_event = {
 	desc = t45_e855_d
 	picture = GFX_t45_olay_p_sirer
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sirer value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e855_s_a
 		ai_chance = { factor = 4 }
@@ -33282,6 +34184,13 @@ country_event = {
 	desc = t45_e857_d
 	picture = GFX_t45_olay_p_sirer
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sirer value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e857_s_a
 		ai_chance = { factor = 8 }
@@ -33563,6 +34472,13 @@ country_event = {
 	desc = t45_e865_d
 	picture = GFX_t45_olay_ulusmeclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_tonguc value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e865_s_a
 		ai_chance = { factor = 4 }
@@ -33613,6 +34529,13 @@ country_event = {
 	desc = t45_e866_d
 	picture = GFX_t45_olay_meclis28
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_tonguc value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e866_s_a
 		ai_chance = { factor = 4 }
@@ -33752,6 +34675,13 @@ country_event = {
 	desc = t45_e868_d
 	picture = GFX_t45_olay_angorameclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_tonguc value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e868_s_a
 		ai_chance = { factor = 8 }
@@ -34522,6 +35452,13 @@ country_event = {
 	desc = t45_e885_d
 	picture = GFX_t45_olay_p_cakmak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e885_s_a
 		ai_chance = { factor = 5 }
@@ -34587,6 +35524,13 @@ country_event = {
 	desc = t45_e886_d
 	picture = GFX_t45_olay_merdiven
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e886_s_a
 		ai_chance = { factor = 4 }
@@ -34705,6 +35649,13 @@ country_event = {
 	desc = t45_e887_d
 	picture = GFX_t45_olay_p_cakmak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e887_s_a
 		ai_chance = { factor = 8 }
@@ -35525,6 +36476,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_demirag
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_ulas value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e701_s_a
 		ai_chance = { factor = 3 }
@@ -36227,6 +37185,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_koprulu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e920_s_a
 		ai_chance = { factor = 4 }
@@ -36301,6 +37266,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_meclis28
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e921_s_a
 		ai_chance = { factor = 3 }
@@ -36379,6 +37351,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_koprulu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e922_s_a
 		ai_chance = { factor = 4 }
@@ -36544,6 +37523,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_koprulu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e926_s_a
 		ai_chance = { factor = 8 }
@@ -36577,6 +37563,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_meclis28
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e927_s_a
 		ai_chance = { factor = 8 }
@@ -36610,6 +37603,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_koprulu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e928_s_a
 		ai_chance = { factor = 8 }
@@ -36655,6 +37655,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_gunaltay
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e930_s_a
 		ai_chance = { factor = 4 }
@@ -36714,6 +37721,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_meclis2
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e931_s_a
 		ai_chance = { factor = 4 }
@@ -36768,6 +37782,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_gunaltay
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e932_s_a
 		ai_chance = { factor = 3 }
@@ -36863,6 +37884,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_gunaltay
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e936_s_a
 		ai_chance = { factor = 8 }
@@ -36891,6 +37919,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_meclis2
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e937_s_a
 		ai_chance = { factor = 8 }
@@ -36968,6 +38003,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_sarper
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e940_s_a
 		ai_chance = { factor = 5 }
@@ -37035,6 +38077,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_disisleri
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e941_s_a
 		ai_chance = { factor = 5 }
@@ -37109,6 +38158,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_sarper
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e942_s_a
 		ai_chance = { factor = 4 }
@@ -37226,6 +38282,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_sarper
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e946_s_a
 		ai_chance = { factor = 8 }
@@ -37256,6 +38319,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_disisleri
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e947_s_a
 		ai_chance = { factor = 8 }
@@ -37631,6 +38701,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_cakmak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e960_s_a
 		ai_chance = { factor = 5 }
@@ -37699,6 +38776,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ulusmeclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e961_s_a
 		ai_chance = { factor = 4 }
@@ -37764,6 +38848,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_cakmak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e962_s_a
 		ai_chance = { factor = 4 }
@@ -37852,6 +38943,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_cakmak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e966_s_a
 		ai_chance = { factor = 8 }
@@ -37878,6 +38976,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ulusmeclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e967_s_a
 		ai_chance = { factor = 8 }
@@ -37901,6 +39006,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_cakmak
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e968_s_a
 		ai_chance = { factor = 8 }
@@ -37937,6 +39049,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_numan_menemencioglu
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e970_s_a
 		ai_chance = { factor = 4 }
@@ -38020,6 +39139,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_izmirliman
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e971_s_a
 		ai_chance = { factor = 3 }
@@ -38234,6 +39360,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_izmirliman
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e977_s_a
 		ai_chance = { factor = 8 }
@@ -38317,6 +39450,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e980_s_a
 		ai_chance = { factor = 5 }
@@ -38387,6 +39527,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ulusmeclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e981_s_a
 		ai_chance = { factor = 4 }
@@ -38554,6 +39701,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e986_s_a
 		ai_chance = { factor = 8 }
@@ -38598,6 +39752,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ulusmeclis
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e987_s_a
 		ai_chance = { factor = 8 }
@@ -38625,6 +39786,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_peker
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e988_s_a
 		ai_chance = { factor = 8 }
@@ -38664,6 +39832,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_dtcf
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_boran value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2000_s_a
 		ai_chance = { factor = 4 }
@@ -38981,6 +40156,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_gulek
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_nihaterim value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_gulek value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2010_s_a
 		ai_chance = { factor = 3 }
@@ -39040,6 +40223,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_gulek
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gulek value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2011_s_a
 		ai_chance = { factor = 4 }
@@ -39122,6 +40312,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_izmirliman
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gulek value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2012_s_a
 		ai_chance = { factor = 3 }
@@ -39200,6 +40397,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_gazetebayi
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gulek value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2013_s_a
 		ai_chance = { factor = 3 }
@@ -39323,6 +40527,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_gulek
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gulek value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2016_s_a
 		ai_chance = { factor = 8 }
@@ -39355,6 +40566,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_gulek
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_gulek value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2017_s_a
 		ai_chance = { factor = 8 }
@@ -39448,6 +40666,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_halide
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_halide value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2020_s_a
 		ai_chance = { factor = 4 }
@@ -39513,6 +40738,14 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_halide
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_bolukbasi value = 1 days = 540 }
+				set_country_flag = { flag = t45_ac_halide value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2021_s_a
 		ai_chance = { factor = 4 }
@@ -39597,6 +40830,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_ulusgar
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_halide value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2022_s_a
 		ai_chance = { factor = 8 }
@@ -39722,6 +40962,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_p_halide
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_halide value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2026_s_a
 		ai_chance = { factor = 8 }
@@ -40199,6 +41446,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_baski
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sertel value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2040_s_a
 		ai_chance = { factor = 4 }
@@ -40272,6 +41526,13 @@ country_event = {
 	}
 	picture = GFX_t45_olay_baski
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TUR = {
+				set_country_flag = { flag = t45_ac_sertel value = 1 days = 540 }
+			}
+		}
+	}
 	option = {
 		name = t45_e2041_s_a
 		ai_chance = { factor = 4 }

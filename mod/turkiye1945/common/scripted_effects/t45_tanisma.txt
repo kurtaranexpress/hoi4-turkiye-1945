@@ -1,0 +1,363 @@
+# Danışman adayları: açılışta masada olanlar ve yolun insanları
+t45_ilk_tanisma = {
+	set_country_flag = { flag = t45_ac_saracoglu value = 1 days = 540 }
+	set_country_flag = { flag = t45_ac_yucel value = 1 days = 540 }
+	set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
+	set_country_flag = { flag = t45_ac_saka value = 1 days = 540 }
+	set_country_flag = { flag = t45_ac_nihaterim value = 1 days = 540 }
+	set_country_flag = { flag = t45_ac_tonguc value = 1 days = 540 }
+	set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 540 }
+	set_country_flag = { flag = t45_ac_koc value = 1 days = 540 }
+}
+t45_yolcular = {
+	random_list = {
+		70 = { }
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_killigil
+					NOT = {
+						AND = {
+							has_country_flag = t45_yol_enver
+							date < 1949.3.2
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_killigil
+			set_country_flag = { flag = t45_ac_killigil value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_alienver
+					NOT = {
+						AND = {
+							has_country_flag = t45_yol_enver
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_alienver
+			set_country_flag = { flag = t45_ac_alienver value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_osmanfuad
+					NOT = {
+						AND = {
+							has_country_flag = t45_yol_hanedan
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_osmanfuad
+			set_country_flag = { flag = t45_ac_osmanfuad value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_durrusehvar
+					NOT = {
+						AND = {
+							has_country_flag = t45_yol_hanedan
+							date < 1948.9.13
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_durrusehvar
+			set_country_flag = { flag = t45_ac_durrusehvar value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_sukru_sokmensuer
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_devlet }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_sukru_sokmensuer
+			set_country_flag = { flag = t45_ac_sukru_sokmensuer value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_tahsin_banguoglu
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_devlet }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_tahsin_banguoglu
+			set_country_flag = { flag = t45_ac_tahsin_banguoglu value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_halil_ozyoruk
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_demokrat has_country_flag = t45_yol_senato }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_halil_ozyoruk
+			set_country_flag = { flag = t45_ac_halil_ozyoruk value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_avni_dogan
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_devlet }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_avni_dogan
+			set_country_flag = { flag = t45_ac_avni_dogan value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_remzi_oguz_arik
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_turan has_country_flag = t45_yol_mukaddes }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_remzi_oguz_arik
+			set_country_flag = { flag = t45_ac_remzi_oguz_arik value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_enis_akaygen
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_senato has_country_flag = t45_yol_demokrat }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_enis_akaygen
+			set_country_flag = { flag = t45_ac_enis_akaygen value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_huseyin_husnu_emir_erkilet
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_enver has_country_flag = t45_yol_turan }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_huseyin_husnu_emir_erkilet
+			set_country_flag = { flag = t45_ac_huseyin_husnu_emir_erkilet value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_sadik_aldogan
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_senato has_country_flag = t45_yol_mukaddes }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_sadik_aldogan
+			set_country_flag = { flag = t45_ac_sadik_aldogan value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_rauf_inan
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_aydinlanma }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_rauf_inan
+			set_country_flag = { flag = t45_ac_rauf_inan value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_sadri_maksudi_arsal
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_turan }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_sadri_maksudi_arsal
+			set_country_flag = { flag = t45_ac_sadri_maksudi_arsal value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_omer_nasuhi_bilmen
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_mukaddes }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_omer_nasuhi_bilmen
+			set_country_flag = { flag = t45_ac_omer_nasuhi_bilmen value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_samiha_ayverdi
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_hanedan has_country_flag = t45_yol_mukaddes }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_samiha_ayverdi
+			set_country_flag = { flag = t45_ac_samiha_ayverdi value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_ismail_hami_danismend
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_hanedan }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_ismail_hami_danismend
+			set_country_flag = { flag = t45_ac_ismail_hami_danismend value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_ali_fuat_basgil
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_senato has_country_flag = t45_yol_demokrat }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_ali_fuat_basgil
+			set_country_flag = { flag = t45_ac_ali_fuat_basgil value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_kazim_taskent
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_demirag has_country_flag = t45_yol_demokrat }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_kazim_taskent
+			set_country_flag = { flag = t45_ac_kazim_taskent value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_celalettin_okten
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_mukaddes }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_celalettin_okten
+			set_country_flag = { flag = t45_ac_celalettin_okten value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_omer_riza_dogrul
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_hanedan }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_omer_riza_dogrul
+			set_country_flag = { flag = t45_ac_omer_riza_dogrul value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_osman_yuksel_serdengecti
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_turan }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_osman_yuksel_serdengecti
+			set_country_flag = { flag = t45_ac_osman_yuksel_serdengecti value = 1 days = 900 }
+		}
+		5 = {
+			modifier = {
+				factor = 0
+				OR = {
+					has_country_flag = t45_gor_muzaffer_serif
+					NOT = {
+						AND = {
+							OR = { has_country_flag = t45_yol_aydinlanma has_country_flag = t45_yol_sosyalist }
+						}
+					}
+				}
+			}
+			set_country_flag = t45_gor_muzaffer_serif
+			set_country_flag = { flag = t45_ac_muzaffer_serif value = 1 days = 900 }
+		}
+	}
+}
