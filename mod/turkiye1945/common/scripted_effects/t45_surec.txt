@@ -2892,6 +2892,77 @@ t45_surec_ay = {
 	}
 	if = {
 		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_bitti_hurriyet
+			date > 1957.5.1
+			date < 1960.6.1
+			NOT = { has_country_flag = t45_sr_hukuk }
+		}
+		set_country_flag = t45_sr_hukuk
+		# sayılmaz
+		set_variable = { t45_p_hukuk = 0 }
+		country_event = { id = t45.2070 days = 6 random_days = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_bitti_moskova
+			date > 1958.4.1
+			date < 1960.9.1
+			NOT = { has_war = yes }
+			NOT = { has_country_flag = t45_sr_korkusuz }
+		}
+		set_country_flag = t45_sr_korkusuz
+		# sayılmaz
+		set_variable = { t45_p_korkusuz = 0 }
+		country_event = { id = t45.2080 days = 6 random_days = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_bitti_dogu
+			date > 1959.2.1
+			date < 1960.12.1
+			NOT = { has_country_flag = t45_sr_yolucu }
+		}
+		set_country_flag = t45_sr_yolucu
+		# sayılmaz
+		set_variable = { t45_p_yolucu = 0 }
+		country_event = { id = t45.2090 days = 6 random_days = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_bitti_ekmek
+			date > 1959.10.1
+			date < 1961.1.1
+			NOT = { has_country_flag = t45_sr_taksit }
+		}
+		set_country_flag = t45_sr_taksit
+		# sayılmaz
+		set_variable = { t45_p_taksit = 0 }
+		country_event = { id = t45.2180 days = 6 random_days = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			date > 1960.3.1
+			date < 1961.1.15
+			NOT = { has_country_flag = t45_sr_duman }
+		}
+		set_country_flag = t45_sr_duman
+		# sayılmaz
+		set_variable = { t45_p_duman = 0 }
+		country_event = { id = t45.2190 days = 6 random_days = 12 }
+	}
+	if = {
+		limit = {
 			NOT = { has_country_flag = t45_d_memur }
 			check_variable = { var = t45_kr_tmo value = 20 compare = greater_than_or_equals }
 		}

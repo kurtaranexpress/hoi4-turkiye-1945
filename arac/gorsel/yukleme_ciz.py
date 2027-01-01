@@ -32,6 +32,12 @@ EKRAN = [
 MENU = ("ankuzak", (0.12, 0.09, 0.88))  # 4:3, yazısız
 
 
+def baslik(yol):
+    """Pillow DXT1 başlığına yanlış boy yazıyor; doğrusu sıkıştırılmış veri boyu ve tek katman."""
+    import struct
+    b = bytearray(Path(yol).read_bytes()); struct.pack_into("<I", b, 8, struct.unpack_from("<I", b, 8)[0] & ~0x8 | 0x80000); struct.pack_into("<I", b, 20, len(b) - 128); struct.pack_into("<I", b, 28, 1); Path(yol).write_bytes(b)
+
+
 def indir(adres, yol):
     if not yol.exists():
         yol.parent.mkdir(parents=True, exist_ok=True)
@@ -93,9 +99,9 @@ def main(kl, onizleme=None):
     for p in y.glob("*.dds"): p.unlink()
     for n, e in enumerate(EKRAN, 1):
         assert e[0] in K, e[0]
-        im = ekran(kl, *e); im.save(y / f"load_{n}.dds", pixel_format="DXT1")
+        im = ekran(kl, *e); im.save(y / f"load_{n}.dds", pixel_format="DXT1"); baslik(y / f"load_{n}.dds")
         if onizleme: im.save(Path(onizleme) / f"yukleme_{n}.jpg", quality=88)
-    m = menu(kl); (MOD / "gfx/interface/t45").mkdir(parents=True, exist_ok=True); m.save(MOD / "gfx/interface/t45/anamenu.dds", pixel_format="DXT1")
+    m = menu(kl); (MOD / "gfx/interface/t45").mkdir(parents=True, exist_ok=True); m.save(MOD / "gfx/interface/t45/anamenu.dds", pixel_format="DXT1"); baslik(MOD / "gfx/interface/t45/anamenu.dds")
     if onizleme: m.save(Path(onizleme) / "anamenu.jpg", quality=88)
     print(len(EKRAN), "yükleme ekranı ve ana menü fonu")
 
