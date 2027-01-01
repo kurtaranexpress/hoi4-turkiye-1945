@@ -776,3 +776,11 @@ yaz("common/national_focus/t45_dunya.txt", "focus_tree = {\n\tid = t45_dunya_aga
 for f, m in {"t45_serbest_secim": "Seçim güvenliği sağlandı", "t45_kislada_ant": "Kışladaki Ant içildi", "t45_yucel_gitti": "Hasan Âli Yücel görevden ayrıldı", "t45_sovyet_anlasma": "Moskova'yla anlaşma yapıldı",
              "t45_wallace": "ABD'de Başkan Wallace", "t45_kibris_gerginligi": "Kıbrıs gerginliği sürüyor", "t45_korede": "Tugay Kore'de", "t45_natoda": "NATO üyesiyiz"}.items():
     loc(f, m)
+
+# İki Almanya oyunda sonradan kurulan etiketlerdir, ad listeleri yoktur; listesiz ülke komutan üretemez (error.log: Failed to generate a name).
+_ALM = """male = { names = { Karl Wilhelm Heinrich Hans Otto Hermann Paul Walter Friedrich Ernst Willi Fritz Max Franz Gustav August Johannes Erich Kurt Werner Gerhard Helmut Horst Rudolf Ludwig } }
+female = { names = { Anna Frieda Martha Erna Emma Marie Gertrud Margarethe Elisabeth Helene Johanna Hedwig Klara Ursula Ingeborg } }
+surnames = { Becker Behrmann Blum Brandt Dietrich Fischer Haas Hartmann Hoffmann Huber Kraus Kuhn Lang Lehmann Meyer Roth Schmidt Schneider Schulz Sommer Vogt Wagner Weber Winkler Winter Wolff Zimmermann }
+callsigns = { "Adler" "Falke" "Bussard" "Sperber" "Habicht" "Milan" "Storch" "Rabe" }
+"""
+yaz("common/names/t45_adlar.txt", "".join(f"{t} = {{\n{gir(_ALM)}\n}}\n" for t in ("WGR", "DDR")))
