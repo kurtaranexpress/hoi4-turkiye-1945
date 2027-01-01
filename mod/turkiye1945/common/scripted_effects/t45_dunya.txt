@@ -514,8 +514,81 @@ t45_dunyayi_kur = {
 		# Pasifik savaşı sürüyor
 		USA = { declare_war_on = { target = JAP type = annex_everything } }
 		ENG = { declare_war_on = { target = JAP type = annex_everything } }
+		USA = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 30 } }
+		SOV = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 20 } add_ideas = t45_zafer_ordusu add_timed_idea = { idea = t45_yikik_birlik days = 1460 } }
+		ENG = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_timed_idea = { idea = t45_borclu_imparatorluk days = 1460 } }
 		TUR = { t45_turkiyeyi_kur = yes }
 	}
+}
+# 1939 başlangıcının tekniğini 1945'e taşır
+t45_savas_teknigi = {
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		improved_infantry_weapons = 1
+		improved_infantry_weapons_2 = 1
+		advanced_infantry_weapons = 1
+		infantry_at = 1
+		infantry_at2 = 1
+		support_weapons = 1
+		support_weapons2 = 1
+		support_weapons3 = 1
+		support_weapons4 = 1
+		motorised_infantry = 1
+		mechanised_infantry = 1
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		advanced_machine_tools = 1
+		assembly_line_production = 1
+		construction1 = 1
+		construction2 = 1
+		construction3 = 1
+		construction4 = 1
+		excavation1 = 1
+		excavation2 = 1
+		excavation3 = 1
+		excavation4 = 1
+		fuel_silos = 1
+		fuel_refining = 1
+		fuel_refining2 = 1
+		fuel_refining3 = 1
+		electronic_mechanical_engineering = 1
+		radio = 1
+		improved_radio = 1
+		advanced_radio = 1
+		radio_detection = 1
+		cavity_magnatron = 1
+		centimetric_radar = 1
+		mechanical_computing = 1
+		computing_machine = 1
+		improved_computing_machine = 1
+		tech_support = 1
+		tech_engineers = 1
+		tech_engineers2 = 1
+		tech_engineers3 = 1
+		tech_recon = 1
+		tech_recon2 = 1
+		tech_recon3 = 1
+		tech_maintenance_company = 1
+		tech_maintenance_company2 = 1
+		tech_field_hospital = 1
+		tech_field_hospital2 = 1
+		tech_logistics_company = 1
+		tech_logistics_company2 = 1
+		tech_signal_company = 1
+		tech_signal_company2 = 1
+		popup = no
+	}
+}
+t45_buyuk_guc = {
+	add_manpower = 1500000
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 60000 producer = THIS }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 5000 producer = THIS }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 4000 producer = THIS }
+	army_experience = 200
+	air_experience = 100
+	navy_experience = 100
 }
 t45_turkiyeyi_kur = {
 	if = { limit = { has_idea = partial_economic_mobilisation } remove_ideas = partial_economic_mobilisation }
@@ -687,7 +760,7 @@ t45_ilk_gun = {
 		country_event = { id = t45.1164 days = 1709 }
 		country_event = { id = t45.1034 days = 1766 }
 		country_event = { id = t45.28 days = 1769 }
-		country_event = { id = t45.29 days = 1802 }
+		country_event = { id = t45.1029 days = 1802 }
 		country_event = { id = t45.1231 days = 1807 }
 		country_event = { id = t45.1169 days = 1812 }
 		country_event = { id = t45.1166 days = 1824 }
@@ -709,6 +782,23 @@ t45_ilk_gun = {
 		country_event = { id = t45.1044 days = 2914 }
 		country_event = { id = t45.1246 days = 2955 }
 		country_event = { id = t45.33 days = 3049 }
+		country_event = { id = t45.348 days = 39 }
+		country_event = { id = t45.354 days = 186 }
+		country_event = { id = t45.1352 days = 392 }
+		country_event = { id = t45.1351 days = 632 }
+		country_event = { id = t45.341 days = 712 }
+		country_event = { id = t45.345 days = 1129 }
+		country_event = { id = t45.343 days = 1168 }
+		country_event = { id = t45.1349 days = 1307 }
+		country_event = { id = t45.1353 days = 1656 }
+		country_event = { id = t45.1356 days = 1739 }
+		country_event = { id = t45.1340 days = 1756 }
+		country_event = { id = t45.347 days = 1780 }
+		country_event = { id = t45.350 days = 1986 }
+		country_event = { id = t45.358 days = 2035 }
+		country_event = { id = t45.1346 days = 2731 }
+		country_event = { id = t45.312 days = 963 }
+		country_event = { id = t45.1336 days = 2961 }
 		country_event = { id = t45.1306 days = 232 }
 		country_event = { id = t45.304 days = 346 }
 		country_event = { id = t45.1300 days = 399 }

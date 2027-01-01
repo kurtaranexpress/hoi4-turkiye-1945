@@ -36,6 +36,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_country_flag = t45_sovyet_anlasma }
@@ -67,6 +68,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 			}
@@ -111,6 +113,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_country_flag = t45_sovyet_anlasma }
@@ -128,6 +131,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_country_flag = t45_sovyet_anlasma }
@@ -176,6 +180,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_country_flag = t45_sovyet_anlasma }
@@ -209,6 +214,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 			}
@@ -318,6 +324,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_country_flag = t45_sovyet_anlasma }
@@ -441,6 +448,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_country_flag = t45_sovyet_anlasma }
@@ -564,6 +572,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_country_flag = t45_sovyet_anlasma }
@@ -655,6 +664,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 			}
@@ -704,6 +714,20 @@ country_event = {
 				NOT = { has_country_flag = t45_nazim_ozgur }
 			}
 			country_event = { id = t45.34 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1029
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = t45_birlikte }
+			}
+			country_event = { id = t45.29 }
 		}
 	}
 }
@@ -775,6 +799,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_government = communism }
@@ -834,6 +859,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_country_flag = t45_sovyet_anlasma }
@@ -882,6 +908,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_global_flag = t45_wallace }
@@ -959,6 +986,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 			}
@@ -977,6 +1005,119 @@ country_event = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
 			}
 			country_event = { id = t45.246 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1352
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = neutrality
+			}
+			country_event = { id = t45.352 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1351
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = neutrality
+			}
+			country_event = { id = t45.351 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1349
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_government = communism }
+			}
+			country_event = { id = t45.349 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1353
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_government = communism }
+			}
+			country_event = { id = t45.353 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1356
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = neutrality
+			}
+			country_event = { id = t45.356 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1340
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_government = communism }
+			}
+			country_event = { id = t45.340 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1346
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_government = communism }
+			}
+			country_event = { id = t45.346 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.1336
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = t45_sscb_dagildi }
+				has_country_flag = t45_birlikte
+			}
+			country_event = { id = t45.336 }
 		}
 	}
 }
@@ -1066,6 +1207,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 			}
@@ -1182,6 +1324,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 			}
@@ -1283,6 +1426,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				country_exists = BUL
@@ -1458,6 +1602,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { has_global_flag = t45_sscb_dagildi }
+				NOT = { has_country_flag = t45_birlikte }
 				NOT = { has_war_with = SOV }
 				NOT = { is_in_faction_with = SOV }
 				NOT = { has_government = communism }
@@ -3057,6 +3202,39 @@ country_event = {
 	option = {
 		name = t45_e29_s_d
 		trigger = {
+			democratic > 0.42
+			has_country_flag = t45_yol_senato
+		}
+		ai_chance = { factor = 10 }
+		hidden_effect = {
+			if = {
+				limit = { has_government = neutrality NOT = { has_country_flag = t45_cunta } }
+				country_event = { id = t45.167 hours = 8 }
+			}
+		}
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = yes
+		}
+		hidden_effect = { t45_lider_hbayur_l = yes }
+		set_party_name = { ideology = democratic long_name = T45_mp_uzun name = T45_mp }
+		add_power_balance_value = { id = t45_rejim value = 0.2 }
+		custom_effect_tooltip = t45_bati_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 4 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		if = { limit = { has_idea = t45_milli_sef } remove_ideas = t45_milli_sef }
+		if = { limit = { has_idea = t45_hileli_sandik } remove_ideas = t45_hileli_sandik }
+		if = { limit = { has_idea = t45_cunta_ruhu } remove_ideas = t45_cunta_ruhu }
+		clr_country_flag = t45_cunta
+		set_party_name = { ideology = neutrality long_name = T45_chp_uzun name = T45_chp }
+		set_country_flag = t45_serbest_secim
+	}
+	option = {
+		name = t45_e29_s_e
+		trigger = {
 			democratic > 0.45
 			has_country_flag = t45_yol_mukaddes
 		}
@@ -3088,7 +3266,7 @@ country_event = {
 		set_country_flag = t45_serbest_secim
 	}
 	option = {
-		name = t45_e29_s_e
+		name = t45_e29_s_f
 		trigger = {
 			neutrality > 0.42
 			NOT = { has_country_flag = t45_cunta }
@@ -3111,7 +3289,7 @@ country_event = {
 		if = { limit = { has_idea = t45_hileli_sandik } remove_ideas = t45_hileli_sandik }
 	}
 	option = {
-		name = t45_e29_s_f
+		name = t45_e29_s_g
 		trigger = {
 			communism > 0.35
 		}
@@ -3131,7 +3309,7 @@ country_event = {
 		set_country_flag = t45_serbest_secim
 	}
 	option = {
-		name = t45_e29_s_g
+		name = t45_e29_s_h
 		trigger = {
 			NOT = {
 				OR = {
@@ -3153,6 +3331,10 @@ country_event = {
 					AND = {
 						democratic > 0.38
 						has_country_flag = t45_yol_demirag
+					}
+					AND = {
+						democratic > 0.42
+						has_country_flag = t45_yol_senato
 					}
 					AND = {
 						democratic > 0.45
@@ -3183,7 +3365,7 @@ country_event = {
 		if = { limit = { has_idea = t45_hileli_sandik } remove_ideas = t45_hileli_sandik }
 	}
 	option = {
-		name = t45_e29_s_h
+		name = t45_e29_s_i
 		trigger = {
 			NOT = { has_government = democratic }
 		}
@@ -3205,7 +3387,7 @@ country_event = {
 		add_popularity = { ideology = democratic popularity = 0.08 }
 	}
 	option = {
-		name = t45_e29_s_i
+		name = t45_e29_s_j
 		trigger = {
 			OR = {
 				has_government = fascism
@@ -5297,7 +5479,7 @@ country_event = {
 		name = t45_e202_s_a
 		ai_chance = { factor = 10 }
 		hidden_effect = {
-			if = { limit = { RAJ = { is_subject = yes } } RAJ = { OVERLORD = { set_autonomy = { target = RAJ autonomous_state = autonomy_free } } } }
+			if = { limit = { RAJ = { is_subject = yes } } ENG = { end_puppet = RAJ } }
 			PAK = { transfer_state = 440 transfer_state = 442 transfer_state = 443 transfer_state = 444 transfer_state = 988 transfer_state = 989 transfer_state = 987 transfer_state = 1012 transfer_state = 430 set_politics = { ruling_party = democratic elections_allowed = yes } }
 		}
 		add_political_power = 20
@@ -12418,5 +12600,1553 @@ country_event = {
 		add_war_support = 0.01
 		add_political_power = 20
 		add_power_balance_value = { id = t45_rejim value = -0.05 }
+	}
+}
+
+country_event = {
+	id = t45.310
+	title = t45_e310_t
+	desc = {
+		text = t45_e310_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e310_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e310_s_a
+		ai_chance = { factor = 10 }
+		add_political_power = 30
+		hidden_effect = {
+			country_event = { id = t45.313 days = 140 random_days = 60 }
+			country_event = { id = t45.314 days = 420 random_days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.313
+	title = t45_e313_t
+	desc = t45_e313_d
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e313_s_a
+		ai_chance = { factor = 9 }
+		custom_effect_tooltip = t45_ulku_p12_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 12 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_gecim_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 2 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.02
+	}
+	option = {
+		name = t45_e313_s_b
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = t45_ulku_m4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = -4 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_gecim_m1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = -1 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = -0.03
+	}
+	option = {
+		name = t45_e313_s_c
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_ulku_p8_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 8 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_war_support = 0.03
+		custom_effect_tooltip = t45_subay_azalir_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = -3 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+		add_manpower = 2000
+	}
+}
+
+country_event = {
+	id = t45.314
+	title = t45_e314_t
+	desc = {
+		text = t45_e314_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e314_s_a
+		ai_chance = { factor = 6 }
+		custom_effect_tooltip = t45_ulku_p14_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 14 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		if = {
+			limit = { country_exists = ARM }
+			ARM = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+		}
+		custom_effect_tooltip = t45_bati_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_war_support = -0.02
+	}
+	option = {
+		name = t45_e314_s_b
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_ulku_p7_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 7 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = t45.312
+	title = t45_e312_t
+	desc = {
+		text = t45_e312_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e312_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist } } }
+	}
+	picture = GFX_report_event_europe_funeral
+	is_triggered_only = yes
+	option = {
+		name = t45_e312_s_a
+		trigger = {
+			NOT = { has_country_flag = t45_yol_karabekir }
+		}
+		ai_chance = { factor = 10 }
+		add_stability = 0.02
+		add_war_support = 0.02
+	}
+	option = {
+		name = t45_e312_s_b
+		trigger = {
+			has_country_flag = t45_yol_karabekir
+		}
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = t45_ulku_p10_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 10 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		if = {
+			limit = { has_completed_focus = T45_pasa_cankayada has_government = neutrality NOT = { has_country_flag = t45_cunta } }
+			hidden_effect = { t45_lider_cebesoy_l = yes }
+		}
+		add_stability = 0.03
+	}
+	option = {
+		name = t45_e312_s_c
+		ai_chance = { factor = 6 }
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		add_political_power = -25
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = t45.317
+	title = t45_e317_t
+	desc = t45_e317_d
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e317_s_a
+		ai_chance = { factor = 10 }
+		add_stability = 0.05
+		add_political_power = 150
+	}
+}
+
+country_event = {
+	id = t45.318
+	title = t45_e318_t
+	desc = t45_e318_d
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+	option = {
+		name = t45_e318_s_a
+		ai_chance = { factor = 10 }
+		add_war_support = 0.1
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = t45.311
+	title = t45_e311_t
+	desc = {
+		text = t45_e311_d_m
+		trigger = { has_country_flag = t45_anlati_muhafazakar }
+	}
+	desc = {
+		text = t45_e311_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_muhafazakar } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e311_s_a
+		ai_chance = { factor = 10 }
+		add_political_power = 30
+		hidden_effect = {
+			country_event = { id = t45.315 days = 140 random_days = 60 }
+			country_event = { id = t45.316 days = 420 random_days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.315
+	title = t45_e315_t
+	desc = t45_e315_d
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e315_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_ulku_p12_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 12 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.04 }
+	}
+	option = {
+		name = t45_e315_s_b
+		ai_chance = { factor = 7 }
+		custom_effect_tooltip = t45_ulku_p9_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 9 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_popularity = { ideology = democratic popularity = 0.04 }
+		add_stability = -0.02
+	}
+	option = {
+		name = t45_e315_s_c
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = t45_ulku_p8_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 8 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_subay_artar_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = 8 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = t45.316
+	title = t45_e316_t
+	desc = {
+		text = t45_e316_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e316_d_m
+		trigger = { has_country_flag = t45_anlati_muhafazakar }
+	}
+	desc = {
+		text = t45_e316_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_muhafazakar } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e316_s_a
+		ai_chance = { factor = 9 }
+		custom_effect_tooltip = t45_ulku_p12_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 12 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		custom_effect_tooltip = t45_bati_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e316_s_b
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_ulku_p7_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 7 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_popularity = { ideology = democratic popularity = 0.04 }
+		add_stability = -0.04
+	}
+}
+
+country_event = {
+	id = t45.319
+	title = t45_e319_t
+	desc = t45_e319_d
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e319_s_a
+		ai_chance = { factor = 10 }
+		add_stability = 0.05
+		add_political_power = 150
+	}
+}
+
+country_event = {
+	id = t45.320
+	title = t45_e320_t
+	desc = t45_e320_d
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+	option = {
+		name = t45_e320_s_a
+		ai_chance = { factor = 10 }
+		add_war_support = 0.05
+		add_political_power = 150
+	}
+}
+
+country_event = {
+	id = t45.330
+	title = t45_e330_t
+	desc = {
+		text = t45_e330_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e330_d_t
+		trigger = { has_country_flag = t45_anlati_turkcu }
+	}
+	desc = {
+		text = t45_e330_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e330_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_turkcu has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_tur_soviets
+	is_triggered_only = yes
+	option = {
+		name = t45_e330_s_a
+		trigger = {
+			NOT = { communism > 0.6 }
+		}
+		ai_chance = { factor = 3 }
+		start_civil_war = { ideology = neutrality size = 0.45 }
+		custom_effect_tooltip = t45_bati_m40_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -40 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = -0.2
+		hidden_effect = {
+			country_event = { id = t45.331 days = 60 }
+		}
+	}
+	option = {
+		name = t45_e330_s_b
+		trigger = {
+			communism > 0.6
+		}
+		ai_chance = { factor = 4 }
+		start_civil_war = { ideology = neutrality size = 0.3 }
+		custom_effect_tooltip = t45_bati_m40_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -40 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = -0.15
+		hidden_effect = {
+			country_event = { id = t45.331 days = 60 }
+		}
+	}
+	option = {
+		name = t45_e330_s_c
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_sov_p25_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_soviet value = 25 }
+			clamp_variable = { var = t45_soviet min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_bati_p10_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 10 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+		custom_effect_tooltip = t45_catlak_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 4 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+}
+
+country_event = {
+	id = t45.331
+	title = t45_e331_t
+	desc = {
+		text = t45_e331_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e331_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	option = {
+		name = t45_e331_s_a
+		trigger = {
+			NOT = { has_civil_war = yes }
+		}
+		ai_chance = { factor = 10 }
+		set_country_flag = t45_birlikte
+		add_ideas = t45_birlik_cumhuriyeti
+		SOV = {
+			transfer_state = 1017
+			if = {
+				limit = { has_dlc = "Together for Victory" }
+				set_autonomy = { target = TUR autonomy_state = autonomy_integrated_puppet }
+				else = { set_autonomy = { target = TUR autonomy_state = autonomy_puppet } }
+			}
+		}
+		if = { limit = { has_idea = t45_truman_yardimi } remove_ideas = t45_truman_yardimi }
+		custom_effect_tooltip = t45_sov_m100_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_soviet value = -100 }
+			clamp_variable = { var = t45_soviet min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_bati_m60_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -60 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		set_party_name = { ideology = communism long_name = T45_tkp_uzun name = T45_tkp }
+		if = {
+			limit = { country_exists = GRE }
+			USA = { give_guarantee = GRE }
+		}
+		hidden_effect = {
+			country_event = { id = t45.332 days = 90 }
+			country_event = { id = t45.333 days = 200 }
+			country_event = { id = t45.334 days = 320 }
+			country_event = { id = t45.335 days = 450 }
+		}
+	}
+	option = {
+		name = t45_e331_s_b
+		trigger = {
+			has_civil_war = yes
+		}
+		ai_chance = { factor = 10 }
+		hidden_effect = {
+			country_event = { id = t45.331 days = 60 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.332
+	title = t45_e332_t
+	desc = {
+		text = t45_e332_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e332_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e332_s_a
+		ai_chance = { factor = 7 }
+		add_stability = -0.06
+		add_political_power = 40
+		custom_effect_tooltip = t45_catlak_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 2 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e332_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = -60
+		add_stability = 0.02
+		custom_effect_tooltip = t45_catlak_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 3 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		set_country_flag = t45_birlik_inat
+	}
+}
+
+country_event = {
+	id = t45.333
+	title = t45_e333_t
+	desc = {
+		text = t45_e333_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e333_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = t45_e333_s_a
+		ai_chance = { factor = 5 }
+		add_ideas = t45_zorla_kolhoz
+		custom_effect_tooltip = t45_gecim_p12_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 12 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = -0.08
+		add_offsite_building = { type = industrial_complex level = 2 }
+		custom_effect_tooltip = t45_catlak_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 3 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e333_s_b
+		ai_chance = { factor = 7 }
+		custom_effect_tooltip = t45_gecim_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 4 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -70
+		set_country_flag = t45_birlik_inat
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = t45.334
+	title = t45_e334_t
+	desc = {
+		text = t45_e334_d_t
+		trigger = { has_country_flag = t45_anlati_turkcu }
+	}
+	desc = {
+		text = t45_e334_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_turkcu } } }
+	}
+	picture = GFX_report_event_tur_turkish_soldiers
+	is_triggered_only = yes
+	option = {
+		name = t45_e334_s_a
+		ai_chance = { factor = 4 }
+		add_ideas = t45_toros_direnisi
+		add_stability = -0.08
+		add_war_support = -0.05
+		custom_effect_tooltip = t45_catlak_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 4 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_manpower = -20000
+	}
+	option = {
+		name = t45_e334_s_b
+		ai_chance = { factor = 7 }
+		add_stability = 0.05
+		add_political_power = -60
+		set_country_flag = t45_birlik_inat
+		custom_effect_tooltip = t45_catlak_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 2 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e334_s_c
+		ai_chance = { factor = 5 }
+		add_ideas = t45_toros_direnisi
+		custom_effect_tooltip = t45_catlak_p5_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 5 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -20
+	}
+}
+
+country_event = {
+	id = t45.335
+	title = t45_e335_t
+	desc = {
+		text = t45_e335_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e335_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e335_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_tur_soviets
+	is_triggered_only = yes
+	option = {
+		name = t45_e335_s_a
+		ai_chance = { factor = 5 }
+		add_political_power = 100
+		add_stability = -0.1
+		add_popularity = { ideology = communism popularity = -0.05 }
+		add_power_balance_value = { id = t45_rejim value = -0.15 }
+		army_experience = -20
+	}
+	option = {
+		name = t45_e335_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = -100
+		add_stability = 0.02
+		custom_effect_tooltip = t45_catlak_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 4 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		set_country_flag = t45_birlik_inat
+	}
+	option = {
+		name = t45_e335_s_c
+		ai_chance = { factor = 2 }
+		add_stability = 0.06
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		custom_effect_tooltip = t45_catlak_p6_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 6 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		set_country_flag = t45_birlik_inat
+		SOV = { add_opinion_modifier = { target = TUR modifier = t45_dusmanlik } }
+	}
+}
+
+country_event = {
+	id = t45.336
+	title = t45_e336_t
+	desc = {
+		text = t45_e336_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+	option = {
+		name = t45_e336_s_a
+		trigger = {
+			has_country_flag = t45_birlik_inat
+		}
+		ai_chance = { factor = 6 }
+		hidden_effect = {
+			country_event = { id = t45.337 days = 20 }
+		}
+		custom_effect_tooltip = t45_catlak_p20_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 20 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_war_support = 0.1
+	}
+	option = {
+		name = t45_e336_s_b
+		trigger = {
+			NOT = { has_country_flag = t45_birlik_inat }
+		}
+		ai_chance = { factor = 3 }
+		hidden_effect = {
+			country_event = { id = t45.337 days = 20 }
+		}
+		custom_effect_tooltip = t45_catlak_p12_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 12 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = -0.1
+	}
+	option = {
+		name = t45_e336_s_c
+		ai_chance = { factor = 7 }
+		hidden_effect = {
+			country_event = { id = t45.339 days = 30 }
+		}
+		custom_effect_tooltip = t45_catlak_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 3 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = t45.337
+	title = t45_e337_t
+	desc = t45_e337_d
+	picture = GFX_report_event_tur_soviets
+	is_triggered_only = yes
+	option = {
+		name = t45_e337_s_a
+		trigger = {
+			custom_trigger_tooltip = { tooltip = t45_catlak_ust60_tt check_variable = { var = t45_catlak value = 60 compare = greater_than_or_equals } }
+			has_country_flag = t45_birlik_inat
+		}
+		ai_chance = { factor = 10 }
+		SOV = { end_puppet = TUR }
+		clr_country_flag = t45_birlikte
+		if = { limit = { has_idea = t45_birlik_cumhuriyeti } remove_ideas = t45_birlik_cumhuriyeti }
+		if = { limit = { has_idea = t45_zorla_kolhoz } remove_ideas = t45_zorla_kolhoz }
+		if = { limit = { has_idea = t45_toros_direnisi } remove_ideas = t45_toros_direnisi }
+		custom_effect_tooltip = t45_bati_p50_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 50 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.3 }
+		set_politics = { ruling_party = communism elections_allowed = yes }
+		custom_effect_tooltip = t45_catlak_p15_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_catlak value = 15 }
+			clamp_variable = { var = t45_catlak min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = {
+			country_event = { id = t45.338 days = 60 }
+		}
+	}
+	option = {
+		name = t45_e337_s_b
+		trigger = {
+			NOT = { AND = {
+			custom_trigger_tooltip = { tooltip = t45_catlak_ust60_tt check_variable = { var = t45_catlak value = 60 compare = greater_than_or_equals } }
+			has_country_flag = t45_birlik_inat
+			} }
+		}
+		ai_chance = { factor = 9 }
+		SOV = { end_puppet = TUR }
+		clr_country_flag = t45_birlikte
+		if = { limit = { has_idea = t45_birlik_cumhuriyeti } remove_ideas = t45_birlik_cumhuriyeti }
+		if = { limit = { has_idea = t45_zorla_kolhoz } remove_ideas = t45_zorla_kolhoz }
+		if = { limit = { has_idea = t45_toros_direnisi } remove_ideas = t45_toros_direnisi }
+		SOV = { declare_war_on = { target = TUR type = puppet_wargoal_focus } }
+		add_war_support = 0.4
+		custom_effect_tooltip = t45_bati_p40_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 40 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_manpower = 100000
+		hidden_effect = {
+			country_event = { id = t45.338 days = 240 }
+		}
+	}
+	option = {
+		name = t45_e337_s_c
+		ai_chance = { factor = 1 }
+		add_stability = -0.15
+		add_political_power = -100
+		add_ideas = t45_toros_direnisi
+	}
+}
+
+country_event = {
+	id = t45.338
+	title = t45_e338_t
+	desc = t45_e338_d
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e338_s_a
+		trigger = {
+			NOT = { has_war_with = SOV }
+		}
+		ai_chance = { factor = 10 }
+		add_ideas = t45_utopya_onyedi
+		set_country_flag = t45_utopya
+		add_stability = 0.05
+		add_political_power = 150
+	}
+	option = {
+		name = t45_e338_s_b
+		trigger = {
+			has_war_with = SOV
+		}
+		ai_chance = { factor = 10 }
+		hidden_effect = {
+			country_event = { id = t45.338 days = 180 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.339
+	title = t45_e339_t
+	desc = {
+		text = t45_e339_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = t45_e339_s_a
+		ai_chance = { factor = 10 }
+		if = { limit = { has_idea = t45_zorla_kolhoz } remove_ideas = t45_zorla_kolhoz }
+		if = { limit = { has_idea = t45_toros_direnisi } remove_ideas = t45_toros_direnisi }
+		add_ideas = t45_utopya_cozulme
+		set_country_flag = t45_utopya
+		add_stability = 0.1
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = t45.348
+	title = t45_e348_t
+	desc = {
+		text = t45_e348_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e348_s_a
+		ai_chance = { factor = 9 }
+		add_stability = 0.03
+		add_political_power = -15
+	}
+	option = {
+		name = t45_e348_s_b
+		ai_chance = { factor = 5 }
+		add_war_support = 0.02
+		add_power_balance_value = { id = t45_rejim value = -0.01 }
+	}
+}
+
+country_event = {
+	id = t45.354
+	title = t45_e354_t
+	desc = {
+		text = t45_e354_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e354_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e354_s_a
+		ai_chance = { factor = 10 }
+		add_stability = 0.02
+		add_power_balance_value = { id = t45_rejim value = 0.01 }
+	}
+	option = {
+		name = t45_e354_s_b
+		ai_chance = { factor = 5 }
+		add_political_power = 15
+		add_power_balance_value = { id = t45_rejim value = -0.02 }
+	}
+}
+
+country_event = {
+	id = t45.352
+	title = t45_e352_t
+	desc = {
+		text = t45_e352_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e352_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e352_s_a
+		ai_chance = { factor = 4 }
+		add_power_balance_value = { id = t45_rejim value = 0.04 }
+		custom_effect_tooltip = t45_bati_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -45
+		add_stability = 0.02
+		add_popularity = { ideology = neutrality popularity = 0.01 }
+	}
+	option = {
+		name = t45_e352_s_b
+		ai_chance = { factor = 10 }
+		add_political_power = 20
+		add_stability = -0.01
+	}
+}
+
+country_event = {
+	id = t45.351
+	title = t45_e351_t
+	desc = {
+		text = t45_e351_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e351_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = t45_e351_s_a
+		ai_chance = { factor = 6 }
+		add_power_balance_value = { id = t45_rejim value = 0.08 }
+		add_stability = 0.03
+		add_political_power = -40
+		add_popularity = { ideology = democratic popularity = 0.02 }
+	}
+	option = {
+		name = t45_e351_s_b
+		ai_chance = { factor = 9 }
+		add_power_balance_value = { id = t45_rejim value = -0.04 }
+		add_stability = -0.03
+		add_popularity = { ideology = democratic popularity = 0.04 }
+	}
+}
+
+country_event = {
+	id = t45.341
+	title = t45_e341_t
+	desc = {
+		text = t45_e341_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e341_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+	option = {
+		name = t45_e341_s_a
+		ai_chance = { factor = 9 }
+		add_stability = 0.03
+		custom_effect_tooltip = t45_gecim_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = -3 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { country_event = { id = t45.342 days = 1000 } }
+	}
+	option = {
+		name = t45_e341_s_b
+		ai_chance = { factor = 3 }
+		add_stability = -0.05
+		add_power_balance_value = { id = t45_rejim value = -0.02 }
+		custom_effect_tooltip = t45_gecim_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 2 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e341_s_c
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_gecim_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 4 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -60
+		add_stability = 0.05
+		797 = {
+			if = {
+				limit = { is_owned_by = TUR }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = t45.342
+	title = t45_e342_t
+	desc = t45_e342_d
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e342_s_a
+		ai_chance = { factor = 7 }
+		custom_effect_tooltip = t45_gecim_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 3 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.04
+		add_political_power = -30
+	}
+	option = {
+		name = t45_e342_s_b
+		ai_chance = { factor = 8 }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		add_stability = -0.01
+		add_political_power = 20
+	}
+	option = {
+		name = t45_e342_s_c
+		ai_chance = { factor = 1 }
+		add_stability = -0.08
+		add_popularity = { ideology = communism popularity = 0.02 }
+	}
+}
+
+country_event = {
+	id = t45.345
+	title = t45_e345_t
+	desc = {
+		text = t45_e345_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e345_s_a
+		ai_chance = { factor = 10 }
+		add_stability = 0.02
+		custom_effect_tooltip = t45_gecim_m2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = -2 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_bati_m2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { country_event = { id = t45.355 days = 430 } }
+	}
+	option = {
+		name = t45_e345_s_b
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_bati_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 3 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = 15
+	}
+	option = {
+		name = t45_e345_s_c
+		ai_chance = { factor = 4 }
+		add_stability = 0.03
+		custom_effect_tooltip = t45_bati_m1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -1 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		if = {
+			limit = { country_exists = EGY }
+			EGY = { add_opinion_modifier = { target = TUR modifier = t45_yardim } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.355
+	title = t45_e355_t
+	desc = {
+		text = t45_e355_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e355_d_m
+		trigger = { has_country_flag = t45_anlati_muhafazakar }
+	}
+	desc = {
+		text = t45_e355_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_muhafazakar } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e355_s_a
+		ai_chance = { factor = 8 }
+		add_stability = 0.01
+		add_power_balance_value = { id = t45_rejim value = 0.04 }
+		add_popularity = { ideology = neutrality popularity = 0.01 }
+	}
+	option = {
+		name = t45_e355_s_b
+		ai_chance = { factor = 5 }
+		add_power_balance_value = { id = t45_rejim value = -0.03 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = t45.343
+	title = t45_e343_t
+	desc = t45_e343_d
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e343_s_a
+		ai_chance = { factor = 10 }
+		add_stability = 0.05
+		add_war_support = 0.02
+		custom_effect_tooltip = t45_gecim_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 1 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		set_country_flag = t45_sampiyon_para
+		hidden_effect = { country_event = { id = t45.344 days = 1400 } }
+	}
+	option = {
+		name = t45_e343_s_b
+		ai_chance = { factor = 4 }
+		add_stability = 0.03
+		add_political_power = -20
+		hidden_effect = { country_event = { id = t45.344 days = 1400 } }
+	}
+}
+
+country_event = {
+	id = t45.344
+	title = t45_e344_t
+	desc = {
+		text = t45_e344_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e344_s_a
+		trigger = {
+			has_country_flag = t45_sampiyon_para
+		}
+		ai_chance = { factor = 10 }
+		add_stability = -0.05
+		custom_effect_tooltip = t45_bati_m1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -1 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e344_s_b
+		trigger = {
+			NOT = { has_country_flag = t45_sampiyon_para }
+		}
+		ai_chance = { factor = 10 }
+		add_stability = 0.06
+		add_war_support = 0.04
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = t45.349
+	title = t45_e349_t
+	desc = t45_e349_d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e349_s_a
+		ai_chance = { factor = 9 }
+		add_stability = 0.02
+		add_power_balance_value = { id = t45_rejim value = 0.02 }
+	}
+	option = {
+		name = t45_e349_s_b
+		ai_chance = { factor = 5 }
+		add_power_balance_value = { id = t45_rejim value = -0.03 }
+		add_political_power = 15
+		custom_effect_tooltip = t45_bati_m1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -1 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e349_s_c
+		ai_chance = { factor = 4 }
+		add_political_power = -10
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = t45.353
+	title = t45_e353_t
+	desc = {
+		text = t45_e353_d_t
+		trigger = { has_country_flag = t45_anlati_turkcu }
+	}
+	desc = {
+		text = t45_e353_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e353_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_turkcu has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e353_s_a
+		ai_chance = { factor = 10 }
+		custom_effect_tooltip = t45_bati_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 3 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.01
+	}
+	option = {
+		name = t45_e353_s_b
+		ai_chance = { factor = 6 }
+		add_stability = 0.03
+		add_political_power = -15
+		custom_effect_tooltip = t45_gecim_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 1 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e353_s_c
+		ai_chance = { factor = 4 }
+		add_stability = 0.02
+		custom_effect_tooltip = t45_bati_m2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_ulku_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 2 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+}
+
+country_event = {
+	id = t45.356
+	title = t45_e356_t
+	desc = {
+		text = t45_e356_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e356_s_a
+		ai_chance = { factor = 7 }
+		add_stability = 0.03
+		add_power_balance_value = { id = t45_rejim value = 0.03 }
+		add_political_power = -20
+	}
+	option = {
+		name = t45_e356_s_b
+		ai_chance = { factor = 6 }
+		custom_effect_tooltip = t45_gecim_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 1 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.02
+	}
+	option = {
+		name = t45_e356_s_c
+		ai_chance = { factor = 4 }
+		add_stability = -0.03
+		add_popularity = { ideology = democratic popularity = 0.03 }
+	}
+}
+
+country_event = {
+	id = t45.340
+	title = t45_e340_t
+	desc = {
+		text = t45_e340_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e340_d_m
+		trigger = { has_country_flag = t45_anlati_muhafazakar }
+	}
+	desc = {
+		text = t45_e340_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e340_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_muhafazakar has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e340_s_a
+		ai_chance = { factor = 7 }
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		custom_effect_tooltip = t45_gecim_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 2 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.03
+		add_political_power = -35
+	}
+	option = {
+		name = t45_e340_s_b
+		ai_chance = { factor = 5 }
+		add_power_balance_value = { id = t45_rejim value = -0.06 }
+		add_popularity = { ideology = democratic popularity = 0.05 }
+		add_stability = -0.02
+	}
+	option = {
+		name = t45_e340_s_c
+		ai_chance = { factor = 4 }
+		add_power_balance_value = { id = t45_rejim value = 0.03 }
+		add_political_power = -20
+		add_stability = 0.01
+		custom_effect_tooltip = t45_ulku_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_ulku value = 2 }
+			clamp_variable = { var = t45_ulku min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+}
+
+country_event = {
+	id = t45.347
+	title = t45_e347_t
+	desc = t45_e347_d
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e347_s_a
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_gecim_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 2 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -50
+		add_stability = 0.06
+		custom_effect_tooltip = t45_bati_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { country_event = { id = t45.357 days = 70 } }
+	}
+	option = {
+		name = t45_e347_s_b
+		ai_chance = { factor = 10 }
+		add_stability = -0.02
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = t45.357
+	title = t45_e357_t
+	desc = {
+		text = t45_e357_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e357_s_a
+		ai_chance = { factor = 10 }
+		add_stability = 0.06
+		add_war_support = 0.03
+		custom_effect_tooltip = t45_bati_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+}
+
+country_event = {
+	id = t45.350
+	title = t45_e350_t
+	desc = {
+		text = t45_e350_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_europe_funeral
+	is_triggered_only = yes
+	option = {
+		name = t45_e350_s_a
+		ai_chance = { factor = 10 }
+		add_stability = 0.02
+		add_political_power = -10
+	}
+	option = {
+		name = t45_e350_s_b
+		ai_chance = { factor = 6 }
+		add_stability = 0.03
+		add_power_balance_value = { id = t45_rejim value = 0.02 }
+	}
+}
+
+country_event = {
+	id = t45.358
+	title = t45_e358_t
+	desc = t45_e358_d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = t45_e358_s_a
+		ai_chance = { factor = 10 }
+		add_stability = 0.04
+	}
+	option = {
+		name = t45_e358_s_b
+		ai_chance = { factor = 2 }
+		add_political_power = 10
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = t45.346
+	title = t45_e346_t
+	desc = {
+		text = t45_e346_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e346_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e346_s_a
+		ai_chance = { factor = 4 }
+		add_power_balance_value = { id = t45_rejim value = 0.06 }
+		add_stability = 0.03
+		add_popularity = { ideology = communism popularity = 0.01 }
+		add_political_power = -30
+	}
+	option = {
+		name = t45_e346_s_b
+		ai_chance = { factor = 4 }
+		add_power_balance_value = { id = t45_rejim value = -0.05 }
+		add_stability = -0.03
+	}
+	option = {
+		name = t45_e346_s_c
+		ai_chance = { factor = 8 }
+		add_stability = 0.02
+		add_power_balance_value = { id = t45_rejim value = 0.01 }
 	}
 }

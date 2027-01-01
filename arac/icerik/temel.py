@@ -3,7 +3,7 @@ from dsl import *
 
 # --- Kimlik ------------------------------------------------------------------
 yaz("descriptor.mod", '''
-version="0.1.0"
+version="0.2.0"
 tags={
 	"Alternative History"
 	"Events"
@@ -169,6 +169,13 @@ LIDER = {
     "ITA": ("democratic", _p(62, 6, 4, 28), "Ferruccio Parri", "liberalism", "GFX_Portrait_Europe_Generic_1"),
     "GRE": ("democratic", _p(58, 12, 2, 28), "Petros Vulgaris", "conservatism", "GFX_Portrait_Europe_Generic_2"),
 }
+TEKNIK = """infantry_weapons infantry_weapons1 infantry_weapons2 improved_infantry_weapons improved_infantry_weapons_2 advanced_infantry_weapons infantry_at infantry_at2 support_weapons support_weapons2 support_weapons3 support_weapons4
+motorised_infantry mechanised_infantry basic_machine_tools improved_machine_tools advanced_machine_tools assembly_line_production construction1 construction2 construction3 construction4 excavation1 excavation2 excavation3 excavation4
+fuel_silos fuel_refining fuel_refining2 fuel_refining3 electronic_mechanical_engineering radio improved_radio advanced_radio radio_detection cavity_magnatron centimetric_radar mechanical_computing computing_machine improved_computing_machine
+tech_support tech_engineers tech_engineers2 tech_engineers3 tech_recon tech_recon2 tech_recon3 tech_maintenance_company tech_maintenance_company2 tech_field_hospital tech_field_hospital2 tech_logistics_company tech_logistics_company2 tech_signal_company tech_signal_company2""".split()
+fikir("t45_zafer_ordusu", "Berlin'den Dönen Ordu", "Göğüsleri madalya dolu, çizmeleri delik. Dünyada bundan kalabalık bir ordu yok.", "generic_morale_bonus", "army_attack_factor = 0.1\narmy_org_factor = 0.1\nexperience_gain_army_factor = 0.1")
+fikir("t45_yikik_birlik", "Yıkık Şehirler, Yirmi Yedi Milyon Ölü", "Zafer kürsüsünün arkasında Smolensk, Minsk, Kiev: bacalar ayakta, evler yok.", "generic_disjointed_gov", "industrial_capacity_factory = -0.2\nconscription_factor = -0.15\nsupply_consumption_factor = 0.1")
+fikir("t45_borclu_imparatorluk", "Borçlu İmparatorluk", "Londra savaşı kazandı, kasayı kaybetti. Ekmek bile karneye girecek.", "generic_disjointed_gov", "industrial_capacity_factory = -0.15\nconsumer_goods_factor = 0.08")
 s = ["""# Haziran 1945 dünyası. Yalnızca bu senaryoda çalışır.
 t45_dunyayi_kur = {
 	if = {
@@ -224,8 +231,26 @@ s.append("""		SOV = {
 		# Pasifik savaşı sürüyor
 		USA = { declare_war_on = { target = JAP type = annex_everything } }
 		ENG = { declare_war_on = { target = JAP type = annex_everything } }
+		USA = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 30 } }
+		SOV = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 20 } add_ideas = t45_zafer_ordusu add_timed_idea = { idea = t45_yikik_birlik days = 1460 } }
+		ENG = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_timed_idea = { idea = t45_borclu_imparatorluk days = 1460 } }
 		TUR = { t45_turkiyeyi_kur = yes }
 	}
+}
+# 1939 başlangıcının tekniğini 1945'e taşır
+t45_savas_teknigi = {
+	set_technology = {
+""" + "".join(f"\t\t{t} = 1\n" for t in TEKNIK) + """		popup = no
+	}
+}
+t45_buyuk_guc = {
+	add_manpower = 1500000
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 60000 producer = THIS }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 5000 producer = THIS }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 4000 producer = THIS }
+	army_experience = 200
+	air_experience = 100
+	navy_experience = 100
 }
 """)
 yaz("common/scripted_effects/t45_dunya.txt", "\n".join(s))
@@ -380,7 +405,25 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.44", "1953-05-30"),
     ("TUR", "t45.246", "1953-07-10"),
     ("TUR", "t45.33", "1953-10-12"),
+    # Hayat ve kültür (icerik/hayat.py)
+    ("TUR", "t45.348", "1945-07-16"),
+    ("TUR", "t45.354", "1945-12-10"),
+    ("TUR", "t45.352", "1946-07-04"),
+    ("TUR", "t45.351", "1947-03-01"),
+    ("TUR", "t45.341", "1947-05-20"),
+    ("TUR", "t45.345", "1948-07-10"),
+    ("TUR", "t45.343", "1948-08-18"),
+    ("TUR", "t45.349", "1949-01-04"),
+    ("TUR", "t45.353", "1949-12-19"),
+    ("TUR", "t45.356", "1950-03-12"),
+    ("TUR", "t45.340", "1950-03-29"),
+    ("TUR", "t45.347", "1950-04-22"),
+    ("TUR", "t45.350", "1950-11-14"),
+    ("TUR", "t45.358", "1951-01-02"),
+    ("TUR", "t45.346", "1952-11-28"),
     # İkinci Adam sahneleri
+    ("TUR", "t45.312", "1948-01-26"),
+    ("TUR", "t45.336", "1953-07-16"),
     ("TUR", "t45.306", "1946-01-25"),
     ("TUR", "t45.304", "1946-05-19"),
     ("TUR", "t45.300", "1946-07-11"),
@@ -432,7 +475,7 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
 _TEK, _DEM = "has_government = neutrality\n", "has_government = democratic\n"
 _NKOM, _NFAS = "NOT = { has_government = communism }\n", "NOT = { has_government = fascism }\n"
 _DUR = "NOT = { has_global_flag = t45_sscb_dagildi }\n"
-_BAR = _DUR + "NOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
+_BAR = _DUR + "NOT = { has_country_flag = t45_birlikte }\nNOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
 _GER = _BAR + "NOT = { has_country_flag = t45_sovyet_anlasma }\n"
 def _b(f): return f"has_country_flag = {f}\n"
 def _nb(f): return f"NOT = {{ has_country_flag = {f} }}\n"
@@ -446,7 +489,7 @@ SART = {
     164: _NFAS + _NKOM + _nb("t45_sal"), 166: _DEM + _nb("t45_secim_iptal"), 169: _DEM + _b("t45_bayar_secildi"), 173: _TEK, 174: _TEK, 175: _NKOM, 176: _NFAS + _NKOM, 177: _b("t45_nazim_kacacak"), 178: _DEM, 179: _DEM,
     **{n: _DUR for n in range(240, 247)}, 221: _b("t45_yol_hanedan") + "NOT = { has_country_flag = t45_utopya }\n", 222: _DEM + "NOT = { has_idea = t45_utopya_sessiz }\nNOT = { has_idea = t45_utopya_tacli }\n", 229: _TEK + _nb("t45_cunta"), 230: _DP, 231: _DEM + _b("t45_bayar_secildi"), 232: _DP,
     183: _NFAS + _NKOM, 184: _GER + _NKOM + _nb("t45_natoda") + "NOT = { has_global_flag = t45_wallace }\n",
-    300: _DP, 301: "has_completed_focus = T45_oz_rapor\n", 302: "OR = {\n\t" + "\n\t".join(f"has_country_flag = t45_yol_{y}" for y in ("enver", "turan", "hanedan")) + "\n}\n", 303: "has_completed_focus = T45_oz_rapor\n", 306: _TEK,
+    340: _NKOM, 351: _TEK, 352: _TEK, 353: _NKOM, 356: _TEK, 346: _NKOM, 349: _NKOM, 29: _nb("t45_birlikte"), 336: _DUR + "has_country_flag = t45_birlikte\n", 300: _DP, 301: "has_completed_focus = T45_oz_rapor\n", 302: "OR = {\n\t" + "\n\t".join(f"has_country_flag = t45_yol_{y}" for y in ("enver", "turan", "hanedan")) + "\n}\n", 303: "has_completed_focus = T45_oz_rapor\n", 306: _TEK,
     233: _BAR, 234: _BAR, 235: _DUR, 236: _DUR, 237: "GRE = { exists = yes }\n", 238: "GRE = { has_civil_war = yes }\n", 239: "GRE = { has_civil_war = yes }\n", 248: "BUL = { has_government = communism }\n", 249: _DUR + "BUL = { has_government = communism }\nYUG = { has_government = communism }\n", 284: "ENG = { exists = yes }\n",
     260: _DUR, 261: "BUL = { has_government = communism }\n", 262: "country_exists = PER\ncountry_exists = IRQ\n", 264: _DUR, 265: _DUR + "NOT = { SOV = { has_war_with = USA } }\n", 266: _NKOM, 267: "country_exists = SYR\n", 268: "country_exists = SYR\n",
     270: "country_exists = IRQ\n", 271: "ROM = { has_government = communism }\n", 272: _NKOM, 273: _BAR + "country_exists = BUL\n", 274: "country_exists = PER\nPER = { NOT = { has_government = communism } }\n", 275: "country_exists = PER\nPER = { NOT = { has_government = communism } }\n",
@@ -513,6 +556,7 @@ YUN_K = "any_country = { original_tag = GRE has_government = communism has_civil
 ay("has_game_rule = { rule = t45_stalin option = TARIHI }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 1.5))
 ay("has_game_rule = { rule = t45_stalin option = SAKIN }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 0.7))
 ay("has_game_rule = { rule = t45_stalin option = SERT }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 2.5))
+ay("has_country_flag = t45_birlikte", ("t45_catlak", 0.3))
 ay("has_country_flag = t45_sovyet_anlasma", ("sov", -2), ("bati", -0.5))
 ay("date > 1947.6.1", ("sov", -1))
 ay("date > 1949.9.1", ("sov", -0.5))
@@ -580,7 +624,7 @@ A.append("""if = {
 t45_kelepce = yes""")
 # Eşikler
 def esik(ko, fl, ol, gun): A.append(f"if = {{\n\tlimit = {{\n{gir(ko, 2)}\n\t\tNOT = {{ has_country_flag = {fl} }}\n\t}}\n\tset_country_flag = {{ flag = {fl} days = {gun} value = 1 }}\n\tcountry_event = {{ id = {ol} days = 3 }}\n}}")
-BARIS = "NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
+BARIS = "NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_country_flag = t45_birlikte }\nNOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
 esik(BARIS + var_ust("t45_soviet", 45), "t45_f_sinir", "t45.60", 300)
 esik(BARIS + var_ust("t45_soviet", 65), "t45_f_yiginak", "t45.61", 365)
 esik(BARIS + var_ust("t45_soviet", 85), "t45_f_ultimatom", "t45.62", 540)
