@@ -13,7 +13,7 @@ tags={
 name="Türkiye 1945"
 supported_version="OYUN_SURUMU"
 ''')
-yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1962.1.1.1"')
+yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1963.1.1.1"')
 
 loc("T45_BOOKMARK_NAME", "Türkiye 1945")
 loc("T45_BOOKMARK_DESC", "7 Haziran 1945. Avrupa'da savaş bir ay önce bitti. Moskova'da Molotov, Büyükelçi Selim Sarper'in karşısına Kars, Ardahan ve Boğazlar'la çıkıyor. Aynı gün Ankara'da dört milletvekili, partilerine demokrasi isteyen bir önerge veriyor. Bundan sonrası sende.")
@@ -419,6 +419,20 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.426", "1959-05-02"),
     ("TUR", "t45.428", "1957-11-04"),
     # Ortak iskelet (icerik/duzen.py)
+    # Ara basamaklar (icerik/onyil.py)
+    ("TUR", "t45.464", "1945-07-24"),
+    ("TUR", "t45.496", "1945-07-09"),
+    ("TUR", "t45.494", "1947-08-22"),
+    ("TUR", "t45.483", "1955-08-12"),
+    ("TUR", "t45.484", "1955-08-26"),
+    ("TUR", "t45.485", "1955-09-04"),
+    ("TUR", "t45.486", "1955-09-06"),
+    ("TUR", "t45.487", "1957-12-23"),
+    ("TUR", "t45.490", "1956-09-24"),
+    ("TUR", "t45.491", "1954-03-18"),
+    ("TUR", "t45.492", "1956-12-16"),
+    ("TUR", "t45.495", "1959-10-26"),
+    ("TUR", "t45.463", "1960-04-12"),
     ("TUR", "t45.404", "1950-10-15"),
     ("TUR", "t45.405", "1954-08-20"),
     ("TUR", "t45.406", "1954-06-30"),
@@ -507,7 +521,7 @@ def _nb(f): return f"NOT = {{ has_country_flag = {f} }}\n"
 _DP = _TEK + _b("t45_dp_kuruldu") + _nb("t45_dp_yasak") + _nb("t45_sal")
 NU_ = "NOT = { has_country_flag = t45_utopya }\n"
 SART = {
-    429: _b('t45_altin'), 426: _DEM + _b('t45_bayar_secildi') + NU_, 428: _DEM + _b('t45_bayar_secildi') + NU_, 406: _DEM + _b('t45_bayar_secildi') + NU_, 407: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n", 409: _BAR + "country_exists = EGY\nHUN = { has_government = communism }\n", 410: _BAR + "country_exists = SYR\n", 411: _DEM + _b('t45_bayar_secildi') + NU_, 412: _DEM + _b('t45_bayar_secildi') + NU_, 413: "country_exists = IRQ\n", 414: _DEM + _b('t45_bayar_secildi') + NU_, 415: _DEM + _b('t45_bayar_secildi') + NU_ + "NOT = { has_country_flag = t45_erken_secim }\nNOT = {\n\t" + var_ust("t45_kurum", 55) + "}\n",
+    496: _TEK + _BAR, 494: _TEK, 429: _b('t45_altin'), 426: _DEM + _b('t45_bayar_secildi') + NU_, 428: _DEM + _b('t45_bayar_secildi') + NU_, 406: _DEM + _b('t45_bayar_secildi') + NU_, 407: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n" + "OR = {\n\thas_country_flag = t45_izin_salon\n\thas_country_flag = t45_izin_meydan\n\thas_country_flag = t45_izin_bekle\n}\n", 486: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n" + "NOT = { " + "OR = {\n\thas_country_flag = t45_izin_salon\n\thas_country_flag = t45_izin_meydan\n\thas_country_flag = t45_izin_bekle\n}\n" + "}\n", 483: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n", 484: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n", 485: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n", 487: _DEM + _b('t45_bayar_secildi') + NU_, 490: _DEM + _b('t45_bayar_secildi') + NU_, 463: _DEM + _b('t45_bayar_secildi') + NU_ + _BAR, 491: _DUR, 492: _NKOM, 495: _GER + _NKOM + _b('t45_natoda'), 409: _BAR + "country_exists = EGY\nHUN = { has_government = communism }\n", 410: _BAR + "country_exists = SYR\n", 411: _DEM + _b('t45_bayar_secildi') + NU_, 412: _DEM + _b('t45_bayar_secildi') + NU_, 413: "country_exists = IRQ\n", 414: _DEM + _b('t45_bayar_secildi') + NU_, 415: _DEM + _b('t45_bayar_secildi') + NU_ + "NOT = { has_country_flag = t45_erken_secim }\nNOT = {\n\t" + var_ust("t45_kurum", 55) + "}\n",
     6: _TEK, 7: _TEK, 8: _BAR, 9: _NKOM, 11: _GER, 12: _TEK, 13: _BAR, 14: _TEK, 15: _TEK + _nb("t45_sal"), 16: _GER, 17: _TEK, 18: _NFAS + _NKOM,
     19: _NKOM + _b("t45_sol_yasal"), 20: _GER + _NKOM + "NOT = { has_idea = t45_truman_yardimi }\n", 21: _NKOM, 22: _TEK + _nb("t45_hakem") + _nb("t45_truman_ret"), 23: _NKOM, 24: _GER + _NKOM,
     25: _NFAS + _NKOM, 27: _BAR, 30: _DEM, 31: _BAR + _NKOM, 32: _BAR + "NOT = { has_global_flag = t45_wallace }\n", 34: _NKOM + _nb("t45_nazim_ozgur"), 39: _TEK, 40: _GER, 41: _TEK, 43: _TEK,
@@ -585,6 +599,7 @@ ay("has_game_rule = { rule = t45_stalin option = SAKIN }\nNOT = { has_country_fl
 ay("has_game_rule = { rule = t45_stalin option = SERT }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 2.5))
 ay("has_country_flag = t45_birlikte", ("t45_catlak", 0.3))
 ay("has_country_flag = t45_sovyet_anlasma", ("sov", -2), ("bati", -0.5))
+ay("has_country_flag = t45_jupiter\nNOT = { has_global_flag = t45_sscb_dagildi }", ("sov", 0.4))
 ay("date > 1947.6.1", ("sov", -1))
 ay("date > 1949.9.1", ("sov", -0.5))
 ay(var_ust("t45_west", 50), ("sov", -0.7))

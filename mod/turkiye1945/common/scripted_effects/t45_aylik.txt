@@ -36,6 +36,13 @@ t45_aylik = {
 	}
 	if = {
 		limit = {
+			has_country_flag = t45_jupiter
+			NOT = { has_global_flag = t45_sscb_dagildi }
+		}
+		add_to_variable = { t45_soviet = 0.4 }
+	}
+	if = {
+		limit = {
 			date > 1947.6.1
 		}
 		add_to_variable = { t45_soviet = -1 }

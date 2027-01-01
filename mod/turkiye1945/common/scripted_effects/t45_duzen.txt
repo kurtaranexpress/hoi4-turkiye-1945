@@ -316,6 +316,27 @@ t45_duzen_ay = {
 	}
 	if = {
 		limit = {
+			check_variable = { var = t45_borc value = 55 compare = greater_than_or_equals }
+			date > 1954.6.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_f_kahve }
+		}
+		set_country_flag = { flag = t45_f_kahve days = 9000 value = 1 }
+		country_event = { id = t45.488 days = 3 }
+	}
+	if = {
+		limit = {
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			has_idea = t45_sansur
+			date > 1958.7.1
+			NOT = { has_country_flag = t45_f_kim }
+		}
+		set_country_flag = { flag = t45_f_kim days = 9000 value = 1 }
+		country_event = { id = t45.489 days = 3 }
+	}
+	if = {
+		limit = {
 			check_variable = { var = t45_borc value = 78 compare = greater_than_or_equals }
 			NOT = { has_idea = t45_istikrar_programi }
 			NOT = { has_country_flag = t45_f_borc }

@@ -26,7 +26,7 @@ Hata olursa `Belgeler\Paradox Interactive\Hearts of Iron IV\logs\error.log` dosy
 - Ortak iskelet: Kurumlar, Dış Borç, Kültürel Ağırlık. Türkiye'nin dünyadaki yerini en zayıf ayak belirler. Seçim kurumlardan hızlı açılırsa Kabuk Demokrasi doğar.
 - Ülküye varmak oyunu bitirmez: her ülkünün kendi ertesi sabahı ve dönüp duran ortak sınavlar var.
 - Dönemin yaklaşık 300 gerçek kişisi danışman, komutan ya da olaylarda. Seçimlerin sonuçları kurgudur.
-- Haziran 1945'ten 1961'e tarihli olaylar; 1954 sonrası seyrek. Önemli olaylarda dört anlatı (Atatürkçü, muhafazakâr, Türkçü, sol) ve varsayılan olarak tarihçinin notu. Olgular hepsinde aynıdır, yorum değişir.
+- Haziran 1945'ten 1962'ye tarihli olaylar. 27 Mayıs son ayda değil, 1955-58'de verilen kararlarla önlenebilir; olursa komitenin içinde dört ayrı son var. Önemli olaylarda dört anlatı (Atatürkçü, muhafazakâr, Türkçü, sol) ve varsayılan olarak tarihçinin notu. Olgular hepsinde aynıdır, yorum değişir.
 - Oyun kuralları: Stalin'in sabrı (zorluk), 1948 ABD seçimi, Yunan ve Çin iç savaşlarının sonucu.
 
 ## Bilinen eksikler
