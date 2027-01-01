@@ -16474,7 +16474,7 @@ country_event = {
 			t45_gecim_yansit = yes
 		}
 		add_stability = -0.08
-		hidden_effect = { country_event = { id = t45.416 days = 17 } }
+		hidden_effect = { country_event = { id = t45.2060 days = 12 } }
 	}
 	option = {
 		name = t45_e415_s_b
@@ -16507,6 +16507,91 @@ country_event = {
 				hidden_effect = { country_event = { id = t45.417 days = 39 } }
 			}
 		}
+	}
+}
+
+country_event = {
+	id = t45.2060
+	title = t45_e2060_t
+	desc = {
+		text = t45_e2060_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e2060_d_m
+		trigger = { has_country_flag = t45_anlati_muhafazakar }
+	}
+	desc = {
+		text = t45_e2060_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_muhafazakar } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2060_s_a
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_kurum_p11_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 11 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.1 }
+		add_political_power = -120
+		custom_effect_tooltip = t45_subay_azalir_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = -4 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+		custom_effect_tooltip = t45_gec_tt
+		if = {
+			limit = {
+				OR = {
+					AND = { has_country_flag = t45_fren_ispat has_country_flag = t45_fren_kisla }
+					AND = { has_country_flag = t45_fren_ispat has_country_flag = t45_erken_secim }
+					AND = { has_country_flag = t45_fren_kisla has_country_flag = t45_erken_secim }
+				}
+			}
+			custom_effect_tooltip = t45_subay_azalir_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = -16 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
+			add_stability = 0.05
+			hidden_effect = { country_event = { id = t45.419 days = 70 } }
+			else = {
+				hidden_effect = { country_event = { id = t45.417 days = 34 } }
+			}
+		}
+	}
+	option = {
+		name = t45_e2060_s_b
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_kurum_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.02 }
+		custom_effect_tooltip = t45_subay_azalir_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = -5 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+		add_political_power = -50
+		hidden_effect = { country_event = { id = t45.416 days = 5 } }
+	}
+	option = {
+		name = t45_e2060_s_c
+		ai_chance = { factor = 10 }
+		add_political_power = 20
+		custom_effect_tooltip = t45_subay_artar_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = 4 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+		hidden_effect = { country_event = { id = t45.416 days = 5 } }
 	}
 }
 
@@ -38377,6 +38462,1934 @@ country_event = {
 		custom_effect_tooltip = t45_hf_pp_m0_04_tt
 		hidden_effect = { add_to_variable = { var = t45_hf_pp value = -0.04 } }
 		set_country_flag = t45_iz_peker_kotu
+	}
+}
+
+country_event = {
+	id = t45.2000
+	title = t45_e2000_t
+	desc = {
+		text = t45_e2000_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e2000_d_t
+		trigger = { has_country_flag = t45_anlati_turkcu }
+	}
+	desc = {
+		text = t45_e2000_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_turkcu } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e2000_s_a
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_kurum_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -35
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_kursu value = 4 } }
+		hidden_effect = { country_event = { id = t45.3001 days = 130 } }
+	}
+	option = {
+		name = t45_e2000_s_b
+		ai_chance = { factor = 8 }
+		add_political_power = 25
+		custom_effect_tooltip = t45_kurum_m2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -2 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_kursu value = -3 } }
+		hidden_effect = { country_event = { id = t45.3001 days = 130 } }
+	}
+	option = {
+		name = t45_e2000_s_c
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_itibar_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 4 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = -0.01
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_kursu value = 3 } }
+		hidden_effect = { country_event = { id = t45.3001 days = 130 } }
+	}
+}
+
+country_event = {
+	id = t45.3001
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = neutrality
+			}
+			country_event = { id = t45.2001 }
+			else = { add_to_variable = { var = t45_acik value = -1 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2001
+	title = t45_e2001_t
+	desc = {
+		text = t45_e2001_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2001_s_a
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = t45_kurum_p6_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 6 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_itibar_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 4 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -60
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_kursu value = 5 } }
+		hidden_effect = { country_event = { id = t45.3009 days = 220 } }
+	}
+	option = {
+		name = t45_e2001_s_b
+		ai_chance = { factor = 8 }
+		add_ideas = t45_beyin_gocu
+		add_political_power = 40
+		custom_effect_tooltip = t45_kurum_m5_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -5 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_kursu value = -5 } }
+		hidden_effect = { country_event = { id = t45.3009 days = 220 } }
+	}
+	option = {
+		name = t45_e2001_s_c
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_kurum_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 1 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -15
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_kursu value = 2 } }
+		hidden_effect = { country_event = { id = t45.3009 days = 220 } }
+	}
+}
+
+country_event = {
+	id = t45.3009
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		add_to_variable = { var = t45_acik value = -1 }
+		if = {
+			limit = {
+				has_government = neutrality
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_kurum value = 40 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_kursu value = 1 }
+			}
+			if = {
+				limit = {
+					has_country_flag = t45_boratav_kurtuldu
+				}
+				add_to_variable = { var = t45_p_kursu value = 2 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 3 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_kursu value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 6 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_kursu value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -2 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_kursu value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -5 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_kursu value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_kursu value = 6 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2006 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_kursu value = 6 compare = less_than }
+					check_variable = { var = t45_p_kursu value = -1 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2007 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_kursu value = -1 compare = less_than }
+				}
+				country_event = { id = t45.2008 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = t45.2006
+	title = t45_e2006_t
+	desc = {
+		text = t45_e2006_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e2006_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p5_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 5 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_itibar_p8_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 8 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_gecim_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = -3 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_hf_arge_p0_05_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_arge value = 0.05 } }
+		custom_effect_tooltip = t45_hf_yapi_p0_01_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_yapi value = 0.01 } }
+		set_country_flag = t45_iz_kursu_iyi
+	}
+}
+
+country_event = {
+	id = t45.2007
+	title = t45_e2007_t
+	desc = {
+		text = t45_e2007_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e2007_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -50
+		custom_effect_tooltip = t45_borc_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 1 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e2007_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = 25
+		custom_effect_tooltip = t45_hf_arge_m0_01_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_arge value = -0.01 } }
+		set_country_flag = t45_iz_kursu_orta
+	}
+}
+
+country_event = {
+	id = t45.2008
+	title = t45_e2008_t
+	desc = {
+		text = t45_e2008_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2008_s_a
+		ai_chance = { factor = 8 }
+		add_political_power = -70
+		custom_effect_tooltip = t45_itibar_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 2 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e2008_s_b
+		ai_chance = { factor = 6 }
+		custom_effect_tooltip = t45_kurum_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_itibar_m6_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = -6 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_hf_arge_m0_05_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_arge value = -0.05 } }
+		set_country_flag = t45_iz_kursu_kotu
+	}
+}
+
+country_event = {
+	id = t45.2010
+	title = t45_e2010_t
+	desc = {
+		text = t45_e2010_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2010_s_a
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = t45_kurum_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		add_political_power = -40
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = 4 } }
+		hidden_effect = { country_event = { id = t45.3011 days = 420 } }
+	}
+	option = {
+		name = t45_e2010_s_b
+		ai_chance = { factor = 8 }
+		add_political_power = 30
+		add_popularity = { ideology = democratic popularity = 0.01 }
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = -2 } }
+		hidden_effect = { country_event = { id = t45.3011 days = 420 } }
+	}
+	option = {
+		name = t45_e2010_s_c
+		ai_chance = { factor = 6 }
+		add_political_power = 5
+		hidden_effect = { country_event = { id = t45.3011 days = 420 } }
+	}
+}
+
+country_event = {
+	id = t45.3011
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			country_event = { id = t45.2011 }
+			else = { add_to_variable = { var = t45_acik value = 0 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2011
+	title = t45_e2011_t
+	desc = {
+		text = t45_e2011_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2011_s_a
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_borc_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 4 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_gecim_m4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = -4 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -25
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = 4 } }
+		hidden_effect = { country_event = { id = t45.3012 days = 1500 } }
+	}
+	option = {
+		name = t45_e2011_s_b
+		ai_chance = { factor = 7 }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		custom_effect_tooltip = t45_borc_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 1 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = -2 } }
+		hidden_effect = { country_event = { id = t45.3012 days = 1500 } }
+	}
+	option = {
+		name = t45_e2011_s_c
+		ai_chance = { factor = 4 }
+		add_power_balance_value = { id = t45_rejim value = -0.05 }
+		custom_effect_tooltip = t45_kurum_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = 30
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = -4 } }
+		hidden_effect = { country_event = { id = t45.3012 days = 1500 } }
+	}
+}
+
+country_event = {
+	id = t45.3012
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			country_event = { id = t45.2012 }
+			else = { add_to_variable = { var = t45_acik value = 0 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2012
+	title = t45_e2012_t
+	desc = {
+		text = t45_e2012_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e2012_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist } } }
+	}
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+	option = {
+		name = t45_e2012_s_a
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = t45_kurum_p6_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 6 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.07 }
+		add_political_power = -60
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 3 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = 5 } }
+		hidden_effect = { country_event = { id = t45.3013 days = 930 } }
+	}
+	option = {
+		name = t45_e2012_s_b
+		ai_chance = { factor = 8 }
+		add_power_balance_value = { id = t45_rejim value = -0.06 }
+		custom_effect_tooltip = t45_kurum_m4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_bati_m2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = -2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = -4 } }
+		hidden_effect = { country_event = { id = t45.3013 days = 930 } }
+	}
+	option = {
+		name = t45_e2012_s_c
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_kurum_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 1 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -20
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = 1 } }
+		hidden_effect = { country_event = { id = t45.3013 days = 930 } }
+	}
+}
+
+country_event = {
+	id = t45.3013
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			country_event = { id = t45.2013 }
+			else = { add_to_variable = { var = t45_acik value = 0 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2013
+	title = t45_e2013_t
+	desc = {
+		text = t45_e2013_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e2013_s_a
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = t45_kurum_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_itibar_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 2 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -40
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = 4 } }
+		hidden_effect = { country_event = { id = t45.3019 days = 120 } }
+	}
+	option = {
+		name = t45_e2013_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = 50
+		add_power_balance_value = { id = t45_rejim value = -0.05 }
+		custom_effect_tooltip = t45_kurum_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_gulek value = -4 } }
+		hidden_effect = { country_event = { id = t45.3019 days = 120 } }
+	}
+	option = {
+		name = t45_e2013_s_c
+		ai_chance = { factor = 7 }
+		add_political_power = 10
+		hidden_effect = { country_event = { id = t45.3019 days = 120 } }
+	}
+}
+
+country_event = {
+	id = t45.3019
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_kurum value = 50 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_gulek value = 2 }
+			}
+			if = {
+				limit = {
+					has_idea = t45_kabuk
+				}
+				add_to_variable = { var = t45_p_gulek value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 3 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_gulek value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 6 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_gulek value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -2 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_gulek value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -5 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_gulek value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_gulek value = 9 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2016 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_gulek value = 9 compare = less_than }
+					check_variable = { var = t45_p_gulek value = 0 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2017 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_gulek value = 0 compare = less_than }
+				}
+				country_event = { id = t45.2018 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = t45.2016
+	title = t45_e2016_t
+	desc = {
+		text = t45_e2016_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e2016_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p7_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 7 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.06 }
+		custom_effect_tooltip = t45_subay_azalir_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = -6 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+		custom_effect_tooltip = t45_hf_ist_p0_012_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_ist value = 0.012 } }
+		custom_effect_tooltip = t45_hf_pp_p0_04_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_pp value = 0.04 } }
+		set_country_flag = t45_iz_gulek_iyi
+	}
+}
+
+country_event = {
+	id = t45.2017
+	title = t45_e2017_t
+	desc = {
+		text = t45_e2017_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2017_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -50
+	}
+	option = {
+		name = t45_e2017_s_b
+		ai_chance = { factor = 6 }
+		custom_effect_tooltip = t45_kurum_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_subay_artar_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = 4 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2018
+	title = t45_e2018_t
+	desc = {
+		text = t45_e2018_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2018_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.04 }
+		add_political_power = -90
+		custom_effect_tooltip = t45_subay_artar_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = 3 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+	}
+	option = {
+		name = t45_e2018_s_b
+		ai_chance = { factor = 6 }
+		custom_effect_tooltip = t45_subay_artar_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_subay value = 14 }
+			clamp_variable = { var = t45_subay min = 0 max = 100 }
+		}
+		custom_effect_tooltip = t45_kurum_m5_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -5 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_hf_ist_m0_018_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_ist value = -0.018 } }
+		custom_effect_tooltip = t45_hf_ordu_m0_01_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_ordu value = -0.01 } }
+		set_country_flag = t45_iz_gulek_kotu
+	}
+}
+
+country_event = {
+	id = t45.2020
+	title = t45_e2020_t
+	desc = {
+		text = t45_e2020_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e2020_d_m
+		trigger = { has_country_flag = t45_anlati_muhafazakar }
+	}
+	desc = {
+		text = t45_e2020_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_muhafazakar } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2020_s_a
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_kurum_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -25
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_halide value = 4 } }
+		hidden_effect = { country_event = { id = t45.3021 days = 180 } }
+	}
+	option = {
+		name = t45_e2020_s_b
+		ai_chance = { factor = 8 }
+		add_political_power = 20
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_halide value = -1 } }
+		hidden_effect = { country_event = { id = t45.3021 days = 180 } }
+	}
+	option = {
+		name = t45_e2020_s_c
+		ai_chance = { factor = 4 }
+		add_political_power = 30
+		custom_effect_tooltip = t45_kurum_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_halide value = -4 } }
+		hidden_effect = { country_event = { id = t45.3021 days = 180 } }
+	}
+}
+
+country_event = {
+	id = t45.3021
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			country_event = { id = t45.2021 }
+			else = { add_to_variable = { var = t45_acik value = -1 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2021
+	title = t45_e2021_t
+	desc = {
+		text = t45_e2021_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2021_s_a
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_kurum_p5_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 5 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_itibar_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 3 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -35
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_halide value = 4 } }
+		hidden_effect = { country_event = { id = t45.3022 days = 170 } }
+	}
+	option = {
+		name = t45_e2021_s_b
+		ai_chance = { factor = 6 }
+		add_power_balance_value = { id = t45_rejim value = -0.06 }
+		custom_effect_tooltip = t45_kurum_m4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = 35
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_halide value = -4 } }
+		hidden_effect = { country_event = { id = t45.3022 days = 170 } }
+	}
+	option = {
+		name = t45_e2021_s_c
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_kurum_m1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -1 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.01
+		hidden_effect = { country_event = { id = t45.3022 days = 170 } }
+	}
+}
+
+country_event = {
+	id = t45.3022
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			country_event = { id = t45.2022 }
+			else = { add_to_variable = { var = t45_acik value = -1 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2022
+	title = t45_e2022_t
+	desc = {
+		text = t45_e2022_d_k
+		trigger = { has_country_flag = t45_anlati_kemalist }
+	}
+	desc = {
+		text = t45_e2022_d_m
+		trigger = { has_country_flag = t45_anlati_muhafazakar }
+	}
+	desc = {
+		text = t45_e2022_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_muhafazakar } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e2022_s_a
+		ai_chance = { factor = 8 }
+		add_political_power = 20
+		add_power_balance_value = { id = t45_rejim value = -0.02 }
+		add_stability = 0.03
+		hidden_effect = { country_event = { id = t45.3029 days = 950 } }
+	}
+	option = {
+		name = t45_e2022_s_b
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_borc_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 2 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_itibar_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 3 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_kurum_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 2 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = 0.02
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_halide value = 3 } }
+		hidden_effect = { country_event = { id = t45.3029 days = 950 } }
+	}
+	option = {
+		name = t45_e2022_s_c
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_kurum_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_halide value = 2 } }
+		hidden_effect = { country_event = { id = t45.3029 days = 950 } }
+	}
+}
+
+country_event = {
+	id = t45.3029
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		add_to_variable = { var = t45_acik value = -1 }
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_kurum value = 45 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_halide value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 3 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_halide value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 6 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_halide value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -2 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_halide value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -5 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_halide value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_halide value = 6 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2026 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_halide value = 6 compare = less_than }
+					check_variable = { var = t45_p_halide value = -1 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2027 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_halide value = -1 compare = less_than }
+				}
+				country_event = { id = t45.2028 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = t45.2026
+	title = t45_e2026_t
+	desc = {
+		text = t45_e2026_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2026_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p8_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 8 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		custom_effect_tooltip = t45_itibar_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 4 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_hf_pp_p0_03_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_pp value = 0.03 } }
+		custom_effect_tooltip = t45_hf_arge_p0_02_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_arge value = 0.02 } }
+		set_country_flag = t45_iz_halide_iyi
+	}
+}
+
+country_event = {
+	id = t45.2027
+	title = t45_e2027_t
+	desc = {
+		text = t45_e2027_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e2027_s_a
+		ai_chance = { factor = 8 }
+		add_political_power = -20
+		custom_effect_tooltip = t45_kurum_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 2 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e2027_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = t45.2028
+	title = t45_e2028_t
+	desc = {
+		text = t45_e2028_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2028_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 2 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -60
+	}
+	option = {
+		name = t45_e2028_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = 60
+		custom_effect_tooltip = t45_kurum_m7_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -7 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_hf_pp_m0_03_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_pp value = -0.03 } }
+		set_country_flag = t45_iz_halide_kotu
+	}
+}
+
+country_event = {
+	id = t45.2030
+	title = t45_e2030_t
+	desc = {
+		text = t45_e2030_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2030_s_a
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_borc_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 3 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_gecim_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = -3 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_mufide value = 4 } }
+		hidden_effect = { country_event = { id = t45.3031 days = 190 } }
+	}
+	option = {
+		name = t45_e2030_s_b
+		ai_chance = { factor = 7 }
+		custom_effect_tooltip = t45_itibar_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 2 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = 15
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_mufide value = -2 } }
+		hidden_effect = { country_event = { id = t45.3031 days = 190 } }
+	}
+	option = {
+		name = t45_e2030_s_c
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_itibar_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 3 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -30
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_mufide value = 3 } }
+		hidden_effect = { country_event = { id = t45.3031 days = 190 } }
+	}
+}
+
+country_event = {
+	id = t45.3031
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			country_event = { id = t45.2031 }
+			else = { add_to_variable = { var = t45_acik value = -1 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2031
+	title = t45_e2031_t
+	desc = {
+		text = t45_e2031_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = t45_e2031_s_a
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_kurum_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -40
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_mufide value = 4 } }
+		hidden_effect = { country_event = { id = t45.3032 days = 190 } }
+	}
+	option = {
+		name = t45_e2031_s_b
+		ai_chance = { factor = 8 }
+		add_political_power = 15
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_mufide value = -2 } }
+		hidden_effect = { country_event = { id = t45.3032 days = 190 } }
+	}
+	option = {
+		name = t45_e2031_s_c
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_borc_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 3 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_gecim_m1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = -1 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { country_event = { id = t45.3032 days = 190 } }
+	}
+}
+
+country_event = {
+	id = t45.3032
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			country_event = { id = t45.2032 }
+			else = { add_to_variable = { var = t45_acik value = -1 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2032
+	title = t45_e2032_t
+	desc = {
+		text = t45_e2032_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2032_s_a
+		trigger = {
+			check_variable = { var = t45_kurum value = 40 compare = greater_than_or_equals }
+		}
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = t45_kurum_p6_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 6 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		add_political_power = -80
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_mufide value = 5 } }
+		hidden_effect = { country_event = { id = t45.3039 days = 120 } }
+	}
+	option = {
+		name = t45_e2032_s_b
+		ai_chance = { factor = 5 }
+		add_political_power = -35
+		custom_effect_tooltip = t45_kurum_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 1 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_mufide value = 2 } }
+		hidden_effect = { country_event = { id = t45.3039 days = 120 } }
+	}
+	option = {
+		name = t45_e2032_s_c
+		ai_chance = { factor = 8 }
+		add_political_power = 15
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_mufide value = -3 } }
+		hidden_effect = { country_event = { id = t45.3039 days = 120 } }
+	}
+}
+
+country_event = {
+	id = t45.3039
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		add_to_variable = { var = t45_acik value = -1 }
+		if = {
+			limit = {
+				has_government = democratic
+				has_country_flag = t45_bayar_secildi
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_kurum value = 40 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_mufide value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 3 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_mufide value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 6 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_mufide value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -2 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_mufide value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -5 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_mufide value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_mufide value = 7 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2036 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_mufide value = 7 compare = less_than }
+					check_variable = { var = t45_p_mufide value = 0 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2037 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_mufide value = 0 compare = less_than }
+				}
+				country_event = { id = t45.2038 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = t45.2036
+	title = t45_e2036_t
+	desc = {
+		text = t45_e2036_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_upheaval_celebration
+	is_triggered_only = yes
+	option = {
+		name = t45_e2036_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_itibar_p6_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 6 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_kurum_p5_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 5 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_gecim_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = -3 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_hf_nufus_p0_018_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_nufus value = 0.018 } }
+		custom_effect_tooltip = t45_hf_ist_p0_012_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_ist value = 0.012 } }
+		set_country_flag = t45_iz_mufide_iyi
+	}
+}
+
+country_event = {
+	id = t45.2037
+	title = t45_e2037_t
+	desc = {
+		text = t45_e2037_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2037_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_itibar_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 2 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_kurum_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 1 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e2037_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = t45.2038
+	title = t45_e2038_t
+	desc = {
+		text = t45_e2038_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = t45_e2038_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_borc_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 2 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -40
+	}
+	option = {
+		name = t45_e2038_s_b
+		ai_chance = { factor = 6 }
+		custom_effect_tooltip = t45_kurum_m5_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -5 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = -0.04 }
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_hf_ist_m0_006_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_ist value = -0.006 } }
+		set_country_flag = t45_iz_mufide_kotu
+	}
+}
+
+country_event = {
+	id = t45.2040
+	title = t45_e2040_t
+	desc = {
+		text = t45_e2040_d_t
+		trigger = { has_country_flag = t45_anlati_turkcu }
+	}
+	desc = {
+		text = t45_e2040_d_s
+		trigger = { has_country_flag = t45_anlati_sol }
+	}
+	desc = {
+		text = t45_e2040_d
+		trigger = { NOT = { OR = { has_country_flag = t45_anlati_turkcu has_country_flag = t45_anlati_sol } } }
+	}
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = t45_e2040_s_a
+		ai_chance = { factor = 4 }
+		custom_effect_tooltip = t45_kurum_p4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -25
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_sertel value = 4 } }
+		hidden_effect = { country_event = { id = t45.3041 days = 170 } }
+	}
+	option = {
+		name = t45_e2040_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = 25
+		custom_effect_tooltip = t45_kurum_m4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -4 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_sertel value = -4 } }
+		hidden_effect = { country_event = { id = t45.3041 days = 170 } }
+	}
+	option = {
+		name = t45_e2040_s_c
+		ai_chance = { factor = 3 }
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		custom_effect_tooltip = t45_bati_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 2 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -60
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_sertel value = 4 } }
+		hidden_effect = { country_event = { id = t45.3041 days = 170 } }
+	}
+}
+
+country_event = {
+	id = t45.3041
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = neutrality
+				NOT = { has_country_flag = t45_cunta }
+			}
+			country_event = { id = t45.2041 }
+			else = { add_to_variable = { var = t45_acik value = -1 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2041
+	title = t45_e2041_t
+	desc = {
+		text = t45_e2041_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = t45_e2041_s_a
+		ai_chance = { factor = 4 }
+		add_power_balance_value = { id = t45_rejim value = 0.04 }
+		add_political_power = -25
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_sertel value = 3 } }
+		hidden_effect = { country_event = { id = t45.3042 days = 260 } }
+	}
+	option = {
+		name = t45_e2041_s_b
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = t45_borc_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 2 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_bati_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 3 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_kurum_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -40
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_sertel value = 4 } }
+		hidden_effect = { country_event = { id = t45.3042 days = 260 } }
+	}
+	option = {
+		name = t45_e2041_s_c
+		ai_chance = { factor = 8 }
+		add_political_power = 20
+		custom_effect_tooltip = t45_itibar_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = -3 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_sertel value = -4 } }
+		hidden_effect = { country_event = { id = t45.3042 days = 260 } }
+	}
+}
+
+country_event = {
+	id = t45.3042
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_government = neutrality
+				NOT = { has_country_flag = t45_cunta }
+			}
+			country_event = { id = t45.2042 }
+			else = { add_to_variable = { var = t45_acik value = -1 } }
+		}
+	}
+}
+
+country_event = {
+	id = t45.2042
+	title = t45_e2042_t
+	desc = {
+		text = t45_e2042_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2042_s_a
+		ai_chance = { factor = 7 }
+		custom_effect_tooltip = t45_bati_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_west value = 1 }
+			clamp_variable = { var = t45_west min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = 10
+		hidden_effect = { country_event = { id = t45.3049 days = 150 } }
+	}
+	option = {
+		name = t45_e2042_s_b
+		ai_chance = { factor = 3 }
+		add_power_balance_value = { id = t45_rejim value = 0.07 }
+		custom_effect_tooltip = t45_itibar_p5_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 5 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_political_power = -60
+		add_popularity = { ideology = communism popularity = 0.01 }
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_sertel value = 5 } }
+		hidden_effect = { country_event = { id = t45.3049 days = 150 } }
+	}
+	option = {
+		name = t45_e2042_s_c
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = t45_kurum_m2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = -2 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_itibar_m3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = -3 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -1 } }
+		custom_effect_tooltip = t45_iz_tt
+		hidden_effect = { add_to_variable = { var = t45_p_sertel value = -3 } }
+		hidden_effect = { country_event = { id = t45.3049 days = 150 } }
+	}
+}
+
+country_event = {
+	id = t45.3049
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		add_to_variable = { var = t45_acik value = -1 }
+		if = {
+			limit = {
+				has_government = neutrality
+				NOT = { has_country_flag = t45_cunta }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_kurum value = 30 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_sertel value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 3 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_sertel value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = 6 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_p_sertel value = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -2 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_sertel value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_itiraz value = -5 compare = less_than }
+				}
+				add_to_variable = { var = t45_p_sertel value = -1 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_sertel value = 8 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2046 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_sertel value = 8 compare = less_than }
+					check_variable = { var = t45_p_sertel value = 0 compare = greater_than_or_equals }
+				}
+				country_event = { id = t45.2047 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_p_sertel value = 0 compare = less_than }
+				}
+				country_event = { id = t45.2048 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = t45.2046
+	title = t45_e2046_t
+	desc = {
+		text = t45_e2046_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	option = {
+		name = t45_e2046_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_kurum_p7_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 7 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.05 }
+		custom_effect_tooltip = t45_borc_m4_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = -4 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = 2 } }
+		custom_effect_tooltip = t45_hf_pp_p0_03_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_pp value = 0.03 } }
+		custom_effect_tooltip = t45_hf_tuketim_m0_01_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_tuketim value = -0.01 } }
+		set_country_flag = t45_iz_sertel_iyi
+	}
+}
+
+country_event = {
+	id = t45.2047
+	title = t45_e2047_t
+	desc = {
+		text = t45_e2047_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2047_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_itibar_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_itibar value = 2 }
+			clamp_variable = { var = t45_itibar min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_borc_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 1 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	option = {
+		name = t45_e2047_s_b
+		ai_chance = { factor = 6 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = t45.2048
+	title = t45_e2048_t
+	desc = {
+		text = t45_e2048_d
+		trigger = { NOT = { OR = { always = no } } }
+	}
+	picture = GFX_report_event_tur_political_rally
+	is_triggered_only = yes
+	option = {
+		name = t45_e2048_s_a
+		ai_chance = { factor = 8 }
+		custom_effect_tooltip = t45_borc_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_borc value = 3 }
+			clamp_variable = { var = t45_borc min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		custom_effect_tooltip = t45_sov_p2_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_soviet value = 2 }
+			clamp_variable = { var = t45_soviet min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		hidden_effect = { add_to_variable = { var = t45_itiraz value = -1 } }
+		custom_effect_tooltip = t45_hf_ist_m0_012_tt
+		hidden_effect = { add_to_variable = { var = t45_hf_ist value = -0.012 } }
+		set_country_flag = t45_iz_sertel_kotu
+	}
+	option = {
+		name = t45_e2048_s_b
+		ai_chance = { factor = 6 }
+		custom_effect_tooltip = t45_kurum_p3_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_kurum value = 3 }
+			clamp_variable = { var = t45_kurum min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+		add_power_balance_value = { id = t45_rejim value = 0.03 }
+		add_political_power = -60
 	}
 }
 

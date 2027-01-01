@@ -3201,6 +3201,58 @@ t45_dosya = {
 		}
 		ai_will_do = { factor = 0 }
 	}
+
+	t45_ds_mufide = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			date > 1950.9.10
+			date < 1951.6.1
+			NOT = { has_country_flag = t45_sr_mufide }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_mufide
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_mufide = 0 }
+				country_event = { id = t45.2030 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_sertel = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			has_government = neutrality
+			date > 1946.3.1
+			date < 1947.9.1
+			NOT = { has_country_flag = t45_sal }
+			NOT = { has_country_flag = t45_sr_sertel }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_sertel
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_sertel = 0 }
+				country_event = { id = t45.2040 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
 }
 t45_koltuk = {
 	t45_kl_bas_1 = {
