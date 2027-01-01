@@ -4647,6 +4647,7 @@ focus_tree = {
 		available = {
 			has_government = communism
 			is_subject = no
+			has_idea = t45_sovyet_ustleri
 			NOT = { has_global_flag = t45_sscb_dagildi }
 		}
 		ai_will_do = { factor = 0 }
@@ -4688,7 +4689,11 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 0 }
 		completion_reward = {
-			country_event = { id = t45.330 days = 10 }
+			if = {
+				limit = { has_country_flag = t45_kars_affi }
+				country_event = { id = t45.330 days = 10 }
+				else = { country_event = { id = t45.477 days = 10 } }
+			}
 		}
 	}
 }

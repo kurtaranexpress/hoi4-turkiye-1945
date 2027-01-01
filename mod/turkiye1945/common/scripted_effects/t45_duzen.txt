@@ -306,6 +306,16 @@ t45_duzen_ay = {
 	}
 	if = {
 		limit = {
+			has_war_with = SOV
+			NOT = { has_government = communism }
+			NOT = { has_global_flag = t45_sscb_dagildi }
+			NOT = { has_country_flag = t45_f_karshukumeti }
+		}
+		set_country_flag = { flag = t45_f_karshukumeti days = 1500 value = 1 }
+		country_event = { id = t45.480 days = 3 }
+	}
+	if = {
+		limit = {
 			check_variable = { var = t45_borc value = 78 compare = greater_than_or_equals }
 			NOT = { has_idea = t45_istikrar_programi }
 			NOT = { has_country_flag = t45_f_borc }
@@ -593,6 +603,32 @@ t45_duzen_ay = {
 		set_country_flag = t45_ertesi_tamam
 		set_country_flag = { flag = t45_f_sinav days = 240 value = 1 }
 		country_event = { id = t45.450 days = 5 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_f_sinav }
+			NOT = { has_country_flag = t45_f_ertesi_bekle }
+			has_country_flag = t45_utopya
+			has_idea = t45_utopya_dostkomsu
+			NOT = { has_country_flag = t45_ertesi_tamam }
+			has_country_flag = t45_ertesi_basladi
+		}
+		set_country_flag = t45_ertesi_tamam
+		set_country_flag = { flag = t45_f_sinav days = 240 value = 1 }
+		country_event = { id = t45.451 days = 5 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_f_sinav }
+			NOT = { has_country_flag = t45_f_ertesi_bekle }
+			has_country_flag = t45_utopya
+			has_idea = t45_utopya_tito
+			NOT = { has_country_flag = t45_ertesi_tamam }
+			has_country_flag = t45_ertesi_basladi
+		}
+		set_country_flag = t45_ertesi_tamam
+		set_country_flag = { flag = t45_f_sinav days = 240 value = 1 }
+		country_event = { id = t45.452 days = 5 }
 	}
 	if = {
 		limit = {

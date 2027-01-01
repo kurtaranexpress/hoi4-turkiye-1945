@@ -20,10 +20,13 @@ Hata olursa `Belgeler\Paradox Interactive\Hearts of Iron IV\logs\error.log` dosy
 - Üç gösterge: Sovyet Baskısı, Batı'nın Güveni, Geçim Sıkıntısı. Komşular her ay bunları iter.
 - Sayısı gösterilmeyen dördüncü bir gösterge: kışladaki huzursuzluk. Hileli seçim, yoksulluk ve kapanan rejim büyütür; büyürse subaylar kendi yoluna gider.
 - Beşinci gösterge Sovyet Çatlağı: Moskova'nın kendi krizinde birlik dağılabilir, her yol buna ayrı cevap verir, gizli bir Kafkasya Konfederasyonu sonu vardır. Dağılma kurgudur; 1945-53'te sınırdaki cumhuriyetler ayrılmaya yaklaşmadı.
-- Ters yön de açık: Sovyetler Birliği'ne on yedinci cumhuriyet olarak katılmak. İç savaş, Kars'ın kaybı, kolhoz, tasfiye ve Stalin'den sonra iki son. Kurgudur, yöntemleri 1940-53 örneklerinden alınmıştır.
+- Ters yön de açık: Moskova'nın yörüngesine yedi basamakla giriliyor, üçüncüye kadar geri dönülebiliyor. Dört son var: Dost Komşu, Halk Cumhuriyeti, Ankara'nın Tito'su ve nadiren on yedinci cumhuriyet. İç savaş, Kars'ın kaybı, kolhoz, tasfiye ve Stalin'den sonra iki son. Kurgudur, yöntemleri 1940-53 örneklerinden alınmıştır.
 - Komşular ve dünya: Batı Trakya, Bulgaristan, Suriye'nin üç darbesi, Musaddık, Filistin, Kıbrıs, Doğu Türkistan göçü. Bazı zincirlerde tarih değiştirilebilir.
 - Şal kararı, ertelenen seçim, 1950 öncesi sandık sistemi seçimi, seçim gecesi, tasfiyelerin içeride bıraktığı yara.
-- Haziran 1945'ten 1953'e tarihli olaylar. Önemli olaylarda dört anlatı (Atatürkçü, muhafazakâr, Türkçü, sol) ve varsayılan olarak tarihçinin notu. Olgular hepsinde aynıdır, yorum değişir.
+- Ortak iskelet: Kurumlar, Dış Borç, Kültürel Ağırlık. Türkiye'nin dünyadaki yerini en zayıf ayak belirler. Seçim kurumlardan hızlı açılırsa Kabuk Demokrasi doğar.
+- Ülküye varmak oyunu bitirmez: her ülkünün kendi ertesi sabahı ve dönüp duran ortak sınavlar var.
+- Dönemin yaklaşık 300 gerçek kişisi danışman, komutan ya da olaylarda. Seçimlerin sonuçları kurgudur.
+- Haziran 1945'ten 1961'e tarihli olaylar; 1954 sonrası seyrek. Önemli olaylarda dört anlatı (Atatürkçü, muhafazakâr, Türkçü, sol) ve varsayılan olarak tarihçinin notu. Olgular hepsinde aynıdır, yorum değişir.
 - Oyun kuralları: Stalin'in sabrı (zorluk), 1948 ABD seçimi, Yunan ve Çin iç savaşlarının sonucu.
 
 ## Bilinen eksikler

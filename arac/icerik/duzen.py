@@ -70,10 +70,11 @@ def esik(k, f, no, gun): eger(k + f"NOT = {{ has_country_flag = {f} }}", f"set_c
 for i in (2, 3, 4): esik(vu("t45_yer", i), f"t45_f_yer{i}", 420 + i, 9000)
 esik(DP + "has_idea = t45_kabuk\n" + "NOT = { has_country_flag = t45_utopya }\n", "t45_f_baston", 401, 9000)
 esik(DP + "has_idea = t45_kabuk\ndate > 1955.5.1\n", "t45_f_ispat", 402, 900)
+esik("has_war_with = SOV\nNOT = { has_government = communism }\nNOT = { has_global_flag = t45_sscb_dagildi }\n", "t45_f_karshukumeti", 480, 1500)
 esik(vu("t45_borc", 78) + "NOT = { has_idea = t45_istikrar_programi }\n", "t45_f_borc", 403, 1100)
 SIFIRLA = "NOT = { has_country_flag = t45_f_sinav }\nNOT = { has_country_flag = t45_f_ertesi_bekle }\n" + U
 # Ülküden sonra: önce o ülkünün kendi sınavı, sonra dönüp duran ortak sınavlar
-UT = "aydinlanma demokrat mukaddes turan sosyalist devlet demirag basyucelik kultur halkcum kafkas cephane sessiz tacli dogu yetim gurbuz senato nobet onyedi cozulme".split()
+UT = "aydinlanma demokrat mukaddes turan sosyalist devlet demirag basyucelik kultur halkcum kafkas cephane sessiz tacli dogu yetim gurbuz senato nobet onyedi cozulme dostkomsu tito".split()
 eger(U + "NOT = { has_country_flag = t45_ertesi_basladi }", bayrak("t45_ertesi_basladi") + "set_country_flag = { flag = t45_f_ertesi_bekle days = 210 value = 1 }\n")
 for n, u in enumerate(UT):
     eger(SIFIRLA + f"has_idea = t45_utopya_{u}\nNOT = {{ has_country_flag = t45_ertesi_tamam }}\nhas_country_flag = t45_ertesi_basladi", bayrak("t45_ertesi_tamam") + f"set_country_flag = {{ flag = t45_f_sinav days = 240 value = 1 }}\ncountry_event = {{ id = t45.{430 + n} days = 5 }}\n")
@@ -226,6 +227,8 @@ for n, (bas, met, sec, not_) in enumerate([
  ("Nöbet Devri", "Kapıdaki er terhis oldu, yerine yenisi geldi. Devir sözünü bilmiyor: “Kimden alıyorum?” “Nöbetten.” “Kime vereceğim?” Çavuş talimatnameye baktı. O sayfa hiç basılmamış.", [("Sayfayı bas: sivile.", kurum(10) + rejim(0.25) + subay(8)), ("Talimat gelene kadar bekle.", kurum(-6) + subay(10) + KOTU())], "Geçici yönetimlerin en kalıcı cümlesi “düzen sağlanana kadar”dır. Düzenin ölçüsü de onlardadır."),
  ("Konsolosluk Kuyruğu", "Birlikten ayrılan ülke Moskova'ya konsolos gönderdi. Kapıda kuyruk: kamplardan dönmeyenlerin aileleri. Görevli listeyi aldı, kaç sayfa olduğunu sormadı. Öğlen paydosunda kapıyı kapatmadı.", [("Her isim için ayrı dosya aç.", itibar(6) + kurum(5) + sov(4)), ("İlişkiler yeni düzeldi. Sonra.", sov(-5) + ist(-0.05) + KOTU())], "Bağımsızlık geri alınır. İsimler tek tek aranır."),
  ("Kapı Yarım", "Çözülen Buz'un üçüncü kışı. Bir dergi kamp hatırası bastı, ikinci sayıda susturuldu, üçüncüde izin verildi. Yazı işleri müdürü her sabah önce pencereden bakıyor: dışarıda araba var mı, yok mu, bugün hangi gün.", [("Dördüncü sayıyı bas.", kurum(5) + itibar(5) + sov(6)), ("Hava raporunu bekle.", kurum(-3) + KOTU())], "Çözülme bir mevsimdir, iklim değil. Aradakiler farkı gazeteden anlar."),
+ ("Hava Durumu", "Bir gazeteci kuzeyi eleştiren bir yazı getirdi. Yazı işleri müdürü çekmecesinden liste çıkardı: yazılamayacaklar. Listeyi kimse göndermemiş, müdür kendisi hazırlamış. Son maddeyi bu sabah eklemiş.", [("Yazıyı bas.", kurum(6) + itibar(5) + sov(9)), ("Listeye bir madde daha.", kurum(-5) + sov(-4) + KOTU())], "Komşusunu kızdırmamak için susan ülke bir süre sonra neye sustuğunu unutur. Finliler buna bir kelime buldu."),
+ ("Ada", "Devrim kendi başına. Sofya'dan gelen mal kesildi, Batı'dan gelen kredi şartlı, içeride “Moskovacı” avı uzadı. Kampın adı “dinlenme tesisi”. Listede, müşavirlerin trenini uğurlayan çaycı da var: helalleşmiş.", [("Çaycıyı bırak, kampı kapat.", kurum(7) + rejim(0.08) + itibar(4) + bati(4)), ("Helallik de bir temastır.", kurum(-6) + ist(-0.05) + KOTU())], "Yugoslavya'nın Goli Otok adasında Moskovacı sayılan binlerce kişi tutuldu. Bağımsızlık her zaman hürriyet demek değildir."),
 ]):
     O(f"t45.{430 + n}", bas, met, [(sec[0][0], sec[0][1], 8), (sec[1][0], sec[1][1], 4)], [YAZ, R_, MEC][n % 3], {"n": not_})
 

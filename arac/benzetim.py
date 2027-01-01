@@ -3,7 +3,7 @@
 import re, random, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import dsl, icerik.temel as T, icerik.kadro, icerik.odaklar, icerik.olaylar, icerik.ek, icerik.kirilma, icerik.imparatorluk, icerik.plan, icerik.sovyet, icerik.dunya, icerik.muhacir, icerik.sahneler, icerik.iki_pasa, icerik.birlik, icerik.hayat, icerik.duzen, icerik.defter
+import dsl, icerik.temel as T, icerik.kadro, icerik.odaklar, icerik.olaylar, icerik.ek, icerik.kirilma, icerik.imparatorluk, icerik.plan, icerik.sovyet, icerik.dunya, icerik.muhacir, icerik.sahneler, icerik.iki_pasa, icerik.birlik, icerik.hayat, icerik.duzen, icerik.defter, icerik.uydu
 OL = dict(dsl.OLAY)
 def secenek(i):
     r = []
