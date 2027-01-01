@@ -1,0 +1,457 @@
+"""Mod kimliği, başlangıç tarihi, dünya kurulumu, aylık döngü."""
+from dsl import *
+
+# --- Kimlik ------------------------------------------------------------------
+yaz("descriptor.mod", '''
+version="0.1.0"
+tags={
+	"Alternative History"
+	"Events"
+	"National Focuses"
+	"Historical"
+}
+name="Türkiye 1945"
+supported_version="1.20.*"
+''')
+yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1956.1.1.1"')
+
+loc("T45_BOOKMARK_NAME", "Türkiye 1945")
+loc("T45_BOOKMARK_DESC", "7 Haziran 1945. Avrupa'da savaş bir ay önce bitti. Moskova'da Molotov, Büyükelçi Selim Sarper'in karşısına Kars, Ardahan ve Boğazlar'la çıkıyor. Aynı gün Ankara'da dört milletvekili, partilerine demokrasi isteyen bir önerge veriyor. Bundan sonrası sende.")
+loc("T45_TUR_DESC", "Türkiye savaşa girmedi ama savaşı yaşadı: bir milyona yakın asker silah altında, ekmek karneden yeni çıktı, hazine boş. Millî Şef İnönü'nün önünde üç soru var. Sovyet talepleri nasıl karşılanacak? Tek parti nasıl bitecek, ya da bitecek mi? Ve bu ülke kendi hikâyesini hangi dille anlatacak?")
+loc("T45_OTHER_DESC", "Savaş bitti, barış henüz gelmedi. Bu senaryo Türkiye için tasarlandı; öteki ülkeler sade bir içerikle gelir.")
+yaz("common/bookmarks/t45_turkiye.txt", '''
+bookmarks = {
+	bookmark = {
+		name = "T45_BOOKMARK_NAME"
+		desc = "T45_BOOKMARK_DESC"
+		date = 1945.6.7.12
+		picture = "GFX_select_date_1939"
+		default_country = "TUR"
+		TUR = {
+			history = "T45_TUR_DESC"
+			ideology = neutrality
+			ideas = { t45_silah_altinda t45_milli_sef t45_koy_enstituleri }
+			focuses = { T45_molotovun_talepleri T45_dortlu_takrir T45_ciftciyi_topraklandirma }
+		}
+		"---" = { history = "T45_OTHER_DESC" }
+		effect = {
+			randomize_weather = 19450607
+			t45_dunyayi_kur = yes
+		}
+	}
+}
+''')
+
+# --- Oyun kuralları -------------------------------------------------------------
+loc("T45_GRUP", "Türkiye 1945")
+
+
+def kural(id, ad, secenek):
+    loc(id + "_ad", ad)
+    s = [f'{id} = {{\n\tname = "{id}_ad"\n\tgroup = "T45_GRUP"']
+    for i, (o, a, d) in enumerate(secenek):
+        loc(f"{id}_{o}", a); loc(f"{id}_{o}_desc", d)
+        s.append(f'\t{"default" if i == 0 else "option"} = {{\n\t\tname = {o}\n\t\ttext = "{id}_{o}"\n\t\tdesc = "{id}_{o}_desc"\n\t}}')
+    yaz("common/game_rules/t45_kurallar.txt", "\n".join(s) + "\n}\n")
+
+
+kural("t45_stalin", "Stalin'in sabrı", [
+    ("TARIHI", "Tarihî", "Sovyet baskısı 1945-46'daki gibi yükselir; dengeyi tutturursan savaşsız atlatırsın."),
+    ("SAKIN", "Sakin", "Baskı yavaş artar. Hikâyeyi görmek isteyenler için."),
+    ("SERT", "Sert", "Her hata pahalıya patlar. Batı'nın desteği olmadan dayanmak çok zordur.")])
+kural("t45_abd", "1948 ABD seçimi", [
+    ("TRUMAN", "Truman kazanır", "Gazetelerin yanıldığı gece."),
+    ("DEWEY", "Dewey kazanır", "Cumhuriyetçiler Beyaz Saray'a döner; Türkiye'ye yardım sürer, pazarlık sertleşir."),
+    ("WALLACE", "Wallace kazanır", "Moskova'yla uzlaşma arayan bir başkan. Türkiye yalnızlaşabilir.")])
+kural("t45_yunan", "Yunan iç savaşı", [
+    ("SERBEST", "Cephede belli olsun", "Savaşı ordular ve senin yardımların belirler."),
+    ("TARIHI", "Hükümet kazanır", "1949 sonbaharında sürmekteyse hükümet üstün gelir."),
+    ("DSE", "Demokratik Ordu kazanır", "1949 sonbaharında sürmekteyse Vafiadis'in ordusu Atina'ya girer.")])
+kural("t45_cin", "Çin iç savaşı", [
+    ("MAO", "Mao kazanır", "1949'da Halk Cumhuriyeti ilan edilir."),
+    ("CAN", "Çan Kay-şek kazanır", "Milliyetçiler anakarada kalır.")])
+
+# --- Görüş etkileri ----------------------------------------------------------------
+OP = {"t45_dostluk": ("Ankara ile dostluk", 40), "t45_ittifak": ("Ankara ile ittifak", 80), "t45_gerginlik": ("Ankara ile gerginlik", -40),
+      "t45_dusmanlik": ("Ankara'ya düşmanlık", -90), "t45_yardim": ("Ankara'nın yardımı", 25), "t45_talepler": ("Kars, Ardahan ve Boğazlar", -60)}
+for k, (a, v) in OP.items(): loc(k, a)
+yaz("common/opinion_modifiers/t45_gorusler.txt", "opinion_modifiers = {\n" + "\n".join(f"\t{k} = {{ value = {v} }}" for k, (a, v) in OP.items()) + "\n}")
+
+# --- Geçim sıkıntısının yansıması -----------------------------------------------------
+loc("t45_gecim_dm", "Çarşı Pazar"); loc("t45_gecim_dm_desc", "Şeker, kömür, kira ve ekmek. Geçim Sıkıntısı 30'un üstüne çıktıkça istikrar düşer ve siyasi güç erir; 30'un altında halkın yüzü güler.")
+loc("t45_golge_dm", "Kuzeyin Gölgesi"); loc("t45_golge_dm_desc", "Sovyet Baskısı arttıkça halk savunmaya kenetlenir, ama hükümetin eli kolu bağlanır.")
+yaz("common/dynamic_modifiers/t45_dinamik.txt", '''
+t45_gecim_dm = {
+	enable = { always = yes }
+	icon = "GFX_idea_generic_agrarian_society"
+	stability_factor = t45_gecim_istikrar
+	political_power_factor = t45_gecim_siyaset
+}
+t45_golge_dm = {
+	enable = { always = yes }
+	icon = "GFX_idea_generic_foreign_capital"
+	war_support_factor = t45_golge_savas
+	political_power_factor = t45_golge_siyaset
+}
+''')
+yaz("common/scripted_effects/t45_gostergeler.txt", '''
+# Göstergeler 0-100 arasıdır: t45_soviet, t45_west, t45_hard
+t45_gecim_yansit = {
+	set_variable = { t45_gecim_istikrar = 30 }
+	subtract_from_variable = { t45_gecim_istikrar = t45_hard }
+	multiply_variable = { t45_gecim_istikrar = 0.003 }
+	set_variable = { t45_gecim_siyaset = t45_gecim_istikrar }
+	set_variable = { t45_golge_savas = t45_soviet }
+	multiply_variable = { t45_golge_savas = 0.002 }
+	set_variable = { t45_golge_siyaset = t45_soviet }
+	multiply_variable = { t45_golge_siyaset = -0.002 }
+}
+t45_kelepce = {
+	clamp_variable = { var = t45_soviet min = 0 max = 100 }
+	clamp_variable = { var = t45_west min = 0 max = 100 }
+	clamp_variable = { var = t45_hard min = 0 max = 100 }
+	t45_gecim_yansit = yes
+}
+''')
+
+# --- Denge -------------------------------------------------------------------------
+loc("t45_rejim", "Tek Parti mi, Çok Parti mi?"); loc("t45_rejim_desc", "1945'ten sonra her siyasi adım bu teraziye konuyor.")
+loc("t45_tek_parti", "Tek Parti"); loc("t45_cok_parti", "Çok Parti")
+loc("t45_rejim_kategori", "Rejim Terazisi"); loc("t45_rejim_kategori_desc", "Terazi sola kaydıkça Ankara daha hızlı karar alır ama toplum kapanır. Sağa kaydıkça istikrar ve Batı'nın güveni artar ama muhalefetle yaşamayı öğrenmek gerekir.")
+R = [("t45_r_orta", -0.15, 0.15, "Geçiş Dönemi", "political_power_factor = -0.05", None),
+     ("t45_r_t3", -1, -0.75, "Demir Yumruk", "political_power_factor = 0.2\nstability_factor = -0.1\nresearch_speed_factor = -0.05", "t"),
+     ("t45_r_t2", -0.75, -0.45, "Millî Şef Düzeni", "political_power_factor = 0.1\nstability_factor = -0.03", "t"),
+     ("t45_r_t1", -0.45, -0.15, "Gevşeyen Tek Parti", "political_power_factor = 0.05", "t"),
+     ("t45_r_c1", 0.15, 0.45, "Muhalefet Mecliste", "stability_factor = 0.03\npolitical_power_factor = -0.03", "c"),
+     ("t45_r_c2", 0.45, 0.75, "Serbest Seçim", "stability_factor = 0.07\nresearch_speed_factor = 0.03", "c"),
+     ("t45_r_c3", 0.75, 1, "Çoğulcu Cumhuriyet", "stability_factor = 0.12\nresearch_speed_factor = 0.05\npolitical_power_factor = -0.05", "c")]
+def _r(r):
+    loc(r[0], r[3])
+    return f"range = {{\n\tid = {r[0]}\n\tmin = {r[1]}\n\tmax = {r[2]}\n\tmodifier = {{\n{gir(r[4], 2)}\n\t}}\n}}"
+yaz("common/bop/t45_rejim.txt", "t45_rejim = {\n\tinitial_value = -0.6\n\tleft_side = t45_tek_parti\n\tright_side = t45_cok_parti\n\tdecision_category = t45_rejim_kategori\n" +
+    gir(_r(R[0])) + "\n\tside = {\n\t\tid = t45_tek_parti\n\t\ticon = GFX_bop_ITA_grand_council_side\n" + gir("\n".join(_r(r) for r in R if r[5] == "t"), 2) +
+    "\n\t}\n\tside = {\n\t\tid = t45_cok_parti\n\t\ticon = GFX_bop_ITA_democratic_side\n" + gir("\n".join(_r(r) for r in R if r[5] == "c"), 2) + "\n\t}\n}")
+
+# --- Dünya ------------------------------------------------------------------------------
+TRANSFER = {
+    "POL": [10, 85, 86, 87, 88, 90, 92, 97, 98, 762, 807, 63, 66, 67, 68, 5],
+    "SOV": [89, 91, 93, 94, 95, 96, 784, 763, 73, 78, 80, 766, 146, 147, 722],
+    "CZE": [9, 69, 70, 71, 72, 74, 75, 664], "AUS": [4, 152, 153, 848],
+    "WGR": [42, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 909], "DDR": [60, 61, 62, 64, 65],
+    "ROM": [76, 79, 81, 82, 83, 84, 46], "HUN": [43, 154, 155], "ALB": [44, 805, 934], "YUG": [163, 852], "GRE": [185],
+    "ENG": [273, 448, 449, 450, 451, 661, 662, 663, 550, 559, 844, 164], "ETH": [271] + list(range(835, 844)), "TUR": [799],
+    "DEN": [37, 99, 910, 911, 912],
+}
+BASKENT = {"POL": 10, "CZE": 9, "AUS": 4, "WGR": 51, "DDR": 64, "ALB": 44, "ETH": 271}
+#      tag: (ideoloji, {oranlar}, lider, alt ideoloji, portre, seçim)
+def _p(d, n, f, k): return f"democratic = {d} neutrality = {n} fascism = {f} communism = {k}"
+LIDER = {
+    "USA": ("democratic", _p(92, 6, 1, 1), "Harry S. Truman", "liberalism", "GFX_portrait_Harry_S_Truman"),
+    "ENG": ("democratic", _p(92, 4, 1, 3), "Winston Churchill", "conservatism", "GFX_portrait_ENG_winston_churchill"),
+    "FRA": ("democratic", _p(68, 6, 0, 26), "Charles de Gaulle", "conservatism", "GFX_portrait_FRA_charles_de_gaulle"),
+    "YUG": ("communism", _p(8, 7, 0, 85), "Josip Broz Tito", "leninism", "GFX_portrait_YUG_josip_broz_tito"),
+    "ALB": ("communism", _p(4, 10, 0, 86), "Enver Hoca", "stalinism", "GFX_portrait_Enver_Hoxha"),
+    "BUL": ("communism", _p(20, 15, 0, 65), "Georgi Dimitrov", "stalinism", "GFX_portrait_BUL_georgi_dimitrov"),
+    "CZE": ("democratic", _p(60, 2, 0, 38), "Edvard Beneš", "socialism", "GFX_portrait_Edvard_Benes"),
+    "AUS": ("democratic", _p(90, 4, 1, 5), "Karl Renner", "socialism", "GFX_portrait_AUS_karl_renner"),
+    "DDR": ("communism", _p(20, 5, 5, 70), "Wilhelm Pieck", "stalinism", "GFX_portrait_Wilhelm_Pieck"),
+    "WGR": ("democratic", _p(80, 8, 6, 6), "Müttefik Kontrol Konseyi", "conservatism", "GFX_Portrait_Europe_Generic_1"),
+    "POL": ("communism", _p(25, 15, 0, 60), "Bolesław Bierut", "stalinism", "GFX_Portrait_Europe_Generic_2"),
+    "ROM": ("communism", _p(25, 20, 0, 55), "Petru Groza", "marxism", "GFX_Portrait_Europe_Generic_3"),
+    "HUN": ("communism", _p(40, 10, 0, 50), "Mátyás Rákosi", "stalinism", "GFX_Portrait_hungary_matyas_rakosi"),
+    "ITA": ("democratic", _p(62, 6, 4, 28), "Ferruccio Parri", "liberalism", "GFX_Portrait_Europe_Generic_1"),
+    "GRE": ("democratic", _p(58, 12, 2, 28), "Petros Vulgaris", "conservatism", "GFX_Portrait_Europe_Generic_2"),
+}
+s = ["""# Haziran 1945 dünyası. Yalnızca bu senaryoda çalışır.
+t45_dunyayi_kur = {
+	if = {
+		limit = { NOT = { has_global_flag = t45_active } }
+		set_global_flag = t45_active
+		# Eski ittifaklar biter
+		every_country = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		GER = { delete_unit = { disband = yes } }
+		SOV = {"""]
+for t in ("EST", "LAT", "LIT"):
+    s.append(f"\t\t\tif = {{ limit = {{ country_exists = {t} }} annex_country = {{ target = {t} transfer_troops = no }} }}")
+s.append("\t\t}")
+for t, l in TRANSFER.items():
+    s.append(f"\t\t{t} = {{")
+    for i in l:
+        s.append(f"\t\t\ttransfer_state = {i}")
+        if t in ("POL", "CZE", "WGR", "DDR", "AUS", "TUR") or i in (763, 89, 91, 93, 94, 95, 96, 784, 73, 78, 80, 766, 163, 852): s.append(f"\t\t\tadd_state_core = {i}")
+    if t in BASKENT: s.append(f"\t\t\tset_capital = {{ state = {BASKENT[t]} }}")
+    s.append("\t\t}")
+s.append("\t\tif = { limit = { country_exists = SLO } CZE = { annex_country = { target = SLO transfer_troops = no } } }")
+for t, (i, p, ad, alt, res) in LIDER.items():
+    secim = "elections_allowed = no" if i == "communism" else 'elections_allowed = yes\n\t\t\t\t\tlast_election = "1945.1.1"\n\t\t\t\t\telection_frequency = 48'
+    s.append(f"""\t\tif = {{
+			limit = {{ country_exists = {t} }}
+			{t} = {{
+				set_politics = {{
+					ruling_party = {i}
+					{secim}
+				}}
+				set_popularities = {{ {p} }}
+				create_country_leader = {{
+					name = "{ad}"
+					picture = "{res}"
+					expire = "1965.1.1"
+					ideology = {alt}
+					traits = {{ }}
+				}}
+			}}
+		}}""")
+s.append("""		SOV = {
+			puppet = POL
+			puppet = ROM
+			puppet = BUL
+			puppet = HUN
+			puppet = DDR
+			add_opinion_modifier = { target = TUR modifier = t45_talepler }
+		}
+		USA = { puppet = WGR }
+		# Pasifik savaşı sürüyor
+		USA = { declare_war_on = { target = JAP type = annex_everything } }
+		ENG = { declare_war_on = { target = JAP type = annex_everything } }
+		TUR = { t45_turkiyeyi_kur = yes }
+	}
+}
+""")
+yaz("common/scripted_effects/t45_dunya.txt", "\n".join(s))
+CIKAR = ["partial_economic_mobilisation", "TUR_etatism", "TUR_etatism_2", "TUR_etatism_3", "TUR_disorganised_armed_forces", "TUR_disorganised_armed_forces_2", "TUR_disorganised_armed_forces_3",
+         "TUR_tpda", "TUR_tpda_absorbed", "TUR_legacy_of_ataturk_preserved", "TUR_sukru_saracoglu_prime_minister", "TUR_fevzi_cakmak_command", "TUR_sabiha_gokcen",
+         "TUR_second_five_year_plan_inonu", "TUR_sectarian_woes", "TUR_debt_council"] + [f"TUR_kemalist_army_officers_{g}_{s_}" for g in ("powerful", "extended_power", "limited_power", "decreased_power", "minimal_power") for s_ in ("loyal", "neutral", "disloyal")]
+import kaynak
+ruh = kaynak.fikirler()
+CIKAR = [c for c in CIKAR if c in ruh]
+DM = ["kemalist_loyalties", "kurdish_agitation", "kurdish_separatism", "islamist_opposition", "islamist_sedition"]
+BIRLIK = {354: 4, 341: 4, 797: 3, 800: 1, 350: 1, 344: 1}
+yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
+    "\n".join(f"\tif = {{ limit = {{ has_idea = {c} }} remove_ideas = {c} }}" for c in CIKAR) + """
+	every_owned_state = {
+""" + "\n".join(f"\t\tif = {{ limit = {{ has_dynamic_modifier = {{ modifier = {d} }} }} remove_dynamic_modifier = {{ modifier = {d} }} }}" for d in DM) + """
+		if = { limit = { has_resistance = yes } force_disable_resistance = TUR }
+	}
+	set_politics = {
+		ruling_party = neutrality
+		last_election = "1943.2.28"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = { democratic = 24 neutrality = 62 fascism = 7 communism = 7 }
+	set_stability = 0.55
+	set_war_support = 0.40
+	set_political_power = 120
+	add_ideas = { war_economy t45_silah_altinda t45_milli_sef t45_koy_enstituleri t45_karneli_yillar t45_aktif_tarafsizlik }
+	set_variable = { t45_soviet = 30 }
+	set_variable = { t45_west = 15 }
+	set_variable = { t45_hard = 55 }
+	set_variable = { t45_halk = 20 }
+	t45_gecim_yansit = yes
+	add_dynamic_modifier = { modifier = t45_gecim_dm }
+	add_dynamic_modifier = { modifier = t45_golge_dm }
+	add_manpower = 250000
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = ENG }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 500 producer = ENG }
+	set_technology = {
+		infantry_weapons2 = 1
+		support_weapons = 1
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		electronic_mechanical_engineering = 1
+		radio = 1
+		construction1 = 1
+		construction2 = 1
+		excavation1 = 1
+		popup = no
+	}
+""" + "\n".join(f'\t{e} = {{ create_unit = {{ division = "division_template = \\"Piyade Tümeni\\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = {n} }} }}' for e, n in BIRLIK.items()) + "\n}\n")
+
+# İlk gün: ağaçlar, kadro, olay takvimi
+from datetime import date
+_BAS = date(1945, 6, 7)
+def _g1(s): return (date.fromisoformat(s) - _BAS).days
+TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
+    ("TUR", "t45.4", "1945-06-08"),
+    ("TUR", "t45.1", "1945-06-09"),
+    ("TUR", "t45.2", "1945-06-12"),
+    ("TUR", "t45.3", "1945-06-14"),
+    ("TUR", "t45.10", "1945-07-07"),
+    ("ENG", "t45.200", "1945-07-26"),
+    ("TUR", "t45.5", "1945-08-02"),
+    ("TUR", "t45.201", "1945-08-15"),
+    ("TUR", "t45.6", "1945-09-21"),
+    ("TUR", "t45.39", "1945-10-20"),
+    ("TUR", "t45.45", "1945-10-27"),
+    ("TUR", "t45.7", "1945-11-01"),
+    ("TUR", "t45.8", "1945-11-02"),
+    ("TUR", "t45.9", "1945-12-04"),
+    ("TUR", "t45.50", "1945-12-12"),
+    ("TUR", "t45.11", "1945-12-20"),
+    ("TUR", "t45.40", "1945-12-22"),
+    ("TUR", "t45.12", "1946-01-07"),
+    ("TUR", "t45.51", "1946-01-22"),
+    ("TUR", "t45.46", "1946-03-18"),
+    ("TUR", "t45.53", "1946-03-29"),
+    ("TUR", "t45.54", "1946-03-31"),
+    ("TUR", "t45.13", "1946-04-05"),
+    ("TUR", "t45.55", "1946-04-17"),
+    ("TUR", "t45.14", "1946-06-05"),
+    ("TUR", "t45.15", "1946-07-21"),
+    ("TUR", "t45.16", "1946-08-07"),
+    ("TUR", "t45.17", "1946-09-07"),
+    ("TUR", "t45.41", "1946-10-17"),
+    ("TUR", "t45.18", "1946-11-25"),
+    ("TUR", "t45.52", "1946-12-12"),
+    ("TUR", "t45.19", "1946-12-16"),
+    ("TUR", "t45.20", "1947-03-12"),
+    ("TUR", "t45.21", "1947-04-10"),
+    ("TUR", "t45.22", "1947-07-12"),
+    ("TUR", "t45.202", "1947-08-15"),
+    ("TUR", "t45.43", "1947-08-26"),
+    ("TUR", "t45.42", "1947-11-10"),
+    ("TUR", "t45.23", "1948-04-02"),
+    ("TUR", "t45.203", "1948-05-14"),
+    ("TUR", "t45.204", "1948-06-28"),
+    ("TUR", "t45.24", "1948-07-04"),
+    ("TUR", "t45.25", "1948-07-20"),
+    ("TUR", "t45.26", "1948-08-02"),
+    ("TUR", "t45.205", "1948-11-03"),
+    ("TUR", "t45.27", "1949-04-04"),
+    ("TUR", "t45.206", "1949-04-05"),
+    ("TUR", "t45.207", "1949-10-01"),
+    ("TUR", "t45.208", "1949-10-16"),
+    ("TUR", "t45.58", "1950-01-20"),
+    ("TUR", "t45.34", "1950-04-08"),
+    ("TUR", "t45.28", "1950-04-11"),
+    ("TUR", "t45.29", "1950-05-14"),
+    ("TUR", "t45.30", "1950-06-16"),
+    ("TUR", "t45.31", "1950-07-25"),
+    ("TUR", "t45.56", "1950-08-10"),
+    ("TUR", "t45.38", "1950-11-29"),
+    ("TUR", "t45.32", "1952-02-18"),
+    ("TUR", "t45.44", "1953-05-30"),
+    ("TUR", "t45.33", "1953-10-12"),
+]]
+yaz("common/scripted_effects/t45_dunya.txt", """t45_ilk_gun = {
+	set_global_flag = t45_ilk_gun_tamam
+	every_country = {
+		limit = { NOT = { original_tag = TUR } }
+		load_focus_tree = { tree = t45_dunya_agaci keep_completed = no }
+		add_ideas = t45_yorgun_dunya
+	}
+	SOV = { add_ideas = t45_yaralarini_saran_dev }
+	TUR = {
+		load_focus_tree = { tree = t45_turkiye keep_completed = no }
+		set_power_balance = {
+			id = t45_rejim
+			left_side = t45_tek_parti
+			right_side = t45_cok_parti
+			set_value = -0.6
+		}
+		t45_kadroyu_kur = yes
+""" + "\n".join(f"\t\t{t + ' = { ' if t != 'TUR' else ''}country_event = {{ id = {o} days = {g} }}{' }' if t != 'TUR' else ''}" for t, o, g in TAKVIM) + """
+	}
+}
+""")
+
+# --- Aylık döngü ----------------------------------------------------------------------------
+yaz("common/on_actions/t45_on_actions.txt", """
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = t45_active
+					NOT = { has_global_flag = t45_ilk_gun_tamam }
+				}
+				t45_ilk_gun = yes
+			}
+		}
+	}
+	on_monthly_TUR = {
+		effect = {
+			if = {
+				limit = { has_global_flag = t45_active original_tag = TUR }
+				t45_aylik = yes
+			}
+		}
+	}
+}
+""")
+A = []
+def ay(ko, *d):
+    """koşul, [(gösterge, değer)...]"""
+    b = "\n".join(f"\tadd_to_variable = {{ {GOSTERGE[g][0] if g in GOSTERGE else g} = {n} }}" for g, n in d)
+    A.append(f"if = {{\n\tlimit = {{\n{gir(ko, 2)}\n\t}}\n{b}\n}}" if ko else b.replace("\n\t", "\n").lstrip("\t"))
+YUN_K = "any_country = { original_tag = GRE has_government = communism has_civil_war = no }"
+ay("has_game_rule = { rule = t45_stalin option = TARIHI }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 1.5))
+ay("has_game_rule = { rule = t45_stalin option = SAKIN }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 0.7))
+ay("has_game_rule = { rule = t45_stalin option = SERT }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 2.5))
+ay("has_country_flag = t45_sovyet_anlasma", ("sov", -2), ("bati", -0.5))
+ay("date > 1947.6.1", ("sov", -1))
+ay("date > 1949.9.1", ("sov", -0.5))
+ay(var_ust("t45_west", 50), ("sov", -0.7))
+ay(var_ust("t45_west", 75), ("sov", -0.8))
+ay("is_in_faction_with = USA", ("sov", -2))
+ay("has_idea = t45_silah_altinda", ("sov", -0.6), ("gecim", 1.2))
+ay("has_idea = t45_yarim_terhis", ("sov", -0.3), ("gecim", 0.5))
+ay("has_idea = t45_karneli_yillar", ("gecim", 0.3))
+ay(None, ("gecim", -0.5))
+# Komşular
+ay("has_global_flag = t45_iran_bunalimi", ("sov", 0.8))
+ay("date > 1946.4.15\nany_country = { original_tag = GRE has_civil_war = yes }", ("sov", 0.4), ("gecim", 0.2))
+ay(YUN_K, ("sov", 0.8))
+ay("date > 1947.1.1\nGRE = { has_government = democratic has_civil_war = no }", ("bati", 0.3))
+ay("has_country_flag = t45_bulgar_siniri_kapali", ("sov", 0.3), ("gecim", -0.1))
+ay("has_country_flag = t45_gocmen_kabul", ("gecim", 0.4))
+ay("has_country_flag = t45_irak_antlasmasi", ("gecim", -0.3))
+ay("has_country_flag = t45_suriye_ticareti", ("gecim", -0.3))
+ay("has_country_flag = t45_hatay_gerginligi", ("gecim", 0.2), ("bati", -0.2))
+ay("has_country_flag = t45_kibris_gerginligi", ("bati", -0.4))
+ay("has_country_flag = t45_ingiliz_ittifaki", ("bati", 0.3))
+# Rejim ve Batı
+ay("power_balance_value = { id = t45_rejim value > 0.3 }", ("bati", 0.5))
+ay("power_balance_value = { id = t45_rejim value < -0.7 }", ("bati", -0.5))
+A.append("""if = {
+	limit = {
+		check_variable = { var = t45_ulku value = 0 compare = greater_than }
+		NOT = { has_country_flag = t45_utopya }
+	}
+	subtract_from_variable = { t45_ulku = 1 }
+	clamp_variable = { var = t45_ulku min = 0 max = 100 }
+}
+t45_kelepce = yes""")
+# Eşikler
+def esik(ko, fl, ol, gun): A.append(f"if = {{\n\tlimit = {{\n{gir(ko, 2)}\n\t\tNOT = {{ has_country_flag = {fl} }}\n\t}}\n\tset_country_flag = {{ flag = {fl} days = {gun} value = 1 }}\n\tcountry_event = {{ id = {ol} days = 3 }}\n}}")
+BARIS = "NOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
+esik(BARIS + var_ust("t45_soviet", 45), "t45_f_sinir", "t45.60", 300)
+esik(BARIS + var_ust("t45_soviet", 65), "t45_f_yiginak", "t45.61", 365)
+esik(BARIS + var_ust("t45_soviet", 85), "t45_f_ultimatom", "t45.62", 540)
+# Savaş ancak Türkiye hem yalnız hem hazırlıksızsa çıkar; o zaman bile her ay yarı yarıya ihtimalle
+A.append("if = {\n\tlimit = {\n" + gir(BARIS + var_ust("t45_soviet", 99) + var_alt("t45_west", 50) + "has_country_flag = t45_ultimatom_ret\nNOT = { has_idea = t45_erzurum_hatti }\nNOT = { has_country_flag = t45_f_savas }", 2) +
+         "\n\t}\n\trandom = {\n\t\tchance = 50\n\t\tset_country_flag = t45_f_savas\n\t\tcountry_event = { id = t45.64 days = 3 }\n\t}\n}")
+esik(var_ust("t45_hard", 70), "t45_f_ekmek", "t45.70", 240)
+esik(var_ust("t45_hard", 85), "t45_f_grev", "t45.71", 365)
+esik(var_ust("t45_hard", 60) + "has_idea = t45_silah_altinda", "t45_f_asker", "t45.72", 300)
+# Rastgele kültür ve toplum
+K = [f"1 = {{ modifier = {{ factor = 0 has_country_flag = t45_k{i} }} country_event = {{ id = t45.{i} random_hours = 200 }} set_country_flag = t45_k{i} }}" for i in range(100, 124)]
+A.append("random_list = {\n\t14 = { }\n" + gir("\n".join(K)) + "\n}")
+yaz("common/scripted_effects/t45_aylik.txt", "# Her ay başı: komşuların, ordunun ve rejimin göstergelere etkisi\nt45_aylik = {\n" + gir("\n".join(A)) + "\n}\n")
+
+# --- Öteki ülkeler için sade ağaç ----------------------------------------------------------------
+loc("T45_yeniden_insa", "Yeniden İnşa"); loc("T45_yeniden_insa_desc", "Yıkılmış şehirler, boş ambarlar, dönen askerler. Önce bunlar.")
+loc("T45_soguk_barisa_alismak", "Soğuk Barışa Alışmak"); loc("T45_soguk_barisa_alismak_desc", "Silahlar sustu, sözler sertleşti.")
+loc("T45_yeni_sanayi", "Barış Sanayisi"); loc("T45_yeni_sanayi_desc", "Tank fabrikaları traktör üretmeye başlıyor.")
+def _w(id, y, on, et, ik): return f"\tfocus = {{\n\t\tid = {id}\n\t\ticon = {ik}\n\t\tx = 1\n\t\ty = {y}\n\t\tcost = 50\n" + (f"\t\tprerequisite = {{ focus = {on} }}\n" if on else "") + f"\t\tai_will_do = {{ factor = 1 }}\n\t\tcompletion_reward = {{\n{gir(et, 3)}\n\t\t}}\n\t}}\n"
+yaz("common/national_focus/t45_dunya.txt", "focus_tree = {\n\tid = t45_dunya_agaci\n\tcountry = { factor = 0 }\n\tdefault = no\n" +
+    _w("T45_yeniden_insa", 0, "", "add_stability = 0.05", "GFX_goal_generic_construct_civ_factory") +
+    _w("T45_yeni_sanayi", 1, "T45_yeniden_insa", "add_political_power = 50", "GFX_goal_generic_consumer_goods") +
+    _w("T45_soguk_barisa_alismak", 2, "T45_yeni_sanayi", "add_stability = 0.05", "GFX_goal_generic_improve_relations") + "}")
+
+for f, m in {"t45_serbest_secim": "Seçim güvenliği sağlandı", "t45_kislada_ant": "Kışladaki Ant içildi", "t45_yucel_gitti": "Hasan Âli Yücel görevden ayrıldı", "t45_sovyet_anlasma": "Moskova'yla anlaşma yapıldı",
+             "t45_wallace": "ABD'de Başkan Wallace", "t45_kibris_gerginligi": "Kıbrıs gerginliği sürüyor", "t45_korede": "Tugay Kore'de", "t45_natoda": "NATO üyesiyiz"}.items():
+    loc(f, m)

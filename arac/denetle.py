@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Üretilen modu denetler. Oyun klasörü: HOI4_KAYNAK."""
+import re, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kaynak
+from dsl import MOD
+H = []
+def hata(*a): H.append(" ".join(map(str, a)))
+def belirtec(t):
+    t = re.sub(r"#[^\n]*", "", t)
+    return re.findall(r'"(?:\\.|[^"\\])*"|[{}=<>]|[^\s{}=<>"]+', t)
+def ayristir(tok, yol):
+    yigin, kok = [], []
+    cur, i = kok, 0
+    while i < len(tok):
+        k = tok[i]
+        if k == "}":
+            if not yigin: hata(yol, "fazla }"); return kok
+            cur = yigin.pop(); i += 1; continue
+        if k == "{": yeni = []; cur.append((None, "=", yeni)); yigin.append(cur); cur = yeni; i += 1; continue
+        if i + 1 < len(tok) and tok[i + 1] in "=<>":
+            op = tok[i + 1]
+            if i + 2 >= len(tok): hata(yol, "yarım ifade", k); break
+            v = tok[i + 2]
+            if v == "{": yeni = []; cur.append((k, op, yeni)); yigin.append(cur); cur = yeni
+            elif v in "}=<>": hata(yol, "değer yok", k)
+            else: cur.append((k, op, v.strip('"')))
+            i += 3
+        else: cur.append((None, "", k)); i += 1
+    if yigin: hata(yol, "kapanmamış {", len(yigin))
+    return kok
+def gez(a, ust=()):
+    for k, o, v in a:
+        yield ust, k, v
+        if isinstance(v, list): yield from gez(v, ust + (k,))
+dosya = {}
+for p in sorted(MOD.rglob("*.txt")):
+    b = p.read_bytes()
+    if b[:3] == b"\xef\xbb\xbf": hata(p.name, "BOM olmamalı")
+    dosya[str(p.relative_to(MOD))] = ayristir(belirtec(b.decode()), p.name)
+L = MOD / "localisation/english/t45_l_english.yml"
+assert L.read_bytes()[:3] == b"\xef\xbb\xbf"
+locs = set(re.findall(r"^ ([\w.]+): \"", L.read_text("utf-8-sig"), re.M))
+for s in L.read_text("utf-8-sig").split("\n")[1:]:
+    if s and not re.fullmatch(r' [\w.\-]+: ".*"', s): hata("metin biçimi", s[:80])
+    if s.count("§") % 2: hata("renk kodu kapanmamış", s[:80])
+def al(a, k): return [v for kk, _, v in a if kk == k]
+spr = kaynak.sprite()
+# odaklar
+F = {}
+for y, a in dosya.items():
+    if "national_focus" in y:
+        for t in al(a, "focus_tree"):
+            for f in al(t, "focus"): F[al(f, "id")[0]] = f
+yer = {}
+for i, f in F.items():
+    for o in al(f, "prerequisite"):
+        for x in al(o, "focus"):
+            if x not in F: hata("önkoşul yok", i, x)
+            elif int(al(F[x], "y")[0]) >= int(al(f, "y")[0]): hata("önkoşul altta", i, x)
+    for o in al(f, "mutually_exclusive"):
+        for x in al(o, "focus"):
+            if x not in F: hata("dışlama yok", i, x)
+            elif i not in [z for m in al(F[x], "mutually_exclusive") for z in al(m, "focus")]: hata("tek yönlü dışlama", i, x)
+    ic = al(f, "icon")[0]
+    if ic not in spr: hata("odak ikonu yok", i, ic)
+    for k in (i, i + "_desc"):
+        if k not in locs: hata("metin yok", k)
+    if i not in ("T45_yeniden_insa", "T45_yeni_sanayi", "T45_soguk_barisa_alismak"):
+        k = (al(f, "x")[0], al(f, "y")[0])
+        if k in yer: hata("aynı yerde iki odak", i, yer[k])
+        yer[k] = i
+# olaylar
+E = {}
+for t, k, v in gez(dosya["events/t45_olaylar.txt"]):
+    if t == () and k in ("country_event", "news_event"):
+        i = al(v, "id")[0]
+        if i in E: hata("olay iki kez", i)
+        E[i] = v
+        if al(v, "picture")[0] not in spr: hata("olay resmi yok", i, al(v, "picture")[0])
+        if not al(v, "option"): hata("seçeneksiz olay", i)
+# ruhlar
+ruh = {k for t, k, v in gez(dosya["common/ideas/t45_ruhlar.txt"]) if t == ("ideas", "country")}
+for t, k, v in gez(dosya["common/ideas/t45_ruhlar.txt"]):
+    if k == "picture" and "GFX_idea_" + v not in spr: hata("ruh resmi yok", v)
+vf = kaynak.fikirler()
+dan = {v for t, k, v in gez(dosya["common/characters/t45_kadro.txt"]) if k == "idea_token"}
+kar = {k for t, k, v in gez(dosya["common/characters/t45_kadro.txt"]) if t == ("characters",)}
+for t, k, v in gez(dosya["common/characters/t45_kadro.txt"]):
+    if k in ("small", "large") and v not in spr: hata("portre yok", v)
+se = {k for y in dosya if "scripted_effects" in y for k, _, v in dosya[y]}
+vkar = kaynak.anahtar("common/characters")
+# sözlük: bilinen etki/koşul adları
+bil = kaynak.sozluk()
+ATLA = {"option", "modifier", "ROOT", "PREV", "FROM", "OVERLORD"}
+SERBEST = {"random_list", "ai_chance", "ai_will_do"}
+bayrakS, bayrakH = set(), {}
+gorulen_olay = set()
+for y, a in dosya.items():
+    for t, k, v in gez(a):
+        if k in ("country_event", "news_event") and t and not (len(t) == 0):
+            i = v if isinstance(v, str) else al(v, "id")[0]
+            gorulen_olay.add(i)
+            if i not in E: hata(y, "olmayan olay", i)
+        if k in ("add_ideas", "remove_ideas", "has_idea", "idea"):
+            for i in ([v] if isinstance(v, str) else [x[2] for x in v]):
+                if i not in ruh | vf | dan: hata(y, "olmayan ruh", i)
+        if k in ("set_country_flag", "has_country_flag", "set_global_flag", "has_global_flag"):
+            i = v if isinstance(v, str) else al(v, "flag")[0]
+            (bayrakS.add(i) if k[0] == "s" else bayrakH.setdefault(i, y))
+        if k in ("custom_effect_tooltip", "tooltip", "name", "desc", "text", "title") and isinstance(v, str) and re.match(r"[tT]45", v) and v not in locs: hata(y, "metin yok", v)
+        if k and re.match(r"t45_\w+$", k) and v == "yes" and k not in se: hata(y, "olmayan betik etkisi", k)
+        if k in ("promote_character", "recruit_character", "character", "retire_character", "has_character", "activate_advisor"):
+            i = v if isinstance(v, str) else al(v, "character")[0]
+            if i not in kar | vkar | dan: hata(y, "olmayan kişi", i)
+        if k in ("infantry_weapons",): pass
+        if t and k and ("effect" in " ".join(map(str, t)) or "completion_reward" in t or "option" in t or "available" in t or "limit" in t) and isinstance(k, str):
+            if not re.fullmatch(r"\d+|[A-Z]{3}|t45_\w+", k) and k not in bil: hata(y, "bilinmeyen anahtar", k, "<", "/".join(map(str, t[-3:])))
+for f, y in bayrakH.items():
+    if f not in bayrakS: hata("hiç verilmeyen bayrak", f, y)
+for i in E:
+    if i not in gorulen_olay: hata("çağrılmayan olay", i)
+# değiştiriciler
+mod = kaynak.degistirici()
+for y, a in dosya.items():
+    for t, k, v in gez(a):
+        if t and ((t[-1] == "modifier" and ("ideas" in t or "bop" in y)) or (y.endswith("t45_ozellikler.txt") and len(t) == 2)) and k not in mod and k != "random": hata(y, "bilinmeyen değiştirici", k)
+# etki yerinde koşul, koşul yerinde etki var mı?
+KT, ET = kaynak.kural_adlari("trigger"), kaynak.kural_adlari("effect")
+KOS = {"limit", "available", "visible", "trigger", "bypass", "allowed"}
+def tarz(a, yer, y):
+    for k, _, v in a:
+        if k is None: continue
+        ic = isinstance(v, list)
+        if k in KOS: tarz(v, "k", y); continue
+        if k in ("complete_effect", "remove_effect", "completion_reward", "option", "effect", "hidden_effect"): tarz(v, "e", y); continue
+        if re.fullmatch(r"\d+|[A-Z]{3}|PREV|ROOT|OVERLORD|t45_\w+|T45_\w+|else|if|AND|OR|NOT|random_list", k):
+            if ic: tarz(v, yer, y)
+            continue
+        if yer == "k" and k not in KT and k in ET: hata(y, "koşul yerinde etki", k)
+        if yer == "e" and k not in ET and k in KT: hata(y, "etki yerinde koşul", k)
+        if yer and k not in KT | ET and k not in ("name", "ai_chance", "modifier", "factor", "tooltip", "democratic", "communism", "fascism", "neutrality"): hata(y, "kural listesinde yok", k, yer)
+        if ic and (k.startswith(("every_", "any_", "random_")) or k == "custom_trigger_tooltip"): tarz(v, yer, y)
+for y, a in dosya.items():
+    if "scripted_effects" in y:
+        for k, _, v in a: tarz(v, "e", y)
+    elif y.startswith(("events", "common/national_focus", "common/decisions/t45")):
+        for k, _, v in a:
+            if isinstance(v, list): tarz([x for x in v if x[0] in KOS | {"option"}] , None, y); [tarz([z for z in x[2] if z[0] in KOS | {"completion_reward", "complete_effect", "remove_effect"}], None, y) for x in v if isinstance(x[2], list) and x[0] not in KOS | {"option"}]
+for h in sorted(set(H)): print(h)
+print(f"{len(set(H))} sorun. {len(F)} odak, {len(E)} olay, {len(ruh)} ruh, {len(kar)} kişi, {len(locs)} metin.")
+sys.exit(bool(H))

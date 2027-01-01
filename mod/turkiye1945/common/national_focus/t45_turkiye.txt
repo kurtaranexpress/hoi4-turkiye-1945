@@ -1,0 +1,3260 @@
+focus_tree = {
+	id = t45_turkiye
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			original_tag = TUR
+			date > 1945.6.1
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 1200 y = 1500 }
+	initial_show_position = { focus = T45_molotovun_talepleri }
+	focus = {
+		id = T45_molotovun_talepleri
+		icon = GFX_focus_TUR_the_montreux_convention
+		x = 8
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = T45_londra_ile_ittifak
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_molotovun_talepleri }
+		mutually_exclusive = { focus = T45_yeni_bir_1925 focus = T45_sadabat_ruhu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			custom_effect_tooltip = t45_bati_p8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 8 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_country_flag = t45_ingiliz_ittifaki
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+		}
+	}
+	focus = {
+		id = T45_san_francisco
+		icon = GFX_goal_generic_improve_relations
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_londra_ile_ittifak }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_bati_p5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 5 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = T45_missouri
+		icon = GFX_goal_generic_navy_battleship
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_londra_ile_ittifak }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1946.2.1
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			custom_effect_tooltip = t45_bati_p8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 8 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_sov_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -5 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = T45_truman_doktrini
+		icon = GFX_focus_generic_american_investments
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_missouri }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1947.3.1
+			custom_trigger_tooltip = { tooltip = t45_bati_ust35_tt check_variable = { var = t45_west value = 35 compare = greater_than_or_equals } }
+			NOT = { has_global_flag = t45_wallace }
+		}
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_ideas = t45_truman_yardimi
+			custom_effect_tooltip = t45_bati_p10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 10 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_sov_m8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -8 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 400 producer = USA }
+		}
+	}
+	focus = {
+		id = T45_avrupa_konseyi
+		icon = GFX_focus_generic_treaty
+		x = 0
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_truman_doktrini }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1949.8.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_bati_p8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 8 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.05 }
+		}
+	}
+	focus = {
+		id = T45_atlantige_basvuru
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_truman_doktrini }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1949.4.4
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			custom_effect_tooltip = t45_bati_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 6 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = T45_kuzey_atlantik
+		icon = GFX_goal_generic_alliance
+		x = 2
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_atlantige_basvuru }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1950.6.1
+			custom_trigger_tooltip = { tooltip = t45_bati_ust65_tt check_variable = { var = t45_west value = 65 compare = greater_than_or_equals } }
+			custom_trigger_tooltip = { tooltip = t45_nato_kurulu_tt USA = { is_faction_leader = yes } }
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			if = {
+				limit = { USA = { is_faction_leader = yes } }
+				USA = { add_to_faction = TUR }
+			}
+			add_ideas = t45_nato
+			custom_effect_tooltip = t45_sov_m20_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -20 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_country_flag = t45_natoda
+		}
+	}
+	focus = {
+		id = T45_yeni_bir_1925
+		icon = GFX_focus_generic_soviet_politics
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_molotovun_talepleri }
+		mutually_exclusive = { focus = T45_sadabat_ruhu focus = T45_londra_ile_ittifak }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_sov_m10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -10 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -8 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+		}
+	}
+	focus = {
+		id = T45_montro_masada
+		icon = GFX_focus_TUR_the_montreux_convention
+		x = 7
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_yeni_bir_1925 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_sov_m15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -15 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -10 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = -0.05
+		}
+	}
+	focus = {
+		id = T45_bahar_ticareti
+		icon = GFX_goal_generic_trade
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_yeni_bir_1925 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_gecim_m10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -10 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			355 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = T45_finlandiya_yolu
+		icon = GFX_goal_generic_neutrality_focus
+		x = 7
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_montro_masada }
+		prerequisite = { focus = T45_bahar_ticareti }
+		mutually_exclusive = { focus = T45_bogaz_ussu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = { tooltip = t45_sov_alt45_tt check_variable = { var = t45_soviet value = 45 compare = less_than } }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = t45_sovyet_anlasma
+			custom_effect_tooltip = t45_sov_m25_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -25 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.05
+			SOV = { give_guarantee = TUR }
+		}
+	}
+	focus = {
+		id = T45_bogaz_ussu
+		icon = GFX_focus_generic_soviet_politics
+		x = 9
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_montro_masada }
+		mutually_exclusive = { focus = T45_finlandiya_yolu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_war_with = SOV }
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			set_country_flag = t45_sovyet_anlasma
+			add_ideas = t45_sovyet_ustleri
+			custom_effect_tooltip = t45_sov_m60_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -60 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m40_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -40 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = communism popularity = 0.1 }
+		}
+	}
+	focus = {
+		id = T45_halk_demokrasileri
+		icon = GFX_focus_generic_join_comintern
+		x = 9
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_bogaz_ussu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			if = {
+				limit = { SOV = { is_faction_leader = no } }
+				SOV = { create_faction_from_template = { template = faction_template_generic name = t45_dogu_bloku } }
+			}
+			SOV = { add_to_faction = TUR }
+			custom_effect_tooltip = t45_sov_m40_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -40 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_sadabat_ruhu
+		icon = GFX_focus_TUR_treaty_of_saadabad
+		x = 14
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_molotovun_talepleri }
+		mutually_exclusive = { focus = T45_londra_ile_ittifak focus = T45_yeni_bir_1925 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = PER }
+				PER = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = IRQ }
+				IRQ = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			custom_effect_tooltip = t45_sov_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -3 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = T45_belgrada_mektup
+		icon = GFX_focus_TUR_reform_the_balkan_pact
+		x = 13
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_sadabat_ruhu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1948.6.28
+			country_exists = YUG
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = YUG }
+				YUG = { add_opinion_modifier = { target = TUR modifier = t45_ittifak } }
+			}
+			custom_effect_tooltip = t45_sov_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -5 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 3 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_arap_baskentleri
+		icon = GFX_goal_generic_improve_relations
+		x = 15
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_sadabat_ruhu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { country_exists = SYR }
+				SYR = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = LEB }
+				LEB = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = IRQ }
+				IRQ = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = JOR }
+				JOR = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = EGY }
+				EGY = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = SAU }
+				SAU = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			custom_effect_tooltip = t45_gecim_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_nehrunun_selami
+		icon = GFX_goal_generic_dangerous_deal
+		x = 15
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_arap_baskentleri }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1947.8.15
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_bati_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -3 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_sov_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -5 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_tech_bonus = { name = t45_delhi bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+	focus = {
+		id = T45_istanbul_konferansi
+		icon = GFX_goal_generic_national_unity
+		x = 14
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_belgrada_mektup }
+		prerequisite = { focus = T45_nehrunun_selami }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_in_faction = no
+			NOT = { has_war_with = SOV }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			create_faction_from_template = { template = faction_template_generic name = t45_ucuncu }
+			add_ideas = t45_ucuncu_yol
+			custom_effect_tooltip = t45_sov_m15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -15 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -5 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			YUG = { if = { limit = { has_opinion = { target = TUR value > 30 } is_in_faction = no } TUR = { add_to_faction = YUG } } }
+		}
+	}
+	focus = {
+		id = T45_misaki_milli
+		icon = GFX_focus_TUR_misak_i_milli
+		x = 19
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_molotovun_talepleri }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_war_support = 0.08
+			custom_effect_tooltip = t45_bati_m8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -8 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_sov_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = 3 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_country_flag = t45_revizyonist
+		}
+	}
+	focus = {
+		id = T45_musul_dosyasi
+		icon = GFX_goal_generic_oil_refinery
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_misaki_milli }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = IRQ
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			IRQ = { add_opinion_modifier = { target = TUR modifier = t45_dusmanlik } }
+			add_state_claim = 676
+			create_wargoal = { target = IRQ type = take_state_focus generator = { 676 } }
+			custom_effect_tooltip = t45_bati_m20_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -20 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_on_iki_ada
+		icon = GFX_focus_generic_attack_greece
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_misaki_milli }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date < 1947.2.10
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			custom_effect_tooltip = t45_bati_m12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -12 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_state_claim = 164
+			country_event = { id = t45.57 days = 10 }
+		}
+	}
+	focus = {
+		id = T45_kibris_dosyasi
+		icon = GFX_focus_generic_attack_cyprus
+		x = 19
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_misaki_milli }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1949.1.1
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_war_support = 0.05
+			custom_effect_tooltip = t45_bati_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -5 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_country_flag = t45_kibris_gerginligi
+			country_event = { id = t45.58 days = 15 }
+		}
+	}
+	focus = {
+		id = T45_dortlu_takrir
+		icon = GFX_goal_generic_political_pressure
+		x = 44
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 60
+			add_popularity = { ideology = democratic popularity = 0.04 }
+		}
+	}
+	focus = {
+		id = T45_degismez_baskan
+		icon = GFX_goal_generic_secret_weapon
+		x = 72
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_dortlu_takrir }
+		mutually_exclusive = { focus = T45_eksigimiz_muhalefet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_power_balance_value = { id = t45_rejim value = -0.15 }
+			add_ideas = t45_sansur
+			custom_effect_tooltip = t45_bati_m8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -8 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = T45_eksigimiz_muhalefet
+		icon = GFX_focus_generic_universal_suffrage
+		x = 38
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_dortlu_takrir }
+		mutually_exclusive = { focus = T45_degismez_baskan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_power_balance_value = { id = t45_rejim value = 0.2 }
+			custom_effect_tooltip = t45_bati_p8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 8 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.03
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = T45_turancilik_davasi
+		icon = GFX_goal_generic_major_war
+		x = 62
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_dortlu_takrir }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = t45_turkcu_serbest
+			add_popularity = { ideology = fascism popularity = 0.05 }
+			custom_effect_tooltip = t45_sov_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = 3 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_dortler_parti_kuruyor
+		icon = GFX_focus_generic_treaty
+		x = 36
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_eksigimiz_muhalefet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			set_country_flag = t45_dp_kuruldu
+			set_party_name = { ideology = democratic long_name = T45_dp_uzun name = T45_dp }
+			add_power_balance_value = { id = t45_rejim value = 0.15 }
+			add_popularity = { ideology = democratic popularity = 0.1 }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = T45_sinif_esasi
+		icon = GFX_focus_generic_workers
+		x = 52
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_eksigimiz_muhalefet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = t45_sol_yasal
+			add_power_balance_value = { id = t45_rejim value = 0.1 }
+			add_popularity = { ideology = communism popularity = 0.06 }
+			custom_effect_tooltip = t45_sov_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -2 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_yol_aydinlanma
+		icon = GFX_focus_generic_university_1
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_dortler_parti_kuruyor focus = T45_eksigimiz_muhalefet }
+		mutually_exclusive = { focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_demirag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_country_flag = t45_yol_aydinlanma
+			add_ideas = t45_yol_aydinlanma
+			set_variable = { t45_ulku = 10 }
+			country_event = { id = t45.80 }
+		}
+	}
+	focus = {
+		id = T45_tonguc_baba
+		icon = GFX_focus_generic_farmland
+		x = 27
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_aydinlanma }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_research_slot = 1
+			custom_effect_tooltip = t45_gecim_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_agaya_ragmen
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 29
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_aydinlanma }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_ideas = t45_toprak
+			add_stability = -0.05
+			custom_effect_tooltip = t45_gecim_m6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -6 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_halkevi_isigi
+		icon = GFX_focus_generic_university_2
+		x = 27
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_tonguc_baba }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.1 }
+			add_stability = 0.04
+		}
+	}
+	focus = {
+		id = T45_imece_kooperatifi
+		icon = GFX_focus_generic_self_management
+		x = 29
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_agaya_ragmen }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_m8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -8 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			343 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = T45_yucelin_bakanligi
+		icon = GFX_focus_generic_university_3
+		x = 28
+		y = 6
+		cost = 5
+		prerequisite = { focus = T45_halkevi_isigi }
+		prerequisite = { focus = T45_imece_kooperatifi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = t45_yucel_gitti }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = { limit = { has_idea = t45_koy_enstituleri } remove_ideas = t45_koy_enstituleri }
+			add_ideas = t45_koy_enstituleri_2
+			add_political_power = -50
+		}
+	}
+	focus = {
+		id = T45_aydinlik_sandik
+		icon = GFX_focus_generic_universal_suffrage
+		x = 28
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_yucelin_bakanligi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			neutrality > 0.45
+			date > 1948.6.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = yes
+			}
+			hidden_effect = { t45_lider_yucel_l = yes }
+			add_power_balance_value = { id = t45_rejim value = 0.25 }
+			custom_effect_tooltip = t45_bati_p10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 10 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_country_flag = t45_serbest_secim
+		}
+	}
+	focus = {
+		id = T45_utopya_aydinlanma
+		icon = GFX_goal_generic_national_unity
+		x = 28
+		y = 8
+		cost = 10
+		prerequisite = { focus = T45_aydinlik_sandik }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+			custom_trigger_tooltip = { tooltip = t45_gecim_alt35_tt check_variable = { var = t45_hard value = 35 compare = less_than } }
+			power_balance_value = { id = t45_rejim value > 0.3 }
+			has_idea = t45_koy_enstituleri_2
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_aydinlanma } remove_ideas = t45_yol_aydinlanma }
+			add_ideas = t45_utopya_aydinlanma
+			set_country_flag = t45_utopya
+			country_event = { id = t45.90 }
+		}
+	}
+	focus = {
+		id = T45_yol_demokrat
+		icon = GFX_focus_generic_universal_suffrage
+		x = 34
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_dortler_parti_kuruyor }
+		mutually_exclusive = { focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_aydinlanma focus = T45_yol_demirag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			set_country_flag = t45_yol_demokrat
+			add_ideas = t45_yol_demokrat
+			set_variable = { t45_ulku = 10 }
+			country_event = { id = t45.81 }
+		}
+	}
+	focus = {
+		id = T45_kahve_kahve
+		icon = GFX_goal_generic_propaganda
+		x = 33
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_demokrat }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = democratic popularity = 0.08 }
+		}
+	}
+	focus = {
+		id = T45_hurriyet_misaki
+		icon = GFX_focus_generic_treaty
+		x = 35
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_demokrat }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.1 }
+			custom_effect_tooltip = t45_bati_p4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 4 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_on_iki_temmuz
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 34
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_kahve_kahve }
+		prerequisite = { focus = T45_hurriyet_misaki }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1947.1.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.15 }
+			add_stability = 0.05
+			if = { limit = { has_idea = t45_sansur } remove_ideas = t45_sansur }
+		}
+	}
+	focus = {
+		id = T45_hakim_teminati
+		icon = GFX_goal_generic_political_pressure
+		x = 34
+		y = 6
+		cost = 5
+		prerequisite = { focus = T45_on_iki_temmuz }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.2 }
+			set_country_flag = t45_serbest_secim
+			custom_effect_tooltip = t45_bati_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 6 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_beyaz_ihtilal
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 34
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_hakim_teminati }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			democratic > 0.5
+		}
+		bypass = {
+			has_government = democratic
+		}
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			hidden_effect = { t45_lider_bayar_l = yes }
+			custom_effect_tooltip = t45_gecim_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -5 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.08
+		}
+	}
+	focus = {
+		id = T45_cogunluk_sarhoslugu
+		icon = GFX_focus_generic_self_management
+		x = 33
+		y = 8
+		cost = 5
+		prerequisite = { focus = T45_beyaz_ihtilal }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.2 }
+			add_political_power = -75
+		}
+	}
+	focus = {
+		id = T45_traktorun_izinde
+		icon = GFX_focus_generic_farmland
+		x = 35
+		y = 8
+		cost = 5
+		prerequisite = { focus = T45_beyaz_ihtilal }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_m12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -12 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_ideas = t45_liberal
+		}
+	}
+	focus = {
+		id = T45_utopya_demokrat
+		icon = GFX_goal_generic_national_unity
+		x = 34
+		y = 9
+		cost = 10
+		prerequisite = { focus = T45_cogunluk_sarhoslugu }
+		prerequisite = { focus = T45_traktorun_izinde }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+			custom_trigger_tooltip = { tooltip = t45_gecim_alt30_tt check_variable = { var = t45_hard value = 30 compare = less_than } }
+			custom_trigger_tooltip = { tooltip = t45_bati_ust55_tt check_variable = { var = t45_west value = 55 compare = greater_than_or_equals } }
+			power_balance_value = { id = t45_rejim value > 0.6 }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_demokrat } remove_ideas = t45_yol_demokrat }
+			add_ideas = t45_utopya_demokrat
+			set_country_flag = t45_utopya
+			country_event = { id = t45.91 }
+		}
+	}
+	focus = {
+		id = T45_yol_mukaddes
+		icon = GFX_focus_TUR_pivot_to_the_past
+		x = 41
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_dortler_parti_kuruyor }
+		mutually_exclusive = { focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_demirag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			set_country_flag = t45_yol_mukaddes
+			add_ideas = t45_yol_mukaddes
+			set_variable = { t45_ulku = 10 }
+			country_event = { id = t45.82 }
+		}
+	}
+	focus = {
+		id = T45_maresalin_gonlu
+		icon = GFX_focus_generic_military_academy
+		x = 40
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_mukaddes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = democratic popularity = 0.06 }
+			add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = T45_buyuk_dogu_dergisi
+		icon = GFX_goal_generic_propaganda
+		x = 42
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_mukaddes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.05 }
+			add_stability = -0.03
+		}
+	}
+	focus = {
+		id = T45_millet_partisi
+		icon = GFX_focus_generic_treaty
+		x = 40
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_maresalin_gonlu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1948.1.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_party_name = { ideology = democratic long_name = T45_mp_uzun name = T45_mp }
+			hidden_effect = { t45_lider_cakmak_l = yes }
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = T45_ilahiyat_fakultesi
+		icon = GFX_focus_generic_university_1
+		x = 42
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_buyuk_dogu_dergisi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1947.1.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = T45_ezan
+		icon = GFX_focus_TUR_loosen_the_laws_on_secularism
+		x = 41
+		y = 6
+		cost = 5
+		prerequisite = { focus = T45_millet_partisi }
+		prerequisite = { focus = T45_ilahiyat_fakultesi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.06
+			add_popularity = { ideology = democratic popularity = 0.06 }
+			set_country_flag = t45_ezan_serbest
+		}
+	}
+	focus = {
+		id = T45_anadolunun_sandigi
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 41
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_ezan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			democratic > 0.45
+			OR = {
+				has_country_flag = t45_serbest_secim
+				date > 1950.5.1
+			}
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = {
+				limit = { date < 1950.4.10 }
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+				}
+				hidden_effect = { t45_lider_cakmak_l = yes }
+				else = {
+					set_politics = {
+						ruling_party = democratic
+						elections_allowed = yes
+					}
+					hidden_effect = { t45_lider_necipfazil_l = yes }
+					set_party_name = { ideology = democratic long_name = T45_bd_uzun name = T45_bd }
+				}
+			}
+		}
+	}
+	focus = {
+		id = T45_vakif_medeniyeti
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 40
+		y = 8
+		cost = 5
+		prerequisite = { focus = T45_anadolunun_sandigi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_m12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -12 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_siyah_sapka_beyaz_takke
+		icon = GFX_focus_generic_self_management
+		x = 42
+		y = 8
+		cost = 5
+		prerequisite = { focus = T45_anadolunun_sandigi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.1 }
+			add_stability = 0.04
+			add_political_power = -50
+		}
+	}
+	focus = {
+		id = T45_utopya_mukaddes
+		icon = GFX_goal_generic_national_unity
+		x = 40
+		y = 9
+		cost = 10
+		prerequisite = { focus = T45_vakif_medeniyeti }
+		prerequisite = { focus = T45_siyah_sapka_beyaz_takke }
+		mutually_exclusive = { focus = T45_utopya_basyucelik }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+			custom_trigger_tooltip = { tooltip = t45_gecim_alt35_tt check_variable = { var = t45_hard value = 35 compare = less_than } }
+			has_stability > 0.7
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_mukaddes } remove_ideas = t45_yol_mukaddes }
+			add_ideas = t45_utopya_mukaddes
+			set_country_flag = t45_utopya
+			country_event = { id = t45.92 }
+		}
+	}
+	focus = {
+		id = T45_yol_sosyalist
+		icon = GFX_focus_generic_workers
+		x = 49
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_sinif_esasi focus = T45_degismez_baskan }
+		mutually_exclusive = { focus = T45_yol_turan focus = T45_yol_devlet focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_demirag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = t45_yol_sosyalist
+			add_ideas = t45_yol_sosyalist
+			set_variable = { t45_ulku = 10 }
+			country_event = { id = t45.84 }
+		}
+	}
+	focus = {
+		id = T45_tspnin_odasi
+		icon = GFX_focus_generic_self_management
+		x = 48
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_sosyalist }
+		mutually_exclusive = { focus = T45_eski_tufek }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_party_name = { ideology = communism long_name = T45_tsp_uzun name = T45_tsp }
+			hidden_effect = { t45_lider_esatadil_l = yes }
+			add_popularity = { ideology = communism popularity = 0.06 }
+			custom_effect_tooltip = t45_bati_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -2 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_eski_tufek
+		icon = GFX_focus_generic_join_comintern
+		x = 50
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_sosyalist }
+		mutually_exclusive = { focus = T45_tspnin_odasi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_party_name = { ideology = communism long_name = T45_tkp_uzun name = T45_tkp }
+			hidden_effect = { t45_lider_husnu_l = yes }
+			add_popularity = { ideology = communism popularity = 0.08 }
+			custom_effect_tooltip = t45_sov_m6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -6 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -6 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_zonguldak_iscisi
+		icon = GFX_focus_generic_workers
+		x = 48
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_tspnin_odasi focus = T45_eski_tufek }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -5 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			356 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = T45_nazima_ozgurluk
+		icon = GFX_goal_generic_propaganda
+		x = 50
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_tspnin_odasi focus = T45_eski_tufek }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_country_flag = t45_nazim_ozgur
+			custom_effect_tooltip = t45_bati_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 3 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			country_event = { id = t45.34 }
+		}
+	}
+	focus = {
+		id = T45_genel_grev
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 49
+		y = 6
+		cost = 5
+		prerequisite = { focus = T45_zonguldak_iscisi }
+		prerequisite = { focus = T45_nazima_ozgurluk }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = communism popularity = 0.1 }
+			custom_effect_tooltip = t45_gecim_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 6 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = -0.08
+		}
+	}
+	focus = {
+		id = T45_sandikta_sol
+		icon = GFX_focus_generic_universal_suffrage
+		x = 48
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_genel_grev }
+		mutually_exclusive = { focus = T45_ihtilal_gecesi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			communism > 0.35
+			has_country_flag = t45_serbest_secim
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = yes
+			}
+			hidden_effect = { t45_lider_esatadil_l = yes }
+			add_power_balance_value = { id = t45_rejim value = 0.15 }
+			custom_effect_tooltip = t45_bati_m12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -12 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_sov_m10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -10 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_ihtilal_gecesi
+		icon = GFX_goal_generic_major_war
+		x = 50
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_genel_grev }
+		mutually_exclusive = { focus = T45_sandikta_sol }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			communism > 0.25
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			country_event = { id = t45.35 }
+		}
+	}
+	focus = {
+		id = T45_kendi_yolumuz
+		icon = GFX_focus_generic_self_management
+		x = 48
+		y = 8
+		cost = 5
+		prerequisite = { focus = T45_sandikta_sol focus = T45_ihtilal_gecesi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p16_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 16 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_sov_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = 12 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_p8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 8 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = T45_insan_manzaralari
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 50
+		y = 8
+		cost = 5
+		prerequisite = { focus = T45_sandikta_sol focus = T45_ihtilal_gecesi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_m15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -15 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_ideas = t45_toprak
+		}
+	}
+	focus = {
+		id = T45_utopya_sosyalist
+		icon = GFX_goal_generic_national_unity
+		x = 49
+		y = 9
+		cost = 10
+		prerequisite = { focus = T45_kendi_yolumuz }
+		prerequisite = { focus = T45_insan_manzaralari }
+		mutually_exclusive = { focus = T45_utopya_halkcum }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+			custom_trigger_tooltip = { tooltip = t45_gecim_alt30_tt check_variable = { var = t45_hard value = 30 compare = less_than } }
+			is_subject = no
+			NOT = { has_idea = t45_sovyet_ustleri }
+			power_balance_value = { id = t45_rejim value > 0.15 }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_sosyalist } remove_ideas = t45_yol_sosyalist }
+			add_ideas = t45_utopya_sosyalist
+			set_country_flag = t45_utopya
+			country_event = { id = t45.94 }
+		}
+	}
+	focus = {
+		id = T45_yol_turan
+		icon = GFX_focus_TUR_turanist_ambition
+		x = 60
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_turancilik_davasi }
+		mutually_exclusive = { focus = T45_yol_devlet focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_sosyalist focus = T45_yol_demirag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = t45_yol_turan
+			add_ideas = t45_yol_turan
+			set_variable = { t45_ulku = 10 }
+			country_event = { id = t45.83 }
+		}
+	}
+	focus = {
+		id = T45_orkun_dergisi
+		icon = GFX_goal_generic_propaganda
+		x = 59
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_turan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = fascism popularity = 0.08 }
+			custom_effect_tooltip = t45_bati_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -3 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_kislada_ant
+		icon = GFX_focus_generic_military_academy
+		x = 61
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_turan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			army_experience = 20
+			add_stability = -0.04
+			set_country_flag = t45_kislada_ant
+		}
+	}
+	focus = {
+		id = T45_esir_turkler
+		icon = GFX_goal_generic_improve_relations
+		x = 59
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_orkun_dergisi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_sov_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = 6 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_manpower = 15000
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = T45_bolukten_orduya
+		icon = GFX_focus_generic_military_mission
+		x = 61
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_kislada_ant }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			army_experience = 30
+			add_tech_bonus = { name = t45_bolukten bonus = 0.5 uses = 2 category = infantry_weapons }
+		}
+	}
+	focus = {
+		id = T45_bozkurtlarin_dirilisi
+		icon = GFX_goal_generic_major_war
+		x = 60
+		y = 6
+		cost = 5
+		prerequisite = { focus = T45_esir_turkler }
+		prerequisite = { focus = T45_bolukten_orduya }
+		mutually_exclusive = { focus = T45_toganin_yolu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			fascism > 0.2
+			has_army_experience > 20
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			country_event = { id = t45.36 }
+		}
+	}
+	focus = {
+		id = T45_turk_birligi_daveti
+		icon = GFX_goal_generic_political_pressure
+		x = 59
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_bozkurtlarin_dirilisi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = {
+				limit = { country_exists = PER }
+				PER = { add_opinion_modifier = { target = TUR modifier = t45_dusmanlik } }
+			}
+			if = {
+				limit = { country_exists = IRQ }
+				IRQ = { add_opinion_modifier = { target = TUR modifier = t45_dusmanlik } }
+			}
+			if = {
+				limit = { country_exists = BUL }
+				BUL = { add_opinion_modifier = { target = TUR modifier = t45_dusmanlik } }
+			}
+			if = {
+				limit = { country_exists = GRE }
+				GRE = { add_opinion_modifier = { target = TUR modifier = t45_dusmanlik } }
+			}
+			add_state_claim = 419
+			add_state_claim = 676
+			add_state_claim = 229
+		}
+	}
+	focus = {
+		id = T45_tebriz_musul
+		icon = GFX_focus_generic_attack_iran
+		x = 61
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_bozkurtlarin_dirilisi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = {
+				limit = { country_exists = PER }
+				TUR = { create_wargoal = { target = PER type = take_state_focus generator = { 419 } } }
+			}
+			if = {
+				limit = { country_exists = IRQ }
+				TUR = { create_wargoal = { target = IRQ type = take_state_focus generator = { 676 } } }
+			}
+			custom_effect_tooltip = t45_bati_m20_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -20 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_baku_yolu
+		icon = GFX_focus_generic_attack_kurdistan
+		x = 60
+		y = 8
+		cost = 5
+		prerequisite = { focus = T45_turk_birligi_daveti }
+		prerequisite = { focus = T45_tebriz_musul }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+			has_manpower > 150000
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			create_wargoal = { target = SOV type = take_state_focus generator = { 229 230 821 827 } }
+			SOV = { add_ideas = t45_milliyetler }
+			custom_effect_tooltip = t45_bati_p10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 10 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_utopya_turan
+		icon = GFX_goal_generic_national_unity
+		x = 60
+		y = 9
+		cost = 10
+		prerequisite = { focus = T45_baku_yolu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+			owns_state = 229
+			NOT = { has_war_with = SOV }
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_turan } remove_ideas = t45_yol_turan }
+			add_ideas = t45_utopya_turan
+			set_country_flag = t45_utopya
+			country_event = { id = t45.93 }
+		}
+	}
+	focus = {
+		id = T45_yol_devlet
+		icon = GFX_focus_TUR_ratify_the_six_arrows
+		x = 72
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_degismez_baskan }
+		mutually_exclusive = { focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_sosyalist focus = T45_yol_turan focus = T45_yol_demirag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			set_country_flag = t45_yol_devlet
+			add_ideas = t45_yol_devlet
+			set_variable = { t45_ulku = 10 }
+			country_event = { id = t45.85 }
+		}
+	}
+	focus = {
+		id = T45_parti_devlet
+		icon = GFX_goal_generic_secret_weapon
+		x = 71
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_devlet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = -0.1 }
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = T45_is_kanunu_duzeni
+		icon = GFX_focus_generic_industry_1
+		x = 73
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_devlet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			347 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = t45_gecim_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_yedi_duvel_raporu
+		icon = GFX_focus_generic_industry_2
+		x = 73
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_is_kanunu_duzeni }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			343 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			344 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			348 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = T45_susan_gazeteler
+		icon = GFX_goal_generic_propaganda
+		x = 71
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_parti_devlet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_ideas = t45_beyin_gocu
+			add_power_balance_value = { id = t45_rejim value = -0.1 }
+			custom_effect_tooltip = t45_bati_m6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -6 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_peker_basbakan
+		icon = GFX_goal_generic_political_pressure
+		x = 72
+		y = 6
+		cost = 5
+		prerequisite = { focus = T45_yedi_duvel_raporu }
+		prerequisite = { focus = T45_susan_gazeteler }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 1946.8.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			hidden_effect = { t45_lider_peker_l = yes }
+			add_power_balance_value = { id = t45_rejim value = -0.1 }
+			custom_effect_tooltip = t45_bati_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -5 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_kimseye_muhtac_olmadan
+		icon = GFX_focus_generic_industry_3
+		x = 72
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_peker_basbakan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p16_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 16 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			340 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			339 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = t45_gecim_m6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -6 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_utopya_devlet
+		icon = GFX_goal_generic_national_unity
+		x = 72
+		y = 8
+		cost = 10
+		prerequisite = { focus = T45_kimseye_muhtac_olmadan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+			custom_trigger_tooltip = { tooltip = t45_gecim_alt40_tt check_variable = { var = t45_hard value = 40 compare = less_than } }
+			custom_trigger_tooltip = { tooltip = t45_sov_alt50_tt check_variable = { var = t45_soviet value = 50 compare = less_than } }
+			power_balance_value = { id = t45_rejim value < -0.7 }
+			num_of_factories > 40
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_devlet } remove_ideas = t45_yol_devlet }
+			add_ideas = t45_utopya_devlet
+			set_country_flag = t45_utopya
+			country_event = { id = t45.95 }
+		}
+	}
+	focus = {
+		id = T45_tercume_burosu
+		icon = GFX_focus_generic_university_2
+		x = 82
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = { name = t45_tercume bonus = 0.5 uses = 2 category = industry }
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = T45_devlet_konservatuvari
+		icon = GFX_goal_generic_propaganda
+		x = 80
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_tercume_burosu }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.04
+			custom_effect_tooltip = t45_bati_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 3 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_yurttan_sesler
+		icon = GFX_focus_generic_farmland
+		x = 82
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_tercume_burosu }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.05
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_garip_siiri
+		icon = GFX_focus_generic_university_1
+		x = 84
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_tercume_burosu }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 50
+			add_power_balance_value = { id = t45_rejim value = 0.03 }
+		}
+	}
+	focus = {
+		id = T45_devlet_tiyatrosu
+		icon = GFX_goal_generic_propaganda
+		x = 80
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_devlet_konservatuvari }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			date > 1947.6.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.04
+			custom_effect_tooltip = t45_bati_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 3 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_halk_bilgisi
+		icon = GFX_focus_generic_university_3
+		x = 82
+		y = 2
+		cost = 10
+		prerequisite = { focus = T45_yurttan_sesler }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			NOT = { has_idea = t45_beyin_gocu }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_research_slot = 1
+			set_country_flag = t45_boratav_kurtuldu
+			add_political_power = -25
+		}
+	}
+	focus = {
+		id = T45_bizim_koy
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 82
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_halk_bilgisi }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			date > 1949.6.1
+			OR = {
+				has_idea = t45_koy_enstituleri
+				has_idea = t45_koy_enstituleri_2
+			}
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_gecim_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -4 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.05 }
+			if = { limit = { has_country_flag = t45_yol_aydinlanma } custom_effect_tooltip = t45_ulku_p8_tt hidden_effect = { 	add_to_variable = { var = t45_ulku value = 8 } 	clamp_variable = { var = t45_ulku min = 0 max = 100 } 	t45_gecim_yansit = yes } }
+		}
+	}
+	focus = {
+		id = T45_beyaz_perde
+		icon = GFX_focus_generic_industry_1
+		x = 84
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_garip_siiri }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			date > 1948.1.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_gecim_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			797 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = T45_londra_1948
+		icon = GFX_goal_generic_national_unity
+		x = 80
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_devlet_tiyatrosu }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			date > 1947.9.1
+			date < 1948.7.25
+		}
+		bypass = {
+			date > 1948.7.25
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = t45_olimpiyat_hazirligi
+			add_political_power = -25
+			add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = T45_ord_prof
+		icon = GFX_focus_generic_university_3
+		x = 84
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_garip_siiri }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = { name = t45_ordprof bonus = 0.75 uses = 1 category = electronics }
+			custom_effect_tooltip = t45_bati_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 3 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_ciftciyi_topraklandirma
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 94
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_gecim_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -4 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_political_power = 30
+		}
+	}
+	focus = {
+		id = T45_on_yedinci_madde
+		icon = GFX_focus_generic_farmland
+		x = 92
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_ciftciyi_topraklandirma }
+		mutually_exclusive = { focus = T45_buyuk_ciftlik }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = t45_toprak
+			custom_effect_tooltip = t45_gecim_m8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -8 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = -0.05
+			add_popularity = { ideology = democratic popularity = 0.03 }
+		}
+	}
+	focus = {
+		id = T45_buyuk_ciftlik
+		icon = GFX_focus_generic_industry_1
+		x = 96
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_ciftciyi_topraklandirma }
+		mutually_exclusive = { focus = T45_on_yedinci_madde }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			344 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = t45_gecim_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_p4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 4 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_terhis
+		icon = GFX_focus_generic_railroad
+		x = 94
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_ciftciyi_topraklandirma }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = { id = t45.37 }
+		}
+	}
+	focus = {
+		id = T45_yedi_eylul
+		icon = GFX_goal_generic_trade
+		x = 94
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_terhis }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			date > 1946.6.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_gecim_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 6 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 6 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+	focus = {
+		id = T45_yeni_plan
+		icon = GFX_focus_generic_industry_3
+		x = 92
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_yedi_eylul }
+		mutually_exclusive = { focus = T45_liberal_donus }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = t45_devletcilik
+			356 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = t45_bati_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -4 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_liberal_donus
+		icon = GFX_goal_generic_consumer_goods
+		x = 96
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_yedi_eylul }
+		mutually_exclusive = { focus = T45_yeni_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			date > 1947.6.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = t45_liberal
+			custom_effect_tooltip = t45_bati_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 6 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			797 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = T45_karabuk_eregli
+		icon = GFX_focus_generic_industry_2
+		x = 91
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yeni_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			356 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			356 = { add_resource = { type = steel amount = 16 } }
+		}
+	}
+	focus = {
+		id = T45_demir_aglar
+		icon = GFX_focus_generic_railroad
+		x = 93
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yeni_plan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			349 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			353 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			800 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			custom_effect_tooltip = t45_gecim_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_marshall_plani
+		icon = GFX_focus_generic_american_investments
+		x = 95
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yeni_plan focus = T45_liberal_donus }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			date > 1948.4.1
+			custom_trigger_tooltip = { tooltip = t45_bati_ust40_tt check_variable = { var = t45_west value = 40 compare = greater_than_or_equals } }
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = t45_marshall
+			custom_effect_tooltip = t45_gecim_m10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -10 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_p5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 5 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_karayollari
+		icon = GFX_focus_generic_improve_roads
+		x = 97
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_liberal_donus }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			340 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			339 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			343 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			346 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			custom_effect_tooltip = t45_gecim_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -4 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_ramandag
+		icon = GFX_goal_generic_oil_refinery
+		x = 93
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_marshall_plani focus = T45_karabuk_eregli }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			350 = { add_resource = { type = oil amount = 8 } }
+			custom_effect_tooltip = t45_gecim_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -4 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_seyhan_baraji
+		icon = GFX_focus_generic_industry_2
+		x = 95
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_marshall_plani }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			344 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = t45_gecim_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -5 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_yerli_kanatlar
+		icon = GFX_goal_generic_build_airforce
+		x = 98
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_ciftciyi_topraklandirma }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = t45_havacilik
+			49 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = t45_kanat bonus = 0.75 uses = 2 category = air_equipment }
+			custom_effect_tooltip = t45_bati_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -2 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_orbayin_karargahi
+		icon = GFX_focus_generic_military_academy
+		x = 106
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 15
+			add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = T45_erzurum_hatti
+		icon = GFX_goal_generic_defence
+		x = 104
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_orbayin_karargahi }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = t45_erzurum_hatti
+			354 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				}
+			}
+			custom_effect_tooltip = t45_gecim_p4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 4 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_sov_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -4 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_bogaz_tahkimati
+		icon = GFX_focus_TUR_the_montreux_convention
+		x = 106
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_orbayin_karargahi }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			797 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_building_construction = { type = coastal_bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_coastal = yes } }
+				}
+			}
+			341 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }
+				}
+			}
+			custom_effect_tooltip = t45_sov_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -3 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+	focus = {
+		id = T45_motorlu_birlikler
+		icon = GFX_focus_generic_military_mission
+		x = 108
+		y = 1
+		cost = 5
+		prerequisite = { focus = T45_orbayin_karargahi }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = { name = t45_katir bonus = 0.5 uses = 2 category = motorized_equipment }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = T45_gerilla_plani
+		icon = GFX_focus_generic_attack_kurdistan
+		x = 104
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_erzurum_hatti }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 20000
+			custom_effect_tooltip = t45_sov_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -5 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = T45_amerikan_heyeti
+		icon = GFX_focus_generic_military_mission
+		x = 107
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_bogaz_tahkimati }
+		prerequisite = { focus = T45_motorlu_birlikler }
+		mutually_exclusive = { focus = T45_milli_ekol }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			has_idea = t45_truman_yardimi
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = t45_abd_egitimi
+			custom_effect_tooltip = t45_bati_p4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 4 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = T45_milli_ekol
+		icon = GFX_focus_generic_military_academy
+		x = 109
+		y = 2
+		cost = 5
+		prerequisite = { focus = T45_motorlu_birlikler }
+		mutually_exclusive = { focus = T45_amerikan_heyeti }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 40
+			add_tech_bonus = { name = t45_ekol bonus = 0.5 uses = 2 category = infantry_weapons }
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = T45_general_ihtiyaci
+		icon = GFX_goal_generic_secret_weapon
+		x = 106
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_amerikan_heyeti focus = T45_milli_ekol }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 30
+			add_stability = -0.03
+			add_command_power = 30
+		}
+	}
+	focus = {
+		id = T45_kunuriye
+		icon = GFX_goal_generic_alliance
+		x = 108
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_amerikan_heyeti }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			date > 1950.6.25
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = t45_kore_hazir
+			custom_effect_tooltip = t45_bati_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 6 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_war_support = -0.02
+		}
+	}
+	focus = {
+		id = T45_yol_demirag
+		icon = GFX_goal_generic_build_airforce
+		x = 66
+		y = 3
+		cost = 5
+		prerequisite = { focus = T45_eksigimiz_muhalefet }
+		mutually_exclusive = { focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = t45_yol_demirag
+			add_ideas = t45_yol_demirag
+			set_variable = { t45_ulku = 10 }
+			country_event = { id = t45.86 }
+			set_party_name = { ideology = democratic long_name = T45_mkp_uzun name = T45_mkp }
+			hidden_effect = { t45_lider_demirag_l = yes }
+		}
+	}
+	focus = {
+		id = T45_besiktas_atolyesi
+		icon = GFX_focus_generic_industry_1
+		x = 65
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_demirag }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_ideas = t45_havacilik
+			797 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = T45_ulasin_meclisi
+		icon = GFX_goal_generic_political_pressure
+		x = 67
+		y = 4
+		cost = 5
+		prerequisite = { focus = T45_yol_demirag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.12 }
+			add_political_power = -30
+		}
+	}
+	focus = {
+		id = T45_gok_okulu
+		icon = GFX_focus_generic_university_2
+		x = 65
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_besiktas_atolyesi }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 12 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_tech_bonus = { name = t45_kanat bonus = 0.75 uses = 2 category = air_equipment }
+			air_experience = 25
+		}
+	}
+	focus = {
+		id = T45_sark_talebeleri
+		icon = GFX_focus_generic_university_1
+		x = 67
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_ulasin_meclisi }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -4 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = {
+				limit = { country_exists = IRQ }
+				IRQ = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = SYR }
+				SYR = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = PER }
+				PER = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+			if = {
+				limit = { country_exists = EGY }
+				EGY = { add_opinion_modifier = { target = TUR modifier = t45_dostluk } }
+			}
+		}
+	}
+	focus = {
+		id = T45_teskilatsiz_parti
+		icon = GFX_goal_generic_propaganda
+		x = 66
+		y = 6
+		cost = 5
+		prerequisite = { focus = T45_gok_okulu }
+		prerequisite = { focus = T45_sark_talebeleri }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p14_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 14 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = democratic popularity = 0.12 }
+			add_political_power = -60
+		}
+	}
+	focus = {
+		id = T45_halkin_sectigi
+		icon = GFX_focus_generic_universal_suffrage
+		x = 66
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_teskilatsiz_parti }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			democratic > 0.45
+			date > 1948.1.1
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 15 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			hidden_effect = { t45_lider_demirag_l = yes }
+			add_power_balance_value = { id = t45_rejim value = 0.2 }
+			set_country_flag = t45_serbest_secim
+		}
+	}
+	focus = {
+		id = T45_utopya_demirag
+		icon = GFX_goal_generic_build_airforce
+		x = 66
+		y = 8
+		cost = 10
+		prerequisite = { focus = T45_halkin_sectigi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+			custom_trigger_tooltip = { tooltip = t45_gecim_alt35_tt check_variable = { var = t45_hard value = 35 compare = less_than } }
+			has_idea = t45_havacilik
+			num_of_factories > 35
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_demirag } remove_ideas = t45_yol_demirag }
+			add_ideas = t45_utopya_demirag
+			set_country_flag = t45_utopya
+			country_event = { id = t45.96 }
+		}
+	}
+	focus = {
+		id = T45_utopya_basyucelik
+		icon = GFX_focus_TUR_pivot_to_the_past
+		x = 42
+		y = 9
+		cost = 10
+		prerequisite = { focus = T45_buyuk_dogu_dergisi }
+		prerequisite = { focus = T45_anadolunun_sandigi }
+		mutually_exclusive = { focus = T45_utopya_mukaddes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			hidden_effect = { t45_lider_basyuce_l = yes }
+			if = { limit = { has_idea = t45_yol_mukaddes } remove_ideas = t45_yol_mukaddes }
+			add_ideas = t45_utopya_basyucelik
+			set_country_flag = t45_utopya
+			country_event = { id = t45.97 }
+			add_power_balance_value = { id = t45_rejim value = -0.8 }
+			custom_effect_tooltip = t45_bati_m50_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -50 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_manpower = -60000
+			add_stability = -0.15
+		}
+	}
+	focus = {
+		id = T45_toganin_yolu
+		icon = GFX_focus_generic_university_3
+		x = 58
+		y = 6
+		cost = 5
+		prerequisite = { focus = T45_esir_turkler }
+		mutually_exclusive = { focus = T45_bozkurtlarin_dirilisi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p18_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 18 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.12 }
+			custom_effect_tooltip = t45_bati_p5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 5 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = T45_turkiyat
+		icon = GFX_focus_generic_university_2
+		x = 58
+		y = 7
+		cost = 5
+		prerequisite = { focus = T45_toganin_yolu }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = t45_ulku_p18_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 18 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = 0.04
+			add_manpower = 15000
+		}
+	}
+	focus = {
+		id = T45_utopya_kultur
+		icon = GFX_goal_generic_national_unity
+		x = 58
+		y = 8
+		cost = 10
+		prerequisite = { focus = T45_turkiyat }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
+			custom_trigger_tooltip = { tooltip = t45_gecim_alt40_tt check_variable = { var = t45_hard value = 40 compare = less_than } }
+			power_balance_value = { id = t45_rejim value > 0.1 }
+		}
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_turan } remove_ideas = t45_yol_turan }
+			add_ideas = t45_utopya_kultur
+			set_country_flag = t45_utopya
+			country_event = { id = t45.98 }
+		}
+	}
+	focus = {
+		id = T45_utopya_halkcum
+		icon = GFX_focus_generic_join_comintern
+		x = 51
+		y = 9
+		cost = 10
+		prerequisite = { focus = T45_eski_tufek }
+		prerequisite = { focus = T45_insan_manzaralari }
+		mutually_exclusive = { focus = T45_utopya_sosyalist }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_ulku_ust80_tt check_variable = { var = t45_ulku value = 80 compare = greater_than_or_equals } }
+			OR = {
+				has_country_flag = t45_sovyet_anlasma
+				is_in_faction_with = SOV
+			}
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			if = { limit = { has_idea = t45_yol_sosyalist } remove_ideas = t45_yol_sosyalist }
+			add_ideas = t45_utopya_halkcum
+			set_country_flag = t45_utopya
+			country_event = { id = t45.99 }
+			custom_effect_tooltip = t45_sov_m50_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -50 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m40_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -40 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+	}
+}

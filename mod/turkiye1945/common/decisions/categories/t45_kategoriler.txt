@@ -1,0 +1,49 @@
+t45_durum = {
+	icon = generic_political_actions
+	priority = 200
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_anlatici = {
+	icon = generic_political_actions
+	priority = 40
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_ulku_kat = {
+	icon = generic_political_actions
+	priority = 180
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active OR = { has_country_flag = t45_yol_aydinlanma has_country_flag = t45_yol_demokrat has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_turan has_country_flag = t45_yol_sosyalist has_country_flag = t45_yol_devlet has_country_flag = t45_yol_demirag } }
+}
+t45_komsular = {
+	icon = generic_political_actions
+	priority = 150
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_ic = {
+	icon = generic_political_actions
+	priority = 120
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_kultur = {
+	icon = generic_political_actions
+	priority = 100
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_savas = {
+	icon = generic_political_actions
+	priority = 250
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_war_with = SOV }
+}

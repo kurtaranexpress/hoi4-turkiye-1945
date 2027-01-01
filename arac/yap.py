@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""python3 arac/yap.py : modu üretir. python3 arac/denetle.py : hataları arar."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dsl
+import icerik.temel, icerik.kadro, icerik.odaklar, icerik.olaylar, icerik.ek, icerik.kararlar
+dsl.bitir()

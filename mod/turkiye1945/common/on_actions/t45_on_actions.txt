@@ -1,0 +1,21 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = t45_active
+					NOT = { has_global_flag = t45_ilk_gun_tamam }
+				}
+				t45_ilk_gun = yes
+			}
+		}
+	}
+	on_monthly_TUR = {
+		effect = {
+			if = {
+				limit = { has_global_flag = t45_active original_tag = TUR }
+				t45_aylik = yes
+			}
+		}
+	}
+}

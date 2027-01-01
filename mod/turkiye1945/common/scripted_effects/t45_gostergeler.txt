@@ -1,0 +1,17 @@
+# Göstergeler 0-100 arasıdır: t45_soviet, t45_west, t45_hard
+t45_gecim_yansit = {
+	set_variable = { t45_gecim_istikrar = 30 }
+	subtract_from_variable = { t45_gecim_istikrar = t45_hard }
+	multiply_variable = { t45_gecim_istikrar = 0.003 }
+	set_variable = { t45_gecim_siyaset = t45_gecim_istikrar }
+	set_variable = { t45_golge_savas = t45_soviet }
+	multiply_variable = { t45_golge_savas = 0.002 }
+	set_variable = { t45_golge_siyaset = t45_soviet }
+	multiply_variable = { t45_golge_siyaset = -0.002 }
+}
+t45_kelepce = {
+	clamp_variable = { var = t45_soviet min = 0 max = 100 }
+	clamp_variable = { var = t45_west min = 0 max = 100 }
+	clamp_variable = { var = t45_hard min = 0 max = 100 }
+	t45_gecim_yansit = yes
+}

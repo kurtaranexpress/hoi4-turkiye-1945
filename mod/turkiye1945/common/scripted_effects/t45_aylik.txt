@@ -1,0 +1,272 @@
+# Her ay başı: komşuların, ordunun ve rejimin göstergelere etkisi
+t45_aylik = {
+	if = {
+		limit = {
+			has_game_rule = { rule = t45_stalin option = TARIHI }
+			NOT = { has_country_flag = t45_sovyet_anlasma }
+		}
+		add_to_variable = { t45_soviet = 1.5 }
+	}
+	if = {
+		limit = {
+			has_game_rule = { rule = t45_stalin option = SAKIN }
+			NOT = { has_country_flag = t45_sovyet_anlasma }
+		}
+		add_to_variable = { t45_soviet = 0.7 }
+	}
+	if = {
+		limit = {
+			has_game_rule = { rule = t45_stalin option = SERT }
+			NOT = { has_country_flag = t45_sovyet_anlasma }
+		}
+		add_to_variable = { t45_soviet = 2.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sovyet_anlasma
+		}
+		add_to_variable = { t45_soviet = -2 }
+		add_to_variable = { t45_west = -0.5 }
+	}
+	if = {
+		limit = {
+			date > 1947.6.1
+		}
+		add_to_variable = { t45_soviet = -1 }
+	}
+	if = {
+		limit = {
+			date > 1949.9.1
+		}
+		add_to_variable = { t45_soviet = -0.5 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_west value = 50 compare = greater_than_or_equals }
+		}
+		add_to_variable = { t45_soviet = -0.7 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_west value = 75 compare = greater_than_or_equals }
+		}
+		add_to_variable = { t45_soviet = -0.8 }
+	}
+	if = {
+		limit = {
+			is_in_faction_with = USA
+		}
+		add_to_variable = { t45_soviet = -2 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_silah_altinda
+		}
+		add_to_variable = { t45_soviet = -0.6 }
+		add_to_variable = { t45_hard = 1.2 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_yarim_terhis
+		}
+		add_to_variable = { t45_soviet = -0.3 }
+		add_to_variable = { t45_hard = 0.5 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_karneli_yillar
+		}
+		add_to_variable = { t45_hard = 0.3 }
+	}
+	add_to_variable = { t45_hard = -0.5 }
+	if = {
+		limit = {
+			has_global_flag = t45_iran_bunalimi
+		}
+		add_to_variable = { t45_soviet = 0.8 }
+	}
+	if = {
+		limit = {
+			date > 1946.4.15
+			any_country = { original_tag = GRE has_civil_war = yes }
+		}
+		add_to_variable = { t45_soviet = 0.4 }
+		add_to_variable = { t45_hard = 0.2 }
+	}
+	if = {
+		limit = {
+			any_country = { original_tag = GRE has_government = communism has_civil_war = no }
+		}
+		add_to_variable = { t45_soviet = 0.8 }
+	}
+	if = {
+		limit = {
+			date > 1947.1.1
+			GRE = { has_government = democratic has_civil_war = no }
+		}
+		add_to_variable = { t45_west = 0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bulgar_siniri_kapali
+		}
+		add_to_variable = { t45_soviet = 0.3 }
+		add_to_variable = { t45_hard = -0.1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_gocmen_kabul
+		}
+		add_to_variable = { t45_hard = 0.4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_irak_antlasmasi
+		}
+		add_to_variable = { t45_hard = -0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_suriye_ticareti
+		}
+		add_to_variable = { t45_hard = -0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_hatay_gerginligi
+		}
+		add_to_variable = { t45_hard = 0.2 }
+		add_to_variable = { t45_west = -0.2 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_kibris_gerginligi
+		}
+		add_to_variable = { t45_west = -0.4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ingiliz_ittifaki
+		}
+		add_to_variable = { t45_west = 0.3 }
+	}
+	if = {
+		limit = {
+			power_balance_value = { id = t45_rejim value > 0.3 }
+		}
+		add_to_variable = { t45_west = 0.5 }
+	}
+	if = {
+		limit = {
+			power_balance_value = { id = t45_rejim value < -0.7 }
+		}
+		add_to_variable = { t45_west = -0.5 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ulku value = 0 compare = greater_than }
+			NOT = { has_country_flag = t45_utopya }
+		}
+		subtract_from_variable = { t45_ulku = 1 }
+		clamp_variable = { var = t45_ulku min = 0 max = 100 }
+	}
+	t45_kelepce = yes
+	if = {
+		limit = {
+			NOT = { has_war_with = SOV }
+			NOT = { is_in_faction_with = SOV }
+			check_variable = { var = t45_soviet value = 45 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_f_sinir }
+		}
+		set_country_flag = { flag = t45_f_sinir days = 300 value = 1 }
+		country_event = { id = t45.60 days = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_war_with = SOV }
+			NOT = { is_in_faction_with = SOV }
+			check_variable = { var = t45_soviet value = 65 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_f_yiginak }
+		}
+		set_country_flag = { flag = t45_f_yiginak days = 365 value = 1 }
+		country_event = { id = t45.61 days = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_war_with = SOV }
+			NOT = { is_in_faction_with = SOV }
+			check_variable = { var = t45_soviet value = 85 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_f_ultimatom }
+		}
+		set_country_flag = { flag = t45_f_ultimatom days = 540 value = 1 }
+		country_event = { id = t45.62 days = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_war_with = SOV }
+			NOT = { is_in_faction_with = SOV }
+			check_variable = { var = t45_soviet value = 99 compare = greater_than_or_equals }
+			check_variable = { var = t45_west value = 50 compare = less_than }
+			has_country_flag = t45_ultimatom_ret
+			NOT = { has_idea = t45_erzurum_hatti }
+			NOT = { has_country_flag = t45_f_savas }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_f_savas
+			country_event = { id = t45.64 days = 3 }
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_hard value = 70 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_f_ekmek }
+		}
+		set_country_flag = { flag = t45_f_ekmek days = 240 value = 1 }
+		country_event = { id = t45.70 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_hard value = 85 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_f_grev }
+		}
+		set_country_flag = { flag = t45_f_grev days = 365 value = 1 }
+		country_event = { id = t45.71 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_hard value = 60 compare = greater_than_or_equals }
+			has_idea = t45_silah_altinda
+			NOT = { has_country_flag = t45_f_asker }
+		}
+		set_country_flag = { flag = t45_f_asker days = 300 value = 1 }
+		country_event = { id = t45.72 days = 3 }
+	}
+	random_list = {
+		14 = { }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k100 } country_event = { id = t45.100 random_hours = 200 } set_country_flag = t45_k100 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k101 } country_event = { id = t45.101 random_hours = 200 } set_country_flag = t45_k101 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k102 } country_event = { id = t45.102 random_hours = 200 } set_country_flag = t45_k102 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k103 } country_event = { id = t45.103 random_hours = 200 } set_country_flag = t45_k103 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k104 } country_event = { id = t45.104 random_hours = 200 } set_country_flag = t45_k104 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k105 } country_event = { id = t45.105 random_hours = 200 } set_country_flag = t45_k105 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k106 } country_event = { id = t45.106 random_hours = 200 } set_country_flag = t45_k106 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k107 } country_event = { id = t45.107 random_hours = 200 } set_country_flag = t45_k107 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k108 } country_event = { id = t45.108 random_hours = 200 } set_country_flag = t45_k108 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k109 } country_event = { id = t45.109 random_hours = 200 } set_country_flag = t45_k109 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k110 } country_event = { id = t45.110 random_hours = 200 } set_country_flag = t45_k110 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k111 } country_event = { id = t45.111 random_hours = 200 } set_country_flag = t45_k111 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k112 } country_event = { id = t45.112 random_hours = 200 } set_country_flag = t45_k112 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k113 } country_event = { id = t45.113 random_hours = 200 } set_country_flag = t45_k113 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k114 } country_event = { id = t45.114 random_hours = 200 } set_country_flag = t45_k114 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k115 } country_event = { id = t45.115 random_hours = 200 } set_country_flag = t45_k115 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k116 } country_event = { id = t45.116 random_hours = 200 } set_country_flag = t45_k116 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k117 } country_event = { id = t45.117 random_hours = 200 } set_country_flag = t45_k117 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k118 } country_event = { id = t45.118 random_hours = 200 } set_country_flag = t45_k118 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k119 } country_event = { id = t45.119 random_hours = 200 } set_country_flag = t45_k119 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k120 } country_event = { id = t45.120 random_hours = 200 } set_country_flag = t45_k120 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k121 } country_event = { id = t45.121 random_hours = 200 } set_country_flag = t45_k121 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k122 } country_event = { id = t45.122 random_hours = 200 } set_country_flag = t45_k122 }
+		1 = { modifier = { factor = 0 has_country_flag = t45_k123 } country_event = { id = t45.123 random_hours = 200 } set_country_flag = t45_k123 }
+	}
+}

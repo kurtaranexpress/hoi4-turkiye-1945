@@ -1,0 +1,1019 @@
+characters = {
+	T45_yucel = {
+		name = T45_yucel
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_yucel
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				NOT = { has_country_flag = t45_yucel_gitti }
+			}
+			desc = T45_yucel_desc
+			cost = 100
+			traits = { t45_oz_yucel }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_tonguc = {
+		name = T45_tonguc
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_tonguc
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				NOT = { has_country_flag = t45_yucel_gitti }
+			}
+			desc = T45_tonguc_desc
+			cost = 100
+			traits = { t45_oz_tonguc }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_saracoglu = {
+		name = T45_saracoglu
+		portraits = { army = { small = "GFX_idea_tur_sukru_saracoglu" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_saracoglu
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_saracoglu_desc
+			cost = 100
+			traits = { t45_oz_saracoglu }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_peker = {
+		name = T45_peker
+		portraits = { army = { small = "GFX_idea_europe_generic_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_peker
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_peker_desc
+			cost = 150
+			traits = { t45_oz_peker }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_saka = {
+		name = T45_saka
+		portraits = { army = { small = "GFX_idea_tur_hasan_saka" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_saka
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_saka_desc
+			cost = 120
+			traits = { t45_oz_saka }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_gunaltay = {
+		name = T45_gunaltay
+		portraits = { army = { small = "GFX_idea_europe_generic_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_gunaltay
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date > 1947.1.1
+			}
+			desc = T45_gunaltay_desc
+			cost = 120
+			traits = { t45_oz_gunaltay }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_nihaterim = {
+		name = T45_nihaterim
+		portraits = { army = { small = "GFX_idea_europe_generic_5" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_nihaterim
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_nihaterim_desc
+			cost = 100
+			traits = { t45_oz_nihaterim }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_sarper = {
+		name = T45_sarper
+		portraits = { army = { small = "GFX_idea_europe_generic_6" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_sarper
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_sarper_desc
+			cost = 100
+			traits = { t45_oz_sarper }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_acikalin = {
+		name = T45_acikalin
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_acikalin
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_acikalin_desc
+			cost = 100
+			traits = { t45_oz_acikalin }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_aydemir = {
+		name = T45_aydemir
+		portraits = { army = { small = "GFX_idea_tur_sevket_sureyya_aydemir" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_aydemir
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_aydemir_desc
+			cost = 120
+			traits = { t45_oz_aydemir }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_bayar = {
+		name = T45_bayar
+		portraits = { army = { small = "GFX_idea_tur_celal_bayar" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_bayar
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_dp_kuruldu
+			}
+			desc = T45_bayar_desc
+			cost = 150
+			traits = { t45_oz_bayar }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_menderes = {
+		name = T45_menderes
+		portraits = { army = { small = "GFX_idea_tur_adnan_menderes" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_menderes
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_dp_kuruldu
+			}
+			desc = T45_menderes_desc
+			cost = 150
+			traits = { t45_oz_menderes }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_koprulu = {
+		name = T45_koprulu
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_koprulu
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_dp_kuruldu
+			}
+			desc = T45_koprulu_desc
+			cost = 120
+			traits = { t45_oz_koprulu }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_koraltan = {
+		name = T45_koraltan
+		portraits = { army = { small = "GFX_idea_europe_generic_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_koraltan
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_dp_kuruldu
+			}
+			desc = T45_koraltan_desc
+			cost = 100
+			traits = { t45_oz_koraltan }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_cakmak = {
+		name = T45_cakmak
+		portraits = { army = { small = "GFX_idea_tur_fevzi_cakmak" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_cakmak
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date < 1950.4.10
+			}
+			desc = T45_cakmak_desc
+			cost = 150
+			traits = { t45_oz_cakmak }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_bolukbasi = {
+		name = T45_bolukbasi
+		portraits = { army = { small = "GFX_idea_europe_generic_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_bolukbasi
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_dp_kuruldu
+			}
+			desc = T45_bolukbasi_desc
+			cost = 100
+			traits = { t45_oz_bolukbasi }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_halide = {
+		name = T45_halide
+		portraits = { army = { small = "GFX_idea_tur_halide_edib_adivar" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_halide
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_halide_desc
+			cost = 120
+			traits = { t45_oz_halide }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_nazim = {
+		name = T45_nazim
+		portraits = { army = { small = "GFX_idea_tur_nazim_hikmet" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_nazim
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_nazim_ozgur
+			}
+			desc = T45_nazim_desc
+			cost = 150
+			traits = { t45_oz_nazim }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_esatadil = {
+		name = T45_esatadil
+		portraits = { army = { small = "GFX_idea_europe_generic_5" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_esatadil
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_sol_yasal
+			}
+			desc = T45_esatadil_desc
+			cost = 120
+			traits = { t45_oz_esatadil }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_husnu = {
+		name = T45_husnu
+		portraits = { army = { small = "GFX_idea_TUR_sefik_husnu" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_husnu
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_sol_yasal
+			}
+			desc = T45_husnu_desc
+			cost = 120
+			traits = { t45_oz_husnu }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_sertel = {
+		name = T45_sertel
+		portraits = { army = { small = "GFX_idea_europe_generic_6" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_sertel
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				NOT = { has_country_flag = t45_tan_basildi }
+			}
+			desc = T45_sertel_desc
+			cost = 100
+			traits = { t45_oz_sertel }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_sabahattin = {
+		name = T45_sabahattin
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_sabahattin
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				NOT = { has_country_flag = t45_sabahattin_oldu }
+			}
+			desc = T45_sabahattin_desc
+			cost = 100
+			traits = { t45_oz_sabahattin }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_nesin = {
+		name = T45_nesin
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_nesin
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_markopasa
+			}
+			desc = T45_nesin_desc
+			cost = 80
+			traits = { t45_oz_nesin }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_boran = {
+		name = T45_boran
+		portraits = { army = { small = "GFX_idea_europe_generic_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_boran
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				NOT = { has_idea = t45_beyin_gocu }
+			}
+			desc = T45_boran_desc
+			cost = 100
+			traits = { t45_oz_boran }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_aybar = {
+		name = T45_aybar
+		portraits = { army = { small = "GFX_idea_europe_generic_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_aybar
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_aybar_desc
+			cost = 100
+			traits = { t45_oz_aybar }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_atsiz = {
+		name = T45_atsiz
+		portraits = { army = { small = "GFX_idea_tur_nihal_atsiz" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_atsiz
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_turkcu_serbest
+			}
+			desc = T45_atsiz_desc
+			cost = 150
+			traits = { t45_oz_atsiz }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_togan = {
+		name = T45_togan
+		portraits = { army = { small = "GFX_idea_tur_zeki_velidi_togan" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_togan
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_turkcu_serbest
+			}
+			desc = T45_togan_desc
+			cost = 120
+			traits = { t45_oz_togan }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_turkes = {
+		name = T45_turkes
+		portraits = { army = { small = "GFX_idea_europe_generic_land_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_turkes
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_turkcu_serbest
+			}
+			desc = T45_turkes_desc
+			cost = 120
+			traits = { t45_oz_turkes }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_sancar = {
+		name = T45_sancar
+		portraits = { army = { small = "GFX_idea_tur_nejdet_sancar" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_sancar
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_turkcu_serbest
+			}
+			desc = T45_sancar_desc
+			cost = 80
+			traits = { t45_oz_sancar }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_necipfazil = {
+		name = T45_necipfazil
+		portraits = { army = { small = "GFX_idea_europe_generic_5" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_necipfazil
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_necipfazil_desc
+			cost = 120
+			traits = { t45_oz_necipfazil }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_topcu = {
+		name = T45_topcu
+		portraits = { army = { small = "GFX_idea_europe_generic_6" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_topcu
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_topcu_desc
+			cost = 100
+			traits = { t45_oz_topcu }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_akseki = {
+		name = T45_akseki
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_akseki
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_akseki_desc
+			cost = 100
+			traits = { t45_oz_akseki }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_demirag = {
+		name = T45_demirag
+		portraits = { army = { small = "GFX_idea_tur_nuri_demirag" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_demirag
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_demirag_desc
+			cost = 150
+			traits = { t45_oz_demirag }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_hurkus = {
+		name = T45_hurkus
+		portraits = { army = { small = "GFX_idea_tur_vecihi_hurkus" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_hurkus
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_hurkus_desc
+			cost = 80
+			traits = { t45_oz_hurkus }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_koc = {
+		name = T45_koc
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_koc
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_koc_desc
+			cost = 120
+			traits = { t45_oz_koc }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_uran = {
+		name = T45_uran
+		portraits = { army = { small = "GFX_idea_tur_hilmi_uran" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_uran
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_uran_desc
+			cost = 100
+			traits = { t45_oz_uran }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_sirer = {
+		name = T45_sirer
+		portraits = { army = { small = "GFX_idea_europe_generic_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_sirer
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_sirer_desc
+			cost = 80
+			traits = { t45_oz_sirer }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_irmak = {
+		name = T45_irmak
+		portraits = { army = { small = "GFX_idea_europe_generic_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_irmak
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_irmak_desc
+			cost = 90
+			traits = { t45_oz_irmak }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_oral = {
+		name = T45_oral
+		portraits = { army = { small = "GFX_idea_europe_generic_5" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_oral
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_oral_desc
+			cost = 90
+			traits = { t45_oz_oral }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_sadak = {
+		name = T45_sadak
+		portraits = { army = { small = "GFX_idea_europe_generic_6" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_sadak
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date > 1947.9.1
+			}
+			desc = T45_sadak_desc
+			cost = 110
+			traits = { t45_oz_sadak }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_falih = {
+		name = T45_falih
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_falih
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_falih_desc
+			cost = 90
+			traits = { t45_oz_falih }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_karabekir = {
+		name = T45_karabekir
+		portraits = { army = { small = "GFX_idea_tur_kazim_karabekir" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_karabekir
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date < 1948.1.26
+			}
+			desc = T45_karabekir_desc
+			cost = 130
+			traits = { t45_oz_karabekir }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_cebesoy = {
+		name = T45_cebesoy
+		portraits = { army = { small = "GFX_idea_tur_ali_fuat_cebesoy" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_cebesoy
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_cebesoy_desc
+			cost = 110
+			traits = { t45_oz_cebesoy }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_sazak = {
+		name = T45_sazak
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_sazak
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_sazak_desc
+			cost = 80
+			traits = { t45_oz_sazak }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_oner = {
+		name = T45_oner
+		portraits = { army = { small = "GFX_idea_europe_generic_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_oner
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_dp_kuruldu
+			}
+			desc = T45_oner_desc
+			cost = 100
+			traits = { t45_oz_oner }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_ulas = {
+		name = T45_ulas
+		portraits = { army = { small = "GFX_idea_europe_generic_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_ulas
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_ulas_desc
+			cost = 90
+			traits = { t45_oz_ulas }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_hbayur = {
+		name = T45_hbayur
+		portraits = { army = { small = "GFX_idea_europe_generic_5" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_hbayur
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date > 1946.1.1
+			}
+			desc = T45_hbayur_desc
+			cost = 100
+			traits = { t45_oz_hbayur }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_aras = {
+		name = T45_aras
+		portraits = { army = { small = "GFX_idea_europe_generic_6" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_aras
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_aras_desc
+			cost = 110
+			traits = { t45_oz_aras }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_cami = {
+		name = T45_cami
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_cami
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date < 1949.1.1
+			}
+			desc = T45_cami_desc
+			cost = 100
+			traits = { t45_oz_cami }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_dervis = {
+		name = T45_dervis
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_dervis
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_dervis_desc
+			cost = 80
+			traits = { t45_oz_dervis }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_kivilcimli = {
+		name = T45_kivilcimli
+		portraits = { army = { small = "GFX_idea_europe_generic_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_kivilcimli
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date > 1950.7.15
+			}
+			desc = T45_kivilcimli_desc
+			cost = 110
+			traits = { t45_oz_kivilcimli }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_borkluce = {
+		name = T45_borkluce
+		portraits = { army = { small = "GFX_idea_europe_generic_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_borkluce
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_sol_yasal
+			}
+			desc = T45_borkluce_desc
+			cost = 80
+			traits = { t45_oz_borkluce }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_belli = {
+		name = T45_belli
+		portraits = { army = { small = "GFX_idea_europe_generic_5" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_belli
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_sol_yasal
+			}
+			desc = T45_belli_desc
+			cost = 80
+			traits = { t45_oz_belli }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_turkkan = {
+		name = T45_turkkan
+		portraits = { army = { small = "GFX_idea_europe_generic_6" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_turkkan
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_turkcu_serbest
+			}
+			desc = T45_turkkan_desc
+			cost = 90
+			traits = { t45_oz_turkkan }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_esref = {
+		name = T45_esref
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_esref
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_esref_desc
+			cost = 90
+			traits = { t45_oz_esref }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_yalman = {
+		name = T45_yalman
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_yalman
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_yalman_desc
+			cost = 100
+			traits = { t45_oz_yalman }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_azra = {
+		name = T45_azra
+		portraits = { army = { small = "GFX_idea_europe_generic_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_azra
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				NOT = { has_idea = t45_beyin_gocu }
+			}
+			desc = T45_azra_desc
+			cost = 70
+			traits = { t45_oz_azra }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_inonu = {
+		name = T45_inonu
+		portraits = { civilian = { large = "GFX_portrait_TUR_ismet_inonu" } }
+	}
+	T45_peker_l = {
+		name = T45_peker_l
+		portraits = { civilian = { large = "GFX_portrait_tur_recep_peker" } }
+	}
+	T45_yucel_l = {
+		name = T45_yucel_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_1" } }
+	}
+	T45_bayar_l = {
+		name = T45_bayar_l
+		portraits = { civilian = { large = "GFX_portrait_tur_celal_bayar" } }
+	}
+	T45_cakmak_l = {
+		name = T45_cakmak_l
+		portraits = { civilian = { large = "GFX_portrait_tur_fevzi_cakmak" } }
+	}
+	T45_necipfazil_l = {
+		name = T45_necipfazil_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_2" } }
+	}
+	T45_esatadil_l = {
+		name = T45_esatadil_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_3" } }
+	}
+	T45_husnu_l = {
+		name = T45_husnu_l
+		portraits = { civilian = { large = "GFX_portrait_TUR_sefik_husnu" } }
+	}
+	T45_atsiz_l = {
+		name = T45_atsiz_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_1" } }
+	}
+	T45_turkes_l = {
+		name = T45_turkes_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_2" } }
+	}
+	T45_basyuce_l = {
+		name = T45_basyuce_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_2" } }
+	}
+	T45_demirag_l = {
+		name = T45_demirag_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_3" } }
+	}
+}
