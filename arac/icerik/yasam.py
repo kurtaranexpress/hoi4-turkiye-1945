@@ -42,7 +42,7 @@ surec("sabahattin", 720, DUZ + "date > 1946.12.10\ndate < 1947.3.1\n" + _nb("t45
  hal=[(vu("t45_kurum", 35), 1), (vu("t45_p_solb", 2), -1)], esikler=(7, 3), dur=_nb("t45_sabahattin_oldu"), sinir=0)
 
 # ================================================================ Yarım kanat: Etimesgut 1945'te 878, 1949'da 397 kişi
-surec("kanat", 730, DUZ + "date > 1946.5.1\n", [
+surec("kanat", 730, DUZ + "date > 1947.10.1\n", [
  ("Bedava Uçak", "Limana yardım uçakları geldi, kullanılmış, sağlam, bedava. Aynı gün Etimesgut'tan yazı: yerli eğitim uçağı hazır, sipariş bekliyor. Masada iki kâğıt yan yana. Birinde fiyat yok, ötekinde var. Kâtip ikincisini alta koydu, kendiliğinden.", [
    ("Her yıl yirmi yerli uçak. Az ama her yıl.", borc(4) + pp(-30), 4, 4), ("Bedava varken niye?" + T, borc(-3) + bati(2), -3, 10), ("İkisi de: bedava uçar, yerli öğretir.", borc(3) + gecim(1), 2, 5)], "GFX_report_event_tur_industry", {
    "n": "Uçak fabrikasını bomba değil, sipariş defterinin boş sayfası kapatır."}, 200),
@@ -90,7 +90,7 @@ surec("radyo", 750, DUZ + "date > 1950.2.20\n" + _nb("t45_sal"), [
  hal=[(vu("t45_kurum", 45), 1), (_b("t45_halkevi_kasabanin"), 1)], esikler=(7, 2), sinir=0)
 
 # ================================================================ Ebe: 1936'da her köye ebe sözü
-surec("ebe", 760, DUZ + "date > 1946.10.1\n", [
+surec("ebe", 760, DUZ + "date > 1947.11.1\n", [
  ("Duvardaki Gazete", "Köy odasının duvarı eski gazeteyle kaplı. Yıl 1936, başlık: 1940'a kadar her nahiyeye doktor, her köye ebe. Elif doğum sancısıyla o duvarın dibinde yatıyor. Kayınvalidesi okuma bilmiyor, torunu okudu. “Kaçtayız?” dedi kadın. Çocuk yılı söyledi. Kadın sıcak su istedi.", [
    ("Enstitülerde ebe kolu aç, kendi köyüne dönsün.", borc(3) + gecim(-1), 4, 5), ("Doktorlara mecburi köy hizmeti.", pp(-30) + ist(-0.01), 1, 5), ("Gazeteyi yenile.", pp(25), -3, 6)], YAZ, {
    "n": "Otuz sekiz bin köyün on bir bini yüz elli kişiden azdı. Her köye ebe sözü bu hesap yapılmadan verildi.", "s": "Söz duvardaydı, soba borusunun biraz altında. Kışın en çok o okunurdu."}, 220),
