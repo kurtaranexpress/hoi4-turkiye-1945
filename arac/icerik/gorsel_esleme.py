@@ -50,10 +50,11 @@ for _k, _v in {
 FOTO_ONCE = {
     "missouri46": "13", "istsiluet": "115 292", "bogazgecis": "16 471", "potsdam_n": "5 330", "ziraatb": "17", "radyoevi": "151 348 374 412", "gazeteci": "18", "gazetebayi": "382 489", "istsinema": "345", "ddt": "114", "mekke": "121",
     "nurnberg": "277", "bmafis": "278", "panmunjom": "280", "kore_siper": "38", "ivy": "282", "berlinyolcu": "265", "musaddik": "274", "faruk": "276", "sam": "219", "bagdat": "270", "batumsahil": "254", "berlintank": "45", "yetimler": "310 445",
-    "tito_ankara": "287", "tito_masa": "479", "marshall_atina": "24", "yamut52": "32", "ulgen49": "27 424", "tahran43": "303", "yalta": "302", "meclis2": "135 367 415", "meclisbahce": "218", "kosk": "167 431", "mahalle": "365", "saglikb": "396", "kizilaygm": "416 486",
-    "opera52": "106", "konservatuvar": "107 375", "etnografya": "370", "gaziens": "371", "merdiven": "92", "ankaraev": "342", "izmirliman": "422 462", "cibali": "183 380", "ballik": "70 434 488", "koysinema": "178 80", "london48": "377 26", "dizgi": "99 383 493", "baski": "84 451",
+    "tito_ankara": "287", "tito_masa": "479", "marshall_atina": "24", "yamut52": "32", "ulgen49": "27 424", "meclis2": "135 367 415", "meclisbahce": "218", "kosk": "167 431", "mahalle": "365", "kizilaygm": "416 486",
+    "opera52": "106", "konservatuvar": "107 375", "etnografya": "370", "gaziens": "371", "merdiven": "97", "ankaraev": "342", "izmirliman": "422 462", "cibali": "183 380", "ballik": "70 434 488", "koysinema": "178 80", "london48": "377 26", "dizgi": "99 383 493", "baski": "84 451",
     "kizilaypark": "95", "guvenpark": "85", "ulusmeclis": "456", "genclik": "91 304", "hintharita": "202",
-    "merkezbank": "425 429", "disisleri": "363 423", "dtcf": "21", "ankgar": "401", "sinema50": "355", "sergievi": "394", "ulusgece": "36 427", "ankkale50": "341 459", "sehir37": "450", "macar": "409", "ike_hruscov": "463",
+    "merkezbank": "425 429", "disisleri": "363 423", "dtcf": "21", "ankgar": "401", "sinema50": "355", "sergievi": "394", "ulusgece": "36 427", "ankkale50": "341 459", "sehir37": "450", "macar": "409", "adana43c": "302", "kahire43": "303", "ertegun42": "306", "ikeankara1": "495", "ikeankara2": "412", "kayserimeydan": "384", "kayseribayram": "92", "samcemal": "267", "samgenel": "55 268", "bagdatkale": "413", "ankbanka": "153", "ankuzak": "4",
+    "sayistay": "439", "hifzissihha": "396", "hruscovhindi": "410", "adanairmak": "378", "ike_hruscov": "463",
 }
 FOTO = {
     "missouri": "13 115", "ertegun_cenaze": "306", "molotov": "1", "talep": "11", "potsdam": "5", "potsdam_masa": "209", "bevin": "200", "p_koraltan": "2", "inonukoraltan": "33", "p_menderes": "6", "menderes38": "300", "p_demirag": "10",
@@ -75,9 +76,9 @@ FOTO = {k: " ".join(n for n in v.split() if not n.endswith("x")) for k, v in FOT
 FOTO = {k: v for k, v in FOTO.items() if v}
 FOTO = {k: v for k, v in FOTO_ONCE.items() if k not in FOTO} | FOTO
 # Odakta asıl fotoğraf yoksa kullanılacak fotoğraf.
-YEDEK = dict(x.split("=") for x in """molotov=yalta sanfran=bmafis missouri=missouri46 sovyetelci=bogazgecis stenia=bogaz galata=istsiluet inonu_mos=tahran43 p_nurisaid=bagdat bgazi=istsiluet meclis=meclis2 kurultay=meclis2 halkevi_yaz=koysinema p_dogu=london48
+YEDEK = dict(x.split("=") for x in """molotov=yalta sanfran=bmimza missouri=missouri46 sovyetelci=bogazgecis stenia=bogaz galata=istsiluet inonu_mos=kahire43 p_nurisaid=bagdat bgazi=istsiluet meclis=lozan kurultay=meclis2 halkevi_yaz=koysinema p_dogu=london48
  zonguldak=cibali nazilli=cibali nazilli2=aoc_sut sumerbank=cibali enst_tarla=aoc sirkeci=mulkgar p_tito=tito_ankara p_sonku=istsinema meclis28=ulusmeclis p_sertel=gazeteci p_yalcin=gazetebayi vahdettin=vahdettin_f karabekir3=yetimler enver_batum=batumsahil
- p_kut=cephe15 tugay_s=kore_siper walker=ulgen49 marshall=marshallberlin anafartalar=ziraatb truman_kore=missouri_pire churchill48=potsdam_n hasanoglan=aoc halife_oda=vahdettin_f harp2=kizilaypark inonubayarfab=mahalle bayar_kongre=meclisbahce haydarpasa=ulusgar""".split())
+ p_kut=cephe15 tugay_s=kore_siper walker=ulgen49 marshall=marshallberlin anafartalar=ziraatb truman_kore=missouri_pire churchill48=potsdam_n hasanoglan=aoc seyhan=adanairmak churchill_inonu=adana43b halife_oda=vahdettin_f harp2=kizilaypark inonubayarfab=mahalle bayar_kongre=meclisbahce haydarpasa=ulusgar""".split())
 
 # odak: (görsel, çerçeve rengi). Renk yolu gösterir: aynı yolun odakları aynı çerçeveyi taşır.
 _O = {
