@@ -126,7 +126,7 @@ sahne(2141, "Perdeyi Açan Kanun", "1949.5.20", "1950.1.1", _NKOM + CUNTASIZ,
       [("Kanun çıksın. Sahne devletin, oyun sanatçının.", itibar(4) + borc(1) + pp(-20), 10),
        ("Ankara'yla yetin; turne, bütçe bulununca.", itibar(2), 8),
        ("Tiyatro belediyenin işidir. Tasarı beklesin.", pp(10) + itibar(-2), 3)], YAZI,
-      "Devlet Tiyatrosu ve Operası kanunu 10 Haziran 1949'da çıktı, ilk genel müdür Muhsin Ertuğrul oldu. Ebert bir daha dönmedi; kadroyu öğrencileri kurdu.")
+      "Devlet Tiyatrosu ve Operası kanunu 10 Haziran 1949'da çıktı, ilk genel müdür Muhsin Ertuğrul oldu. Ebert 1947'de ayrılmıştı; kadroyu öğrencileri kurdu.")
 
 sahne(2142, "Dört Kuvvet, Dört Masa", "1949.5.1", "1950.1.1", _NKOM + CUNTASIZ + _nb("t45_utopya"),
       "Ordu yeniden çiziliyor. Kuvvetlere ayrı komutanlık kuruluyor; Deniz Kuvvetleri'nin ilk komutanı Mehmet Ali Ülgen olacak. Tasarının asıl maddesi başka: Genelkurmay Başkanlığı Millî Savunma Bakanlığı'na bağlanıyor." + PR +

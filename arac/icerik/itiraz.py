@@ -45,7 +45,7 @@ surec("gulek", 2010, DP + "date > 1950.9.1\ndate < 1951.9.1\n", [
  hal=[(vu("t45_kurum", 50), 2), ("has_idea = t45_kabuk\n", -1)] + IYI + KOTU, esikler=(9, 0), dur=DP, sinir=0, dosya=("Karşı Salondan Not", "Öteki partinin salonundan dönen bir memur tek cümle yazmış: “Bizimkiler de okusun.”"), tetik="OR = {\n\tpower_balance_value = { id = t45_rejim value < -0.3 }\n\thas_completed_focus = T45_cogunluk_sarhoslugu\n}\n")
 
 # ================================================================ Halide Edib: 1950-54 bağımsız İzmir vekili (Müezzinoğlu 2017)
-surec("halide", 2020, DP + "date > 1950.6.20\ndate < 1951.3.1\n", [
+surec("halide", 2020, DP + "date > 1950.5.30\ndate < 1951.3.1\n", [
  ("Kendi Listenden Gelen İtiraz", "Hükûmet programının ardından sıralar hâlâ alkışa hazır. Halide Edib Adıvar söz aldı; senin listenden seçildi, rozeti yok. Programı destekledi, sonra bir “ama” dedi: tek parti gitti, zihniyeti kalmasın. Alkış ile “ama” aynı anda geldi, zabıt kâtibi hangisini önce yazacağını sordu. (Uyarı gerçektir, kâtip değil.)", [
    ("“Ama”yı önce yaz.", kurum(4) + pp(-25) + it(2), 4, 4), ("Alkışla, unut." + " (Tarihî)", pp(20), -1, 8), ("Sırasını arkaya ver, yer dar.", pp(30) + kurum(-3) + it(-2), -4, 4)], MEC, {
    "n": "1919'da Sultanahmet'te yüz binlere konuşmuştu. 1950'de dört yüz küsur kişiye konuştu, duyan daha azdı.", "m": "Bizim saflarda da biri bunu söylemeliydi.", "k": "Onu yıllarca biz dinlememiştik. Tuhaf, şimdi haklı çıkışını da biz alkışlıyoruz."}, 180),
