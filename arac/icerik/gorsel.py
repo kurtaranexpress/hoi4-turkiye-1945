@@ -1,0 +1,59 @@
+"""Görsel eşlemesini üretilen dosyalara işler. dsl.bitir çağırır; içerik dosyalarındaki resim ve ikonlar varsayılan kalır."""
+import re
+import dsl
+from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER
+
+GFX = dsl.MOD / "gfx"
+TUR = {  # tür: (klasör, sprite öneki)
+    "olay": ("event_pictures/t45", "GFX_t45_olay_"), "odak": ("interface/goals/t45", "GFX_t45_odak_"),
+    "danisman": ("interface/ideas/t45", "GFX_idea_t45_"), "lider": ("leaders/T45", "GFX_portrait_t45_")}
+PARLA = """	SpriteType = {{
+		name = "{ad}_shine"
+		texturefile = "{yol}"
+		effectFile = "gfx/FX/buttonstate.lua"
+{anim}
+		legacy_lazy_load = no
+	}}
+"""
+ANIM = """		animation = {{
+			animationmaskfile = "{yol}"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = {aci}
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = {{ x = 0.0 y = 0.0 }}
+			animationtexturescale = {{ x = {olcek} y = 1.0 }}
+		}}"""
+
+
+def var(tur, ad): return (GFX / TUR[tur][0] / f"{ad}.dds").exists()
+def isim(tur, ad): return TUR[tur][1] + ad
+
+
+def olay_resmi():
+    r = {f"t45.{n}": "GFX_report_event_" + k for k, v in OYUN.items() for n in v.split()}
+    r.update({f"t45.{n}": isim("olay", k) for k, v in FOTO.items() if var("olay", k) for n in v.split()})
+    return r
+
+
+def uygula():
+    r = olay_resmi()
+    dsl.OLAY[:] = [(i, re.sub(r"picture = \S+", "picture = " + r[i], m) if i in r else m) for i, m in dsl.OLAY]
+    for f in dsl.FOCUS:
+        k = f["id"].removeprefix("T45_")
+        if k in ODAK and var("odak", k): f["ikon"] = isim("odak", k)
+    y = "common/characters/t45_kadro.txt"
+    for tur, esleme, olcu in (("danisman", DANISMAN, "small"), ("lider", LIDER, "large")):
+        for k in esleme:
+            if var(tur, k):
+                dsl.DOSYA[y] = re.sub(r"(\n?\tT45_%s = \{\n(?:(?!\n\t\}).)*?%s = )\"[^\"]*\"" % (k, olcu), lambda m: f'{m[1]}"{isim(tur, k)}"', dsl.DOSYA[y], count=1, flags=re.S)
+    s = ["spriteTypes = {\n"]
+    for tur, (kl, on) in TUR.items():
+        for p in sorted((GFX / kl).glob("*.dds")):
+            yol = f"gfx/{kl}/{p.name}"; ad = on + p.stem
+            s.append(f'\tspriteType = {{\n\t\tname = "{ad}"\n\t\ttexturefile = "{yol}"\n\t}}\n')
+            if tur == "odak": s.append(PARLA.format(ad=ad, yol=yol, anim="\n".join(ANIM.format(yol=yol, aci=a, olcek=o) for a, o in (("-90.0", "2.0"), ("90.0", "1.0")))))
+    dsl.yaz("interface/t45_gorseller.gfx", "".join(s) + "}")

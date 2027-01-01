@@ -46,7 +46,12 @@ for s in L.read_text("utf-8-sig").split("\n")[1:]:
     if s and not re.fullmatch(r' [\w.\-]+: ".*"', s): hata("metin biçimi", s[:80])
     if s.count("§") % 2: hata("renk kodu kapanmamış", s[:80])
 def al(a, k): return [v for kk, _, v in a if kk == k]
-spr = kaynak.sprite()
+spr = set(kaynak.sprite())
+for g in (MOD / "interface").glob("*.gfx"):  # modun kendi görselleri: adı tanı, dosyası yerinde mi bak
+    t = g.read_text("utf-8"); ad = re.findall(r'name = "(GFX_[\w]+)"', t); spr |= set(ad)
+    if len(ad) != len(set(ad)): hata("sprite iki kez", g.name)
+    for d in set(re.findall(r'texturefile = "(gfx/[^"]+/t45/[^"]+)"', t, re.I)):
+        if not (MOD / d).exists(): hata("görsel dosyası yok", d)
 # odaklar
 F = {}
 for y, a in dosya.items():
