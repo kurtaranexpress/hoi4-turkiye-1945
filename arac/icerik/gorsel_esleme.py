@@ -4,45 +4,47 @@ OYUN: ana oyunun kendi olay resimleri (GFX_report_event_ öneki olmadan) -> olay
 FOTO: arac/gorsel/kaynaklar.json içindeki dönem fotoğrafları -> olay numaraları. FOTO, OYUN'dan önce gelir.
 """
 OYUN = {
-    "journalists_speech": "4 2 168 101 132 138",
+    "journalists_speech": "4 2 168 101 132 138 355",
     "molotov_signing_pact": "1", "peasant_revolt": "3 228 130", "tur_the_montreux_convention": "5 8 61",
-    "airplane_factory": "10 142", "tur_menderes_opposition": "6 232", "tur_inonu_diplomacy": "7 162 229 306 302", "gathering_protest": "9 47",
+    "airplane_factory": "10 142", "tur_menderes_opposition": "6 232", "tur_inonu_diplomacy": "7 162 229 306", "gathering_protest": "9 47 351",
     "SOV_national_academy_of_sciences": "11 236", "tur_opposition_party": "12 156 81", "usa_heavy_cruiser": "13 115",
-    "tur_political_rally": "14 157 158 137", "election_vote": "15 29 159 155 226", "SOV_demands": "16 62", "generic_stock_traders": "17 231",
-    "generic_read_write": "18 41 48 186 171 104 103 305 173 23", "FDR_speech": "20", "physics_lab_01": "21", "tur_ataturk_inonu_parliament": "22 300",
-    "gre_rural_rebels": "239", "generic_lend_lease": "24 184", "generic_rally": "25", "generic_usa_treaty": "27 206", "generic_funeral": "28 214 225",
-    "tur_kemalists_positive": "30 304 33", "tur_turkish_soldiers": "31 37 72", "generic_sign_treaty1": "32", "communists_cheer": "35", "tur_military_affair": "36 150 166",
+    "tur_political_rally": "14 157 158 137 315 311 347", "election_vote": "15 29 159 155 226 331 342", "SOV_demands": "16 62 330", "generic_stock_traders": "17 231 117 353",
+    "generic_read_write": "18 41 48 186 171 104 103 305 173 23 215 348", "FDR_speech": "20", "physics_lab_01": "21", "tur_ataturk_inonu_parliament": "22 300",
+    "gre_rural_rebels": "239 334", "generic_lend_lease": "24 184", "generic_rally": "25", "generic_usa_treaty": "27 206", "generic_funeral": "28 214 225",
+    "tur_kemalists_positive": "30 304 33", "tur_turkish_soldiers": "31 37 72 318", "generic_sign_treaty1": "32 302", "communists_cheer": "35", "tur_military_affair": "36 150 166 320",
     "soviet_army_greeted": "50", "tur_kurdish_guerillas": "51 262", "PER_mohammed_reza_shah": "52 285", "generic_handshake": "53 163", "gre_city_siege": "54",
-    "france_victory_syria": "55", "generic_train": "56 252 280 248", "gre_diplomacy": "57", "gre_enosis": "58 284", 
-    "SOV_mongolia_fortify_border": "60 254", "soviet_tanks": "64", "american_hunger_march": "70", "generic_strike": "71 183", "bul_making_bricks_for_school": "80 90 100",
-    "tur_politician_march": "91 160 165", "SWI_open_air_gathering": "131 287", "tur_sultan_in_istanbul": "88 217", "tur_sultan_and_pashas": "82 222", "tur_kurds_traditionalists_thwarted": "179",
-    "military_planning": "83 255 303", "sailors_in_working_rig": "84 94 99", "SOV_purge_administration": "134 170 133", "communist_leader": "140", "tur_ataturk_writing_desk": "85 230",
-    "tur_industry": "95 301", "generic_parliament": "135 40 43 161 164 169 174 218", "SWE_riksdag": "141 200", "carol_party": "107 123 106 108", "tur_britain": "209 211 233", "japanese_chinese_surrender": "201",
+    "france_victory_syria": "55", "generic_train": "56 252 280 248 339", "gre_diplomacy": "57", "gre_enosis": "58 284", 
+    "SOV_mongolia_fortify_border": "60 254", "soviet_tanks": "64", "american_hunger_march": "70 313", "generic_strike": "71 183", "bul_making_bricks_for_school": "80 90 100 310 317",
+    "tur_politician_march": "91 160 165", "SWI_open_air_gathering": "131 287 116", "tur_sultan_in_istanbul": "88 217", "tur_sultan_and_pashas": "82 222", "tur_kurds_traditionalists_thwarted": "179 97",
+    "military_planning": "83 255 303", "sailors_in_working_rig": "84 94 99", "SOV_purge_administration": "134 170 133 356", "communist_leader": "140", "tur_ataturk_writing_desk": "85 230",
+    "tur_industry": "95 301", "generic_parliament": "135 40 43 161 164 169 174 218 319", "SWE_riksdag": "141 200", "carol_party": "107 123 106 108 92 110 345", "tur_britain": "209 211 233", "japanese_chinese_surrender": "201",
     "partition_of_india": "202", "generic_troops_in_iraq": "203 212", "yugoslavian_split": "204 249", "usa_election_generic": "205", "pla_in_beijing": "207", "gre_city_devastated": "208",
-    "generic_dancing": "102 105 109", "airplane_crash": "273", "generic_construction_site": "86 96", "generic_conference": "227 256 272 278", "soviet_soldiers": "45 250", "soviet_purge_trial": "175 244 246 261 277",
+    "generic_dancing": "102 105 109 358", "airplane_crash": "273", "generic_construction_site": "86 96 341", "generic_conference": "227 256 272 278", "soviet_soldiers": "45 250", "soviet_purge_trial": "175 244 246 261 277 335",
     "SOV_tank_column": "46", "finnish_soldiers_snow": "210 245", "generic_destroyed_vehicles": "213", "chinese_soldiers_mountain": "38", "gre_greece_and_turkey_relations": "281", "gre_political_upheaval": "238",
     "tur_cakmak_general_staff": "42 151 152 98 93", "generic_soldiers_surrendering": "118", "generic_rifles": "119", "generic_factory": "120 224", "tur_upheaval_celebration": "26 257 167", "stalin_02": "44 240 247",
-    "indian_famine": "241 290", "SWE_baltic_extradition": "242", "SOV_atomic_program_caught": "243", "generic_ruins": "251 289", "generic_bombers": "265 253", "chamberlain_announce": "260", "india_protests": "279 221", "PER_iran_invasion": "274",
+    "indian_famine": "241 290 333", "SWE_baltic_extradition": "242", "SOV_atomic_program_caught": "243", "generic_ruins": "251 289", "generic_bombers": "265 253", "chamberlain_announce": "260", "india_protests": "279 221", "PER_iran_invasion": "274",
     "gre_political_march": "275", "ENG_middle_eastern_conflict": "266 219 288", "tur_kemalist_officers": "267 269", "saf_coup": "268", "IRQ_ghazi_i_death": "286", "ARG_coup_detat": "276", "physics_lab_02": "282 283",
-    "king_speech": "271", "crowd_in_prague": "264", "europe_funeral": "39", "merchant_ship_01": "177 292", "gre_athens": "237", "IRQ_bakr_sidqi": "270", "tur_soviets": "234 235 258", "generic_troops_at_rivier_in_iraq": "263",
-    "gre_trial": "34 153 154", "tur_machine_gunners": "223", "generic_research_lab": "114", "worker_protests": "19 143",
+    "king_speech": "271", "crowd_in_prague": "264", "europe_funeral": "39", "merchant_ship_01": "177 292 121", "gre_athens": "237", "IRQ_bakr_sidqi": "270", "tur_soviets": "234 235 258", "generic_troops_at_rivier_in_iraq": "263",
+    "gre_trial": "34 153 154 316 340", "tur_machine_gunners": "223", "generic_research_lab": "114", "worker_protests": "19 143",
+    "destroyers": "337", "generic_communist_congress": "336", "stalin_propaganda": "332 338",
 }
 
 # "p_" ile başlayanlar kişi portresi, ötekiler olay ve yer fotoğrafı.
 FOTO = {
     "missouri": "13 115", "ertegun_cenaze": "306", "molotov": "1", "talep": "11", "potsdam": "5", "potsdam_masa": "209", "bevin": "200", "p_koraltan": "2", "inonukoraltan": "33", "p_menderes": "6", "menderes38": "300", "p_demirag": "10",
-    "inonubayar": "22 282x", "p_yucel": "136", "nazim_cankiri": "34", "p_nazim": "177", "sabahattin": "23", "sabahattin_k": "186", "marshall": "24",
-    "dpkazandi": "29", "bayar50": "169", "p_koprulu": "156", "demirkirat": "157", "yeter": "81", "hilmiuran": "229", "saracoglu46": "15", "p_dogu": "26", "tugay": "31", "tugay_k": "38",
+    "inonubayar": "22 282x", "p_yucel": "136", "nazim_cankiri": "34 354", "p_nazim": "177", "sabahattin": "23", "sabahattin_k": "186", "marshall": "24",
+    "dpkazandi": "29", "bayar50": "169", "p_koprulu": "156", "demirkirat": "157", "yeter": "81", "hilmiuran": "229", "saracoglu46": "15", "p_dogu": "26 343 344", "tugay": "31", "tugay_k": "38",
     "cakmak_kabir": "28", "p_cakmak": "25 41", "p_sertel": "9", "truman_dok": "20", "p_peker": "43 161", "karabekir": "40", "p_ethem": "42", "p_tandogan": "39 48",
     "pisevari": "50", "kadi": "51", "barzani_m": "262 263", "kavam": "52", "p_nurisaid": "53", "markos": "54", "grammos": "208", "dse": "238", "elas": "239", "yunan_multeci": "237", "paris46": "57", "enosis": "58 284",
     "sah": "285", "japon": "201", "hirosima2": "282", "hint_tren": "202", "israil": "203", "filistin2": "266", "gandi": "279", "nehru": "221", "stalin42": "44 240", "cenaze_st": "245", "beria": "246",
     "kore_atesk": "280", "churchill48": "272", "hasanoglan": "100", "enst_tarla": "80 90", "veysel": "101", "p_yahya": "103", "p_tanpinar": "104",
     "karagoz": "109", "p_berger": "112", "p_lefter": "113", "galata2": "115x", "p_killigil": "120 213", "killigil3": "223", "p_agaoglu": "122", "p_sonku": "123", "p_yalman": "176", "dtcf": "21",
-    "sarikamis": "210", "sarikamis3": "214", "p_kut": "212", "enver": "87", "killigil2": "211", "halife": "88", "omer": "217", "durru": "222", "halife_cami": "225", "p_abdulmecid": "226", "kadinvekil": "218x",
+    "sarikamis": "210", "sarikamis3": "214", "p_kut": "212", "enver": "87", "killigil2": "211", "halife": "88", "omer": "217", "durru": "222", "halife_cami": "225", "p_abdulmecid": "226", "kadinvekil": "218x 352x",
     "kadinata": "247x", "minare": "30", "halkevi_yaz": "178", "konservatuvar": "106x", "radyoevi": "151", "nud36": "86 142", "vecihi14": "96", "raman": "301x", "p_halide": "300x", "inonu_hatay": "7",
-    "karskale2": "257", "erzincan": "289", "p_ruhisu": "108", "p_yalcin": "171", "p_muglali": "119", "p_sazak": "228", "p_falih": "168", "p_atsiz": "133", "p_togan": "139", "p_sarper": "8",
+    "karskale2": "257", "erzincan": "289", "p_ruhisu": "108 346", "p_yalcin": "171", "p_muglali": "119", "p_sazak": "228", "p_falih": "168", "p_atsiz": "133", "p_togan": "139", "p_sarper": "8",
     "attlee2": "209x", "sov_piyade": "45", "p_bayar": "12 158", "sinop": "170", "meclis28": "164", "mao": "207", "zonguldak": "71", "p_necipfazil": "132", "haydarpasa": "302x",
     "ist52": "211x", "p_kurtbek": "166", "p_uran": "174", "p_groza": "271",
+    "orhanveli": "350", "garip": "349", "karabekir2": "312", "karabekir3": "314", "kadinvekil": "352",
 }
 FOTO = {k: " ".join(n for n in v.split() if not n.endswith("x")) for k, v in FOTO.items()}
 FOTO = {k: v for k, v in FOTO.items() if v}
@@ -50,7 +52,7 @@ FOTO = {k: v for k, v in FOTO.items() if v}
 # odak: (görsel, çerçeve rengi). Renk yolu gösterir: aynı yolun odakları aynı çerçeveyi taşır.
 _O = {
     "lacivert": "molotovun_talepleri=molotov london=x londra_ile_ittifak=churchill_inonu san_francisco=sanfran missouri=missouri truman_doktrini=truman_kore avrupa_konseyi=churchill48 atlantige_basvuru=bayar_kongre kuzey_atlantik=bayar_eis "
-                "yeni_bir_1925=sovyetelci montro_masada=stenia bahar_ticareti=galata finlandiya_yolu=inonu_mos bogaz_ussu=yavuz46 halk_demokrasileri=mao sadabat_ruhu=p_aras arap_baskentleri=p_nurisaid "
+                "yeni_bir_1925=sovyetelci montro_masada=stenia bahar_ticareti=galata finlandiya_yolu=inonu_mos bogaz_ussu=yavuz46 halk_demokrasileri=mao tuva_dilekcesi=stalin42 on_yedinci_yildiz=sovyetelci sadabat_ruhu=p_aras arap_baskentleri=p_nurisaid "
                 "nehrunun_selami=nehru istanbul_konferansi=bgazi misaki_milli=meclis musul_dosyasi=serbest on_iki_ada=rodos kibris_dosyasi=enosis",
     "gri": "dortlu_takrir=p_koprulu degismez_baskan=p_inonu eksigimiz_muhalefet=inonubayar turancilik_davasi=p_togan dortler_parti_kuruyor=p_bayar sinif_esasi=p_husnu yol_devlet=p_peker parti_devlet=p_tandogan is_kanunu_duzeni=nazilli yedi_duvel_raporu=sumerbank "
            "susan_gazeteler=p_yalcin peker_basbakan=p_peker kimseye_muhtac_olmadan=nazilli2 utopya_devlet=kurultay",
@@ -65,6 +67,8 @@ _O = {
     "haki": "orbayin_karargahi=p_orbay erzurum_hatti=erzurum19 bogaz_tahkimati=goeben motorlu_birlikler=tugay gerilla_plani=piyade amerikan_heyeti=walker milli_ekol=harp2 general_ihtiyaci=p_orbay kunuriye=tugay_s",
     "kanat": "yol_demirag=p_demirag besiktas_atolyesi=nud36 ulasin_meclisi=p_ulas gok_okulu=vecihi14 teskilatsiz_parti=p_demirag halkin_sectigi=meclis28 utopya_demirag=p_hurkus",
     "siyah": "sutlucedeki_fabrika=p_killigil yol_enver=enver adaslar=enver_hur bakunun_hatirasi=killigil2 kis_talimi=sarikamis2 amcanin_defteri=p_kut cankaya_kapisi=killigil3 giden_sandiklar=p_killigil utopya_cephane=killigil3 bes_bayrakli_masa=enver_batum utopya_kafkas=bakuelci kis_seferi=sarikamis",
+    "bakir": "yakilan_kitap=karabekir2 yol_karabekir=p_karabekir yetim_yurdu=karabekir3 izmir_1923=p_karabekir turkiyenin_beli=karabekir on_yil_program=karabekir pasa_cankayada=p_karabekir utopya_yetim=halkevi_yaz utopya_gurbuz=erzurum19",
+    "zumrut": "emekli_maresal=p_cakmak yol_senato=cakmak_ata bayurun_taslagi=p_hbayur bolukbasi_kursude=p_bolukbasi yirmi_temmuz=p_cakmak alti_ok_disari=kurultay utopya_senato=meclis28 utopya_nobet=cakmak_ata",
     "altin": "bekleyen_tabut=p_abdulmecid yol_hanedan=halife haydarabad_mektubu=durru beyrut_rihtimi=p_zoya kanun_431=vahdettin cenaze_namazi=halife_cami utopya_sessiz=ksabiha referandum=omer utopya_tacli=halife_oda esitler_masasi=p_nurisaid utopya_dogu=bgazi",
 }
 ODAK = {o.split("=")[0]: (o.split("=")[1], r) for r, v in _O.items() for o in v.split() if not o.endswith("=x")}
@@ -78,3 +82,5 @@ LIDER = {k: "p_" + k.removesuffix("_l") for k in "peker_l yucel_l bayar_l cakmak
 LIDER["basyuce_l"] = "p_necipfazil"
 LIDER |= {"killigil_l": "p_killigil", "nihad_l": "p_zoya", "omerfaruk_l": "p_omerfaruk"}
 DANISMAN["durrusehvar"] = "durru"
+LIDER |= {k + "_l": "p_" + k for k in ("karabekir", "cebesoy", "hbayur")}
+LIDER["cakmakn_l"] = "p_cakmak"
