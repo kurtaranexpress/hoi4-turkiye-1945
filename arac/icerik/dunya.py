@@ -107,7 +107,7 @@ O("t45.281", "Atina'da İki Bayrak", "Kasım sonu 1952. Cumhurbaşkanı Bayar Yu
 O("t45.282", "Atolde Bir Ada Eksik", "1 Kasım 1952. Amerika ilk hidrojen bombasını denedi; Elugelab adası haritadan silindi. Haritacılar yeni baskıda ne yapacaklarını soruyor: boş mu bıraksınlar, üstünü mü çizsinler?", [
     ("Boş bırakın.", sd(-0.02) + ist(-0.01), 8), ("Bizim müttefikimizde var, şükür.", bati(3) + sov(-2), 7)], YAZ)
 O("t45.287", "Üç Başkent, Bir Kâğıt", "28 Şubat 1953. Ankara'da Türkiye, Yunanistan ve Yugoslavya dostluk ve iş birliği antlaşması imzalıyor. Biri komünist, biri krallık, biri yedi yıllık çok partili. Ortak yanları: üçü de Sofya'nın güneyinde ya da batısında uyuyamıyor.", [
-    ("İmzala. (Tarihî)", iyi("GRE", "YUG", m="t45_ittifak") + sov(-3) + bati(4) + bayrak("t45_balkan_pakti") + "hidden_effect = { country_event = { id = t45.289 days = 175 } }\n", 10),
+    ("İmzala. (Tarihî)", iyi("GRE", "YUG", m="t45_ittifak") + sov(-3) + bati(4) + bayrak("t45_balkan_pakti") + "if = {\n\tlimit = { has_country_flag = t45_belgrad_erken }\n" + gir(itibar(3) + sov(-2)) + "\n}\n" + "hidden_effect = { country_event = { id = t45.289 days = 175 } }\n", 10),
     ("Askerî ittifaka çevir, hemen.", iyi("GRE", "YUG", m="t45_ittifak") + "".join(varsa(t, f"give_guarantee = {t}") for t in ("GRE", "YUG")) + sov(5) + sd(0.05) + pp(-60) + bayrak("t45_balkan_pakti") + "hidden_effect = { country_event = { id = t45.289 days = 175 } }\n", 3),
     ("NATO varken gerek yok.", bati(1) + iyi("YUG", m="t45_gerginlik"), 3)], E_ + "generic_sign_treaty2", {
     "n": "Balkan ittifaklarının ortalama ömrü bir sandık şaraptan kısadır. Bu kez Kıbrıs adında bir mantar bekliyor."})

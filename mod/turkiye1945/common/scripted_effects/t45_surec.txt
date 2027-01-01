@@ -1146,6 +1146,193 @@ t45_surec_ay = {
 	}
 	if = {
 		limit = {
+			date > 1947.4.24
+			date < 1947.10.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2130 }
+		}
+		set_country_flag = t45_kr_2130
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2130 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1947.11.15
+			date < 1948.6.1
+			has_government = neutrality
+			has_country_flag = t45_dp_kuruldu
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2131 }
+		}
+		set_country_flag = t45_kr_2131
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2131 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1947.4.5
+			date < 1947.12.1
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_yucel_gitti
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2132 }
+		}
+		set_country_flag = t45_kr_2132
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2132 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1947.6.25
+			date < 1948.2.1
+			has_idea = t45_truman_yardimi
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2133 }
+		}
+		set_country_flag = t45_kr_2133
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2133 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1948.7.10
+			date < 1949.3.1
+			NOT = { has_government = communism }
+			NOT = { has_global_flag = t45_sscb_dagildi }
+			NOT = { has_country_flag = t45_birlikte }
+			NOT = { has_war_with = SOV }
+			NOT = { is_in_faction_with = SOV }
+			YUG = { exists = yes }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2135 }
+		}
+		set_country_flag = t45_kr_2135
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2135 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1948.6.1
+			date < 1949.1.1
+			has_government = neutrality
+			NOT = { has_country_flag = t45_kr_2201 }
+			NOT = { has_country_flag = t45_toprak_tuttu }
+			NOT = { has_completed_focus = T45_on_yedinci_madde }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2136 }
+		}
+		set_country_flag = t45_kr_2136
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2136 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1948.11.22
+			date < 1949.5.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2137 }
+		}
+		set_country_flag = t45_kr_2137
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2137 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1948.5.5
+			date < 1948.12.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2138 }
+		}
+		set_country_flag = t45_kr_2138
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2138 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1948.3.1
+			date < 1948.12.1
+			NOT = { has_government = communism }
+			NOT = { has_global_flag = t45_sscb_dagildi }
+			NOT = { has_country_flag = t45_birlikte }
+			NOT = { has_war_with = SOV }
+			NOT = { is_in_faction_with = SOV }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2139 }
+		}
+		set_country_flag = t45_kr_2139
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2139 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1949.3.1
+			date < 1950.1.10
+			NOT = { has_government = communism }
+			ENG = { exists = yes }
+			NOT = { has_country_flag = t45_kibris_gerginligi }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2140 }
+		}
+		set_country_flag = t45_kr_2140
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2140 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1949.5.20
+			date < 1950.1.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2141 }
+		}
+		set_country_flag = t45_kr_2141
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2141 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1949.5.1
+			date < 1950.1.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2142 }
+		}
+		set_country_flag = t45_kr_2142
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2142 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1949.1.10
+			date < 1949.10.1
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2143 }
+		}
+		set_country_flag = t45_kr_2143
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2143 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
 			date > 1945.7.1
 			date < 1946.3.1
 			has_government = neutrality
@@ -1385,8 +1572,8 @@ t45_surec_ay = {
 	}
 	if = {
 		limit = {
-			date > 1953.1.1
-			date < 1953.10.1
+			date > 1953.2.1
+			date < 1953.8.1
 			has_government = democratic
 			has_country_flag = t45_bayar_secildi
 			NOT = { has_country_flag = t45_ara }
