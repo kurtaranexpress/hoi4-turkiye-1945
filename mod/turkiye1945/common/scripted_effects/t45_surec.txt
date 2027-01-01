@@ -1468,6 +1468,66 @@ t45_surec_ay = {
 	}
 	if = {
 		limit = {
+			date > 1959.3.14
+			date < 1959.8.1
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2158 }
+		}
+		set_country_flag = t45_kr_2158
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2158 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1959.4.1
+			date < 1960.1.1
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2159 }
+		}
+		set_country_flag = t45_kr_2159
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2159 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1955.6.10
+			date < 1956.3.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			check_variable = { var = t45_west value = 40 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2161 }
+		}
+		set_country_flag = t45_kr_2161
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2161 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
+			date > 1956.5.1
+			date < 1957.3.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			check_variable = { var = t45_hard value = 50 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2162 }
+		}
+		set_country_flag = t45_kr_2162
+		set_country_flag = { flag = t45_ara days = 45 value = 1 }
+		country_event = { id = t45.2162 days = 3 random_days = 12 }
+	}
+	if = {
+		limit = {
 			date > 1945.7.1
 			date < 1946.3.1
 			has_government = neutrality
