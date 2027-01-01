@@ -256,7 +256,7 @@ def bitir():
     odak_yaz(); olay_yaz(); karar_yaz(); fikir_yaz(); loc_yaz()
     for y in DOSYA: DOSYA[y] = surume_uydur(DOSYA[y])
     (KOK / "mod" / "turkiye1945.mod").write_text(DOSYA["descriptor.mod"] + 'path="mod/turkiye1945"\n', encoding="utf-8")
-    eski = {p for p in MOD.rglob("*") if p.is_file() and p.suffix in (".txt", ".yml", ".lua", ".gfx")}
+    eski = {p for p in MOD.rglob("*") if p.is_file() and p.suffix in (".txt", ".yml", ".lua", ".gfx", ".gui")}
     yeni = set()
     for y, m in DOSYA.items():
         p = MOD / y; p.parent.mkdir(parents=True, exist_ok=True)

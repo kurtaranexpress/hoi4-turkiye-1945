@@ -1,0 +1,203 @@
+scripted_gui = {
+	t45_cubuk_gui = {
+		context_type = player_context
+		window_name = "t45_cubuk_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+		}
+		dynamic_lists = {
+			t45_cubuk_liste = {
+				array = t45_cubuk
+				value = t45_c
+				index = t45_ci
+				entry_container = "t45_cubuk_kutu"
+			}
+		}
+		properties = {
+			t45_cubuk_simge = {
+				image = "[GetT45CubukIkon]"
+			}
+		}
+		effects = {
+			t45_cubuk_arti_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_pano }
+					clr_country_flag = t45_cb_pano
+					else = { set_country_flag = t45_cb_pano }
+				}
+			}
+			t45_cubuk_zemin_right_click = {
+				if = {
+					limit = { check_variable = { t45_c = 1 } }
+					set_country_flag = t45_cb_gizli_1
+				}
+				if = {
+					limit = { check_variable = { t45_c = 2 } }
+					set_country_flag = t45_cb_gizli_2
+				}
+				if = {
+					limit = { check_variable = { t45_c = 3 } }
+					set_country_flag = t45_cb_gizli_3
+				}
+				if = {
+					limit = { check_variable = { t45_c = 4 } }
+					set_country_flag = t45_cb_gizli_4
+				}
+				if = {
+					limit = { check_variable = { t45_c = 5 } }
+					set_country_flag = t45_cb_gizli_5
+				}
+				if = {
+					limit = { check_variable = { t45_c = 6 } }
+					set_country_flag = t45_cb_gizli_6
+				}
+				if = {
+					limit = { check_variable = { t45_c = 7 } }
+					set_country_flag = t45_cb_gizli_7
+				}
+				if = {
+					limit = { check_variable = { t45_c = 8 } }
+					set_country_flag = t45_cb_gizli_8
+				}
+				if = {
+					limit = { check_variable = { t45_c = 9 } }
+					set_country_flag = t45_cb_gizli_9
+				}
+				if = {
+					limit = { check_variable = { t45_c = 10 } }
+					set_country_flag = t45_cb_gizli_10
+				}
+				t45_cubuk_tazele = yes
+			}
+		}
+	}
+	t45_cubuk_pano_gui = {
+		context_type = player_context
+		window_name = "t45_cubuk_pano"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_cb_pano
+		}
+		effects = {
+			t45_cubuk_kapat_click = {
+				clr_country_flag = t45_cb_pano
+			}
+			t45_cubuk_satir_1_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_1 }
+					clr_country_flag = t45_cb_gizli_1
+					else = { set_country_flag = t45_cb_gizli_1 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_2_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_2 }
+					clr_country_flag = t45_cb_gizli_2
+					else = { set_country_flag = t45_cb_gizli_2 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_3_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_3 }
+					clr_country_flag = t45_cb_gizli_3
+					else = { set_country_flag = t45_cb_gizli_3 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_4_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_4 }
+					clr_country_flag = t45_cb_gizli_4
+					else = { set_country_flag = t45_cb_gizli_4 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_5_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_5 }
+					clr_country_flag = t45_cb_gizli_5
+					else = { set_country_flag = t45_cb_gizli_5 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_6_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_6 }
+					clr_country_flag = t45_cb_gizli_6
+					else = { set_country_flag = t45_cb_gizli_6 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_7_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_7 }
+					clr_country_flag = t45_cb_gizli_7
+					else = { set_country_flag = t45_cb_gizli_7 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_8_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_8 }
+					clr_country_flag = t45_cb_gizli_8
+					else = { set_country_flag = t45_cb_gizli_8 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_9_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_9 }
+					clr_country_flag = t45_cb_gizli_9
+					else = { set_country_flag = t45_cb_gizli_9 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_10_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_10 }
+					clr_country_flag = t45_cb_gizli_10
+					else = { set_country_flag = t45_cb_gizli_10 }
+				}
+				t45_cubuk_tazele = yes
+			}
+		}
+		triggers = {
+			t45_cubuk_tik_1_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_1 }
+			}
+			t45_cubuk_tik_2_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_2 }
+			}
+			t45_cubuk_tik_3_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_3 }
+			}
+			t45_cubuk_tik_4_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_4 }
+			}
+			t45_cubuk_tik_5_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_5 }
+			}
+			t45_cubuk_tik_6_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_6 }
+			}
+			t45_cubuk_tik_7_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_7 }
+			}
+			t45_cubuk_tik_8_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_8 }
+			}
+			t45_cubuk_tik_9_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_9 }
+			}
+			t45_cubuk_tik_10_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_10 }
+			}
+		}
+	}
+}
