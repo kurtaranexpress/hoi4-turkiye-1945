@@ -13,7 +13,7 @@ tags={
 name="Türkiye 1945"
 supported_version="OYUN_SURUMU"
 ''')
-yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1956.1.1.1"')
+yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1962.1.1.1"')
 
 loc("T45_BOOKMARK_NAME", "Türkiye 1945")
 loc("T45_BOOKMARK_DESC", "7 Haziran 1945. Avrupa'da savaş bir ay önce bitti. Moskova'da Molotov, Büyükelçi Selim Sarper'in karşısına Kars, Ardahan ve Boğazlar'la çıkıyor. Aynı gün Ankara'da dört milletvekili, partilerine demokrasi isteyen bir önerge veriyor. Bundan sonrası sende.")
@@ -285,6 +285,10 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_hard = 55 }
 	set_variable = { t45_subay = 20 }
 	set_variable = { t45_catlak = 5 }
+	set_variable = { t45_kurum = 15 }
+	set_variable = { t45_borc = 10 }
+	set_variable = { t45_itibar = 12 }
+	add_ideas = t45_yer_0
 	t45_gecim_yansit = yes
 	add_dynamic_modifier = { modifier = t45_gecim_dm }
 	add_dynamic_modifier = { modifier = t45_golge_dm }
@@ -405,6 +409,18 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.44", "1953-05-30"),
     ("TUR", "t45.246", "1953-07-10"),
     ("TUR", "t45.33", "1953-10-12"),
+    # Ortak iskelet (icerik/duzen.py)
+    ("TUR", "t45.404", "1950-10-15"),
+    ("TUR", "t45.405", "1954-08-20"),
+    ("TUR", "t45.406", "1954-06-30"),
+    ("TUR", "t45.407", "1955-09-06"),
+    ("TUR", "t45.409", "1956-11-06"),
+    ("TUR", "t45.410", "1957-10-10"),
+    ("TUR", "t45.411", "1957-10-27"),
+    ("TUR", "t45.412", "1958-10-20"),
+    ("TUR", "t45.413", "1958-07-14"),
+    ("TUR", "t45.414", "1959-02-20"),
+    ("TUR", "t45.415", "1960-04-18"),
     # Hayat ve kültür (icerik/hayat.py)
     ("TUR", "t45.348", "1945-07-16"),
     ("TUR", "t45.354", "1945-12-10"),
@@ -480,7 +496,9 @@ _GER = _BAR + "NOT = { has_country_flag = t45_sovyet_anlasma }\n"
 def _b(f): return f"has_country_flag = {f}\n"
 def _nb(f): return f"NOT = {{ has_country_flag = {f} }}\n"
 _DP = _TEK + _b("t45_dp_kuruldu") + _nb("t45_dp_yasak") + _nb("t45_sal")
+NU_ = "NOT = { has_country_flag = t45_utopya }\n"
 SART = {
+    406: _DEM + _b('t45_bayar_secildi') + NU_, 407: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n", 409: _BAR + "country_exists = EGY\nHUN = { has_government = communism }\n", 410: _BAR + "country_exists = SYR\n", 411: _DEM + _b('t45_bayar_secildi') + NU_, 412: _DEM + _b('t45_bayar_secildi') + NU_, 413: "country_exists = IRQ\n", 414: _DEM + _b('t45_bayar_secildi') + NU_, 415: _DEM + _b('t45_bayar_secildi') + NU_ + "NOT = { has_country_flag = t45_erken_secim }\n",
     6: _TEK, 7: _TEK, 8: _BAR, 9: _NKOM, 11: _GER, 12: _TEK, 13: _BAR, 14: _TEK, 15: _TEK + _nb("t45_sal"), 16: _GER, 17: _TEK, 18: _NFAS + _NKOM,
     19: _NKOM + _b("t45_sol_yasal"), 20: _GER + _NKOM + "NOT = { has_idea = t45_truman_yardimi }\n", 21: _NKOM, 22: _TEK + _nb("t45_hakem") + _nb("t45_truman_ret"), 23: _NKOM, 24: _GER + _NKOM,
     25: _NFAS + _NKOM, 27: _BAR, 30: _DEM, 31: _BAR + _NKOM, 32: _BAR + "NOT = { has_global_flag = t45_wallace }\n", 34: _NKOM + _nb("t45_nazim_ozgur"), 39: _TEK, 40: _GER, 41: _TEK, 43: _TEK,
@@ -621,6 +639,7 @@ A.append("""if = {
 	subtract_from_variable = { t45_ulku = 1 }
 	clamp_variable = { var = t45_ulku min = 0 max = 100 }
 }
+t45_duzen_ay = yes
 t45_kelepce = yes""")
 # Eşikler
 def esik(ko, fl, ol, gun): A.append(f"if = {{\n\tlimit = {{\n{gir(ko, 2)}\n\t\tNOT = {{ has_country_flag = {fl} }}\n\t}}\n\tset_country_flag = {{ flag = {fl} days = {gun} value = 1 }}\n\tcountry_event = {{ id = {ol} days = 3 }}\n}}")
