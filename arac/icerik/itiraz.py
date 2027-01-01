@@ -13,7 +13,7 @@ K_ = " (Sahne kurgudur.)"
 _KURSU = _TEK + "NOT = { has_idea = t45_beyin_gocu }\n"
 
 # ================================================================ Üç kürsü: 21 Şubat 1948 Üniversitelerarası Kurul, 5-6 Temmuz 1948 bütçe (dergipark 1934823)
-surec("kursu", 2000, CHP + _KURSU + "date > 1947.12.20\ndate < 1948.5.1\n", [
+surec("kursu", 2000, CHP + _KURSU + "date > 1948.2.21\ndate < 1948.5.1\n", [
  ("Kurul Bozdu", "Boratav, Berkes ve Boran üniversiteden çıkarılmıştı; Üniversitelerarası Kurul kararı hem usulden hem esastan bozdu. Hukuk hocalara hak verdi. Fakültenin kapısında bir kalabalık var, hukuk okumuyor; ama içeride onları dinlemek isteyen bir kalabalık daha var. Kapıcı iki kalabalığa da aynı saati söyledi." + K_, [
    ("Kararı uygula, kapıya polis koy.", kurum(4) + pp(-35) + it(2), 4, 4), ("Dersleri “geçici” durdur." + " (Tarihî)", pp(25) + kurum(-2) + it(-1), -3, 8), ("Dersi bahçede versinler, isteyen dinlesin.", itibar(4) + ist(-0.01) + it(1), 3, 4)], YAZ, {
    "n": "Talebe tek blok değildi. Gazeteler bir kısmını “gençlik” diye yazdı, öteki kısmının yaşı kaçtı bilmiyoruz.", "k": "Üniversiteyi kalabalıktan korumak için kurmuştuk. Kalabalığa sormaya başladık.", "t": "Kürsüde Moskova'nın sesi duyulmasın dedik. Kimin duyacağına mahkeme karar verseydi, daha çok ikna olurduk."}, 130),
@@ -27,7 +27,7 @@ surec("kursu", 2000, CHP + _KURSU + "date > 1947.12.20\ndate < 1948.5.1\n", [
 
 # ================================================================ Kasım Gülek: 1950 kurultayı, Karadeniz gezisi 28 Temmuz-11 Ağustos 1956, 1959 mektup (dergipark 2448978, 5055749)
 surec("gulek", 2010, DP + "date > 1950.9.1\ndate < 1951.9.1\n", [
- ("Alkışlanan Öteki", "Karşındaki partinin kurultayı. İnönü genel sekreterliğe Nihat Erim'i gösterdi; salon Kasım Gülek'i seçti. Yirmi yedi yıllık partide ilk kez böyle bir şey oluyor. Delegeler oyu attıktan sonra bir süre elleriyle ne yapacaklarını bilemedi. Bu akşam senin partinde de herkes aynı haberi, aynı sessizlikle okuyor." + K_, [
+ ("Alkışlanan Öteki", "Karşındaki partinin kurultayı yazın toplandı. İnönü genel sekreterliğe Nihat Erim'i gösterdi; salon Kasım Gülek'i seçti. Yirmi yedi yıllık partide ilk kez böyle bir şey oluyor. Delegeler oyu attıktan sonra bir süre elleriyle ne yapacaklarını bilemedi. Senin partinde o haberi hâlâ konuşuyorlar, kapıyı kapatıp." + K_, [
    ("Tebrik telgrafı. Bizim kurultay da böyle olsun.", kurum(4) + rejim(0.05) + pp(-40) + it(2), 4, 3), ("“Kendi aralarında bile anlaşamıyorlar.”", pp(30) + pop("democratic", 0.01) + it(-1), -2, 8), ("Okudun. Katladın.", pp(5), 0, 6)], P + "political_rally", {
    "n": "Muhalefete düşmek bir partiye demokrasiyi bir gecede öğretir. İktidar aynı dersi daha uzun okutur, kalan da çok olur."}, 420),
  ("Cambridge'li Çarık", "Gülek köy köy geziyor, ayağında çarık. Cambridge'de okumuş; çarığı iyi bağlayamamış. Bir köylü eğildi, düzeltti, sonra kendi lastik ayakkabısına baktı: “Biz bunu bırakalı üç sene oldu beyim.” Senin il başkanın da bir çift çarık sipariş etti." + K_, [
@@ -46,7 +46,7 @@ surec("gulek", 2010, DP + "date > 1950.9.1\ndate < 1951.9.1\n", [
 
 # ================================================================ Halide Edib: 1950-54 bağımsız İzmir vekili (Müezzinoğlu 2017)
 surec("halide", 2020, DP + "date > 1950.6.20\ndate < 1951.3.1\n", [
- ("Kendi Listenden Gelen İtiraz", "Hükûmet programı okunuyor, sıralar alkışa hazır. Halide Edib Adıvar söz aldı; senin listenden seçildi, rozeti yok. Programı destekledi, sonra bir “ama” dedi: tek parti gitti, zihniyeti kalmasın. Alkış ile “ama” aynı anda geldi, zabıt kâtibi hangisini önce yazacağını sordu. (Uyarı gerçektir, kâtip değil.)", [
+ ("Kendi Listenden Gelen İtiraz", "Hükûmet programının ardından sıralar hâlâ alkışa hazır. Halide Edib Adıvar söz aldı; senin listenden seçildi, rozeti yok. Programı destekledi, sonra bir “ama” dedi: tek parti gitti, zihniyeti kalmasın. Alkış ile “ama” aynı anda geldi, zabıt kâtibi hangisini önce yazacağını sordu. (Uyarı gerçektir, kâtip değil.)", [
    ("“Ama”yı önce yaz.", kurum(4) + pp(-25) + it(2), 4, 4), ("Alkışla, unut." + " (Tarihî)", pp(20), -1, 8), ("Sırasını arkaya ver, yer dar.", pp(30) + kurum(-3) + it(-2), -4, 4)], MEC, {
    "n": "1919'da Sultanahmet'te yüz binlere konuşmuştu. 1950'de dört yüz küsur kişiye konuştu, duyan daha azdı.", "m": "Bizim saflarda da biri bunu söylemeliydi.", "k": "Onu yıllarca biz dinlememiştik. Tuhaf, şimdi haklı çıkışını da biz alkışlıyoruz."}, 180),
  ("Gülme Maddesi", "Kanun teklifinde bir madde: hükûmet üyelerini küçük düşüren karikatür suç sayılsın. Halide Edib itiraz etti, karşı sıralardan Bölükbaşı alkışladı. Komisyon “küçük düşürme”yi tarif etmeye çalışıyor; örnek olsun diye birkaç karikatür getirdiler, toplantı uzadı, gülüyorlar." + K_, [

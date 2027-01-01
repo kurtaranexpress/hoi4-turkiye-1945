@@ -53,7 +53,7 @@ surec("gunaltay", 930, CHP + _TEK + "date > 1949.1.20\ndate < 1949.9.1\n" + E("b
    ("Ayağa kalksın: “Benimdir.”", kurum(3) + itibar(3) + pp(-30), 4, 4), ("“Gençlik” desin.", pp(25) + itibar(-3), -3, 7), ("Devamını da okutsun. Asıl orası güzel.", itibar(4) + ist(-0.01), 3, 4)], MEC, {
    "n": "1915'te “Zulmetten Nura”'yı yazmış, aynı yıl mebus olmuştu. Türkiye'de insanların eski kitapları, eski arkadaşlarından daha çok konuşur.",
    "m": "Cumhuriyet'in başbakanı, medreseden gelen bir kalemdi. Bunu onun ağzından duymak bize iyi gelirdi.", "k": "Değişmek ayıp değildir. Değişmemiş gibi yapmak ayıptır."}, 130),
- ("İki Kızın Sorusu", "Akşam yemeği. Kızlarından biri okulda din dersi istiyor, öteki laboratuvar. Günaltay ikisine de hak verdi, çorba soğudu. Hanımı sordu: “Memleketi de böyle mi idare ediyorsun?” Başbakan bir süre düşündü, not aldı." + K_, [
+ ("İki Kızın Sorusu", "Komşuda akşam yemeği. Evin iki kızından biri okulda din dersi istiyor, öteki laboratuvar. Günaltay ikisine de hak verdi, çorba soğudu. Ev sahibi sordu: “Memleketi de böyle mi idare ediyorsun?” Başbakan bir süre düşündü, not aldı." + K_, [
    ("Önce ikisinin de öğretmeni yetişsin.", borc(2) + kurum(2) + itibar(2), 4, 4), ("Ders olsun, seçen alsın.", pop("neutrality", 0.02) + pp(-15), 3, 6), ("Çorbayı ısıtın, konu kapansın.", pp(25) + ist(-0.01), -2, 5)], YAZ, {
    "n": "Laboratuvarla din dersi kavgası çoğunlukla üçüncü bir şeyin yokluğundan çıkar: öğretmenin."}, 130),
  ("Doğru Çıkan Hesap", "Bir müfettiş seçim kanununun partiye neye mal olacağını hesaplamış: gizli oy, açık sayım, başında hâkim. Hesap dört sayfa, sonu bir rakam. Günaltay tekrar topladı, aynı çıktı. Müfettiş umutla sordu: “Vazgeçiyor muyuz?”" + K_, [
