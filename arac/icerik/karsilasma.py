@@ -210,3 +210,36 @@ sahne(2160, "Montaj Hattı", "1959.2.1", "1959.12.1", _NKOM + NU_ + CUNTASIZ,
        ("Şartsız izin. Fabrika kurulsun, gerisi gelir.", bayrak("t45_montaj") + borc(4) + gecim(-2) + bati(1), 8),
        ("Döviz yok. Kamyonu ithal etmek daha ucuz.", borc(-1) + itibar(-1), 4)], SANAYI,
       "Otosan 1959'da kuruldu, ilk araçlar ertesi yıl montaj hattından çıktı. İlk yerli otomobil Anadol 1966'da aynı fabrikada üretildi.")
+
+sahne(2158, "Sözcünün Cenazesi", "1959.3.14", "1959.8.1", DPH,
+      "Faik Ahmet Barutçu 14 Mart'ta öldü. Trabzonlu gazeteci, Millî Mücadele'de İstikbal'i çıkarmıştı; son yıllarında Halk Partisi'nin Meclis'teki sözcüsüydü. Karşı sıralarda onu sevmeyen çoktu, dinlemeyen yoktu." + PR +
+      "Geride bir dolap defter kaldı: 1939'dan bu yana katıldığı toplantıların notları. Cenaze yarın. Meclis'te kavganın eksik olmadığı bir yılda, iktidarın o cenazede nerede duracağına bakan çok.",
+      [("Hükûmet cenazede ön safta dursun.", rejim(0.03) + ist(0.01) + pp(-10), 6),
+       ("Bir çelenk yeter.", pp(5), 10),
+       ("Sözcüleri öldü diye tören yapacak değiliz.", rejim(-0.03) + ist(-0.01) + pp(10), 4)], MECLIS,
+      "Barutçu 1947-49'da başbakan yardımcısıydı. Tuttuğu notlar 1977'de “Siyasi Anılar” adıyla basıldı; tek parti yıllarının içeriden yazılmış en ayrıntılı tanıklıklarından biridir.")
+
+sahne(2159, "Ocağın Yeni Başkanı", "1959.4.1", "1960.1.1", DPH,
+      "Türk Ocakları yeni başkanını seçti: Selçuklu tarihçisi, iktidar partisinin Trabzon milletvekili Osman Turan. Ocak 1912'de kuruldu, 1931'de kapatılıp binaları partiye devredildi, 1949'da yeniden açıldı. Eski Ocak binalarının çoğu bugün Hazine'de ya da başka kurumların elinde." + PR +
+      "Ocak binalarını ve bir ödenek istiyor. Yeni başkan hem Ocak kürsüsünde hem Meclis sırasında oturuyor. Verirsen Ocak büyür; kimin Ocağı olarak büyüyeceği ayrı soru.",
+      [("Binaları ve ödeneği ver.", pp(15) + itibar(1) + kurum(-2) + rejim(-0.02), 10),
+       ("Bina evet, ödenek hayır. Tüzüğe partisizlik yazılsın.", itibar(2) + kurum(1) + pp(-10), 6),
+       ("Dernek kendi yağıyla kavrulsun.", kurum(1) + pp(-5), 5)], MEYDAN,
+      "Osman Turan 1959'da Türk Ocakları genel başkanı seçildi. Ertesi yıl Yassıada'da yargılananlar arasındaydı.")
+
+# ---------------------------------------------------------------- 1954-56: gündelik hayat
+sahne(2161, "Yamaçtaki Otel", "1955.6.10", "1956.3.1", _NKOM + NU_ + CUNTASIZ + var_ust("t45_west", 40),
+      "İstanbul'da, Boğaz'a bakan yamaçta yeni bir otel açıldı: Hilton. Parasını Emekli Sandığı verdi, planını Amerikalı mimarlarla Sedad Hakkı Eldem çizdi, işletmesi Amerikan şirketinde. Açılışa Hollywood'dan uçakla yıldızlar geldi; girişteki saçak uçan halıya benziyor." + PR +
+      "Memurun emeklilik parası turistin yatağına yatırıldı. Savunan, döviz getirecek ve ülkeyi tanıtacak diyor. Eleştiren soruyor: aynı parayla kaç memur evi yapılırdı? Sandık yeni oteller için izin bekliyor.",
+      [("Sandık otel yapmayı sürdürsün: İzmir, Ankara, Bursa.", bati(2) + itibar(1) + borc(2), 10),
+       ("Bir otel yeter. Sandığın parası memur evine.", gecim(-2) + pp(-10), 6),
+       ("Ne otel ne ev: Sandık Hazine'ye borç versin.", borc(-3) + gecim(1) + kurum(-1), 4)], SANAYI,
+      "İstanbul Hilton 10 Haziran 1955'te açıldı. Emekli Sandığı sonraki yıllarda İzmir'de Büyük Efes'i, Ankara'da Büyük Ankara'yı yaptırdı.")
+
+sahne(2162, "Tezgâh Altı", "1956.5.1", "1957.3.1", _NKOM + NU_ + CUNTASIZ + var_ust("t45_hard", 50),
+      "Çarşıda kahve yok, gaz yok, çivi tezgâh altında. Bakkal etiketi değiştirmiyor, malı saklıyor; kasap yarın gel diyor. Gazeteler her gün bir vurguncu resmi basıyor, kuyruk yine de kısalmıyor. Savaş yıllarının Millî Korunma Kanunu raftan indirilmek üzere." + PR +
+      "Masada üç kâğıt var. Biri kâr haddi ve narh: müfettiş dükkân dükkân gezecek. Biri ithalat listesi: mal gelirse fiyat düşer, döviz de gider. Üçüncüsünü yazan iktisat hocası kısa kesmiş: para çok basıldı, önce o dursun.",
+      [("Narh ve kâr haddi. Vurguncu mahkemeye.", gecim(-3) + kurum(-2) + pp(10), 10),
+       ("İthalatı aç, raflar dolsun.", gecim(-4) + borc(5), 6),
+       ("Matbaayı durdur. Fiyat kendi yerini bulsun.", gecim(2) + borc(-2) + kurum(2) + pp(-20), 3)], MEYDAN,
+      "Millî Korunma Kanunu Haziran 1956'da ağırlaştırılarak yeniden uygulandı. Binlerce esnaf yargılandı, mal tezgâh altına indi; kanun 1960'ta kaldırıldı.")
