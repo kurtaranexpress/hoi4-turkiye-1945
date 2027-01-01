@@ -1,7 +1,7 @@
 """Görsel eşlemesini üretilen dosyalara işler. dsl.bitir çağırır; içerik dosyalarındaki resim ve ikonlar varsayılan kalır."""
 import re
 import dsl
-from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER, RUH
+from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER, RUH, ADAYLI
 
 GFX = dsl.MOD / "gfx"
 TUR = {  # tür: (klasör, sprite öneki)
@@ -37,6 +37,9 @@ def isim(tur, ad): return TUR[tur][1] + ad
 def olay_resmi():
     r = {f"t45.{n}": "GFX_report_event_" + k for k, v in OYUN.items() for n in v.split()}
     r.update({f"t45.{n}": isim("olay", k) for k, v in FOTO.items() if var("olay", k) for n in v.split()})
+    for n, v in ADAYLI.items():
+        h = [k for k in v if var("olay", k)]
+        if h: r[f"t45.{n}"] = isim("olay", h[0])
     return r
 
 
