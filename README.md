@@ -20,6 +20,7 @@ Mod açıkken ana oyunun 1936-45 olayları ve eski Türkiye kararları kapalıd�
 ## Ne var
 
 - Küçük süreçler, dokuz millî kurum, altı kilit koltuk ve 29 aday; hepsinin artısı ve bedeli var.
+- Bakanlar Kurulu penceresi: ana çubukta komuta gücünün sağındaki düğmeyle açılır, altı koltuğa ilk günden atama yapılır. İlk ayların işleri karar ekranında ayrı bir başlıktadır.
 - On bir görüşün (Envercilik, Osmanlıcılık, Karabekir ve Millet Partisi dahil) kendi ülküsüne giden yolu. Her yolun iki engeli, bazılarının iki ayrı sonu, her sonun da bir bedeli var.
 - Üç gösterge: Sovyet Baskısı, Batı'nın Güveni, Geçim Sıkıntısı. Komşular her ay bunları iter.
 - Sayısı gösterilmeyen dördüncü bir gösterge: kışladaki huzursuzluk. Hileli seçim, yoksulluk ve kapanan rejim büyütür; büyürse subaylar kendi yoluna gider.
