@@ -9,11 +9,15 @@ CUM = {"EST": "democratic", "LAT": "democratic", "LIT": "democratic", "UKR": "de
        "KAZ": "neutrality", "UZB": "neutrality", "TMS": "neutrality", "KYR": "neutrality", "TAJ": "neutrality", "DAG": "neutrality"}
 s = ["# Birlik dağılır: cumhuriyetler ayrılır, uydular serbest kalır, Moskova içine döner\nt45_birlik_dagilsin = {\n\tset_global_flag = t45_sscb_dagildi"]
 for t in ("POL", "ROM", "BUL", "HUN", "DDR"):
-    s.append(f"\tif = {{\n\t\tlimit = {{ country_exists = {t} {t} = {{ is_subject_of = SOV }} }}\n\t\tSOV = {{ set_autonomy = {{ target = {t} autonomous_state = autonomy_free }} }}\n\t}}")
+    s.append(f"\tif = {{\n\t\tlimit = {{ country_exists = {t} {t} = {{ is_subject_of = SOV }} }}\n\t\tSOV = {{ set_autonomy = {{ target = {t} autonomy_state = autonomy_free }} }}\n\t}}")
 for t, i in CUM.items():
     s.append(f"""	if = {{
 		limit = {{ NOT = {{ country_exists = {t} }} }}
 		SOV = {{ release = {t} }}
+		if = {{
+			limit = {{ country_exists = {t} {t} = {{ is_subject_of = SOV }} }}
+			SOV = {{ end_puppet = {t} }}
+		}}
 		if = {{
 			limit = {{ country_exists = {t} }}
 			{t} = {{
@@ -28,7 +32,7 @@ s.append("""	if = {
 		AZR = { transfer_state = 229 }
 		if = {
 			limit = { AZR = { is_subject_of = SOV } }
-			SOV = { set_autonomy = { target = AZR autonomous_state = autonomy_free } }
+			SOV = { set_autonomy = { target = AZR autonomy_state = autonomy_free } }
 		}
 	}
 	SOV = { add_ideas = t45_kucuk_moskova }

@@ -5297,7 +5297,7 @@ country_event = {
 		name = t45_e202_s_a
 		ai_chance = { factor = 10 }
 		hidden_effect = {
-			if = { limit = { RAJ = { is_subject = yes } } RAJ = { OVERLORD = { set_autonomy = { target = RAJ autonomous_state = autonomy_free } } } }
+			if = { limit = { RAJ = { is_subject = yes } } ENG = { end_puppet = RAJ } }
 			PAK = { transfer_state = 440 transfer_state = 442 transfer_state = 443 transfer_state = 444 transfer_state = 988 transfer_state = 989 transfer_state = 987 transfer_state = 1012 transfer_state = 430 set_politics = { ruling_party = democratic elections_allowed = yes } }
 		}
 		add_political_power = 20

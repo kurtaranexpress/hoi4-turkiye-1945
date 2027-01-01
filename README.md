@@ -2,7 +2,7 @@
 
 Hearts of Iron IV için ayrı bir mod. 7 Haziran 1945'te, Molotov'un talepleri ile Dörtlü Takrir'in aynı güne düştüğü hafta başlar. Merkezde Türkiye var.
 
-**Durum: 0.1, oyunda henüz açılıp denenmedi.** Hedef sürüm 1.16.7; yazım denetimi bu sürümün dosyalarına göre yapıldı. Daha yeni sürümlerde harita ve bazı etkiler farklı olduğundan uyarlama gerekir (`arac/surum.json`).
+**Durum: 0.2 geliştiriliyor, oyunda henüz açılıp denenmedi.** Hedef sürüm 1.16.7; yazım denetimi bu sürümün dosyalarına göre yapıldı. Daha yeni sürümlerde harita ve bazı etkiler farklı olduğundan uyarlama gerekir (`arac/surum.json`).
 
 ## Kurulum
 
@@ -16,9 +16,11 @@ Hata olursa `Belgeler\Paradox Interactive\Hearts of Iron IV\logs\error.log` dosy
 
 ## Ne var
 
-- Yedi görüşün kendi ülküsüne giden yolu. Her yolun iki engeli, bazılarının iki ayrı sonu, her sonun da bir bedeli var.
+- Dokuz görüşün (Envercilik ve Osmanlıcılık dahil) kendi ülküsüne giden yolu. Her yolun iki engeli, bazılarının iki ayrı sonu, her sonun da bir bedeli var.
 - Üç gösterge: Sovyet Baskısı, Batı'nın Güveni, Geçim Sıkıntısı. Komşular her ay bunları iter.
 - Sayısı gösterilmeyen dördüncü bir gösterge: kışladaki huzursuzluk. Hileli seçim, yoksulluk ve kapanan rejim büyütür; büyürse subaylar kendi yoluna gider.
+- Beşinci gösterge Sovyet Çatlağı: Moskova'nın kendi krizinde birlik dağılabilir, her yol buna ayrı cevap verir, gizli bir Kafkasya Konfederasyonu sonu vardır. Dağılma kurgudur; 1945-53'te sınırdaki cumhuriyetler ayrılmaya yaklaşmadı.
+- Komşular ve dünya: Batı Trakya, Bulgaristan, Suriye'nin üç darbesi, Musaddık, Filistin, Kıbrıs, Doğu Türkistan göçü. Bazı zincirlerde tarih değiştirilebilir.
 - Şal kararı, ertelenen seçim, 1950 öncesi sandık sistemi seçimi, seçim gecesi, tasfiyelerin içeride bıraktığı yara.
 - Haziran 1945'ten 1953'e tarihli olaylar. Önemli olaylarda dört anlatı (Atatürkçü, muhafazakâr, Türkçü, sol) ve varsayılan olarak tarihçinin notu. Olgular hepsinde aynıdır, yorum değişir.
 - Oyun kuralları: Stalin'in sabrı (zorluk), 1948 ABD seçimi, Yunan ve Çin iç savaşlarının sonucu.
@@ -36,4 +38,5 @@ Mod dosyaları elle değil `arac/icerik/` altındaki metinlerden üretilir:
 HOI4_KAYNAK="<oyun klasörü>" python3 arac/yap.py   # mod/ klasörünü üretir
 HOI4_KAYNAK="<oyun klasörü>" python3 arac/denetle.py   # hataları arar
 python3 arac/benzetim.py   # göstergelerin dengesini kabaca sınar
+HOI4_KAYNAK="<oyun klasörü>" python3 arac/sozdizim.py   # bilinmeyen etki ve tetikleyicileri bulur
 ```

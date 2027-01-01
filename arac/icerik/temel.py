@@ -169,6 +169,13 @@ LIDER = {
     "ITA": ("democratic", _p(62, 6, 4, 28), "Ferruccio Parri", "liberalism", "GFX_Portrait_Europe_Generic_1"),
     "GRE": ("democratic", _p(58, 12, 2, 28), "Petros Vulgaris", "conservatism", "GFX_Portrait_Europe_Generic_2"),
 }
+TEKNIK = """infantry_weapons infantry_weapons1 infantry_weapons2 improved_infantry_weapons improved_infantry_weapons_2 advanced_infantry_weapons infantry_at infantry_at2 support_weapons support_weapons2 support_weapons3 support_weapons4
+motorised_infantry mechanised_infantry basic_machine_tools improved_machine_tools advanced_machine_tools assembly_line_production construction1 construction2 construction3 construction4 excavation1 excavation2 excavation3 excavation4
+fuel_silos fuel_refining fuel_refining2 fuel_refining3 electronic_mechanical_engineering radio improved_radio advanced_radio radio_detection cavity_magnatron centimetric_radar mechanical_computing computing_machine improved_computing_machine
+tech_support tech_engineers tech_engineers2 tech_engineers3 tech_recon tech_recon2 tech_recon3 tech_maintenance_company tech_maintenance_company2 tech_field_hospital tech_field_hospital2 tech_logistics_company tech_logistics_company2 tech_signal_company tech_signal_company2""".split()
+fikir("t45_zafer_ordusu", "Berlin'den Dönen Ordu", "Göğüsleri madalya dolu, çizmeleri delik. Dünyada bundan kalabalık bir ordu yok.", "generic_morale_bonus", "army_attack_factor = 0.1\narmy_org_factor = 0.1\nexperience_gain_army_factor = 0.1")
+fikir("t45_yikik_birlik", "Yıkık Şehirler, Yirmi Yedi Milyon Ölü", "Zafer kürsüsünün arkasında Smolensk, Minsk, Kiev: bacalar ayakta, evler yok.", "generic_disjointed_gov", "industrial_capacity_factory = -0.2\nconscription_factor = -0.15\nsupply_consumption_factor = 0.1")
+fikir("t45_borclu_imparatorluk", "Borçlu İmparatorluk", "Londra savaşı kazandı, kasayı kaybetti. Ekmek bile karneye girecek.", "generic_disjointed_gov", "industrial_capacity_factory = -0.15\nconsumer_goods_factor = 0.08")
 s = ["""# Haziran 1945 dünyası. Yalnızca bu senaryoda çalışır.
 t45_dunyayi_kur = {
 	if = {
@@ -224,8 +231,26 @@ s.append("""		SOV = {
 		# Pasifik savaşı sürüyor
 		USA = { declare_war_on = { target = JAP type = annex_everything } }
 		ENG = { declare_war_on = { target = JAP type = annex_everything } }
+		USA = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 30 } }
+		SOV = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 20 } add_ideas = t45_zafer_ordusu add_timed_idea = { idea = t45_yikik_birlik days = 1460 } }
+		ENG = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_timed_idea = { idea = t45_borclu_imparatorluk days = 1460 } }
 		TUR = { t45_turkiyeyi_kur = yes }
 	}
+}
+# 1939 başlangıcının tekniğini 1945'e taşır
+t45_savas_teknigi = {
+	set_technology = {
+""" + "".join(f"\t\t{t} = 1\n" for t in TEKNIK) + """		popup = no
+	}
+}
+t45_buyuk_guc = {
+	add_manpower = 1500000
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 60000 producer = THIS }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 5000 producer = THIS }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 4000 producer = THIS }
+	army_experience = 200
+	air_experience = 100
+	navy_experience = 100
 }
 """)
 yaz("common/scripted_effects/t45_dunya.txt", "\n".join(s))

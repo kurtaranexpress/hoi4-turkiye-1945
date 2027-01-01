@@ -1,5 +1,37 @@
 ideas = {
 	country = {
+		t45_zafer_ordusu = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.1
+				army_org_factor = 0.1
+				experience_gain_army_factor = 0.1
+			}
+		}
+
+		t45_yikik_birlik = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.2
+				conscription_factor = -0.15
+				supply_consumption_factor = 0.1
+			}
+		}
+
+		t45_borclu_imparatorluk = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.15
+				consumer_goods_factor = 0.08
+			}
+		}
+
 		t45_silah_altinda = {
 			picture = generic_reserve_divisions
 			allowed_civil_war = { always = yes }
