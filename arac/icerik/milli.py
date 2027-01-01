@@ -81,6 +81,6 @@ loc("t45_hafiza_dm", "Ülkenin Hafızası"); loc("t45_hafiza_dm_desc", "Doğru y
 gor_ = {}
 for f, t, iyi in HATIRA: gor_[f] = (t, iyi)
 kategori("t45_hafiza", "Ülkenin Hafızası", "Başladığın her iş bir iz bırakır." + "".join(metin("Iz" + f[7:].replace("_", ""), (_b(f), f"\\n§{'G' if i else 'R'}•§! {t}")) for f, (t, i) in gor_.items()), oncelik=40, gorunur="OR = { " + " ".join(f"has_country_flag = {f}" for f in gor_) + " }")
-yaz("common/scripted_effects/t45_surec.txt", "# Küçük süreçlerin başlangıcı, millî kurumların aylığı\nt45_surec_ay = {\n" + gir("\n".join(M)) + "\n}\nt45_surec_kur = {\n" + gir("\n".join(f"set_variable = {{ t45_kr_{k} = {v[0]} }}" for k, v in KUR.items()) + "\n" + "\n".join(f"set_variable = {{ t45_hf_{a} = 0 }}" for a in H) + "\n" + "\n".join(f"set_variable = {{ t45_kl_{s} = 1 }}" for s in "bas dis ic egitim tarim kurmay".split()) + "\nadd_dynamic_modifier = { modifier = t45_hafiza_dm }") + "\n}\n")
+yaz("common/scripted_effects/t45_surec.txt", "# Küçük süreçlerin başlangıcı, millî kurumların aylığı\nt45_surec_ay = {\n" + gir("\n".join(M)) + "\n}\nt45_surec_kur = {\n" + gir("\n".join(f"set_variable = {{ t45_kr_{k} = {v[0]} }}" for k, v in KUR.items()) + "\n" + "\n".join(f"set_variable = {{ t45_hf_{a} = 0 }}" for a in H) + "\n" + "\n".join(f"set_variable = {{ t45_kl_{s} = 1 }}" for s in "bas dis ic egitim tarim kurmay".split()) + "\nset_variable = { t45_acik = 0 }\nadd_dynamic_modifier = { modifier = t45_hafiza_dm }") + "\n}\n")
 from icerik.dert import SL
 yaz("common/scripted_localisation/t45_dert.txt", "\n".join(SL) + "\n")

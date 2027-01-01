@@ -19,6 +19,7 @@ H = {"ist": ("stability_factor", "İstikrar", 1), "pp": ("political_power_factor
 def miras(ad, metin_, **k):
     """Kalıcı iz: değişkenlere ekler, hafıza defterine bir satır yazar."""
     e = ""
+    k = {a: round(n * 0.6, 3) if a in ("ist", "nufus") else n for a, n in k.items()}   # istikrar ve nüfus üst üste birikince dengeyi bozuyordu
     for a, n in k.items():
         m, isim, iyi = H[a]; renk = "G" if n * iyi > 0 else "R"; s = f"{n * 100:+g}".replace(".", ",")
         t = loc(f"t45_hf_{a}_{'p' if n > 0 else 'm'}{str(abs(n)).replace('.', '_')}_tt", f"Kalıcı: {isim} §{renk}{s[0]}%{s[1:]}§!")
@@ -29,20 +30,28 @@ HATIRA = []
 S_M = []   # aylık başlangıç denetimleri
 IZ = loc("t45_iz_tt", "§YBu, unutulmayacak.§!")
 def iz(key, n): return f"custom_effect_tooltip = {IZ}\nhidden_effect = {{ add_to_variable = {{ var = t45_p_{key} value = {n} }} }}\n" if n else ""
-def basla(key, kosul_, ilk, gun=6): S_M.append(f"if = {{\n\tlimit = {{\n{gir(kosul_ + _nb('t45_sr_' + key), 2)}\n\t}}\n\tset_country_flag = t45_sr_{key}\n\tset_variable = {{ t45_p_{key} = 0 }}\n\tcountry_event = {{ id = t45.{ilk} days = {gun} random_days = 12 }}\n}}")
-def surec(key, no, kosul_, perdeler, sonlar, hal=(), esikler=(3, 0), son_gun=200):
+AC = lambda n: f"add_to_variable = {{ var = t45_acik value = {n} }}\n"
+def basla(key, kosul_, ilk, gun=6, sinir=2):
+    """sinir: aynı anda açık süreç sayısı bu kadarsa bekler (0: beklemez)."""
+    kosul_ += va('t45_acik', sinir) if sinir else ''
+    S_M.append(f"if = {{\n\tlimit = {{\n{gir(kosul_ + _nb('t45_sr_' + key), 2)}\n\t}}\n\tset_country_flag = t45_sr_{key}\n\t{AC(1).strip() if sinir else '# sayılmaz'}\n\tset_variable = {{ t45_p_{key} = 0 }}\n\tcountry_event = {{ id = t45.{ilk} days = {gun} random_days = 12 }}\n}}")
+def surec(key, no, kosul_, perdeler, sonlar, hal=(), esikler=(3, 0), dur="", sinir=2):
+    # dur: bu koşul bozulursa süreç yarıda kapanır
     """perdeler: [(başlık, metin, [(seçenek, etki, puan, ai[, koşul])], resim, notlar, sonrakine gün)]; sonlar: iyi, orta, kötü -> (başlık, metin, [(seçenek, etki)], resim, not).
     hal: son gün ülkenin hâlinden gelen puan [(koşul, puan)]."""
-    basla(key, kosul_, no)
+    basla(key, kosul_, no, sinir=sinir)
     n = len(perdeler)
     for i, (bas, met, sec, resim, nt, gun) in enumerate(perdeler):
-        sira = no + i + 1 if i < n - 1 else no + 9 + 1000
+        sira = (no + i + 1 + (1000 if dur else 0)) if i < n - 1 else no + 9 + 1000
+        if dur and i: dsl.OLAY.append((f"t45.{no + i + 1000}", f"country_event = {{\n\tid = t45.{no + i + 1000}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(dur, 4)}\n\t\t\t}}\n\t\t\tcountry_event = {{ id = t45.{no + i} }}\n\t\t\telse = {{ {AC(-1 if sinir else 0).strip()} }}\n\t\t}}\n\t}}\n}}\n"))
         O(f"t45.{no + i}", bas, met, [(s[0], s[1] + iz(key, s[2]) + sonra(sira, gun), s[3], *s[4:]) for s in sec], resim, nt)
     v = f"t45_p_{key}"; uc = [no + 6, no + 7, no + 8]
     kapi = "".join(f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n\tadd_to_variable = {{ var = {v} value = {p} }}\n}}\n" for k, p in hal)
     kapi += (f"if = {{\n\tlimit = {{\n\t\t{vu(v, esikler[0]).strip()}\n\t}}\n\tcountry_event = {{ id = t45.{uc[0]} }}\n}}\n"
              f"if = {{\n\tlimit = {{\n\t\t{va(v, esikler[0]).strip()}\n\t\t{vu(v, esikler[1]).strip()}\n\t}}\n\tcountry_event = {{ id = t45.{uc[1]} }}\n}}\n"
              f"if = {{\n\tlimit = {{\n\t\t{va(v, esikler[1]).strip()}\n\t}}\n\tcountry_event = {{ id = t45.{uc[2]} }}\n}}\n")
+    if dur: kapi = f"if = {{\n\tlimit = {{\n{gir(dur, 2)}\n\t}}\n{gir(kapi)}\n}}\n"
+    kapi = (AC(-1) if sinir else '') + kapi
     dsl.OLAY.append((f"t45.{no + 1009}", f"country_event = {{\n\tid = t45.{no + 1009}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n{gir(kapi, 2)}\n\t}}\n}}\n"))
     for u, (bas, met, sec, resim, nt) in zip(uc, sonlar):
         O(f"t45.{u}", bas, met, [(s[0], s[1], 8 - 2 * j) for j, s in enumerate(sec)], resim, {"n": nt} if isinstance(nt, str) else nt)
@@ -107,7 +116,7 @@ surec("enstitu", 630, _TEK + "date > 1946.8.20\n", [
  ("Dolapta Gorki", "Enstitüde teftiş. Müfettiş dolabı açtı: Gorki, Steinbeck, bir de tavuk hastalıkları kitabı. Gorki'yi ayırdı. Köyden gelen on dört yaşındaki Fadime ayağa kalktı: “O kitap iade tarihini geçirdi, cezasını ben öderim.” Müfettiş ömründe ilk kez suç unsurunun cezasının beş kuruş olduğunu gördü.", [
    ("Raporu yaz: kitaplar kalsın, kütüphane büyüsün.", ist(-0.01) + itibar(3) + pp(-30), 2, 4), ("Gorki'yi kaldır, tavuklar kalsın." + T, pp(30) + itibar(-2), -2, 10), ("Veliler gelsin, kitabı birlikte okusunlar.", pp(-45) + ist(0.02), 3, 3)], YAZ, {
    "n": "Enstitüyü savunan da suçlayan da kitap listesine baktı. Duvarı ören çocuğun elindeki nasır listede yoktu.", "m": "Köylü çocuğunun namazını kim öğretiyor, diye sorduk. Cevap yerine bir mandolin çaldılar."}, 170),
- ("17 Nisan'da Bir Duruşma", "1947. Hasan Âli Yücel mahkemede. Kenan Öner'e hakaret davası açtı; salonda yargılanan ise yıllarca yönettiği bakanlığın kendisi: kimi korudu, hangi kitabı bastı. Tarih bir tesadüf: enstitü kanununun yedinci yılı. Partiden kimse gelmedi. Yücel boş sandalyeleri saydı, sonra tercüme ettirdiği kitapları. İkincisi daha çoktu. (Sandalye sahnesi kurgudur.)", [
+ ("17 Nisan'da Bir Duruşma", "Hasan Âli Yücel mahkemede. Kenan Öner'e hakaret davası açtı; salonda yargılanan ise yıllarca yönettiği bakanlığın kendisi: kimi korudu, hangi kitabı bastı. Tarih bir tesadüf: enstitü kanununun yedinci yılı. Partiden kimse gelmedi. Yücel boş sandalyeleri saydı, sonra tercüme ettirdiği kitapları. İkincisi daha çoktu. (Sandalye sahnesi kurgudur.)", [
    ("Salona git. En ön sıraya otur.", pp(-70) + itibar(4) + bayrak("t45_yucele_sahip"), 3, 3), ("Parti bu davaya taraf değildir." + T, pp(20) + itibar(-3), -2, 10), ("Sesini çıkarma, arşivini koru.", pp(-15) + kr("dil", 4), 1, 6)], "GFX_report_event_gre_trial", {
    "n": "Dava yedi ay sürdü, Öner beraat etti. Yücel bir davayı kaybetti; partisi ise ne savunduğunu unuttuğunu o gün fark etmedi.", "t": "Öner'in sorduğu soru bizim 1944'te sorduğumuzdu. Cevabı alınca sevinmedik de diyemeyiz."}, 190),
  ("Yedi Dönüm, Bir Mandolin", "Fadime mezun oldu. Köye bir okul, yedi dönüm toprak, bir mandolin ve yirmi yıllık mecburi hizmetle döndü. Muhtar maaşını sordu, ağa kime oy vereceğini, annesi ne zaman evleneceğini. Okulu köylü angaryayla yapmış, kırgın. Fadime önce özür diledi, sonra duvarı gösterdi: “Eğri olmuş. Birlikte düzeltelim.”", [
@@ -150,7 +159,7 @@ surec("saglik", 660, "date > 1946.2.21\n", [
  hal=[(K("hifzi", 60), 1), (va("t45_hard", 45), 1), (_b("t45_dogu_hastane"), 1)], esikler=(6, 2))
 
 # ================================================================ 7. Kuyunun ağzı: Zonguldak iş mükellefiyeti 1940-47
-surec("kuyu", 670, "date > 1945.9.20\n" + _NKOM, [
+surec("kuyu", 670, "date > 1945.9.20\ndate < 1946.9.1\n" + _NKOM, [
  ("Kuyunun Ağzı", "Zonguldak. Savaş bitti, iş mükellefiyeti sürüyor: köyler nöbetle madene iniyor, kaçanı jandarma getiriyor. Satılmış'ın babası da inmişti, sırtında kömür lekesi doğum lekesi gibi kaldı. Kuyunun ağzında yoklama: “Burada.” Aşağıda bir daha yoklama: aynı ses, daha kalın.", [
    ("Mükellefiyeti bugün kaldır, ücreti yükselt.", gecim(3) + borc(3) + kr("eti", 5) + ist(0.03), 3, 4), ("Kömür lazım, bir yıl daha." + T, gecim(-2) + ist(-0.02), -2, 10), ("Gönüllüye ev, mükellefe tarih ver.", borc(4) + kr("eti", 3), 2, 5)], E_ + "worker_protests", {
    "n": "Savaş, bazı köylerde cephede değil yeraltında yaşandı. Zorunlu çalışma 1947'de kalktı.", "s": "Vatan hizmetiydi adı. Kömür ise satılıyordu."}, 220),
@@ -161,7 +170,7 @@ surec("kuyu", 670, "date > 1945.9.20\n" + _NKOM, [
  [("Aynı Yoklama", "Satılmış'ın oğlu maden mühendisi. Kuyunun ağzında yoklama aldı, aşağıda bir daha: eksik yok. Ses yine kalınlaştı, ama bu kez aşağıda ışık var. Babasının sırtındaki leke duruyor, o sökülmüyormuş.", [("Kömüre, çeliğe, eve.", gecim(-4) + kr("eti", 10) + miras("kuyu_iyi", "Yoklamada eksik yok", sanayi=0.06, ist=0.02))], "GFX_report_event_tur_industry", "Sanayileşmenin en zor makinesi işçidir. Yağı adalettir, biterse ses çıkarır."),
   ("Vardiya Arası", "Ev yapıldı, yarısı. Alet geldi, yarısı. Satılmış'ın vardiyası sekiz saat, yazıda. Saati yavaş.", [("Saati ayarla.", borc(3) + miras("kuyu_orta", "Saati yavaş", sanayi=0.02)), ("Üretim iyi.", gecim(2))], YAZ, "İşçi hakkı kâğıtta tam sayıdır, kuyuda kesirli."),
   ("Siren", "Siren öğlen çaldı, öğlen vardiyası değildi. Kadınlar terlikle geldi, kuyunun ağzında sıraya durdular, yoklamayı bu kez onlar aldı. Yukarıdan seslendiler, aşağıdan cevap az geldi.", [("Sorumlular yargılansın, maden baştan kurulsun.", borc(7) + gecim(5) + kurum(4)), ("Kaderle açıkla.", ist(-0.06) + pop("communism", 0.03) + miras("kuyu_kotu", "Siren öğlen çaldı", sanayi=-0.05, ist=-0.02))], E_ + "generic_funeral", "Böyle günlerde “kaza” denir. Kaza, beklenmeyen şeydir; bu, üç kez raporda yazmıştı.")],
- hal=[(K("eti", 55), 1), (vu("t45_kurum", 35), 1), (va("t45_hard", 50), 1)], esikler=(6, 1))
+ hal=[(K("eti", 55), 1), (vu("t45_kurum", 35), 1), (va("t45_hard", 50), 1)], esikler=(6, 1), sinir=3)
 
 # ================================================================ 8. Gelir vergisi: 1949'da kabul, 1950'de yürürlük; tarım geliri dışarıda kaldı
 surec("vergi", 690, DUZ + "date > 1945.10.15\n", [
@@ -175,12 +184,12 @@ surec("vergi", 690, DUZ + "date > 1945.10.15\n", [
  [("Aynı Makbuz", "Hacıağa vergi dairesinde sıra bekliyor. Önünde memur, arkasında avukat. Üçü de makbuzunu aldı, rakamlar farklı, kâğıt aynı. Hacıağa makbuzu duvara astı, gelen misafire gösterdi: “Şu kadarını ben yaptım,” dedi, pencereden hastaneyi gösterdi.", [("Hastaneye bir kat daha.", borc(-10) + kurum(4) + miras("vergi_iyi", "Aynı makbuz, farklı rakam", tuketim=-0.03, pp=0.05, ist=0.02))], P + "upheaval_celebration", "Vergi ödeyen insan hesap sorar. Hükümetlerin bir kısmı vergiyi bu yüzden az, borcu çok sever."),
   ("Delik Kevgir", "Kanun var, defter var, üç ayrı defter var: biri maliyeye, biri ortağa, biri doğrusu. Müfettiş ikincisini buldu, ortak da oradaymış, o da ilk kez gördü.", [("Üçüncü defteri de bulun.", kurum(3) + borc(-4) + pp(-50) + miras("vergi_orta", "Üç ayrı defter", pp=0.02)), ("Birincisi güzel yazılmış.", borc(3))], GOST, "Muhasebe, kurgu edebiyatının en az incelenen türüdür."),
   ("Maaştan Kesildi", "Memur zarfını açtı: bu ay da kesinti. Yan kapıda Hacıağa'nın oğlu yeni araba alıyor, arabanın vergisi yok, teşvik var. Memur zarfı katladı, eve otobüsle gitti. Otobüsün bileti zamlanmış: bütçede açık varmış.", [("Tahtayı geri getirin.", pp(-90) + ist(-0.02) + borc(-3)), ("Zam geçicidir.", borc(6) + gecim(4) + miras("vergi_kotu", "Hep maaştan kesiliyor", tuketim=0.03, pp=-0.05))], PROT, "Adaletsiz vergi isyan çıkarmaz her zaman. Çoğu kez yalnızca kimsenin devlete inanmamasına yol açar; bu daha pahalıdır.")],
- hal=[(vu("t45_kurum", 40), 1), (_b("t45_varlik_hesabi"), 1), (K("merkez", 55), 1)], esikler=(7, 2))
+ hal=[(vu("t45_kurum", 40), 1), (_b("t45_varlik_hesabi"), 1), (K("merkez", 55), 1)], esikler=(7, 2), sinir=3)
 
 # ================================================================ 9. Sol: dört tavır. Puan yok, tutarlılık var.
 TAVIR = {"b": "bastir", "m": "musamaha", "e": "erit", "s": "solcu"}
 def tv(t, n=2): return f"custom_effect_tooltip = {IZ}\nhidden_effect = {{ add_to_variable = {{ var = t45_p_sol{t} value = {n} }} }}\n"
-basla("sol", DUZ + "date > 1946.8.25\n", 640)
+basla("sol", DUZ + "date > 1946.8.25\n", 640, sinir=0)
 SOLP = [
  ("Dört Dosya", "Emniyette dört dosya, dördünün kapağında aynı kelime: sol. Birincisi Moskova'ya rapor yazan bir adam. İkincisi köyde okul isteyen bir öğretmen. Üçüncüsü aşk şiiri yazan bir memur. Dördüncüsü boş, adı yazılmış, içi sonra doldurulacak. Müdür sordu: “Hepsini aynı rafa mı koyalım?”", [
    ("Aynı raf. Tehlike bölünmez." + T, rejim(-0.06) + pp(40) + sov(1), "b", 10), ("Yalnız birincisine bak, ötekiler suç işlemedi.", rejim(0.05) + pp(-25), "m", 5), ("Öğretmeni partiye, memuru bakanlığa çağır.", pp(-40) + ist(0.01), "e", 4), ("Dördüncü dosyayı ver, ben doldurayım: haklı oldukları yerler.", pop("communism", 0.03) + bati(-3) + pp(-20), "s", 2)], GOST, {
@@ -191,11 +200,12 @@ SOLP = [
    ("Dağıtın.", ist(-0.03) + pop("communism", 0.02), "b", 8), ("Konuşsun, kanun yasaklamıyor.", rejim(0.04) + ist(0.01), "m", 6), ("Kreşi, sabunu, eti ver. Kadını da Meclis listesine yaz.", borc(3) + gecim(-3) + ist(0.03), "e", 4), ("Fabrikada işçi kurulu. Müdür ona danışsın.", gecim(-2) + bati(-4) + pop("communism", 0.03) + kr("sumer", 4), "s", 3)], E_ + "worker_protests", {
    "n": "Bir talebin solcu sayılması için içinde Marx geçmesi gerekmedi. Sabun yetti.", "m": "İşçinin hakkını alnının teri kurumadan verin, buyrulmuştur. Bunu söyleyince bize de dosya açtılar."}, 170),
  ("Şairin Masası", "Bursa Cezaevi'nin dokuma tezgâhında bir şair çalışıyor, mahkûm arkadaşlarına fiyat veriyor, akşam bir destan yazıyor: içinde Kuvâyi Milliye'nin kamyonu, lastiği, şoför Ahmet. Genelkurmay bu destanı okusa madalya verirdi, şairini görse yeniden mahkûm eder. Adalet Bakanlığı'na dilekçe geldi, avukatından.", [
-   ("Dilekçe usulden ret." + T, itibar(-4) + bati(-2), "b", 9), ("Mahkeme dosyayı yeniden açsın.", kurum(4) + itibar(4) + pp(-45), "m", 5), ("Destanı ders kitabına koy, şairi de Ankara'ya getirt.", itibar(7) + pp(-70) + pop("fascism", 0.02), "e", 3), ("Çıksın, istediği yerde istediğini söylesin. Ben de dinleyeceğim.", itibar(6) + pop("communism", 0.04) + bati(-5) + subay(5), "s", 2)], YAZ, {"n": "1938'in mahkûmiyeti, askerî öğrencilerin okuduğu kitaplara dayanıyordu. Kurtuluş Savaşı'nın en çok okunan destanı hapiste yazıldı.", "k": "Bizim destanımızı bizim hapsettiğimiz adam yazdı. Bunu çocuklara anlatmak zor."}, 180)]
+   ("Dilekçe usulden ret." + T, itibar(-4) + bati(-2), "b", 9), ("Mahkeme dosyayı yeniden açsın.", kurum(4) + itibar(4) + pp(-45), "m", 5), ("Destanı ders kitabına koy, şairi de Ankara'ya getirt.", bayrak("t45_nazim_ozgur") + itibar(7) + pp(-70) + pop("fascism", 0.02), "e", 3), ("Çıksın, istediği yerde istediğini söylesin. Ben de dinleyeceğim.", bayrak("t45_nazim_ozgur") + itibar(6) + pop("communism", 0.04) + bati(-5) + subay(5), "s", 2)], YAZ, {"n": "1938'in mahkûmiyeti, askerî öğrencilerin okuduğu kitaplara dayanıyordu. Kurtuluş Savaşı'nın en çok okunan destanı hapiste yazıldı.", "k": "Bizim destanımızı bizim hapsettiğimiz adam yazdı. Bunu çocuklara anlatmak zor."}, 180)]
 for i, (bas, met, sec, resim, nt, gn) in enumerate(SOLP):
-    O(f"t45.{640 + i}", bas, met, [(a, e + tv(t) + sonra(641 + i if i < 3 else 1649, gn), p) for a, e, t, p in sec], resim, nt)
+    O(f"t45.{640 + i}", bas, met, [(a, e + tv(t) + sonra((641, 642, 1643, 1649)[i], gn), p) for a, e, t, p in sec], resim, nt)
 KAPI = lambda k, n: f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n\tcountry_event = {{ id = t45.{n} }}\n}}"
 ALTI = {t: vu(f"t45_p_sol{t}", 6) for t in "bmes"}
+dsl.OLAY.append(("t45.1643", "country_event = {\n\tid = t45.1643\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {\n\t\tif = {\n\t\t\tlimit = { NOT = { has_country_flag = t45_nazim_ozgur } }\n\t\t\tcountry_event = { id = t45.643 }\n\t\t\telse = { country_event = { id = t45.1649 days = 30 } }\n\t\t}\n\t}\n}\n"))
 dsl.OLAY.append(("t45.1649", "country_event = {\n\tid = t45.1649\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {\n" + gir("\n".join([KAPI(ALTI["b"], 645), KAPI(ALTI["m"], 646), KAPI(ALTI["e"], 647), KAPI(ALTI["s"], 648), KAPI("".join(va(f"t45_p_sol{t}", 6) for t in "bmes"), 649)]), 2) + "\n\t}\n}\n"))
 O("t45.645", "Sessiz Kütüphane", "Dosyalar tamam, raflar dolu, memlekette solcu kalmadı. Emniyet müdürü övündü. Kütüphanede bir öğrenci steinbeck istedi, memur kapıyı kapattı. Üniversitede üç kürsü boş; profesörlerin biri Ohio'da, biri Kanada'da, kartpostal atıyorlar, hava soğukmuş. Gizli bir odada yedi genç, yasak olduğu için okunan bir kitabı okuyor.".replace("steinbeck", "Steinbeck"), [
     ("Dosyalar güvende.", pp(80) + miras("sol_bastir", "Raflar dolu, kürsüler boş", arge=-0.05, pp=0.03) + pop("communism", -0.03) + sonra(770, 2600), 8), ("Kürsüleri geri çağır.", pp(-90) + itibar(4) + kurum(3) + miras("sol_bastir", "Raflar dolu, kürsüler boş", arge=-0.02), 4)], YAZ, {"n": "Bastırılan fikir ölmez, pazarlık etmeyi unutur. Yirmi yıl sonra kapıyı çalan kuşak, masada oturmayı hiç görmemişti."})

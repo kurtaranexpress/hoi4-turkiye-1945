@@ -36,7 +36,6 @@ bookmarks = {
 		"---" = { history = "T45_OTHER_DESC" }
 		effect = {
 			randomize_weather = 19450607
-			t45_dunyayi_kur = yes
 		}
 	}
 }
@@ -555,6 +554,7 @@ SEBEP = {
     411: (_KR(55), 545), 412: (_KR(50), 546), 487: (_nb("t45_cozum_kisla") + var_ust("t45_subay", 20), 547), 415: (_nb("t45_erken_secim") + _KR(55), 548), 292: (_nb("t45_varlik_hesabi"), 549),
     12: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\tNOT = { has_country_flag = t45_takrir_kabul }\n\t" + var_ust("t45_dpguc", 45) + "}\n", 530),
     15: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\thas_country_flag = t45_dp_yasak\n}\n", 532), 552: (_nb("t45_bitti_dogu") + _nb("t45_cozum_dogu"), 553)}
+SART[23] += _nb("t45_sabahattin_yasiyor")
 for _n in (43, 161, 230): SART[_n] += "check_variable = { var = t45_kl_bas value = 2 compare = equals }\n"
 SART[415] = _DEM + _b("t45_bayar_secildi") + NU_
 SART[22] += SEBEP[15][0]; SART[6] += _nb("t45_takrir_kabul"); SART[552] = _NKOM + _nb("t45_cunta")
@@ -594,14 +594,18 @@ yaz("common/scripted_effects/t45_dunya.txt", """t45_ilk_gun = {
 # --- Aylık döngü ----------------------------------------------------------------------------
 yaz("common/on_actions/t45_on_actions.txt", """
 on_actions = {
+	# Senaryo ve açılış etkilerinin kapsamı boştur; betik etkisi ancak bir ülkenin içinden çağrılabilir.
 	on_startup = {
 		effect = {
 			if = {
 				limit = {
-					has_global_flag = t45_active
+					has_start_date > 1945.6.1
 					NOT = { has_global_flag = t45_ilk_gun_tamam }
 				}
-				t45_ilk_gun = yes
+				TUR = {
+					t45_dunyayi_kur = yes
+					t45_ilk_gun = yes
+				}
 			}
 		}
 	}

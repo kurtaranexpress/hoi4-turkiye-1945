@@ -1,12 +1,16 @@
 on_actions = {
+	# Senaryo ve açılış etkilerinin kapsamı boştur; betik etkisi ancak bir ülkenin içinden çağrılabilir.
 	on_startup = {
 		effect = {
 			if = {
 				limit = {
-					has_global_flag = t45_active
+					has_start_date > 1945.6.1
 					NOT = { has_global_flag = t45_ilk_gun_tamam }
 				}
-				t45_ilk_gun = yes
+				TUR = {
+					t45_dunyayi_kur = yes
+					t45_ilk_gun = yes
+				}
 			}
 		}
 	}
