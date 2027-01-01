@@ -31,7 +31,7 @@ Hata olursa `Belgeler\Paradox Interactive\Hearts of Iron IV\logs\error.log` dosy
 
 ## Bilinen eksikler
 
-- Çoğu ek kişi geçici, genel portre kullanıyor.
+- Çoğu ek kişi geçici, genel portre kullanıyor. Olayların ve odakların bir bölümünde dönem fotoğrafı var, kalanı oyunun kendi resimlerini kullanıyor. Kaynak ve lisanslar: `arac/gorsel/kaynaklar.json`.
 - Türkiye dışındaki ülkelerin içeriği çok sade.
 
 ## Geliştirme
