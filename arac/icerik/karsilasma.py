@@ -122,7 +122,7 @@ sahne(2140, "Kıbrıs Notları", "1949.3.1", "1950.1.10", _NKOM + "ENG = { exist
 
 sahne(2141, "Perdeyi Açan Kanun", "1949.5.20", "1950.1.1", _NKOM + CUNTASIZ,
       "Carl Ebert iki yıl önce Ankara'dan ayrıldı. 1936'da geldiğinde konservatuvarın sahne bölümü yoktu; giderken arkasında Tatbikat Sahnesi'nde yetişmiş bir kuşak bıraktı. Sergievi operaya çevrildi, perde açıldı. Eksik olan tek şey kanun." + PR +
-      "Tahsin Banguoğlu'nun Meclis'e getirdiği tasarı oyuncuyu devlet sanatçısı yapıyor: maaşı, emekliliği, turnesi olan bir meslek. Başına düşünülen ad Muhsin Ertuğrul. Maliye soruyor: bütçe bu kadar darken opera kime?",
+      "Tasarıyı Meclis'e Tahsin Banguoğlu getirdi. Oyuncuyu devlet sanatçısı yapıyor: maaşı, emekliliği, turnesi olan bir meslek. Başına düşünülen ad Muhsin Ertuğrul. Maliye soruyor: bütçe bu kadar darken opera kime?",
       [("Kanun çıksın. Sahne devletin, oyun sanatçının.", itibar(4) + borc(1) + pp(-20), 10),
        ("Ankara'yla yetin; turne, bütçe bulununca.", itibar(2), 8),
        ("Tiyatro belediyenin işidir. Tasarı beklesin.", pp(10) + itibar(-2), 3)], YAZI,
