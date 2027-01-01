@@ -48,11 +48,12 @@ for _k, _v in {
 # "p_" ile başlayanlar kişi portresi, ötekiler olay ve yer fotoğrafı.
 # Önce bunlar, sonra FOTO uygulanır: aynı olay ikisinde de varsa ve FOTO'daki görsel hazırsa o kazanır.
 FOTO_ONCE = {
-    "missouri46": "13", "istsiluet": "115 292", "bogazgecis": "16 471", "potsdam_n": "5 330", "ziraatb": "17 425", "radyoevi": "151 348 374 412", "gazeteci": "18", "gazetebayi": "382 489", "istsinema": "345 355", "ddt": "114", "mekke": "121",
+    "missouri46": "13", "istsiluet": "115 292", "bogazgecis": "16 471", "potsdam_n": "5 330", "ziraatb": "17", "radyoevi": "151 348 374 412", "gazeteci": "18", "gazetebayi": "382 489", "istsinema": "345", "ddt": "114", "mekke": "121",
     "nurnberg": "277", "bmafis": "278", "panmunjom": "280", "kore_siper": "38", "ivy": "282", "berlinyolcu": "265", "musaddik": "274", "faruk": "276", "sam": "219", "bagdat": "270", "batumsahil": "254", "berlintank": "45", "yetimler": "310 445",
     "tito_ankara": "287", "tito_masa": "479", "marshall_atina": "24", "yamut52": "32", "ulgen49": "27 424", "tahran43": "303", "yalta": "302", "meclis2": "135 367 415", "meclisbahce": "218", "kosk": "167 431", "mahalle": "365", "saglikb": "396", "kizilaygm": "416 486",
-    "opera52": "106 394", "konservatuvar": "107 375", "etnografya": "370", "gaziens": "21 371", "merdiven": "92", "ankaraev": "342 459", "izmirliman": "422 462", "cibali": "183 380", "ballik": "70 434 488", "koysinema": "178 80", "london48": "377 26", "dizgi": "99 383 493", "baski": "84 451",
+    "opera52": "106", "konservatuvar": "107 375", "etnografya": "370", "gaziens": "371", "merdiven": "92", "ankaraev": "342", "izmirliman": "422 462", "cibali": "183 380", "ballik": "70 434 488", "koysinema": "178 80", "london48": "377 26", "dizgi": "99 383 493", "baski": "84 451",
     "kizilaypark": "95", "guvenpark": "85", "ulusmeclis": "456", "genclik": "91 304", "hintharita": "202",
+    "merkezbank": "425 429", "disisleri": "363 423", "dtcf": "21", "ankgar": "401", "sinema50": "355", "sergievi": "394", "ulusgece": "36 427", "ankkale50": "341 459", "sehir37": "450", "macar": "409", "ike_hruscov": "463",
 }
 FOTO = {
     "missouri": "13 115", "ertegun_cenaze": "306", "molotov": "1", "talep": "11", "potsdam": "5", "potsdam_masa": "209", "bevin": "200", "p_koraltan": "2", "inonukoraltan": "33", "p_menderes": "6", "menderes38": "300", "p_demirag": "10",
@@ -75,7 +76,7 @@ FOTO = {k: v for k, v in FOTO.items() if v}
 FOTO = {k: v for k, v in FOTO_ONCE.items() if k not in FOTO} | FOTO
 # Odakta asıl fotoğraf yoksa kullanılacak fotoğraf.
 YEDEK = dict(x.split("=") for x in """molotov=yalta sanfran=bmafis missouri=missouri46 sovyetelci=bogazgecis stenia=bogaz galata=istsiluet inonu_mos=tahran43 p_nurisaid=bagdat bgazi=istsiluet meclis=meclis2 kurultay=meclis2 halkevi_yaz=koysinema p_dogu=london48
- zonguldak=cibali nazilli=cibali nazilli2=aoc_sut sumerbank=cibali enst_tarla=aoc sirkeci=ulusgar p_tito=tito_ankara p_sonku=istsinema meclis28=ulusmeclis p_sertel=gazeteci p_yalcin=gazetebayi vahdettin=vahdettin_f karabekir3=yetimler enver_batum=batumsahil
+ zonguldak=cibali nazilli=cibali nazilli2=aoc_sut sumerbank=cibali enst_tarla=aoc sirkeci=mulkgar p_tito=tito_ankara p_sonku=istsinema meclis28=ulusmeclis p_sertel=gazeteci p_yalcin=gazetebayi vahdettin=vahdettin_f karabekir3=yetimler enver_batum=batumsahil
  p_kut=cephe15 tugay_s=kore_siper walker=ulgen49 marshall=marshallberlin anafartalar=ziraatb truman_kore=missouri_pire churchill48=potsdam_n hasanoglan=aoc halife_oda=vahdettin_f harp2=kizilaypark inonubayarfab=mahalle bayar_kongre=meclisbahce haydarpasa=ulusgar""".split())
 
 # odak: (görsel, çerçeve rengi). Renk yolu gösterir: aynı yolun odakları aynı çerçeveyi taşır.
@@ -84,14 +85,14 @@ _O = {
                 "yeni_bir_1925=sovyetelci montro_masada=stenia bahar_ticareti=galata finlandiya_yolu=inonu_mos bogaz_ussu=yavuz46 halk_demokrasileri=mao tuva_dilekcesi=stalin42 on_yedinci_yildiz=sovyetelci sadabat_ruhu=p_aras belgrada_mektup=p_tito arap_baskentleri=p_nurisaid "
                 "nehrunun_selami=nehru istanbul_konferansi=bgazi misaki_milli=meclis musul_dosyasi=serbest on_iki_ada=rodos kibris_dosyasi=enosis",
     "gri": "dortlu_takrir=p_koprulu degismez_baskan=p_inonu eksigimiz_muhalefet=inonubayar turancilik_davasi=p_togan dortler_parti_kuruyor=p_bayar sinif_esasi=p_husnu yol_devlet=p_peker parti_devlet=p_tandogan is_kanunu_duzeni=nazilli yedi_duvel_raporu=sumerbank "
-           "yedi_eylul=ziraatb susan_gazeteler=p_yalcin peker_basbakan=p_peker kimseye_muhtac_olmadan=nazilli2 utopya_devlet=kurultay",
+           "yedi_eylul=merkezbank susan_gazeteler=p_yalcin peker_basbakan=p_peker kimseye_muhtac_olmadan=nazilli2 utopya_devlet=kurultay",
     "gok": "yol_aydinlanma=p_yucel tonguc_baba=enst_tarla agaya_ragmen=p_oral halkevi_isigi=halkevi_yaz imece_kooperatifi=hasanoglan yucelin_bakanligi=p_yucel aydinlik_sandik=kadinvekil utopya_aydinlanma=kadinata "
-           "tercume_burosu=gaziens devlet_konservatuvari=konservatuvar yurttan_sesler=veysel garip_siiri=garip bizim_koy=ballik devlet_tiyatrosu=p_muhsin halk_bilgisi=karagoz beyaz_perde=p_sonku londra_1948=p_dogu ord_prof=etnografya",
+           "tercume_burosu=dtcf devlet_konservatuvari=konservatuvar yurttan_sesler=veysel garip_siiri=garip bizim_koy=ballik devlet_tiyatrosu=p_muhsin halk_bilgisi=karagoz beyaz_perde=p_sonku londra_1948=p_dogu ord_prof=etnografya",
     "kirmizi": "yol_demokrat=p_bayar kahve_kahve=demirkirat hurriyet_misaki=dp46 on_iki_temmuz=inonubayar hakim_teminati=p_koraltan beyaz_ihtilal=yeter cogunluk_sarhoslugu=dp50 traktorun_izinde=p_menderes utopya_demokrat=bayar50",
     "yesil": "yol_mukaddes=p_necipfazil maresalin_gonlu=p_cakmak buyuk_dogu_dergisi=p_necipfazil millet_partisi=p_bolukbasi ilahiyat_fakultesi=p_gunaltay ezan=minare anadolunun_sandigi=p_hbayur vakif_medeniyeti=halife_cami siyah_sapka_beyaz_takke=ist62 utopya_mukaddes=bgazi utopya_basyucelik=p_necipfazil",
     "kizil": "tspnin_odasi=gazeteci yol_sosyalist=p_nazim eski_tufek=p_husnu zonguldak_iscisi=zonguldak nazima_ozgurluk=nazim_cankiri genel_grev=galata2 sandikta_sol=p_sertel ihtilal_gecesi=haydarpasa kendi_yolumuz=sabahattin insan_manzaralari=sabahattin_k utopya_sosyalist=p_nazim utopya_halkcum=stalin42",
     "mor": "yol_turan=p_atsiz orkun_dergisi=p_sancar kislada_ant=harp esir_turkler=p_resulzade bolukten_orduya=harp2 bozkurtlarin_dirilisi=p_atsiz turk_birligi_daveti=p_togan tebriz_musul=pisevari baku_yolu=p_killigil utopya_turan=turkocagi toganin_yolu=p_togan turkiyat=p_koprulu utopya_kultur=semerkant",
-    "toprak": "ciftciyi_topraklandirma=enst_tarla on_yedinci_madde=p_sazak buyuk_ciftlik=p_menderes terhis=sirkeci yeni_plan=inonubayarfab liberal_donus=anafartalar demir_aglar=haydarpasa marshall_plani=marshall ramandag=raman seyhan_baraji=seyhan yerli_kanatlar=nud36 "
+    "toprak": "ciftciyi_topraklandirma=enst_tarla on_yedinci_madde=p_sazak buyuk_ciftlik=p_menderes terhis=sirkeci yeni_plan=inonubayarfab liberal_donus=anafartalar demir_aglar=ankgar marshall_plani=marshall ramandag=raman seyhan_baraji=seyhan yerli_kanatlar=nud36 "
               "oz_rapor=p_saracoglu izmir_erzincan=nazilli tuncbilek=zonguldak karabuk_eregli=zonguldak karayollari=saglikb bacali_anadolu=nazilli2 uzmanlar_cumhuriyeti=inonubayarfab",
     "haki": "orbayin_karargahi=p_orbay erzurum_hatti=erzurum19 bogaz_tahkimati=goeben motorlu_birlikler=tugay gerilla_plani=piyade amerikan_heyeti=walker milli_ekol=harp2 general_ihtiyaci=p_orbay kunuriye=tugay_s",
     "kanat": "yol_demirag=p_demirag besiktas_atolyesi=nud36 ulasin_meclisi=p_ulas gok_okulu=vecihi14 teskilatsiz_parti=p_demirag halkin_sectigi=meclis28 utopya_demirag=p_hurkus",
