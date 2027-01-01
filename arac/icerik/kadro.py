@@ -3,7 +3,7 @@ from dsl import *
 from icerik.ek_kisi import EK_KISI, EK_OZ
 from icerik.kadro_kisi import KADRO_KISI, KADRO_OZ, KOMUTAN
 
-fikir("t45_silah_altinda", "Silah Altında Bir Kuşak", "Savaş boyunca bir milyona yakın genç kışlada tutuldu. Sınır güvende, ama tarlada erkek, hazinede para kalmadı. Her ay Sovyet Baskısı'nı biraz azaltır, Geçim Sıkıntısı'nı artırır.", "generic_reserve_divisions",
+fikir("t45_silah_altinda", "Silah Altında Bir Kuşak", "Savaş boyunca bir milyona yakın genç kışlada tutuldu. Sınır güvende, ama tarlada erkek kalmadı, bütçenin çoğu askere gidiyor. Her ay Sovyet Baskısı'nı biraz azaltır, Geçim Sıkıntısı'nı artırır.", "generic_reserve_divisions",
       "conscription = 0.01\narmy_org_factor = 0.05\nconsumer_goods_factor = 0.05\nproduction_speed_buildings_factor = -0.15\nmonthly_population = -0.05")
 fikir("t45_yarim_terhis", "Kademeli Terhis", "Yaşlı tertipler evine dönüyor, sınır birlikleri yerinde.", "generic_neglected_military", "conscription = 0.005\nconsumer_goods_factor = 0.02\nproduction_speed_buildings_factor = -0.05")
 fikir("t45_terhis", "Köyüne Dönen Mehmetçik", "Kışlalar boşaldı, harman kalabalık.", "generic_agrarian_society", "production_speed_buildings_factor = 0.05\nmonthly_population = 0.1\nmobilization_speed = -0.1")
@@ -110,7 +110,7 @@ KISI = [
     ("halide", "Halide Edib Adıvar", "GFX_idea_tur_halide_edib_adivar", 120, "", "Sultanahmet'in onbaşısı, İngiliz edebiyatı profesörü. 1950'de DP listesinden bağımsız milletvekili seçildi."),
     ("nazim", "Nâzım Hikmet", "GFX_idea_tur_nazim_hikmet", 150, BAY("t45_nazim_ozgur"), "Yirmi sekiz yıla mahkûm edildi, Bursa Cezaevi'nde Memleketimden İnsan Manzaraları'nı yazdı."),
     ("esatadil", "Esat Adil Müstecaplıoğlu", "GFX_idea_europe_generic_5", 120, BAY("t45_sol_yasal"), "Eski savcı. 14 Mayıs 1946'da Türkiye Sosyalist Partisi'ni kurdu. Balıkesir Halkevi'nin de kurucusu."),
-    ("husnu", "Dr. Şefik Hüsnü Değmer", "GFX_idea_TUR_sefik_husnu", 120, BAY("t45_sol_yasal"), "TKP'nin genel sekreteri, 1946'da yasal partiyi kuran hekim."),
+    ("husnu", "Dr. Şefik Hüsnü Değmer", "GFX_idea_TUR_sefik_husnu", 120, BAY("t45_sol_yasal"), "TKP'nin tarihî önderi, 1946'da yasal partiyi kuran hekim."),
     ("sertel", "Zekeriya ve Sabiha Sertel", "GFX_idea_europe_generic_6", 100, "NOT = { has_country_flag = t45_tan_basildi }", "Tan gazetesinin sahipleri. Sabiha Sertel'in köşesi hükümetin sabah kâbusu."),
     ("sabahattin", "Sabahattin Ali", "GFX_idea_europe_generic_1", 100, "NOT = { has_country_flag = t45_sabahattin_oldu }", "Kuyucaklı Yusuf'un, Kürk Mantolu Madonna'nın yazarı. Almanca öğretmeni, dramaturg, mahpus."),
     ("nesin", "Aziz Nesin ve Rıfat Ilgaz", "GFX_idea_europe_generic_2", 80, "has_country_flag = t45_markopasa", "Markopaşa kadrosu. “Toplatılmadığı zamanlarda çıkar.”"),

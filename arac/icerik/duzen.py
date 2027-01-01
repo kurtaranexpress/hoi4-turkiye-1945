@@ -72,7 +72,7 @@ esik(DP + "has_idea = t45_kabuk\n" + "NOT = { has_country_flag = t45_utopya }\n"
 esik(DP + "has_idea = t45_kabuk\ndate > 1955.5.1\n", "t45_f_ispat", 402, 900)
 esik("has_war_with = SOV\nNOT = { has_government = communism }\nNOT = { has_global_flag = t45_sscb_dagildi }\n", "t45_f_karshukumeti", 480, 1500)
 esik(vu("t45_borc", 55) + "date > 1954.6.1\nNOT = { has_government = communism }\n", "t45_f_kahve", 488, 9000)
-esik(DP + "has_idea = t45_sansur\ndate > 1958.7.1\n", "t45_f_kim", 489, 9000)
+esik(DP + "has_idea = t45_sansur\ndate > 1959.12.1\n", "t45_f_kim", 489, 9000)
 esik(vu("t45_borc", 78) + "NOT = { has_idea = t45_istikrar_programi }\n", "t45_f_borc", 403, 1100)
 SIFIRLA = "NOT = { has_country_flag = t45_f_sinav }\nNOT = { has_country_flag = t45_f_ertesi_bekle }\n" + U
 # Ülküden sonra: önce o ülkünün kendi sınavı, sonra dönüp duran ortak sınavlar

@@ -69,4 +69,4 @@ O("t45.338", "Cebindeki Sayı", "Bilecikli sandık görevlisi emekli oldu. Torun
     ("Savaş bitsin, sonra veririz.", sonra(("t45.338", 180)), 10, "has_war_with = SOV")], P + "upheaval_celebration")
 O("t45.339", "Çözülme", "Trenler bu kez batıya geliyor. Kamplardan dönenler Haydarpaşa'da iniyor, kimse karşılamaya cesaret edemedi, sonra herkes geldi. Haymanalı Satılmış bir öküz aldı, kolhoz defterine yazdırdı: ad sütunu açtırmış. Sarı.\\n\\nMoskova'dan gelen telgraf kutluyor. Telgrafın altında “şimdilik” kelimesi yok, tercüman ekledi, sonra sildi.", [
     ("Defteri imzala.", fikir_sil("t45_zorla_kolhoz") + fikir_sil("t45_toros_direnisi") + fikir_ekle("t45_utopya_cozulme") + bayrak("t45_utopya") + ist(0.1) + pp(100), 10)], E_ + "generic_train", {
-    "n": "Bulgaristan'ın lideri Jivkov 1963'te birliğe katılmayı kendisi önerdi; Moskova hayır dedi. Uydu, cumhuriyetten ucuzdu. Bu senaryodaki Ankara'nın pazarlık gücü de oradan gelir."})
+    "n": "Bulgaristan'ın lideri Jivkov 1963'te birliğe katılmayı kendisi önerdi, sonuç çıkmadı. Uydu, cumhuriyetten ucuzdu. Bu senaryodaki Ankara'nın pazarlık gücü de oradan gelir."})

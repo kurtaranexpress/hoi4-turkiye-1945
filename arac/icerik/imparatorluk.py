@@ -102,7 +102,7 @@ O("t45.88", "Ülkü: Sürgündeki Ev", "Kalfa Mürüvvet Hanım yetmiş bir yaş
     "m": "Altı yüz yıllık bir ailenin son ferdine bir mezar yeri çok görüldü.",
     "t": "Hanedan bizi Türk olduğumuz için değil, tebaa olduğumuz için severdi.",
     "s": "Sarayın anahtarı saklanmış. Saray için vergi verenin anahtarı hiç olmadı."})
-O("t45.217", "Hangi Aile?", "İki mektup geldi. Ahmed Nihad'ınki titrek bir yazıyla: “Gömüleceğim yeri görmek isterim.” Ömer Faruk'unki daktiloyla: “Reislik meselesi halledilmeden hiçbir adım atılmamalıdır.” Kızları Mısır sarayına gelin gitti, arkasında Kahire var.", [
+O("t45.217", "Hangi Aile?", "İki mektup geldi. Ahmed Nihad'ınki titrek bir yazıyla: “Gömüleceğim yeri görmek isterim.” Ömer Faruk'unki daktiloyla: “Reislik meselesi halledilmeden hiçbir adım atılmamalıdır.” Kızları Mısır sarayına gelin gitti, arkasında Kahire var. (Mektuplar kurgudur.)", [
     ("Ahmed Nihad. Meşru olan o.", ulku(8) + ist(0.01), 6),
     ("Ömer Faruk. Arkasında bir devlet var.", bayrak("t45_omer_faruk") + ulku(6) + varsa("EGY", opinyon("EGY", "t45_ittifak")) + bati(3) + varsa("SYR", opinyon("SYR", "t45_gerginlik")), 4),
     ("İkisine de pasaport. Taht yok.", bayrak("t45_taht_yok") + ulku(12) + subay(-10) + rejim(0.05), 6)], YAZ, {

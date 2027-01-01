@@ -17,7 +17,7 @@ yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1963.1.1.1"')
 
 loc("T45_BOOKMARK_NAME", "Türkiye 1945")
 loc("T45_BOOKMARK_DESC", "7 Haziran 1945. Avrupa'da savaş bir ay önce bitti. Moskova'da Molotov, Büyükelçi Selim Sarper'in karşısına Kars, Ardahan ve Boğazlar'la çıkıyor. Aynı gün Ankara'da dört milletvekili, partilerine demokrasi isteyen bir önerge veriyor. Bundan sonrası sende.")
-loc("T45_TUR_DESC", "Türkiye savaşa girmedi ama savaşı yaşadı: bir milyona yakın asker silah altında, ekmek karneden yeni çıktı, hazine boş. Millî Şef İnönü'nün önünde üç soru var. Sovyet talepleri nasıl karşılanacak? Tek parti nasıl bitecek, ya da bitecek mi? Ve bu ülke kendi hikâyesini hangi dille anlatacak?")
+loc("T45_TUR_DESC", "Türkiye savaşa girmedi ama savaşı yaşadı: bir milyona yakın asker silah altında, ekmek hâlâ karneyle; kasada altın var, sofrada yok. Millî Şef İnönü'nün önünde üç soru var. Sovyet talepleri nasıl karşılanacak? Tek parti nasıl bitecek, ya da bitecek mi? Ve bu ülke kendi hikâyesini hangi dille anlatacak?")
 loc("T45_OTHER_DESC", "Savaş bitti, barış henüz gelmedi. Bu senaryo Türkiye için tasarlandı; öteki ülkeler sade bir içerikle gelir.")
 yaz("common/bookmarks/t45_turkiye.txt", '''
 bookmarks = {
