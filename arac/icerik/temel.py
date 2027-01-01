@@ -568,8 +568,16 @@ for _n in (483, 484, 485, 407): SART[_n] += _nb("t45_bitti_azinlik")
 _ONLEM = "NOT = {\n\tAND = {\n\t\thas_country_flag = t45_hazirlik\n\t\tNOT = { has_country_flag = t45_izin_bekle }\n\t}\n}\n"
 SART[407] += _ONLEM
 SART[486] = SART[483].replace(_nb("t45_bitti_azinlik"), "") + "OR = {\n\thas_country_flag = t45_bitti_azinlik\n\tAND = {\n\t\thas_country_flag = t45_hazirlik\n\t\tNOT = { has_country_flag = t45_izin_bekle }\n\t}\n\tNOT = {\n\t\tOR = {\n\t\t\thas_country_flag = t45_izin_salon\n\t\t\thas_country_flag = t45_izin_meydan\n\t\t\thas_country_flag = t45_izin_bekle\n\t\t}\n\t}\n}\n"
+SART[25] += _b("t45_dp_kuruldu"); SART[153] += _b("t45_dp_kuruldu")
+# Küçük iç olaylar: her oyunda bir bölümü gelir, üst üste gelmez. Ana olaylar bu sınıra girmez.
+KUCUK = {240, 232, 46, 158, 241, 163, 162, 221, 229, 242, 231, 179, 222, 246, 383, 490, 491, 492, 463, 236, 301, 306, 300, 277, 264, 265, 278, 234, 356, 228, 360, 375, 425, 464, 348, 354, 42, 58, 304, 305, 312, 341, 343, 345, 347, 350, 358, 290, 7, 40, 41, 174, 183, 340, 346, 349, 352, 353, 494}
+ARA = "set_country_flag = { flag = t45_ara days = 45 value = 1 }\n"
 def _takvim_no(o):
     n = int(o.split(".")[1])
+    if n in KUCUK:
+        OLAY.append((f"t45.{n + 1000}", f"country_event = {{\n\tid = t45.{n + 1000}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(SART.get(n, '') + _nb('t45_ara'), 4)}\n\t\t\t}}\n"
+                         f"\t\t\trandom = {{\n\t\t\t\tchance = 60\n\t\t\t\t{ARA.strip()}\n\t\t\t\tcountry_event = {{ id = {o} }}\n\t\t\t}}\n\t\t}}\n\t}}\n}}\n"))
+        return f"t45.{n + 1000}"
     if n not in SART and n not in SEBEP: return o
     perde(f"t45.{n + 1000}", o, SART.get(n, ""), *((SEBEP[n][0], f"t45.{SEBEP[n][1]}") if n in SEBEP else ()))
     return f"t45.{n + 1000}"
@@ -736,8 +744,10 @@ esik(var_ust("t45_west", 50) + "has_government = neutrality\ndate > 1946.6.1", "
 esik("NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_game_rule = { rule = t45_sscb option = TARIHI } }\nOR = {\n\tdate > 1953.3.5\n\thas_global_flag = t45_moskova_krizi\n\tSOV = { has_war_with = USA }\n\tSOV = { has_war_with = TUR }\n}\n" + var_ust("t45_catlak", 100), "t45_f_dagilma", "t45.250", 9000)
 esik("NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_game_rule = { rule = t45_sscb option = TARIHI } }\ndate > 1946.10.1\ndate < 1953.3.1\n" + var_ust("t45_catlak", 60), "t45_f_madde", "t45.247", 9000)
 # Rastgele kültür ve toplum
-K = [f"1 = {{ modifier = {{ factor = 0 has_country_flag = t45_k{i} }} country_event = {{ id = t45.{i} random_hours = 200 }} set_country_flag = t45_k{i} }}" for i in range(100, 124)]
-A.append("random_list = {\n\t14 = { }\n" + gir("\n".join(K)) + "\n}")
+K = [f"1 = {{ modifier = {{ factor = 0 has_country_flag = t45_k{i} }} country_event = {{ id = t45.{i} random_hours = 200 }} set_country_flag = t45_k{i} {ARA.strip()} add_to_variable = {{ var = t45_kultur_say value = 1 }} }}" for i in range(100, 124)]
+# Kültüre ağırlık veren daha çoğunu görür: 9, itibar 35'te 16, 60'ta hepsi
+_KS = lambda n: "check_variable = { var = t45_kultur_say value = %d compare = less_than }\n" % n
+A.append("if = {\n\tlimit = {\n" + gir(_nb("t45_ara") + "OR = {\n\t" + _KS(9) + "\tAND = {\n\t\t" + _KS(16) + "\t\t" + var_ust("t45_itibar", 35) + "\t}\n\t" + var_ust("t45_itibar", 60) + "}\n", 2) + "\n\t}\n\trandom_list = {\n\t\t24 = { }\n" + gir("\n".join(K), 2) + "\n\t}\n}")
 yaz("common/scripted_effects/t45_aylik.txt", "# Her ay başı: komşuların, ordunun ve rejimin göstergelere etkisi\nt45_aylik = {\n" + gir("\n".join(A)) + "\n}\n")
 
 # --- Öteki ülkeler için sade ağaç ----------------------------------------------------------------

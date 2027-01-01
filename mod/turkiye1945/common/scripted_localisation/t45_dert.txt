@@ -1380,6 +1380,12 @@ defined_text = {
 		localization_key = t45_sl_Klbas_5
 	}
 	text = {
+		trigger = {
+			check_variable = { var = t45_kl_bas value = 7 compare = equals }
+		}
+		localization_key = t45_sl_Klbas_6
+	}
+	text = {
 		localization_key = ""
 	}
 }
@@ -1588,6 +1594,174 @@ defined_text = {
 			check_variable = { var = t45_kl_kurmay value = 5 compare = equals }
 		}
 		localization_key = t45_sl_Klkurmay_4
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Beklenti
+	text = {
+		trigger = {
+			check_variable = { var = t45_beklenti value = 80 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sl_Beklenti_0
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_beklenti value = 50 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sl_Beklenti_1
+	}
+	text = {
+		localization_key = t45_sl_Beklenti_2
+	}
+}
+defined_text = {
+	name = GetT45BekS0
+	text = {
+		localization_key = t45_sl_BekS0_0
+	}
+}
+defined_text = {
+	name = GetT45BekS1
+	text = {
+		trigger = {
+			check_variable = { var = t45_bitti_say value = 6 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sl_BekS1_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS2
+	text = {
+		trigger = {
+			has_political_power > 400
+		}
+		localization_key = t45_sl_BekS2_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS3
+	text = {
+		trigger = {
+			has_political_power > 800
+		}
+		localization_key = t45_sl_BekS3_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS4
+	text = {
+		trigger = {
+			date > 1957.1.1
+		}
+		localization_key = t45_sl_BekS4_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS5
+	text = {
+		trigger = {
+			has_country_flag = t45_rf_mahalle
+		}
+		localization_key = t45_sl_BekS5_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS6
+	text = {
+		trigger = {
+			has_country_flag = t45_rf_universite
+		}
+		localization_key = t45_sl_BekS6_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS7
+	text = {
+		trigger = {
+			has_country_flag = t45_rf_isci
+		}
+		localization_key = t45_sl_BekS7_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS8
+	text = {
+		trigger = {
+			has_country_flag = t45_rf_isik
+		}
+		localization_key = t45_sl_BekS8_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS9
+	text = {
+		trigger = {
+			has_country_flag = t45_rf_halef
+		}
+		localization_key = t45_sl_BekS9_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS10
+	text = {
+		trigger = {
+			check_variable = { var = t45_kurum value = 75 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sl_BekS10_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS11
+	text = {
+		trigger = {
+			check_variable = { var = t45_hard value = 45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sl_BekS11_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45BekS12
+	text = {
+		trigger = {
+			check_variable = { var = t45_borc value = 60 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sl_BekS12_0
 	}
 	text = {
 		localization_key = ""
@@ -2398,6 +2572,366 @@ defined_text = {
 			has_country_flag = t45_iz_demirag_kotu
 		}
 		localization_key = t45_sl_Izdemiragkotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izorbayiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_orbay_iyi
+		}
+		localization_key = t45_sl_Izorbayiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izorbaykotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_orbay_kotu
+		}
+		localization_key = t45_sl_Izorbaykotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izkopruluiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_koprulu_iyi
+		}
+		localization_key = t45_sl_Izkopruluiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izkoprulukotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_koprulu_kotu
+		}
+		localization_key = t45_sl_Izkoprulukotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izgunaltayiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_gunaltay_iyi
+		}
+		localization_key = t45_sl_Izgunaltayiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izgunaltaykotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_gunaltay_kotu
+		}
+		localization_key = t45_sl_Izgunaltaykotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izsarperiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_sarper_iyi
+		}
+		localization_key = t45_sl_Izsarperiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izsarperkotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_sarper_kotu
+		}
+		localization_key = t45_sl_Izsarperkotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izurgupluiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_urguplu_iyi
+		}
+		localization_key = t45_sl_Izurgupluiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izurguplukotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_urguplu_kotu
+		}
+		localization_key = t45_sl_Izurguplukotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izcakmakiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_cakmak_iyi
+		}
+		localization_key = t45_sl_Izcakmakiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izcakmakkotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_cakmak_kotu
+		}
+		localization_key = t45_sl_Izcakmakkotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Iznumaniyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_numan_iyi
+		}
+		localization_key = t45_sl_Iznumaniyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Iznumankotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_numan_kotu
+		}
+		localization_key = t45_sl_Iznumankotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izpekeriyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_peker_iyi
+		}
+		localization_key = t45_sl_Izpekeriyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izpekerkotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_peker_kotu
+		}
+		localization_key = t45_sl_Izpekerkotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izkursuiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_kursu_iyi
+		}
+		localization_key = t45_sl_Izkursuiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izkursuorta
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_kursu_orta
+		}
+		localization_key = t45_sl_Izkursuorta_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izkursukotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_kursu_kotu
+		}
+		localization_key = t45_sl_Izkursukotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izgulekiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_gulek_iyi
+		}
+		localization_key = t45_sl_Izgulekiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izgulekkotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_gulek_kotu
+		}
+		localization_key = t45_sl_Izgulekkotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izhalideiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_halide_iyi
+		}
+		localization_key = t45_sl_Izhalideiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izhalidekotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_halide_kotu
+		}
+		localization_key = t45_sl_Izhalidekotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izmufideiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_mufide_iyi
+		}
+		localization_key = t45_sl_Izmufideiyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izmufidekotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_mufide_kotu
+		}
+		localization_key = t45_sl_Izmufidekotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izserteliyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_sertel_iyi
+		}
+		localization_key = t45_sl_Izserteliyi_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izsertelkotu
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_sertel_kotu
+		}
+		localization_key = t45_sl_Izsertelkotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izrfuniversite
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_rf_universite
+		}
+		localization_key = t45_sl_Izrfuniversite_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izrfisik
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_rf_isik
+		}
+		localization_key = t45_sl_Izrfisik_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izrefahiyi
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_refah_iyi
+		}
+		localization_key = t45_sl_Izrefahiyi_0
 	}
 	text = {
 		localization_key = ""
