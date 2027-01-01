@@ -85,6 +85,161 @@ t45_anlatici = {
 	}
 }
 t45_ulku_kat = {
+	t45_u_karabekir_cirak = {
+		icon = generic_decision
+		cost = 35
+		fire_only_once = no
+		visible = {
+			has_country_flag = t45_yol_karabekir
+			NOT = { has_country_flag = t45_utopya }
+		}
+		days_re_enable = 150
+		complete_effect = {
+			custom_effect_tooltip = t45_ulku_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 6 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -1 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_u_karabekir_yurt = {
+		icon = generic_decision
+		cost = 50
+		fire_only_once = no
+		visible = {
+			has_country_flag = t45_yol_karabekir
+			NOT = { has_country_flag = t45_utopya }
+		}
+		days_re_enable = 150
+		complete_effect = {
+			custom_effect_tooltip = t45_ulku_p9_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 9 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_u_karabekir_doksan_bir = {
+		icon = generic_decision
+		cost = 45
+		fire_only_once = no
+		visible = {
+			has_country_flag = t45_yol_karabekir
+			NOT = { has_country_flag = t45_utopya }
+		}
+		days_re_enable = 150
+		complete_effect = {
+			custom_effect_tooltip = t45_ulku_p8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 8 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_war_support = 0.02
+			custom_effect_tooltip = t45_sov_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = 2 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_u_senato_kahve = {
+		icon = generic_decision
+		cost = 35
+		fire_only_once = no
+		visible = {
+			has_country_flag = t45_yol_senato
+			NOT = { has_country_flag = t45_utopya }
+		}
+		days_re_enable = 150
+		complete_effect = {
+			custom_effect_tooltip = t45_ulku_p6_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 6 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = democratic popularity = 0.02 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_u_senato_hukuk = {
+		icon = generic_decision
+		cost = 50
+		fire_only_once = no
+		visible = {
+			has_country_flag = t45_yol_senato
+			NOT = { has_country_flag = t45_utopya }
+		}
+		days_re_enable = 150
+		complete_effect = {
+			custom_effect_tooltip = t45_ulku_p9_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 9 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.03 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_u_senato_bahce = {
+		icon = generic_decision
+		cost = 45
+		fire_only_once = no
+		visible = {
+			has_country_flag = t45_yol_senato
+			NOT = { has_country_flag = t45_utopya }
+		}
+		available = {
+			date < 1950.4.10
+		}
+		days_re_enable = 150
+		complete_effect = {
+			custom_effect_tooltip = t45_ulku_p8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 8 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_subay_artar_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = 4 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
 	t45_u_enver_adas_mektubu = {
 		icon = generic_decision
 		cost = 35

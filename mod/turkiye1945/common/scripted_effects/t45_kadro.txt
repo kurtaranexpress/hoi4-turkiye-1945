@@ -219,6 +219,74 @@ t45_lider_killigil_l = {
 		else = { promote_character = { character = T45_killigil_l ideology = despotism } }
 	}
 }
+t45_lider_karabekir_l = {
+	if = {
+		limit = { NOT = { has_country_flag = t45_rol_karabekir_l } }
+		set_country_flag = t45_rol_karabekir_l
+		add_country_leader_role = {
+			character = T45_karabekir_l
+			promote_leader = yes
+			country_leader = {
+				ideology = moderatism
+				expire = "1975.1.1.1"
+				desc = T45_karabekir_l_hayat
+				traits = { t45_oz_l_karabekir }
+			}
+		}
+		else = { promote_character = { character = T45_karabekir_l ideology = moderatism } }
+	}
+}
+t45_lider_cebesoy_l = {
+	if = {
+		limit = { NOT = { has_country_flag = t45_rol_cebesoy_l } }
+		set_country_flag = t45_rol_cebesoy_l
+		add_country_leader_role = {
+			character = T45_cebesoy_l
+			promote_leader = yes
+			country_leader = {
+				ideology = moderatism
+				expire = "1975.1.1.1"
+				desc = T45_cebesoy_l_hayat
+				traits = { t45_oz_l_karabekir }
+			}
+		}
+		else = { promote_character = { character = T45_cebesoy_l ideology = moderatism } }
+	}
+}
+t45_lider_hbayur_l = {
+	if = {
+		limit = { NOT = { has_country_flag = t45_rol_hbayur_l } }
+		set_country_flag = t45_rol_hbayur_l
+		add_country_leader_role = {
+			character = T45_hbayur_l
+			promote_leader = yes
+			country_leader = {
+				ideology = conservatism
+				expire = "1975.1.1.1"
+				desc = T45_hbayur_l_hayat
+				traits = { t45_oz_l_hbayur }
+			}
+		}
+		else = { promote_character = { character = T45_hbayur_l ideology = conservatism } }
+	}
+}
+t45_lider_cakmakn_l = {
+	if = {
+		limit = { NOT = { has_country_flag = t45_rol_cakmakn_l } }
+		set_country_flag = t45_rol_cakmakn_l
+		add_country_leader_role = {
+			character = T45_cakmakn_l
+			promote_leader = yes
+			country_leader = {
+				ideology = despotism
+				expire = "1975.1.1.1"
+				desc = T45_cakmakn_l_hayat
+				traits = { t45_oz_l_cakmak }
+			}
+		}
+		else = { promote_character = { character = T45_cakmakn_l ideology = despotism } }
+	}
+}
 t45_lider_nihad_l = {
 	if = {
 		limit = { NOT = { has_country_flag = t45_rol_nihad_l } }
