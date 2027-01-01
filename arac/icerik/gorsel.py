@@ -3,6 +3,7 @@ import re
 import dsl
 from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER, RUH, ADAYLI, KARARG, KATEGORI
 
+DERT = "moskova ekmek doviz hurriyet kisla dogu azinlik".split()  # mühürleri arac/gorsel/dert_ciz.py çizer
 GFX = dsl.MOD / "gfx"
 TUR = {  # tür: (klasör, sprite öneki)
     "olay": ("event_pictures/t45", "GFX_t45_olay_"), "odak": ("interface/goals/t45", "GFX_t45_odak_"),
@@ -59,6 +60,10 @@ def uygula():
     y = "common/decisions/categories/t45_kategoriler.txt"
     for k in KATEGORI:
         if var("kategori", k): dsl.DOSYA[y] = re.sub(r"(^%s = \{\n\ticon = )\S+" % k, r"\g<1>" + k, dsl.DOSYA[y], count=1, flags=re.M)
+    for d in DERT:  # dert mühürleri fotoğraflı simgenin yerine geçer
+        k = f"t45_bitti_ruh_{d}"
+        if k in dsl.FIKIR and (GFX / f"interface/ideas/t45_dert/bitti_{d}.dds").exists(): dsl.FIKIR[k] = re.sub(r"picture = \S+", f"picture = t45_dert_bitti_{d}", dsl.FIKIR[k], count=1)
+        if (GFX / f"interface/decisions/t45_dert/{d}.dds").exists(): dsl.DOSYA[y] = re.sub(r"(^t45_dr_%s = \{\n\ticon = )\S+" % d, r"\g<1>t45_dert_" + d, dsl.DOSYA[y], count=1, flags=re.M)
     y = "common/characters/t45_kadro.txt"
     for tur, esleme, olcu in (("danisman", DANISMAN, "small"), ("lider", LIDER, "large")):
         for k in esleme:
@@ -70,4 +75,6 @@ def uygula():
             yol = f"gfx/{kl}/{p.name}"; ad = on + p.stem
             s.append(f'\tspriteType = {{\n\t\tname = "{ad}"\n\t\ttexturefile = "{yol}"\n\t}}\n')
             if tur == "odak": s.append(PARLA.format(ad=ad, yol=yol, anim="\n".join(ANIM.format(yol=yol, aci=a, olcek=o) for a, o in (("-90.0", "2.0"), ("90.0", "1.0")))))
+    for kl, on in (("interface/ideas/t45_dert", "GFX_idea_t45_dert_"), ("interface/decisions/t45_dert", "GFX_decision_category_t45_dert_")):
+        for p in sorted((GFX / kl).glob("*.dds")): s.append(f'\tspriteType = {{\n\t\tname = "{on}{p.stem}"\n\t\ttexturefile = "gfx/{kl}/{p.name}"\n\t}}\n')
     dsl.yaz("interface/t45_gorseller.gfx", "".join(s) + "}")
