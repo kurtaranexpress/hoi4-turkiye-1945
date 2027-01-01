@@ -224,7 +224,7 @@ for _v in ADAYLI.values():
     for _k in _v: FOTO.setdefault(_k, "")
 
 # Karar simgeleri: koltuk adaylarının portreleri (koltuk -> sıradaki kişiler, koltuk.py ile aynı sıra) ve karar kategorilerinin fotoğrafları.
-_K = """bas lacivert saracoglu peker saka gunaltay menderes koprulu
+_K = """bas lacivert saracoglu peker saka gunaltay menderes koprulu urguplu
 dis gok saka sadak aras numan_menemencioglu acikalin koprulu fatin_rustu_zorlu
 ic gri uran sukru_sokmensuer erisirgil fevzi_lutfi_karaosmanoglu gedik nasuhioglu gole
 egitim kirmizi yucel sirer tahsin_banguoglu tonguc tevfik_ileri
