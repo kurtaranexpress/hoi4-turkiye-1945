@@ -2,7 +2,7 @@
 
 Hearts of Iron IV için ayrı bir mod. 7 Haziran 1945'te, Molotov'un talepleri ile Dörtlü Takrir'in aynı güne düştüğü hafta başlar. Merkezde Türkiye var.
 
-**Durum: 0.2 geliştiriliyor, oyunda henüz açılıp denenmedi.** Hedef sürüm 1.16.7; yazım denetimi bu sürümün dosyalarına göre yapıldı. Daha yeni sürümlerde harita ve bazı etkiler farklı olduğundan uyarlama gerekir (`arac/surum.json`).
+**Durum: 0.2 geliştiriliyor.** İlk sürüm oyunda açıldı ama 1945 kurulumu çalışmadı (betik etkisi ülke kapsamı dışında çağrılmıştı). 0.2 bunu düzeltir, kendisi oyunda henüz denenmedi. Hedef sürüm 1.16.7; yazım denetimi bu sürümün dosyalarına göre yapıldı. Daha yeni sürümlerde harita ve bazı etkiler farklı olduğundan uyarlama gerekir (`arac/surum.json`).
 
 ## Kurulum
 
@@ -10,12 +10,16 @@ Hearts of Iron IV için ayrı bir mod. 7 Haziran 1945'te, Molotov'un talepleri i
 
 1. `mod` klasörünün içindekileri (`turkiye1945` klasörü ve `turkiye1945.mod`) `Belgeler\Paradox Interactive\Hearts of Iron IV\mod\` içine kopyala.
 2. Oyunun başlatıcısında Tüm Modlar bölümünden "Türkiye 1945"i oynatma listesine ekle.
+   Başlatıcı açılmıyor ve oyun doğrudan başlıyorsa `Hearts of Iron IV\dlc_load.json` dosyasına `{"enabled_mods":["mod/turkiye1945.mod"],"disabled_dlcs":[]}` yaz.
 3. Oyunu aç, Tek Oyunculu, "Türkiye 1945" senaryosu, Türkiye.
 
 Hata olursa `Belgeler\Paradox Interactive\Hearts of Iron IV\logs\error.log` dosyası sebebi gösterir.
 
+Mod açıkken ana oyunun 1936-45 olayları ve eski Türkiye kararları kapalıdır (`arac/ana_olaylar.py`). `arac/kapsam.py` her etkinin doğru kapsamda çağrıldığını denetler.
+
 ## Ne var
 
+- Küçük süreçler, dokuz millî kurum, altı kilit koltuk ve 29 aday; hepsinin artısı ve bedeli var.
 - On bir görüşün (Envercilik, Osmanlıcılık, Karabekir ve Millet Partisi dahil) kendi ülküsüne giden yolu. Her yolun iki engeli, bazılarının iki ayrı sonu, her sonun da bir bedeli var.
 - Üç gösterge: Sovyet Baskısı, Batı'nın Güveni, Geçim Sıkıntısı. Komşular her ay bunları iter.
 - Sayısı gösterilmeyen dördüncü bir gösterge: kışladaki huzursuzluk. Hileli seçim, yoksulluk ve kapanan rejim büyütür; büyürse subaylar kendi yoluna gider.

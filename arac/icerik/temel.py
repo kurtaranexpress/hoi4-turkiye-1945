@@ -12,7 +12,11 @@ tags={
 }
 name="Türkiye 1945"
 supported_version="OYUN_SURUMU"
+replace_path="events"
 ''')
+import ana_olaylar
+yaz("events/00_ana_oyun_kapali.txt", ana_olaylar.metin())
+yaz("common/decisions/TUR.txt", ana_olaylar.karar_metin())
 yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1963.1.1.1"')
 
 loc("T45_BOOKMARK_NAME", "Türkiye 1945")
@@ -606,6 +610,19 @@ on_actions = {
 					t45_dunyayi_kur = yes
 					t45_ilk_gun = yes
 				}
+			}
+		}
+	}
+	# Yedek: açılışta bir aksilik olursa kurulum ilk günün sonunda yapılır.
+	on_daily_TUR = {
+		effect = {
+			if = {
+				limit = {
+					has_start_date > 1945.6.1
+					NOT = { has_global_flag = t45_ilk_gun_tamam }
+				}
+				t45_dunyayi_kur = yes
+				t45_ilk_gun = yes
 			}
 		}
 	}

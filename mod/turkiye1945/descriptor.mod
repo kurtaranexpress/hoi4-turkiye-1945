@@ -7,3 +7,4 @@ tags={
 }
 name="Türkiye 1945"
 supported_version="1.16.*"
+replace_path="events"

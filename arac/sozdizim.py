@@ -10,6 +10,6 @@ for f in M.rglob("*.txt"):
     if "map" in f.parts or "history" in f.parts: continue
     for i, l in enumerate(f.read_text(encoding="utf-8-sig").splitlines(), 1):
         for k in re.findall(r"(\w+)\s*[=<>]", re.sub(r'"[^"]*"', '""', l.split("#")[0])):
-            if k not in bil and not k.startswith(("t45_", "T45_", "TUR_t45")) and not re.fullmatch(r"[A-Z]{3}|\d+|country_event|desc|title|picture|option", k):
+            if k not in bil and not k.startswith(("t45_", "T45_", "TUR_t45")) and not re.fullmatch(r"[A-Z]{3}|\d+|on_daily_TUR|country_event|desc|title|picture|option", k):
                 n += 1; print(f"{f.name}:{i} bilinmeyen anahtar: {k}")
 print(n, "bilinmeyen anahtar"); sys.exit(bool(n))

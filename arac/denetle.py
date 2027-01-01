@@ -189,4 +189,4 @@ for y, a in dosya.items():
             if isinstance(v, list): tarz([x for x in v if x[0] in KOS | {"option"}] , None, y); [tarz([z for z in x[2] if z[0] in KOS | {"completion_reward", "complete_effect", "remove_effect"}], None, y) for x in v if isinstance(x[2], list) and x[0] not in KOS | {"option"}]
 for h in sorted(set(H)): print(h)
 print(f"{len(set(H))} sorun. {len(F)} odak, {len(E)} olay, {len(ruh)} ruh, {len(kar)} kişi, {len(locs)} metin.")
-sys.exit(bool(H))
+if __name__ == "__main__": sys.exit(bool(H))
