@@ -549,7 +549,7 @@ SART = {
     25: _NFAS + _NKOM, 27: _BAR, 30: _DEM, 31: _BAR + _NKOM, 32: _BAR + "NOT = { has_global_flag = t45_wallace }\n", 34: _NKOM + _nb("t45_nazim_ozgur"), 39: _TEK, 40: _GER, 41: _TEK, 43: _TEK,
     44: _BAR, 45: _GER, 46: _GER, 48: _TEK,
     153: _TEK, 157: _b("t45_dp_kuruldu") + _nb("t45_ad_dogangunes") + _nb("t45_dp_yasak"), 158: _DP, 159: "has_idea = t45_hileli_sandik\n" + _TEK, 160: "has_idea = t45_hileli_sandik\n" + _DP, 161: _DP, 162: _TEK + _b("t45_hakem"), 163: _DP,
-    164: _NFAS + _NKOM + _nb("t45_sal"), 166: _DEM + _nb("t45_secim_iptal"), 169: _DEM + _b("t45_bayar_secildi"), 173: _TEK, 174: _TEK, 175: _NKOM, 176: _NFAS + _NKOM, 177: _b("t45_nazim_kacacak"), 178: _DEM, 179: _DEM,
+    164: _NFAS + _NKOM + _nb("t45_sal"), 166: _DEM + _nb("t45_secim_iptal"), 169: _DEM + _b("t45_bayar_secildi"), 173: _TEK, 174: _TEK, 175: _NKOM, 176: _NFAS + _NKOM + _nb("t45_yalman_korundu"), 177: _b("t45_nazim_kacacak"), 178: _DEM, 179: _DEM,
     **{n: _DUR for n in range(240, 247)}, 221: _b("t45_yol_hanedan") + "NOT = { has_country_flag = t45_utopya }\n", 222: _DEM + "NOT = { has_idea = t45_utopya_sessiz }\nNOT = { has_idea = t45_utopya_tacli }\n", 229: _TEK + _nb("t45_cunta"), 230: _DP, 231: _DEM + _b("t45_bayar_secildi"), 232: _DP,
     183: _NFAS + _NKOM, 184: _GER + _NKOM + _nb("t45_natoda") + "NOT = { has_global_flag = t45_wallace }\n",
     340: _NKOM, 351: _TEK, 352: _TEK, 353: _NKOM, 356: _TEK, 346: _NKOM, 349: _NKOM, 29: _nb("t45_birlikte"), 336: _DUR + "has_country_flag = t45_birlikte\n", 300: _DP, 301: "has_completed_focus = T45_oz_rapor\n", 302: "OR = {\n\t" + "\n\t".join(f"has_country_flag = t45_yol_{y}" for y in ("enver", "turan", "hanedan")) + "\n}\n", 303: "has_completed_focus = T45_oz_rapor\n", 306: _TEK,

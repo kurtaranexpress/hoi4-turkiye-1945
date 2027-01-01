@@ -148,7 +148,7 @@ O("t45.405", "Yağmur Gelmedi", "1954 yazı. Harman yerinde duran yok. Birkaç y
     ("Silo yaptıysak şimdi aç.", gecim(3) + ist(0.03), 9, "OR = { has_country_flag = t45_d_plan has_country_flag = t45_d_seker has_country_flag = t45_silo }"), ("Amerikan buğdayı iste. (Tarihî)", gecim(4) + borc(9) + bati(3), 10), ("Köylünün borcunu sil.", gecim(6) + borc(5) + ist(0.05), 5), ("Fiyat artıranı hapse at.", gecim(9) + kurum(-4) + rejim(-0.04), 4)], PROT, {
     "n": "Mucizenin bir kısmı traktördü, bir kısmı hava durumu. Hangisinin ne kadar olduğu kuraklıkta anlaşıldı."})
 O("t45.406", "Ceza Alan Şehir", "Kırşehir 1954 seçiminde Osman Bölükbaşı'na oy verdi. Birkaç hafta sonra kanun çıktı: Kırşehir artık il değil, ilçe. Vali konağında perdeler söküldü. Terzi, levhayı yazan adama sordu: “Küçük mü yazayım?” Yazıcı cevap verdi: “Aynı yaz. Geri gelir.”", [
-    ("Kanunu imzala. (Tarihî)", kurum(-10) + rejim(-0.1) + pp(60) + ist(-0.03) + subay(4), 10), ("Hiçbir şehir oyundan ötürü cezalandırılmaz.", kurum(8) + rejim(0.06) + pp(-50) + ist(0.03), 4)], MEC, {
+    ("Kanunu imzala. (Tarihî)", bayrak("t45_kirsehir_ilce") + kurum(-10) + rejim(-0.1) + pp(60) + ist(-0.03) + subay(4), 10), ("Hiçbir şehir oyundan ötürü cezalandırılmaz.", kurum(8) + rejim(0.06) + pp(-50) + ist(0.03), 4)], MEC, {
     "n": "Kırşehir 1957'de yeniden il oldu. Levhanın sahibi haklı çıktı. Arada geçen üç yıl kimsenin nüfus cüzdanından silinmedi.",
     "k": "Tek parti seçim çaldı, doğrudur. Şehir çalmak yeni bir buluştur.", "m": "Millet iradesi dediler. Milletin o kısmı da oradaydı."})
 AGIR = "if = {\n\tlimit = { has_country_flag = t45_izin_salon has_country_flag = t45_izin_meydan has_country_flag = t45_izin_bekle }\n" + gir(ist(-0.04) + itibar(-6) + gecim(3) + dsl._g("azinlik", 12)) + "\n}\n"

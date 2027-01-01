@@ -85,7 +85,7 @@ for _ev in re.split(r"\n(?=country_event|news_event)", (MOD / "events/t45_olayla
 for _k, _v in re.findall(r'(?m)^ (t45_e\d+_[sd]\w*): "(.*)"', L.read_text("utf-8-sig")):
     _u = len(re.sub(r"§.", "", _v))
     if "_s_" in _k and _u > 72: hata("seçenek yazısı uzun", _k, _u)
-    if "_d" in _k and _u > 950: hata("olay metni uzun", _k, _u)
+    if re.fullmatch(r"t45_e\d+_d\w*", _k) and _u > 950: hata("olay metni uzun", _k, _u)
 # olaylar
 E = {}
 for t, k, v in gez(dosya["events/t45_olaylar.txt"]):
