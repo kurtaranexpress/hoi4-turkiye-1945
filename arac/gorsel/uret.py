@@ -19,6 +19,8 @@ KIRP = json.loads((B / "kirpma.json").read_text("utf-8"))  # anahtar ya da anaht
 def main(klasor):
     K = json.loads((B / "kaynaklar.json").read_text("utf-8")); n = 0; yok = set(); yeni = set()
     isler = [("olay", k, k, ()) for k in FOTO] + [("odak", o, k, (r,)) for o, (k, r) in ODAK.items()] + [("danisman", d, k, ()) for d, k in DANISMAN.items()] + [("lider", l, k, ()) for l, k in LIDER.items()]
+    kadro = (MOD / "common/characters/t45_kadro.txt").read_text("utf-8")
+    isler = [i for i in isler if i[0] not in ("danisman", "lider") or f"\tT45_{i[1]} = {{" in kadro]  # oyunda olmayan kişiye dosya üretme
     for tur, ad, k, ek in isler:
         f = Path(klasor) / k
         if k not in K or not f.exists(): yok.add(k); continue

@@ -44,7 +44,7 @@ FOTO = {
     "karskale2": "257", "erzincan": "289", "p_ruhisu": "108 346", "p_yalcin": "171", "p_muglali": "119", "p_sazak": "228", "p_falih": "168", "p_atsiz": "133", "p_togan": "139", "p_sarper": "8",
     "attlee2": "209x", "sov_piyade": "45", "p_bayar": "12 158", "sinop": "170", "meclis28": "164", "mao": "207", "zonguldak": "71", "p_necipfazil": "132", "haydarpasa": "302x",
     "ist52": "211x", "p_kurtbek": "166", "p_uran": "174", "p_groza": "271",
-    "orhanveli": "350", "garip": "349", "karabekir2": "312", "karabekir3": "314", "kadinvekil": "352",
+    "orhanveli": "350", "garip": "349", "karabekir2": "312", "p_tito": "204 249", "karabekir3": "314", "kadinvekil": "352",
 }
 FOTO = {k: " ".join(n for n in v.split() if not n.endswith("x")) for k, v in FOTO.items()}
 FOTO = {k: v for k, v in FOTO.items() if v}
@@ -52,7 +52,7 @@ FOTO = {k: v for k, v in FOTO.items() if v}
 # odak: (görsel, çerçeve rengi). Renk yolu gösterir: aynı yolun odakları aynı çerçeveyi taşır.
 _O = {
     "lacivert": "molotovun_talepleri=molotov london=x londra_ile_ittifak=churchill_inonu san_francisco=sanfran missouri=missouri truman_doktrini=truman_kore avrupa_konseyi=churchill48 atlantige_basvuru=bayar_kongre kuzey_atlantik=bayar_eis "
-                "yeni_bir_1925=sovyetelci montro_masada=stenia bahar_ticareti=galata finlandiya_yolu=inonu_mos bogaz_ussu=yavuz46 halk_demokrasileri=mao tuva_dilekcesi=stalin42 on_yedinci_yildiz=sovyetelci sadabat_ruhu=p_aras arap_baskentleri=p_nurisaid "
+                "yeni_bir_1925=sovyetelci montro_masada=stenia bahar_ticareti=galata finlandiya_yolu=inonu_mos bogaz_ussu=yavuz46 halk_demokrasileri=mao tuva_dilekcesi=stalin42 on_yedinci_yildiz=sovyetelci sadabat_ruhu=p_aras belgrada_mektup=p_tito arap_baskentleri=p_nurisaid "
                 "nehrunun_selami=nehru istanbul_konferansi=bgazi misaki_milli=meclis musul_dosyasi=serbest on_iki_ada=rodos kibris_dosyasi=enosis",
     "gri": "dortlu_takrir=p_koprulu degismez_baskan=p_inonu eksigimiz_muhalefet=inonubayar turancilik_davasi=p_togan dortler_parti_kuruyor=p_bayar sinif_esasi=p_husnu yol_devlet=p_peker parti_devlet=p_tandogan is_kanunu_duzeni=nazilli yedi_duvel_raporu=sumerbank "
            "susan_gazeteler=p_yalcin peker_basbakan=p_peker kimseye_muhtac_olmadan=nazilli2 utopya_devlet=kurultay",
@@ -84,3 +84,7 @@ LIDER |= {"killigil_l": "p_killigil", "nihad_l": "p_zoya", "omerfaruk_l": "p_ome
 DANISMAN["durrusehvar"] = "durru"
 LIDER |= {k + "_l": "p_" + k for k in ("karabekir", "cebesoy", "hbayur")}
 LIDER["cakmakn_l"] = "p_cakmak"
+# 200 kişilik kadrodan serbest lisanslı portresi bulunanlar; karakter T45_<kimlik> ya da T45_<kimlik>_l adıyla eklenince bağlanır
+KADRO = """sevket_rasit_hatipoglu cemil_cahit_toydemir sukru_sokmensuer tahsin_banguoglu nafi_atuf_kansu hamdullah_suphi_tanriover halil_ozyoruk sukru_kocak feridun_cemal_erkin numan_menemencioglu yakup_kadri_karaosmanoglu tevfik_kamil_koperler enis_akaygen mustafa_muglali abdurrahman_nafiz_gurman nuri_yamut zeki_dogan mehmet_ali_ulgen huseyin_husnu_emir_erkilet hasan_polatkan sadri_maksudi_arsal sedat_simavi""".split()
+DANISMAN |= {k: "p_" + k for k in KADRO}
+LIDER |= {k + "_l": "p_" + k for k in KADRO}
