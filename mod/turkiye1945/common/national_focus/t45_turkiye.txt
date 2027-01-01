@@ -10,6 +10,30 @@ focus_tree = {
 	default = no
 	continuous_focus_position = { x = 1200 y = 1500 }
 	initial_show_position = { focus = T45_molotovun_talepleri }
+	shortcut = {
+		name = t45_kestirme_1
+		target = T45_molotovun_talepleri
+	}
+	shortcut = {
+		name = t45_kestirme_2
+		target = T45_tercume_burosu
+	}
+	shortcut = {
+		name = t45_kestirme_3
+		target = T45_ciftciyi_topraklandirma
+	}
+	shortcut = {
+		name = t45_kestirme_4
+		target = T45_orbayin_karargahi
+	}
+	shortcut = {
+		name = t45_kestirme_5
+		target = T45_dortlu_takrir
+	}
+	shortcut = {
+		name = t45_kestirme_6
+		target = T45_yol_demokrat
+	}
 	focus = {
 		id = T45_molotovun_talepleri
 		icon = GFX_t45_odak_molotovun_talepleri
@@ -624,7 +648,7 @@ focus_tree = {
 	focus = {
 		id = T45_dortlu_takrir
 		icon = GFX_t45_odak_dortlu_takrir
-		x = 44
+		x = 67
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -637,7 +661,7 @@ focus_tree = {
 	focus = {
 		id = T45_degismez_baskan
 		icon = GFX_t45_odak_degismez_baskan
-		x = 72
+		x = 95
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_dortlu_takrir }
@@ -664,7 +688,7 @@ focus_tree = {
 	focus = {
 		id = T45_eksigimiz_muhalefet
 		icon = GFX_t45_odak_eksigimiz_muhalefet
-		x = 38
+		x = 61
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_dortlu_takrir }
@@ -691,7 +715,7 @@ focus_tree = {
 	focus = {
 		id = T45_turancilik_davasi
 		icon = GFX_t45_odak_turancilik_davasi
-		x = 62
+		x = 85
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_dortlu_takrir }
@@ -711,7 +735,7 @@ focus_tree = {
 	focus = {
 		id = T45_dortler_parti_kuruyor
 		icon = GFX_t45_odak_dortler_parti_kuruyor
-		x = 36
+		x = 59
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_eksigimiz_muhalefet }
@@ -732,7 +756,7 @@ focus_tree = {
 	focus = {
 		id = T45_sinif_esasi
 		icon = GFX_t45_odak_sinif_esasi
-		x = 52
+		x = 75
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_eksigimiz_muhalefet }
@@ -753,14 +777,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_aydinlanma
 		icon = GFX_t45_odak_yol_aydinlanma
-		x = 28
+		x = 51
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_dortler_parti_kuruyor focus = T45_eksigimiz_muhalefet }
 		mutually_exclusive = { focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 5 }
 		completion_reward = {
@@ -773,7 +800,7 @@ focus_tree = {
 	focus = {
 		id = T45_tonguc_baba
 		icon = GFX_t45_odak_tonguc_baba
-		x = 27
+		x = 50
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_aydinlanma }
@@ -798,7 +825,7 @@ focus_tree = {
 	focus = {
 		id = T45_agaya_ragmen
 		icon = GFX_t45_odak_agaya_ragmen
-		x = 29
+		x = 52
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_aydinlanma }
@@ -824,7 +851,7 @@ focus_tree = {
 	focus = {
 		id = T45_halkevi_isigi
 		icon = GFX_t45_odak_halkevi_isigi
-		x = 27
+		x = 50
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_tonguc_baba }
@@ -844,7 +871,7 @@ focus_tree = {
 	focus = {
 		id = T45_imece_kooperatifi
 		icon = GFX_t45_odak_imece_kooperatifi
-		x = 29
+		x = 52
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_agaya_ragmen }
@@ -875,7 +902,7 @@ focus_tree = {
 	focus = {
 		id = T45_yucelin_bakanligi
 		icon = GFX_t45_odak_yucelin_bakanligi
-		x = 28
+		x = 51
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_halkevi_isigi }
@@ -900,7 +927,7 @@ focus_tree = {
 	focus = {
 		id = T45_aydinlik_sandik
 		icon = GFX_t45_odak_aydinlik_sandik
-		x = 28
+		x = 51
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_yucelin_bakanligi }
@@ -935,7 +962,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_aydinlanma
 		icon = GFX_goal_generic_national_unity
-		x = 28
+		x = 51
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_aydinlik_sandik }
@@ -963,14 +990,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_demokrat
 		icon = GFX_t45_odak_yol_demokrat
-		x = 34
+		x = 57
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_dortler_parti_kuruyor }
 		mutually_exclusive = { focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_aydinlanma focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 20 }
 		completion_reward = {
@@ -983,7 +1013,7 @@ focus_tree = {
 	focus = {
 		id = T45_kahve_kahve
 		icon = GFX_goal_generic_propaganda
-		x = 33
+		x = 56
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_demokrat }
@@ -1002,7 +1032,7 @@ focus_tree = {
 	focus = {
 		id = T45_hurriyet_misaki
 		icon = GFX_focus_generic_treaty
-		x = 35
+		x = 58
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_demokrat }
@@ -1027,7 +1057,7 @@ focus_tree = {
 	focus = {
 		id = T45_on_iki_temmuz
 		icon = GFX_t45_odak_on_iki_temmuz
-		x = 34
+		x = 57
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_kahve_kahve }
@@ -1064,7 +1094,7 @@ focus_tree = {
 	focus = {
 		id = T45_hakim_teminati
 		icon = GFX_t45_odak_hakim_teminati
-		x = 34
+		x = 57
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_on_iki_temmuz }
@@ -1096,7 +1126,7 @@ focus_tree = {
 	focus = {
 		id = T45_beyaz_ihtilal
 		icon = GFX_focus_generic_workers_and_farmers_rise
-		x = 34
+		x = 57
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_hakim_teminati }
@@ -1132,7 +1162,7 @@ focus_tree = {
 	focus = {
 		id = T45_cogunluk_sarhoslugu
 		icon = GFX_focus_generic_self_management
-		x = 33
+		x = 56
 		y = 8
 		cost = 5
 		prerequisite = { focus = T45_beyaz_ihtilal }
@@ -1159,7 +1189,7 @@ focus_tree = {
 	focus = {
 		id = T45_traktorun_izinde
 		icon = GFX_t45_odak_traktorun_izinde
-		x = 35
+		x = 58
 		y = 8
 		cost = 5
 		prerequisite = { focus = T45_beyaz_ihtilal }
@@ -1184,7 +1214,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_demokrat
 		icon = GFX_t45_odak_utopya_demokrat
-		x = 34
+		x = 57
 		y = 9
 		cost = 10
 		prerequisite = { focus = T45_cogunluk_sarhoslugu }
@@ -1208,14 +1238,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_mukaddes
 		icon = GFX_t45_odak_yol_mukaddes
-		x = 41
+		x = 64
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_dortler_parti_kuruyor }
 		mutually_exclusive = { focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 3 }
 		completion_reward = {
@@ -1228,7 +1261,7 @@ focus_tree = {
 	focus = {
 		id = T45_maresalin_gonlu
 		icon = GFX_t45_odak_maresalin_gonlu
-		x = 40
+		x = 63
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_mukaddes }
@@ -1248,7 +1281,7 @@ focus_tree = {
 	focus = {
 		id = T45_buyuk_dogu_dergisi
 		icon = GFX_t45_odak_buyuk_dogu_dergisi
-		x = 42
+		x = 65
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_mukaddes }
@@ -1268,7 +1301,7 @@ focus_tree = {
 	focus = {
 		id = T45_millet_partisi
 		icon = GFX_t45_odak_millet_partisi
-		x = 40
+		x = 63
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_maresalin_gonlu }
@@ -1292,7 +1325,7 @@ focus_tree = {
 	focus = {
 		id = T45_ilahiyat_fakultesi
 		icon = GFX_t45_odak_ilahiyat_fakultesi
-		x = 42
+		x = 65
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_buyuk_dogu_dergisi }
@@ -1314,7 +1347,7 @@ focus_tree = {
 	focus = {
 		id = T45_ezan
 		icon = GFX_t45_odak_ezan
-		x = 41
+		x = 64
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_millet_partisi }
@@ -1336,7 +1369,7 @@ focus_tree = {
 	focus = {
 		id = T45_anadolunun_sandigi
 		icon = GFX_t45_odak_anadolunun_sandigi
-		x = 41
+		x = 64
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_ezan }
@@ -1377,7 +1410,7 @@ focus_tree = {
 	focus = {
 		id = T45_vakif_medeniyeti
 		icon = GFX_t45_odak_vakif_medeniyeti
-		x = 40
+		x = 63
 		y = 8
 		cost = 5
 		prerequisite = { focus = T45_anadolunun_sandigi }
@@ -1401,7 +1434,7 @@ focus_tree = {
 	focus = {
 		id = T45_siyah_sapka_beyaz_takke
 		icon = GFX_focus_generic_self_management
-		x = 42
+		x = 65
 		y = 8
 		cost = 5
 		prerequisite = { focus = T45_anadolunun_sandigi }
@@ -1422,7 +1455,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_mukaddes
 		icon = GFX_t45_odak_utopya_mukaddes
-		x = 40
+		x = 63
 		y = 9
 		cost = 10
 		prerequisite = { focus = T45_vakif_medeniyeti }
@@ -1446,14 +1479,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_sosyalist
 		icon = GFX_t45_odak_yol_sosyalist
-		x = 49
+		x = 72
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_sinif_esasi focus = T45_degismez_baskan }
 		mutually_exclusive = { focus = T45_yol_turan focus = T45_yol_devlet focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1466,7 +1502,7 @@ focus_tree = {
 	focus = {
 		id = T45_tspnin_odasi
 		icon = GFX_t45_odak_tspnin_odasi
-		x = 48
+		x = 71
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_sosyalist }
@@ -1494,7 +1530,7 @@ focus_tree = {
 	focus = {
 		id = T45_eski_tufek
 		icon = GFX_t45_odak_eski_tufek
-		x = 50
+		x = 73
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_sosyalist }
@@ -1528,7 +1564,7 @@ focus_tree = {
 	focus = {
 		id = T45_zonguldak_iscisi
 		icon = GFX_t45_odak_zonguldak_iscisi
-		x = 48
+		x = 71
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_tspnin_odasi focus = T45_eski_tufek }
@@ -1559,7 +1595,7 @@ focus_tree = {
 	focus = {
 		id = T45_nazima_ozgurluk
 		icon = GFX_goal_generic_propaganda
-		x = 50
+		x = 73
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_tspnin_odasi focus = T45_eski_tufek }
@@ -1585,7 +1621,7 @@ focus_tree = {
 	focus = {
 		id = T45_genel_grev
 		icon = GFX_focus_generic_workers_and_farmers_rise
-		x = 49
+		x = 72
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_zonguldak_iscisi }
@@ -1612,7 +1648,7 @@ focus_tree = {
 	focus = {
 		id = T45_sandikta_sol
 		icon = GFX_t45_odak_sandikta_sol
-		x = 48
+		x = 71
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_genel_grev }
@@ -1653,7 +1689,7 @@ focus_tree = {
 	focus = {
 		id = T45_ihtilal_gecesi
 		icon = GFX_t45_odak_ihtilal_gecesi
-		x = 50
+		x = 73
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_genel_grev }
@@ -1670,7 +1706,7 @@ focus_tree = {
 	focus = {
 		id = T45_kendi_yolumuz
 		icon = GFX_t45_odak_kendi_yolumuz
-		x = 48
+		x = 71
 		y = 8
 		cost = 5
 		prerequisite = { focus = T45_sandikta_sol focus = T45_ihtilal_gecesi }
@@ -1705,7 +1741,7 @@ focus_tree = {
 	focus = {
 		id = T45_insan_manzaralari
 		icon = GFX_t45_odak_insan_manzaralari
-		x = 50
+		x = 73
 		y = 8
 		cost = 5
 		prerequisite = { focus = T45_sandikta_sol focus = T45_ihtilal_gecesi }
@@ -1733,7 +1769,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_sosyalist
 		icon = GFX_t45_odak_utopya_sosyalist
-		x = 49
+		x = 72
 		y = 9
 		cost = 10
 		prerequisite = { focus = T45_kendi_yolumuz }
@@ -1759,14 +1795,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_turan
 		icon = GFX_t45_odak_yol_turan
-		x = 60
+		x = 83
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_turancilik_davasi }
 		mutually_exclusive = { focus = T45_yol_devlet focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_sosyalist focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1779,7 +1818,7 @@ focus_tree = {
 	focus = {
 		id = T45_orkun_dergisi
 		icon = GFX_goal_generic_propaganda
-		x = 59
+		x = 82
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_turan }
@@ -1804,7 +1843,7 @@ focus_tree = {
 	focus = {
 		id = T45_kislada_ant
 		icon = GFX_focus_generic_military_academy
-		x = 61
+		x = 84
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_turan }
@@ -1825,7 +1864,7 @@ focus_tree = {
 	focus = {
 		id = T45_esir_turkler
 		icon = GFX_goal_generic_improve_relations
-		x = 59
+		x = 82
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_orkun_dergisi }
@@ -1851,7 +1890,7 @@ focus_tree = {
 	focus = {
 		id = T45_bolukten_orduya
 		icon = GFX_t45_odak_bolukten_orduya
-		x = 61
+		x = 84
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_kislada_ant }
@@ -1871,7 +1910,7 @@ focus_tree = {
 	focus = {
 		id = T45_bozkurtlarin_dirilisi
 		icon = GFX_t45_odak_bozkurtlarin_dirilisi
-		x = 60
+		x = 83
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_esir_turkler }
@@ -1896,7 +1935,7 @@ focus_tree = {
 	focus = {
 		id = T45_turk_birligi_daveti
 		icon = GFX_t45_odak_turk_birligi_daveti
-		x = 59
+		x = 82
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_bozkurtlarin_dirilisi }
@@ -1936,7 +1975,7 @@ focus_tree = {
 	focus = {
 		id = T45_tebriz_musul
 		icon = GFX_t45_odak_tebriz_musul
-		x = 61
+		x = 84
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_bozkurtlarin_dirilisi }
@@ -1971,7 +2010,7 @@ focus_tree = {
 	focus = {
 		id = T45_baku_yolu
 		icon = GFX_t45_odak_baku_yolu
-		x = 60
+		x = 83
 		y = 8
 		cost = 5
 		prerequisite = { focus = T45_turk_birligi_daveti }
@@ -2002,7 +2041,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_turan
 		icon = GFX_goal_generic_national_unity
-		x = 60
+		x = 83
 		y = 9
 		cost = 10
 		prerequisite = { focus = T45_baku_yolu }
@@ -2023,14 +2062,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_devlet
 		icon = GFX_t45_odak_yol_devlet
-		x = 72
+		x = 95
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_degismez_baskan }
 		mutually_exclusive = { focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_sosyalist focus = T45_yol_turan focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 0 }
 		completion_reward = {
@@ -2043,7 +2085,7 @@ focus_tree = {
 	focus = {
 		id = T45_parti_devlet
 		icon = GFX_t45_odak_parti_devlet
-		x = 71
+		x = 94
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_devlet }
@@ -2063,7 +2105,7 @@ focus_tree = {
 	focus = {
 		id = T45_is_kanunu_duzeni
 		icon = GFX_t45_odak_is_kanunu_duzeni
-		x = 73
+		x = 96
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_devlet }
@@ -2094,7 +2136,7 @@ focus_tree = {
 	focus = {
 		id = T45_yedi_duvel_raporu
 		icon = GFX_t45_odak_yedi_duvel_raporu
-		x = 73
+		x = 96
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_is_kanunu_duzeni }
@@ -2133,7 +2175,7 @@ focus_tree = {
 	focus = {
 		id = T45_susan_gazeteler
 		icon = GFX_t45_odak_susan_gazeteler
-		x = 71
+		x = 94
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_parti_devlet }
@@ -2159,7 +2201,7 @@ focus_tree = {
 	focus = {
 		id = T45_peker_basbakan
 		icon = GFX_t45_odak_peker_basbakan
-		x = 72
+		x = 95
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_yedi_duvel_raporu }
@@ -2189,7 +2231,7 @@ focus_tree = {
 	focus = {
 		id = T45_kimseye_muhtac_olmadan
 		icon = GFX_t45_odak_kimseye_muhtac_olmadan
-		x = 72
+		x = 95
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_peker_basbakan }
@@ -2227,7 +2269,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_devlet
 		icon = GFX_t45_odak_utopya_devlet
-		x = 72
+		x = 95
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_kimseye_muhtac_olmadan }
@@ -2250,7 +2292,7 @@ focus_tree = {
 	focus = {
 		id = T45_tercume_burosu
 		icon = GFX_t45_odak_tercume_burosu
-		x = 108
+		x = 24
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -2263,7 +2305,7 @@ focus_tree = {
 	focus = {
 		id = T45_devlet_konservatuvari
 		icon = GFX_t45_odak_devlet_konservatuvari
-		x = 106
+		x = 22
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_tercume_burosu }
@@ -2282,7 +2324,7 @@ focus_tree = {
 	focus = {
 		id = T45_yurttan_sesler
 		icon = GFX_t45_odak_yurttan_sesler
-		x = 108
+		x = 24
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_tercume_burosu }
@@ -2301,7 +2343,7 @@ focus_tree = {
 	focus = {
 		id = T45_garip_siiri
 		icon = GFX_focus_generic_university_1
-		x = 110
+		x = 26
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_tercume_burosu }
@@ -2315,7 +2357,7 @@ focus_tree = {
 	focus = {
 		id = T45_devlet_tiyatrosu
 		icon = GFX_goal_generic_propaganda
-		x = 106
+		x = 22
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_devlet_konservatuvari }
@@ -2337,7 +2379,7 @@ focus_tree = {
 	focus = {
 		id = T45_halk_bilgisi
 		icon = GFX_t45_odak_halk_bilgisi
-		x = 108
+		x = 24
 		y = 2
 		cost = 10
 		prerequisite = { focus = T45_yurttan_sesler }
@@ -2355,7 +2397,7 @@ focus_tree = {
 	focus = {
 		id = T45_bizim_koy
 		icon = GFX_t45_odak_bizim_koy
-		x = 108
+		x = 24
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_halk_bilgisi }
@@ -2382,7 +2424,7 @@ focus_tree = {
 	focus = {
 		id = T45_beyaz_perde
 		icon = GFX_t45_odak_beyaz_perde
-		x = 110
+		x = 26
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_garip_siiri }
@@ -2410,7 +2452,7 @@ focus_tree = {
 	focus = {
 		id = T45_londra_1948
 		icon = GFX_t45_odak_londra_1948
-		x = 106
+		x = 22
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_devlet_tiyatrosu }
@@ -2432,7 +2474,7 @@ focus_tree = {
 	focus = {
 		id = T45_ord_prof
 		icon = GFX_t45_odak_ord_prof
-		x = 110
+		x = 26
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_garip_siiri }
@@ -2451,7 +2493,7 @@ focus_tree = {
 	focus = {
 		id = T45_ciftciyi_topraklandirma
 		icon = GFX_t45_odak_ciftciyi_topraklandirma
-		x = 120
+		x = 36
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -2469,7 +2511,7 @@ focus_tree = {
 	focus = {
 		id = T45_on_yedinci_madde
 		icon = GFX_t45_odak_on_yedinci_madde
-		x = 118
+		x = 34
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_ciftciyi_topraklandirma }
@@ -2500,7 +2542,7 @@ focus_tree = {
 	focus = {
 		id = T45_buyuk_ciftlik
 		icon = GFX_t45_odak_buyuk_ciftlik
-		x = 122
+		x = 38
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_ciftciyi_topraklandirma }
@@ -2532,7 +2574,7 @@ focus_tree = {
 	focus = {
 		id = T45_terhis
 		icon = GFX_t45_odak_terhis
-		x = 120
+		x = 36
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_ciftciyi_topraklandirma }
@@ -2545,7 +2587,7 @@ focus_tree = {
 	focus = {
 		id = T45_yedi_eylul
 		icon = GFX_t45_odak_yedi_eylul
-		x = 120
+		x = 36
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_terhis }
@@ -2573,7 +2615,7 @@ focus_tree = {
 	focus = {
 		id = T45_yeni_plan
 		icon = GFX_t45_odak_yeni_plan
-		x = 118
+		x = 34
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_yedi_eylul }
@@ -2600,7 +2642,7 @@ focus_tree = {
 	focus = {
 		id = T45_liberal_donus
 		icon = GFX_t45_odak_liberal_donus
-		x = 122
+		x = 38
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_yedi_eylul }
@@ -2630,7 +2672,7 @@ focus_tree = {
 	focus = {
 		id = T45_karabuk_eregli
 		icon = GFX_t45_odak_karabuk_eregli
-		x = 117
+		x = 33
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yeni_plan }
@@ -2650,7 +2692,7 @@ focus_tree = {
 	focus = {
 		id = T45_demir_aglar
 		icon = GFX_t45_odak_demir_aglar
-		x = 119
+		x = 35
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yeni_plan }
@@ -2671,7 +2713,7 @@ focus_tree = {
 	focus = {
 		id = T45_marshall_plani
 		icon = GFX_t45_odak_marshall_plani
-		x = 121
+		x = 37
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yeni_plan focus = T45_liberal_donus }
@@ -2700,7 +2742,7 @@ focus_tree = {
 	focus = {
 		id = T45_karayollari
 		icon = GFX_t45_odak_karayollari
-		x = 123
+		x = 39
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_liberal_donus }
@@ -2722,7 +2764,7 @@ focus_tree = {
 	focus = {
 		id = T45_ramandag
 		icon = GFX_goal_generic_oil_refinery
-		x = 119
+		x = 35
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_marshall_plani focus = T45_karabuk_eregli }
@@ -2741,7 +2783,7 @@ focus_tree = {
 	focus = {
 		id = T45_seyhan_baraji
 		icon = GFX_t45_odak_seyhan_baraji
-		x = 121
+		x = 37
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_marshall_plani }
@@ -2766,7 +2808,7 @@ focus_tree = {
 	focus = {
 		id = T45_yerli_kanatlar
 		icon = GFX_t45_odak_yerli_kanatlar
-		x = 124
+		x = 40
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_ciftciyi_topraklandirma }
@@ -2799,7 +2841,7 @@ focus_tree = {
 	focus = {
 		id = T45_orbayin_karargahi
 		icon = GFX_t45_odak_orbayin_karargahi
-		x = 132
+		x = 44
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -2812,7 +2854,7 @@ focus_tree = {
 	focus = {
 		id = T45_erzurum_hatti
 		icon = GFX_goal_generic_defence
-		x = 130
+		x = 42
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_orbayin_karargahi }
@@ -2843,7 +2885,7 @@ focus_tree = {
 	focus = {
 		id = T45_bogaz_tahkimati
 		icon = GFX_focus_TUR_the_montreux_convention
-		x = 132
+		x = 44
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_orbayin_karargahi }
@@ -2879,7 +2921,7 @@ focus_tree = {
 	focus = {
 		id = T45_motorlu_birlikler
 		icon = GFX_t45_odak_motorlu_birlikler
-		x = 134
+		x = 46
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_orbayin_karargahi }
@@ -2893,7 +2935,7 @@ focus_tree = {
 	focus = {
 		id = T45_gerilla_plani
 		icon = GFX_focus_generic_attack_kurdistan
-		x = 130
+		x = 42
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_erzurum_hatti }
@@ -2913,7 +2955,7 @@ focus_tree = {
 	focus = {
 		id = T45_amerikan_heyeti
 		icon = GFX_t45_odak_amerikan_heyeti
-		x = 133
+		x = 45
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_bogaz_tahkimati }
@@ -2943,7 +2985,7 @@ focus_tree = {
 	focus = {
 		id = T45_milli_ekol
 		icon = GFX_t45_odak_milli_ekol
-		x = 135
+		x = 47
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_motorlu_birlikler }
@@ -2959,7 +3001,7 @@ focus_tree = {
 	focus = {
 		id = T45_general_ihtiyaci
 		icon = GFX_t45_odak_general_ihtiyaci
-		x = 132
+		x = 44
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_amerikan_heyeti focus = T45_milli_ekol }
@@ -2979,7 +3021,7 @@ focus_tree = {
 	focus = {
 		id = T45_kunuriye
 		icon = GFX_t45_odak_kunuriye
-		x = 134
+		x = 46
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_amerikan_heyeti }
@@ -3002,14 +3044,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_demirag
 		icon = GFX_t45_odak_yol_demirag
-		x = 66
+		x = 89
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_eksigimiz_muhalefet }
 		mutually_exclusive = { focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -3024,7 +3069,7 @@ focus_tree = {
 	focus = {
 		id = T45_besiktas_atolyesi
 		icon = GFX_t45_odak_besiktas_atolyesi
-		x = 65
+		x = 88
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_demirag }
@@ -3050,7 +3095,7 @@ focus_tree = {
 	focus = {
 		id = T45_ulasin_meclisi
 		icon = GFX_t45_odak_ulasin_meclisi
-		x = 67
+		x = 90
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_demirag }
@@ -3070,7 +3115,7 @@ focus_tree = {
 	focus = {
 		id = T45_gok_okulu
 		icon = GFX_t45_odak_gok_okulu
-		x = 65
+		x = 88
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_besiktas_atolyesi }
@@ -3090,7 +3135,7 @@ focus_tree = {
 	focus = {
 		id = T45_sark_talebeleri
 		icon = GFX_t45_odak_sark_talebeleri
-		x = 67
+		x = 90
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_ulasin_meclisi }
@@ -3130,7 +3175,7 @@ focus_tree = {
 	focus = {
 		id = T45_teskilatsiz_parti
 		icon = GFX_t45_odak_teskilatsiz_parti
-		x = 66
+		x = 89
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_gok_okulu }
@@ -3151,7 +3196,7 @@ focus_tree = {
 	focus = {
 		id = T45_halkin_sectigi
 		icon = GFX_t45_odak_halkin_sectigi
-		x = 66
+		x = 89
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_teskilatsiz_parti }
@@ -3180,7 +3225,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_demirag
 		icon = GFX_goal_generic_build_airforce
-		x = 66
+		x = 89
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_halkin_sectigi }
@@ -3202,7 +3247,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_basyucelik
 		icon = GFX_t45_odak_utopya_basyucelik
-		x = 42
+		x = 65
 		y = 9
 		cost = 10
 		prerequisite = { focus = T45_buyuk_dogu_dergisi }
@@ -3238,7 +3283,7 @@ focus_tree = {
 	focus = {
 		id = T45_toganin_yolu
 		icon = GFX_t45_odak_toganin_yolu
-		x = 58
+		x = 80
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_esir_turkler }
@@ -3265,7 +3310,7 @@ focus_tree = {
 	focus = {
 		id = T45_turkiyat
 		icon = GFX_t45_odak_turkiyat
-		x = 58
+		x = 80
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_toganin_yolu }
@@ -3291,7 +3336,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_kultur
 		icon = GFX_t45_odak_utopya_kultur
-		x = 58
+		x = 80
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_turkiyat }
@@ -3312,7 +3357,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_halkcum
 		icon = GFX_t45_odak_utopya_halkcum
-		x = 51
+		x = 74
 		y = 9
 		cost = 10
 		prerequisite = { focus = T45_eski_tufek }
@@ -3349,7 +3394,7 @@ focus_tree = {
 	focus = {
 		id = T45_sutlucedeki_fabrika
 		icon = GFX_t45_odak_sutlucedeki_fabrika
-		x = 78
+		x = 101
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_dortlu_takrir }
@@ -3369,14 +3414,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_enver
 		icon = GFX_t45_odak_yol_enver
-		x = 78
+		x = 101
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_sutlucedeki_fabrika }
 		mutually_exclusive = { focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_demirag focus = T45_yol_hanedan focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 0 }
 		completion_reward = {
@@ -3390,7 +3438,7 @@ focus_tree = {
 	focus = {
 		id = T45_adaslar
 		icon = GFX_goal_generic_propaganda
-		x = 77
+		x = 100
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_enver }
@@ -3419,7 +3467,7 @@ focus_tree = {
 	focus = {
 		id = T45_bakunun_hatirasi
 		icon = GFX_t45_odak_bakunun_hatirasi
-		x = 79
+		x = 102
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_enver }
@@ -3444,7 +3492,7 @@ focus_tree = {
 	focus = {
 		id = T45_kis_talimi
 		icon = GFX_focus_generic_military_academy
-		x = 77
+		x = 100
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_adaslar }
@@ -3476,7 +3524,7 @@ focus_tree = {
 	focus = {
 		id = T45_amcanin_defteri
 		icon = GFX_t45_odak_amcanin_defteri
-		x = 79
+		x = 102
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_bakunun_hatirasi }
@@ -3495,7 +3543,7 @@ focus_tree = {
 	focus = {
 		id = T45_cankaya_kapisi
 		icon = GFX_t45_odak_cankaya_kapisi
-		x = 78
+		x = 101
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_kis_talimi }
@@ -3547,7 +3595,7 @@ focus_tree = {
 	focus = {
 		id = T45_giden_sandiklar
 		icon = GFX_t45_odak_giden_sandiklar
-		x = 76
+		x = 99
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_cankaya_kapisi }
@@ -3609,7 +3657,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_cephane
 		icon = GFX_t45_odak_utopya_cephane
-		x = 76
+		x = 99
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_giden_sandiklar }
@@ -3631,7 +3679,7 @@ focus_tree = {
 	focus = {
 		id = T45_bes_bayrakli_masa
 		icon = GFX_t45_odak_bes_bayrakli_masa
-		x = 78
+		x = 101
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_cankaya_kapisi }
@@ -3672,7 +3720,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_kafkas
 		icon = GFX_t45_odak_utopya_kafkas
-		x = 78
+		x = 101
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_bes_bayrakli_masa }
@@ -3710,7 +3758,7 @@ focus_tree = {
 	focus = {
 		id = T45_kis_seferi
 		icon = GFX_t45_odak_kis_seferi
-		x = 80
+		x = 103
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_cankaya_kapisi }
@@ -3748,7 +3796,7 @@ focus_tree = {
 	focus = {
 		id = T45_bekleyen_tabut
 		icon = GFX_t45_odak_bekleyen_tabut
-		x = 86
+		x = 109
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_dortlu_takrir }
@@ -3763,14 +3811,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_hanedan
 		icon = GFX_t45_odak_yol_hanedan
-		x = 86
+		x = 109
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_bekleyen_tabut }
 		mutually_exclusive = { focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_karabekir focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 0 }
 		completion_reward = {
@@ -3783,7 +3834,7 @@ focus_tree = {
 	focus = {
 		id = T45_haydarabad_mektubu
 		icon = GFX_t45_odak_haydarabad_mektubu
-		x = 85
+		x = 108
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_hanedan }
@@ -3811,7 +3862,7 @@ focus_tree = {
 	focus = {
 		id = T45_beyrut_rihtimi
 		icon = GFX_goal_generic_improve_relations
-		x = 87
+		x = 110
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_hanedan }
@@ -3830,7 +3881,7 @@ focus_tree = {
 	focus = {
 		id = T45_kanun_431
 		icon = GFX_t45_odak_kanun_431
-		x = 86
+		x = 109
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_haydarabad_mektubu focus = T45_beyrut_rihtimi }
@@ -3856,7 +3907,7 @@ focus_tree = {
 	focus = {
 		id = T45_cenaze_namazi
 		icon = GFX_t45_odak_cenaze_namazi
-		x = 85
+		x = 108
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_kanun_431 }
@@ -3881,7 +3932,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_sessiz
 		icon = GFX_goal_generic_national_unity
-		x = 84
+		x = 107
 		y = 7
 		cost = 10
 		prerequisite = { focus = T45_cenaze_namazi }
@@ -3903,7 +3954,7 @@ focus_tree = {
 	focus = {
 		id = T45_referandum
 		icon = GFX_t45_odak_referandum
-		x = 86
+		x = 109
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_cenaze_namazi }
@@ -3946,7 +3997,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_tacli
 		icon = GFX_t45_odak_utopya_tacli
-		x = 86
+		x = 109
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_referandum }
@@ -3969,7 +4020,7 @@ focus_tree = {
 	focus = {
 		id = T45_esitler_masasi
 		icon = GFX_t45_odak_esitler_masasi
-		x = 88
+		x = 111
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_cenaze_namazi }
@@ -4015,7 +4066,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_dogu
 		icon = GFX_t45_odak_utopya_dogu
-		x = 88
+		x = 111
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_esitler_masasi }
@@ -4057,7 +4108,7 @@ focus_tree = {
 	focus = {
 		id = T45_oz_rapor
 		icon = GFX_t45_odak_oz_rapor
-		x = 114
+		x = 30
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_ciftciyi_topraklandirma }
@@ -4071,7 +4122,7 @@ focus_tree = {
 	focus = {
 		id = T45_izmir_erzincan
 		icon = GFX_t45_odak_izmir_erzincan
-		x = 113
+		x = 29
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_oz_rapor }
@@ -4103,7 +4154,7 @@ focus_tree = {
 	focus = {
 		id = T45_tuncbilek
 		icon = GFX_t45_odak_tuncbilek
-		x = 115
+		x = 31
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_oz_rapor }
@@ -4123,7 +4174,7 @@ focus_tree = {
 	focus = {
 		id = T45_bacali_anadolu
 		icon = GFX_t45_odak_bacali_anadolu
-		x = 113
+		x = 29
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_izmir_erzincan }
@@ -4154,7 +4205,7 @@ focus_tree = {
 	focus = {
 		id = T45_uzmanlar_cumhuriyeti
 		icon = GFX_t45_odak_uzmanlar_cumhuriyeti
-		x = 115
+		x = 31
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_izmir_erzincan }
@@ -4191,7 +4242,7 @@ focus_tree = {
 	focus = {
 		id = T45_yakilan_kitap
 		icon = GFX_t45_odak_yakilan_kitap
-		x = 92
+		x = 115
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_dortlu_takrir }
@@ -4206,14 +4257,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_karabekir
 		icon = GFX_t45_odak_yol_karabekir
-		x = 92
+		x = 115
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_yakilan_kitap }
 		mutually_exclusive = { focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_senato }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -4226,7 +4280,7 @@ focus_tree = {
 	focus = {
 		id = T45_yetim_yurdu
 		icon = GFX_t45_odak_yetim_yurdu
-		x = 91
+		x = 114
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_karabekir }
@@ -4252,7 +4306,7 @@ focus_tree = {
 	focus = {
 		id = T45_izmir_1923
 		icon = GFX_t45_odak_izmir_1923
-		x = 93
+		x = 116
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_karabekir }
@@ -4277,7 +4331,7 @@ focus_tree = {
 	focus = {
 		id = T45_kayseri_konya
 		icon = GFX_t45_odak_kayseri_konya
-		x = 92
+		x = 115
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_yetim_yurdu }
@@ -4310,7 +4364,7 @@ focus_tree = {
 	focus = {
 		id = T45_turkiyenin_beli
 		icon = GFX_t45_odak_turkiyenin_beli
-		x = 91
+		x = 114
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_kayseri_konya }
@@ -4341,7 +4395,7 @@ focus_tree = {
 	focus = {
 		id = T45_on_yil_program
 		icon = GFX_t45_odak_on_yil_program
-		x = 93
+		x = 116
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_kayseri_konya }
@@ -4362,7 +4416,7 @@ focus_tree = {
 	focus = {
 		id = T45_pasa_cankayada
 		icon = GFX_t45_odak_pasa_cankayada
-		x = 92
+		x = 115
 		y = 7
 		cost = 5
 		prerequisite = { focus = T45_turkiyenin_beli }
@@ -4408,7 +4462,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_yetim
 		icon = GFX_t45_odak_utopya_yetim
-		x = 91
+		x = 114
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_pasa_cankayada }
@@ -4431,7 +4485,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_gurbuz
 		icon = GFX_focus_generic_military_academy
-		x = 93
+		x = 116
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_pasa_cankayada }
@@ -4453,7 +4507,7 @@ focus_tree = {
 	focus = {
 		id = T45_emekli_maresal
 		icon = GFX_t45_odak_emekli_maresal
-		x = 97
+		x = 120
 		y = 2
 		cost = 5
 		prerequisite = { focus = T45_dortlu_takrir }
@@ -4467,14 +4521,17 @@ focus_tree = {
 	focus = {
 		id = T45_yol_senato
 		icon = GFX_focus_generic_treaty
-		x = 97
+		x = 120
 		y = 3
 		cost = 5
 		prerequisite = { focus = T45_emekli_maresal }
 		mutually_exclusive = { focus = T45_yol_aydinlanma focus = T45_yol_demokrat focus = T45_yol_mukaddes focus = T45_yol_turan focus = T45_yol_sosyalist focus = T45_yol_devlet focus = T45_yol_demirag focus = T45_yol_enver focus = T45_yol_hanedan focus = T45_yol_karabekir }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			date > 1946.6.1
+			custom_trigger_tooltip = {
+				tooltip = t45_yol_vakti_tt
+				date > 1946.6.1
+			}
 		}
 		ai_will_do = { factor = 2 }
 		completion_reward = {
@@ -4487,7 +4544,7 @@ focus_tree = {
 	focus = {
 		id = T45_bayurun_taslagi
 		icon = GFX_t45_odak_bayurun_taslagi
-		x = 96
+		x = 119
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_senato }
@@ -4507,7 +4564,7 @@ focus_tree = {
 	focus = {
 		id = T45_bolukbasi_kursude
 		icon = GFX_t45_odak_bolukbasi_kursude
-		x = 98
+		x = 121
 		y = 4
 		cost = 5
 		prerequisite = { focus = T45_yol_senato }
@@ -4527,7 +4584,7 @@ focus_tree = {
 	focus = {
 		id = T45_yirmi_temmuz
 		icon = GFX_t45_odak_yirmi_temmuz
-		x = 97
+		x = 120
 		y = 5
 		cost = 5
 		prerequisite = { focus = T45_bayurun_taslagi }
@@ -4552,7 +4609,7 @@ focus_tree = {
 	focus = {
 		id = T45_aldogan_dosyasi
 		icon = GFX_t45_odak_aldogan_dosyasi
-		x = 96
+		x = 119
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_yirmi_temmuz }
@@ -4576,7 +4633,7 @@ focus_tree = {
 	focus = {
 		id = T45_alti_ok_disari
 		icon = GFX_t45_odak_alti_ok_disari
-		x = 98
+		x = 121
 		y = 6
 		cost = 5
 		prerequisite = { focus = T45_yirmi_temmuz }
@@ -4597,7 +4654,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_senato
 		icon = GFX_t45_odak_utopya_senato
-		x = 98
+		x = 121
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_aldogan_dosyasi }
@@ -4627,7 +4684,7 @@ focus_tree = {
 	focus = {
 		id = T45_utopya_nobet
 		icon = GFX_focus_generic_military_mission
-		x = 96
+		x = 119
 		y = 8
 		cost = 10
 		prerequisite = { focus = T45_aldogan_dosyasi }

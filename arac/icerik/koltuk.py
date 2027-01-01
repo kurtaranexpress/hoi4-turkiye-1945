@@ -14,7 +14,7 @@ E = lambda s, n: f"check_variable = {{ var = t45_kl_{s} value = {n} compare = eq
 def otur(s, n): return f"hidden_effect = {{ set_variable = {{ t45_kl_{s} = {n} }} }}\n"
 CHP = "has_government = neutrality\n" + _nb("t45_cunta")
 DP = "has_government = democratic\n" + _b("t45_bayar_secildi")
-ACIK = "date > 1945.9.1\n" + _nb("t45_cunta") + _nb("t45_utopya") + "OR = {\n\thas_government = neutrality\n\tAND = {\n\t\thas_government = democratic\n\t\thas_country_flag = t45_bayar_secildi\n\t}\n}\n"
+ACIK = _nb("t45_cunta") + _nb("t45_utopya") + "OR = {\n\thas_government = neutrality\n\tAND = {\n\t\thas_government = democratic\n\t\thas_country_flag = t45_bayar_secildi\n\t}\n}\n"
 ADAY = {s: [] for s in KOLTUK}; no_ = [800]
 NOTU = "\\n\\n§g(Bu süreç kurgudur.)§!"
 def aday(s, n, ad, tanit, guc, zaaf, aylik, kim=CHP, zincir=None, yerine=1):
@@ -181,7 +181,7 @@ for t, n in (("1946.8.7", 2), ("1948.6.10", 3)): sira("egitim", t, n, CHP + _YG)
 S_M.append(f"if = {{\n\tlimit = {{\n{gir(E('egitim', 1) + _b('t45_yucel_gitti'), 2)}\n\t}}\n\tset_variable = {{ t45_kl_egitim = 2 }}\n}}")
 sira("dis", "1957.11.25", 7, DP); sira("ic", "1954.5.17", 5, DP)
 S_M.append("if = {\n\tlimit = {\n\t\thas_completed_focus = T45_peker_basbakan\n\t\t" + _nb("t45_kl_sec_bas").strip() + "\n\t}\n\tset_country_flag = t45_kl_sec_bas\n\tset_variable = { t45_kl_bas = 2 }\n}")
-S_M.append("if = {\n\tlimit = { date > 1945.9.1 }\n\tset_country_flag = t45_kl_acik\n}")
+S_M.append("if = {\n\tlimit = { NOT = { has_country_flag = t45_kl_acik } }\n\tset_country_flag = t45_kl_acik\n}")
 GV = {"subay": "t45_subay", "ist_": None, "dpguc_": "t45_dpguc", "pp": None}
 def aylik_kod(a):
     r = ""
@@ -193,7 +193,7 @@ def aylik_kod(a):
 satir = ""
 for s, (ad, bedel) in KOLTUK.items():
     satir += f"\\n\\n§Y{ad}:§! " + metin("Kl" + s, *((E(s, n), f"{a[1]}\\n§G+§! {a[2]} §R-§! {a[3]}") for n, a in ((x[0], x) for x in ADAY[s])))
-kategori("t45_koltuk", "Kabine: Kilit Koltuklar", "Altı makam, altı imza. Kimi oturtursan işi onun huyuyla yürür: gücüyle de, zaafıyla da. Kendi seçtiğin adamın getirdiği iş de derdi de senindir. Görevden alınan yarım bıraktığı işi yanında götürür." + satir, oncelik=170, gorunur=ACIK)
+kategori("t45_koltuk", "Kabine: Kilit Koltuklar", "Altı makam, altı imza. Kimi oturtursan işi onun huyuyla yürür: gücüyle de, zaafıyla da. Kendi seçtiğin adamın getirdiği iş de derdi de senindir. Görevden alınan yarım bıraktığı işi yanında götürür." + satir, oncelik=198, gorunur=ACIK)
 for s, (kad, bedel) in KOLTUK.items():
     for n, ad, guc, zaaf, aylik, kim, tanit, z in ADAY[s]:
         S_M.append(f"if = {{\n\tlimit = {{\n{gir(ACIK + E(s, n), 2)}\n\t}}\n{gir(aylik_kod(aylik))}\n}}")

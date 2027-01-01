@@ -5,7 +5,7 @@ Takvime bağlı değildir: tarih aralığı + ülkenin hâli. Ayda en çok biri 
 Metinde adı geçen kişi danışman adayı olur (tanisma.py). Kimlikler 2200-2259."""
 import dsl
 from dsl import *
-from icerik.temel import _DEM, _TEK, _NKOM, _NFAS, _b, _nb
+from icerik.temel import _DEM, _TEK, _NKOM, _NFAS, _b, _nb, ARA
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT
 from icerik.dert import vu, va, dogu, azinlik
 from icerik.surec import S_M, T
@@ -16,7 +16,7 @@ BAY_ = _DEM + _b("t45_bayar_secildi")
 def kar(no, bas, son, kosul_, baslik, metin, sec, resim, nt=None):
     O(f"t45.{no}", baslik, metin + KUR, sec, resim, nt)
     y = lambda s: f"{s[:4]}.{int(s[5:7])}.1"
-    S_M.append(f"if = {{\n\tlimit = {{\n{gir(f'date > {y(bas)}{chr(10)}date < {y(son)}{chr(10)}' + kosul_ + _nb('t45_ara') + _nb(f't45_kr_{no}'), 2)}\n\t}}\n\trandom = {{\n\t\tchance = 55\n\t\tset_country_flag = t45_kr_{no}\n\t\tset_country_flag = {{ flag = t45_ara days = 50 value = 1 }}\n\t\tcountry_event = {{ id = t45.{no} days = 4 random_days = 16 }}\n\t}}\n}}")
+    S_M.append(f"if = {{\n\tlimit = {{\n{gir(f'date > {y(bas)}{chr(10)}date < {y(son)}{chr(10)}' + kosul_ + _nb('t45_ara') + _nb(f't45_kr_{no}'), 2)}\n\t}}\n\trandom = {{\n\t\tchance = 55\n\t\tset_country_flag = t45_kr_{no}\n\t\t{gir(ARA, 2).strip()}\n\t\tcountry_event = {{ id = t45.{no} days = 4 random_days = 16 }}\n\t}}\n}}")
 
 eger = lambda b, e: f"if = {{\n\tlimit = {{ has_country_flag = {b} }}\n{gir(e)}\n}}\n"
 

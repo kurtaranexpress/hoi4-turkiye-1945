@@ -91,11 +91,10 @@ t45_dosya = {
 }
 t45_koltuk = {
 	icon = t45_koltuk
-	priority = 170
+	priority = 198
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active date > 1945.9.1
-NOT = { has_country_flag = t45_cunta }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_cunta }
 NOT = { has_country_flag = t45_utopya }
 OR = {
 	has_government = neutrality
@@ -104,6 +103,15 @@ OR = {
 		has_country_flag = t45_bayar_secildi
 	}
 }
+ }
+}
+t45_ilk = {
+	icon = generic_political_actions
+	priority = 199
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_cunta }
+date < 1946.7.1
  }
 }
 t45_refah = {
