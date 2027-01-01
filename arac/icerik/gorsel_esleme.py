@@ -197,9 +197,15 @@ ADAYLI = dict(x.split("=") for x in """
 406=p_bolukbasi 418=p_menderes 436=p_demirag 362=p_kirdar 364=p_gerede 366=p_urguplu 369=p_refik_sevket_ince 385=p_turker 392=p_kazim_taskent 393=p_asya 398=p_tayfur_sokmen 399=p_baltacioglu 428=p_bolukbasi 470=p_aras
 150=p_kurtbek 229=p_uran 245=stalin42 244=beria 403=p_hasan_polatkan 402=p_fevzi_lutfi_karaosmanoglu 117=p_saracoglu 46=p_saracoglu 184=p_koprulu 173=p_tahsin_banguoglu 397=p_dogu 33=etnografya 60=leninakan 104=p_tanpinar 7=p_inonu
 62=bogaz 138=p_yalman 405=kurtkoy 455=kurtkoy 414=lefkosa 437=p_necipfazil 417=radyoevi 411=ulusmeclis 420=kosk 206=bevin 354=p_nazim
+2000=dtcf 2001=meclis2 2006=koykadin 2007=dtcf 2008=galatakopru
+2010=p_gulek 2011=p_gulek 2012=izmirliman 2013=gazetebayi 2016=p_gulek 2017=p_gulek 2018=ulusgece
+2020=p_halide 2021=p_halide 2022=ulusgar 2026=p_halide 2027=gazetebayi 2028=meclis28
+2030=izmirliman 2031=gazetebayi 2032=sayistay 2036=izmirliman 2037=kayserimeydan 2038=baski
+2040=p_sertel2/baski 2041=p_sertel2/baski 2042=p_sertel2/disisleri 2046=dizgi 2047=baski 2048=radyoevi 2060=kosk
+990=eskimeclis 991=ankaraev 992=genclik 993=dtcf 994=ziraatb 995=taksim49 996=anafartalar 997=kizilaygm 998=ulusgar 999=kurtkoy
 """.split())
 # 910-989 kişi süreçleri: her onluk bir kişinin; ilk numaralar sahne, 6-8 sonuç
-for _o, _p, _t in (("91", "orbay", "kosk yamut52 ulusgece"), ("92", "koprulu", "dtcf meclis28 disisleri"), ("93", "gunaltay", "dtcf meclis2 ulusmeclis"), ("94", "sarper", "disisleri leninakan bevin"),
+for _o, _p, _t in (("91", "orbay", "kosk yamut52 ulusgece"), ("92", "koprulu", "dtcf meclis28 disisleri"), ("93", "gunaltay", "dtcf meclis2 ulusmeclis"), ("94", "sarper", "disisleri disisleri disisleri"),
                    ("95", "urguplu", "meclis2 gazetebayi disisleri"), ("96", "cakmak", "ulusgar ulusmeclis merdiven"), ("97", "numan_menemencioglu", "disisleri izmirliman bogazgecis"), ("98", "peker", "meclis28 ulusmeclis sayistay")):
     _t = _t.split()
     for _n in range(10): ADAYLI[_o + str(_n)] = f"p_{_p}/{_t[_n % 3]}" if _n in (0, 2, 6, 8) else f"{_t[_n % 3]}/p_{_p}"
