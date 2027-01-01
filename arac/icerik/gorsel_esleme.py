@@ -195,7 +195,7 @@ ADAYLI = dict(x.split("=") for x in """
 780=ziraatb 781=ziraatb 782=ankgar 783=cibali 784=zonguldak 785=merkezbank 786=mugan 787=opera52 788=hifzissihha
 790=cibali 791=ziraatb 792=mulkgar 793=cibali 794=izmirliman 795=ankbanka 796=dtcf 797=etnografya 798=saglikb
 406=p_bolukbasi 418=p_menderes 436=p_demirag 362=p_kirdar 364=p_gerede 366=p_urguplu 369=p_refik_sevket_ince 385=p_turker 392=p_kazim_taskent 393=p_asya 398=p_tayfur_sokmen 399=p_baltacioglu 428=p_bolukbasi 470=p_aras
-150=p_kurtbek 229=p_uran 245=stalin42 244=beria 403=p_hasan_polatkan 402=p_fevzi_lutfi_karaosmanoglu 117=p_saracoglu 46=p_saracoglu 184=p_koprulu 173=p_tahsin_banguoglu 397=p_dogu 33=etnografya 60=leninakan 104=p_tanpinar 7=p_inonu
+150=p_kurtbek 229=p_uran 245=cenaze_st/stalin42 244=beria 403=p_hasan_polatkan 402=p_fevzi_lutfi_karaosmanoglu 117=p_saracoglu 46=p_saracoglu 184=p_koprulu 173=p_tahsin_banguoglu 397=p_dogu 33=etnografya 60=leninakan 104=p_tanpinar 7=p_inonu
 62=bogaz 138=p_yalman 405=adanairmak 455=adanairmak 414=lefkosa 437=p_necipfazil 417=radyoevi 411=ulusmeclis 420=kosk 206=bevin 354=p_nazim
 2000=dtcf 2001=meclis2 2006=veysel 2007=dtcf 2008=galatakopru
 2010=p_gulek 2011=p_gulek 2012=izmirliman 2013=gazetebayi 2016=p_gulek 2017=p_gulek 2018=ulusgece
@@ -212,6 +212,8 @@ ADAYLI = dict(x.split("=") for x in """
 2230=p_sukru_sokmensuer 2231=p_halil_ozyoruk 2232=p_remzi_oguz_arik
 2240=p_saracoglu 2241=eskimeclis 2242=disisleri 2243=ankkale50 2244=artvin 2245=p_orbay 2246=mulkgar 2247=p_yalman 2248=ziraatb 2249=ankgar 2250=ulusmeclis 2251=p_saka 2252=meclis28 2253=gaziens 2254=ankaraev 2255=bentdere
 2163=meclis2 2164=ankgar 2165=adanairmak 2166=bentdere 2167=disisleri 2168=ballik 2169=eskimeclis 2170=galatakopru 2171=bagdat 2172=sokak20 2173=p_gagarin 2174=berlinduvar
+2070=sayistay 2071=gazetebayi 2072=eskimeclis 2076=sayistay 2077=merkezbank 2078=ankaraev 2080=cibali 2081=artvin 2082=meclisbahce 2086=zonguldak 2087=ziraatb 2088=gazetebayi 2090=ankkale50 2091=gaziens 2092=ballik 2096=saglikb 2097=hifzissihha 2098=artvin
+2180=kizilaygm 2181=ankbanka 2182=ballik 2186=ankbanka 2187=ankaraev 2188=mahalle 2190=mahalle 2191=ankuzak 2192=ankcadde 2196=ankkale50 2197=ulusgar 2198=ulusgece
 """.split())
 # 910-989 kişi süreçleri: her onluk bir kişinin; ilk numaralar sahne, 6-8 sonuç
 for _o, _p, _t in (("91", "orbay", "kosk yamut52 ulusgece"), ("92", "koprulu", "dtcf meclis28 disisleri"), ("93", "gunaltay", "dtcf meclis2 ulusmeclis"), ("94", "sarper", "disisleri disisleri disisleri"),
