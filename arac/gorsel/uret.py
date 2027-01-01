@@ -29,6 +29,7 @@ def main(klasor):
         kr = KIRP.get(f"{k}/{tur}", KIRP.get(f"{k}/odak", KIRP.get(k)) if tur in ("ruh", "kategori") else KIRP.get(k))
         try: im = Image.open(f).convert("RGB")
         except OSError: yok.add(k); continue
+        if tur == "olay" and k.startswith("p_") and kr is None and im.width < im.height * 0.9: im = isle.yana_ac(im); kr = [0.5, 0.5, 1]
         if kr is None: kr = [0.5, 0.33 if k.startswith("p_") else 0.45, 1]
         y = MOD / "gfx" / TUR[tur][0] / f"{ad}.dds"
         isle.dds(getattr(isle, tur)(im, ad, *ek, orta=kr[:2], yakin=kr[2]), y); yeni.add(y); n += 1

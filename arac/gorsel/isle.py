@@ -38,6 +38,17 @@ def golge(im, x, y, b, k):
     s.alpha_composite(im); return s
 
 
+def yana_ac(im, ust=0.0, pay=0.84):
+    """Dik portreyi yatay çerçeveye sığdırır: baş kesilmez, yanlar stüdyo fonunun bulanık devamıyla dolar."""
+    w, h = im.size; im = im.crop((0, int(h * ust), w, int(h * min(1, ust + pay)))); h = im.height; W = int(h * 1.27); k = 420 / h
+    im = im.resize((int(w * k), 420), Image.LANCZOS); W = int(W * k); w = im.width; x = (W - w) // 2
+    z = Image.new("RGB", (W, 420)); b = max(6, w // 25)
+    z.paste(im.crop((0, 0, b, 420)).resize((x + b, 420)), (0, 0)); z.paste(im.crop((w - b, 0, w, 420)).resize((W - x - w + b, 420)), (x + w - b, 0)); z.paste(im, (x, 0))
+    f = z.filter(ImageFilter.GaussianBlur(22)); m = Image.new("L", (w, 1), 255); n = w // 7
+    for i in range(n): m.putpixel((i, 0), 255 * i // n); m.putpixel((w - 1 - i, 0), 255 * i // n)
+    f.paste(im, (x, 0), m.resize((w, 420))); return f
+
+
 def olay(im, ad, orta=(0.5, 0.45), yakin=1.0):
     """210x176, oyundaki gibi hafif eğik, kenarı yıpranmış eski fotoğraf."""
     w, h = 188, 150
@@ -115,7 +126,7 @@ def levha(im, olcu, renk, orta, yakin):
     return T.resize(olcu, Image.LANCZOS)
 
 
-def karar(im, ad, renk="gri", orta=(0.5, 0.35), yakin=1.0): return levha(im, KARAR_OLCU, renk, orta, yakin * 1.15)
+def karar(im, ad, renk="gri", orta=(0.5, 0.3), yakin=1.0): return levha(im, KARAR_OLCU, renk, orta, yakin)
 def kategori(im, ad, renk="gri", orta=(0.5, 0.45), yakin=1.0): return levha(im, KATEGORI_OLCU, renk, orta, yakin * 1.1)
 
 
