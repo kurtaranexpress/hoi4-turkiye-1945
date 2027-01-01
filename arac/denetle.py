@@ -54,6 +54,7 @@ for g in (MOD / "interface").glob("*.gfx"):  # modun kendi görselleri: adı tan
     if len(ad) != len(set(ad)): hata("sprite iki kez", g.name)
     for d in set(re.findall(r'texturefile = "(gfx/[^"]+/t45/[^"]+)"', t, re.I)):
         if not (MOD / d).exists(): hata("görsel dosyası yok", d)
+kosulAd = {k for y, a in dosya.items() if "scripted_triggers" in y for k, _, v in a if isinstance(v, list)}  # modun betik koşulları
 # odaklar
 F = {}
 for y, a in dosya.items():
@@ -128,7 +129,7 @@ for y, a in dosya.items():
             (bayrakS.add(i) if k[0] == "s" else bayrakH.setdefault(i, y))
         if k in ("custom_effect_tooltip", "tooltip", "name", "desc", "text", "title") and isinstance(v, str) and re.match(r"[tT]45", v) and v not in locs: hata(y, "metin yok", v)
         if k and re.match(r"t45_\w+$", k) and v == "yes" and t and ("bookmark" in t or "on_startup" in t) and not any(re.fullmatch(r"[A-Z]{3}|every_\w*country", str(x)) for x in t): hata(y, "betik etkisi ülke kapsamı dışında çağrılmış", k)
-        if k and re.match(r"t45_\w+$", k) and v == "yes" and k not in se: hata(y, "olmayan betik etkisi", k)
+        if k and re.match(r"t45_\w+$", k) and v == "yes" and k not in se | kosulAd: hata(y, "olmayan betik etkisi", k)
         if k in ("promote_character", "recruit_character", "character", "retire_character", "has_character", "activate_advisor"):
             i = v if isinstance(v, str) else al(v, "character")[0]
             if i not in kar | vkar | dan: hata(y, "olmayan kişi", i)
