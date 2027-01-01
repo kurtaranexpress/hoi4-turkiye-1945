@@ -136,8 +136,7 @@ for y, a in dosya.items():
         if t and k and ("effect" in " ".join(map(str, t)) or "completion_reward" in t or "option" in t or "available" in t or "limit" in t) and isinstance(k, str):
             if not re.fullmatch(r"\d+|[A-Z]{3}|t45_\w+", k) and k not in bil: hata(y, "bilinmeyen anahtar", k, "<", "/".join(map(str, t[-3:])))
 for f, y in bayrakH.items():
-    if f not in bayrakS and f.startswith("t45_ac_"): BEKLEYEN.append(f[7:])
-    elif f not in bayrakS: hata("hiç verilmeyen bayrak", f, y)
+    if f not in bayrakS: hata("hiç verilmeyen bayrak", f, y)
 for f in bayrakS - set(bayrakH):
     if not f.startswith("t45_rol_"): hata("verilip hiç okunmayan bayrak", f)
 # Her durumda en az bir geçerli seçenek var mı? Koşul atomlarının bütün birleşimleri denenir.
@@ -200,6 +199,8 @@ for y, a in dosya.items():
         for k, _, v in a:
             if isinstance(v, list): tarz([x for x in v if x[0] in KOS | {"option"}] , None, y); [tarz([z for z in x[2] if z[0] in KOS | {"completion_reward", "complete_effect", "remove_effect"}], None, y) for x in v if isinstance(x[2], list) and x[0] not in KOS | {"option"}]
 for h in sorted(set(H)): print(h)
+_ol = (MOD / "events/t45_olaylar.txt").read_text("utf-8")
+BEKLEYEN = [f[7:] for f in bayrakH if f.startswith("t45_ac_") and f"t45_tani_{f[7:]} = yes" not in _ol]
 print(f"{len(set(BEKLEYEN))} kişi henüz hiçbir olayda görünmüyor")
 print(f"{len(set(H))} sorun. {len(F)} odak, {len(E)} olay, {len(ruh)} ruh, {len(kar)} kişi, {len(locs)} metin.")
 if __name__ == "__main__": sys.exit(bool(H))

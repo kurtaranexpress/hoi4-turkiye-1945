@@ -1,363 +1,4960 @@
-# Danışman adayları: açılışta masada olanlar ve yolun insanları
-t45_ilk_tanisma = {
-	set_country_flag = { flag = t45_ac_saracoglu value = 1 days = 540 }
-	set_country_flag = { flag = t45_ac_yucel value = 1 days = 540 }
-	set_country_flag = { flag = t45_ac_peker value = 1 days = 540 }
-	set_country_flag = { flag = t45_ac_saka value = 1 days = 540 }
-	set_country_flag = { flag = t45_ac_nihaterim value = 1 days = 540 }
-	set_country_flag = { flag = t45_ac_tonguc value = 1 days = 540 }
-	set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 540 }
-	set_country_flag = { flag = t45_ac_koc value = 1 days = 540 }
+# Danışman adayları. Kişi bir olayda karşına çıkınca listeye gelir; liste hiçbir zaman kalabalıklaşmaz.
+t45_tani_yucel = {
+	set_country_flag = t45_gor_yucel
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_yucel }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_yucel value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_yucel value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
 }
-t45_yolcular = {
-	random_list = {
-		70 = { }
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_killigil
+t45_tani_tonguc = {
+	set_country_flag = t45_gor_tonguc
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_tonguc }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_tonguc value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_tonguc value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_saracoglu = {
+	set_country_flag = t45_gor_saracoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_saracoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_saracoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_saracoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_peker = {
+	set_country_flag = t45_gor_peker
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_peker }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_peker value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_peker value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_saka = {
+	set_country_flag = t45_gor_saka
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_saka }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_saka value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_saka value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_gunaltay = {
+	set_country_flag = t45_gor_gunaltay
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_gunaltay }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_gunaltay value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_nihaterim = {
+	set_country_flag = t45_gor_nihaterim
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_nihaterim }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_nihaterim value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_nihaterim value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sarper = {
+	set_country_flag = t45_gor_sarper
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sarper }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sarper value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sarper value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_acikalin = {
+	set_country_flag = t45_gor_acikalin
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_acikalin }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_acikalin value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_acikalin value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_aydemir = {
+	set_country_flag = t45_gor_aydemir
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_aydemir }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_aydemir value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_aydemir value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_bayar = {
+	set_country_flag = t45_gor_bayar
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_bayar }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_bayar value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_bayar value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_menderes = {
+	set_country_flag = t45_gor_menderes
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_menderes }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_menderes value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_menderes value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_koprulu = {
+	set_country_flag = t45_gor_koprulu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_koprulu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_koprulu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_koprulu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_koraltan = {
+	set_country_flag = t45_gor_koraltan
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_koraltan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_koraltan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_koraltan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_cakmak = {
+	set_country_flag = t45_gor_cakmak
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_cakmak }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_cakmak value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_cakmak value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_bolukbasi = {
+	set_country_flag = t45_gor_bolukbasi
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_bolukbasi }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_bolukbasi value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_bolukbasi value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_halide = {
+	set_country_flag = t45_gor_halide
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_halide }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_halide value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_halide value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_nazim = {
+	set_country_flag = t45_gor_nazim
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_nazim }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_nazim value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_nazim value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_esatadil = {
+	set_country_flag = t45_gor_esatadil
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_esatadil }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_esatadil value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_esatadil value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_husnu = {
+	set_country_flag = t45_gor_husnu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_husnu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_husnu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_husnu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sertel = {
+	set_country_flag = t45_gor_sertel
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sertel }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sertel value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sertel value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sabahattin = {
+	set_country_flag = t45_gor_sabahattin
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sabahattin }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sabahattin value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sabahattin value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_nesin = {
+	set_country_flag = t45_gor_nesin
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_nesin }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_nesin value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_nesin value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_boran = {
+	set_country_flag = t45_gor_boran
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_boran }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_boran value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_boran value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_aybar = {
+	set_country_flag = t45_gor_aybar
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_aybar }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_aybar value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_aybar value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_atsiz = {
+	set_country_flag = t45_gor_atsiz
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_atsiz }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_atsiz value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_atsiz value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_togan = {
+	set_country_flag = t45_gor_togan
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_togan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_togan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_togan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_turkes = {
+	set_country_flag = t45_gor_turkes
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_turkes }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_turkes value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_turkes value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sancar = {
+	set_country_flag = t45_gor_sancar
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sancar }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sancar value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sancar value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_necipfazil = {
+	set_country_flag = t45_gor_necipfazil
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_necipfazil }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_necipfazil value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_necipfazil value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_topcu = {
+	set_country_flag = t45_gor_topcu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_topcu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_topcu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_topcu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_akseki = {
+	set_country_flag = t45_gor_akseki
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_akseki }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_akseki value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_akseki value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_demirag = {
+	set_country_flag = t45_gor_demirag
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_demirag }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_demirag value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_demirag value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_hurkus = {
+	set_country_flag = t45_gor_hurkus
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_hurkus }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_hurkus value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_hurkus value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_koc = {
+	set_country_flag = t45_gor_koc
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_koc }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_koc value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_koc value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_resulzade = {
+	set_country_flag = t45_gor_resulzade
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_resulzade }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_resulzade value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_resulzade value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_saidsamil = {
+	set_country_flag = t45_gor_saidsamil
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_saidsamil }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_saidsamil value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_saidsamil value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_mirzabala = {
+	set_country_flag = t45_gor_mirzabala
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_mirzabala }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_mirzabala value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_mirzabala value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_caferoglu = {
+	set_country_flag = t45_gor_caferoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_caferoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_caferoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_caferoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_killigil = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_killigil }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_killigil value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_killigil value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_alienver = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_alienver }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_alienver value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_alienver value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_osmanfuad = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_osmanfuad }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_osmanfuad value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_osmanfuad value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_durrusehvar = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_durrusehvar }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_durrusehvar value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_durrusehvar value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_tokin = {
+	set_country_flag = t45_gor_tokin
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_tokin }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_tokin value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_tokin value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_gulek = {
+	set_country_flag = t45_gor_gulek
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_gulek }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_gulek value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_gulek value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_kurtbek = {
+	set_country_flag = t45_gor_kurtbek
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_kurtbek }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_kurtbek value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_kurtbek value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_uran = {
+	set_country_flag = t45_gor_uran
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_uran }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_uran value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_uran value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sirer = {
+	set_country_flag = t45_gor_sirer
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sirer }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sirer value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sirer value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_irmak = {
+	set_country_flag = t45_gor_irmak
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_irmak }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_irmak value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_irmak value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_oral = {
+	set_country_flag = t45_gor_oral
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_oral }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_oral value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_oral value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sadak = {
+	set_country_flag = t45_gor_sadak
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sadak }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sadak value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sadak value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_falih = {
+	set_country_flag = t45_gor_falih
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_falih }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_falih value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_falih value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_karabekir = {
+	set_country_flag = t45_gor_karabekir
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_karabekir }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_karabekir value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_karabekir value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_cebesoy = {
+	set_country_flag = t45_gor_cebesoy
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_cebesoy }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_cebesoy value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_cebesoy value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sazak = {
+	set_country_flag = t45_gor_sazak
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sazak }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sazak value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sazak value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_oner = {
+	set_country_flag = t45_gor_oner
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_oner }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_oner value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_oner value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_ulas = {
+	set_country_flag = t45_gor_ulas
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_ulas }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_ulas value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_ulas value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_hbayur = {
+	set_country_flag = t45_gor_hbayur
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_hbayur }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_hbayur value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_hbayur value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_aras = {
+	set_country_flag = t45_gor_aras
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_aras }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_aras value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_aras value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_cami = {
+	set_country_flag = t45_gor_cami
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_cami }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_cami value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_cami value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_dervis = {
+	set_country_flag = t45_gor_dervis
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_dervis }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_dervis value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_dervis value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_kivilcimli = {
+	set_country_flag = t45_gor_kivilcimli
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_kivilcimli }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_kivilcimli value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_kivilcimli value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_borkluce = {
+	set_country_flag = t45_gor_borkluce
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_borkluce }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_borkluce value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_borkluce value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_belli = {
+	set_country_flag = t45_gor_belli
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_belli }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_belli value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_belli value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_turkkan = {
+	set_country_flag = t45_gor_turkkan
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_turkkan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_turkkan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_turkkan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_esref = {
+	set_country_flag = t45_gor_esref
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_esref }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_esref value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_esref value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_yalman = {
+	set_country_flag = t45_gor_yalman
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_yalman }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_yalman value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_yalman value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_azra = {
+	set_country_flag = t45_gor_azra
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_azra }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_azra value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_azra value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_nurullah_esat_sumer = {
+	set_country_flag = t45_gor_nurullah_esat_sumer
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_nurullah_esat_sumer }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_nurullah_esat_sumer value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_nurullah_esat_sumer value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sevket_rasit_hatipoglu = {
+	set_country_flag = t45_gor_sevket_rasit_hatipoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sevket_rasit_hatipoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sevket_rasit_hatipoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sevket_rasit_hatipoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sukru_sokmensuer = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sukru_sokmensuer }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sukru_sokmensuer value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sukru_sokmensuer value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_tahsin_banguoglu = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_tahsin_banguoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_tahsin_banguoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_tahsin_banguoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_nafi_atuf_kansu = {
+	set_country_flag = t45_gor_nafi_atuf_kansu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_nafi_atuf_kansu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_nafi_atuf_kansu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_nafi_atuf_kansu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_naci_perkel = {
+	set_country_flag = t45_gor_naci_perkel
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_naci_perkel }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_naci_perkel value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_naci_perkel value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_mehmet_serefettin_yaltkaya = {
+	set_country_flag = t45_gor_mehmet_serefettin_yaltkaya
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_mehmet_serefettin_yaltkaya }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_mehmet_serefettin_yaltkaya value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_mehmet_serefettin_yaltkaya value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_halil_ozyoruk = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_halil_ozyoruk }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_halil_ozyoruk value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_halil_ozyoruk value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_kemal_zaim_sunel = {
+	set_country_flag = t45_gor_kemal_zaim_sunel
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_kemal_zaim_sunel }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_kemal_zaim_sunel value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_kemal_zaim_sunel value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sukru_kocak = {
+	set_country_flag = t45_gor_sukru_kocak
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sukru_kocak }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sukru_kocak value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sukru_kocak value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_avni_dogan = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_avni_dogan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_avni_dogan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_avni_dogan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_rustu_uzel = {
+	set_country_flag = t45_gor_rustu_uzel
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_rustu_uzel }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_rustu_uzel value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_rustu_uzel value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_remzi_oguz_arik = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_remzi_oguz_arik }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_remzi_oguz_arik value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_remzi_oguz_arik value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_samet_agaoglu = {
+	set_country_flag = t45_gor_samet_agaoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_samet_agaoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_samet_agaoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_samet_agaoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_feridun_cemal_erkin = {
+	set_country_flag = t45_gor_feridun_cemal_erkin
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_feridun_cemal_erkin }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_feridun_cemal_erkin value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_feridun_cemal_erkin value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_numan_menemencioglu = {
+	set_country_flag = t45_gor_numan_menemencioglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_numan_menemencioglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_numan_menemencioglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_yakup_kadri_karaosmanoglu = {
+	set_country_flag = t45_gor_yakup_kadri_karaosmanoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_yakup_kadri_karaosmanoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_yakup_kadri_karaosmanoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_yakup_kadri_karaosmanoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_tevfik_kamil_koperler = {
+	set_country_flag = t45_gor_tevfik_kamil_koperler
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_tevfik_kamil_koperler }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_tevfik_kamil_koperler value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_tevfik_kamil_koperler value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_enis_akaygen = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_enis_akaygen }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_enis_akaygen value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_enis_akaygen value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_huseyin_husnu_emir_erkilet = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_huseyin_husnu_emir_erkilet }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_huseyin_husnu_emir_erkilet value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_huseyin_husnu_emir_erkilet value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_hasan_polatkan = {
+	set_country_flag = t45_gor_hasan_polatkan
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_hasan_polatkan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_hasan_polatkan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_hasan_polatkan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sadik_aldogan = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sadik_aldogan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sadik_aldogan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sadik_aldogan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_zeki_bastimar = {
+	set_country_flag = t45_gor_zeki_bastimar
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_zeki_bastimar }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_zeki_bastimar value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_zeki_bastimar value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_zehra_kosova = {
+	set_country_flag = t45_gor_zehra_kosova
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_zehra_kosova }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_zehra_kosova value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_zehra_kosova value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_rauf_inan = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_rauf_inan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_rauf_inan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_rauf_inan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sadri_maksudi_arsal = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sadri_maksudi_arsal }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sadri_maksudi_arsal value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sadri_maksudi_arsal value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_omer_nasuhi_bilmen = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_omer_nasuhi_bilmen }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_omer_nasuhi_bilmen value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_omer_nasuhi_bilmen value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_samiha_ayverdi = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_samiha_ayverdi }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_samiha_ayverdi value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_samiha_ayverdi value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_ismail_hami_danismend = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_ismail_hami_danismend }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_ismail_hami_danismend value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_ismail_hami_danismend value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_siddik_sami_onar = {
+	set_country_flag = t45_gor_siddik_sami_onar
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_siddik_sami_onar }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_siddik_sami_onar value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_siddik_sami_onar value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_omer_lutfi_barkan = {
+	set_country_flag = t45_gor_omer_lutfi_barkan
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_omer_lutfi_barkan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_omer_lutfi_barkan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_omer_lutfi_barkan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_ali_fuat_basgil = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_ali_fuat_basgil }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_ali_fuat_basgil value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_ali_fuat_basgil value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_fritz_neumark = {
+	set_country_flag = t45_gor_fritz_neumark
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_fritz_neumark }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_fritz_neumark value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_fritz_neumark value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sedat_simavi = {
+	set_country_flag = t45_gor_sedat_simavi
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sedat_simavi }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sedat_simavi value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sedat_simavi value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_muzaffer_sarisozen = {
+	set_country_flag = t45_gor_muzaffer_sarisozen
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_muzaffer_sarisozen }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_muzaffer_sarisozen value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_muzaffer_sarisozen value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_kazim_taskent = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_kazim_taskent }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_kazim_taskent value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_kazim_taskent value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_cemil_sait_barlas = {
+	set_country_flag = t45_gor_cemil_sait_barlas
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_cemil_sait_barlas }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_cemil_sait_barlas value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_cemil_sait_barlas value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_faik_ahmet_barutcu = {
+	set_country_flag = t45_gor_faik_ahmet_barutcu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_faik_ahmet_barutcu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_faik_ahmet_barutcu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_faik_ahmet_barutcu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_behcet_uz = {
+	set_country_flag = t45_gor_behcet_uz
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_behcet_uz }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_behcet_uz value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_behcet_uz value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_abdulhalik_renda = {
+	set_country_flag = t45_gor_abdulhalik_renda
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_abdulhalik_renda }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_abdulhalik_renda value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_abdulhalik_renda value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_vildan_asir_savasir = {
+	set_country_flag = t45_gor_vildan_asir_savasir
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_vildan_asir_savasir }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_vildan_asir_savasir value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_vildan_asir_savasir value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_burhan_belge = {
+	set_country_flag = t45_gor_burhan_belge
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_burhan_belge }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_burhan_belge value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_burhan_belge value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_hasan_riza_soyak = {
+	set_country_flag = t45_gor_hasan_riza_soyak
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_hasan_riza_soyak }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_hasan_riza_soyak value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_hasan_riza_soyak value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_tevfik_ileri = {
+	set_country_flag = t45_gor_tevfik_ileri
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_tevfik_ileri }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_tevfik_ileri value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_tevfik_ileri value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_fatin_rustu_zorlu = {
+	set_country_flag = t45_gor_fatin_rustu_zorlu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_fatin_rustu_zorlu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_fatin_rustu_zorlu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_fatin_rustu_zorlu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_refik_sevket_ince = {
+	set_country_flag = t45_gor_refik_sevket_ince
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_refik_sevket_ince }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_refik_sevket_ince value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_refik_sevket_ince value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_fevzi_lutfi_karaosmanoglu = {
+	set_country_flag = t45_gor_fevzi_lutfi_karaosmanoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_fevzi_lutfi_karaosmanoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_fevzi_lutfi_karaosmanoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_fevzi_lutfi_karaosmanoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sitki_yircali = {
+	set_country_flag = t45_gor_sitki_yircali
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sitki_yircali }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sitki_yircali value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sitki_yircali value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_ahmet_tahtakilic = {
+	set_country_flag = t45_gor_ahmet_tahtakilic
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_ahmet_tahtakilic }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_ahmet_tahtakilic value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_ahmet_tahtakilic value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_ethem_menderes = {
+	set_country_flag = t45_gor_ethem_menderes
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_ethem_menderes }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_ethem_menderes value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_ethem_menderes value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_fethi_celikbas = {
+	set_country_flag = t45_gor_fethi_celikbas
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_fethi_celikbas }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_fethi_celikbas value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_fethi_celikbas value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_ahmet_hamdi_basar = {
+	set_country_flag = t45_gor_ahmet_hamdi_basar
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_ahmet_hamdi_basar }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_ahmet_hamdi_basar value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_ahmet_hamdi_basar value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_seyfi_demirsoy = {
+	set_country_flag = t45_gor_seyfi_demirsoy
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_seyfi_demirsoy }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_seyfi_demirsoy value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_seyfi_demirsoy value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_tevfik_saglam = {
+	set_country_flag = t45_gor_tevfik_saglam
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_tevfik_saglam }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_tevfik_saglam value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_tevfik_saglam value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_enver_ziya_karal = {
+	set_country_flag = t45_gor_enver_ziya_karal
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_enver_ziya_karal }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_enver_ziya_karal value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_enver_ziya_karal value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_hifzi_veldet_velidedeoglu = {
+	set_country_flag = t45_gor_hifzi_veldet_velidedeoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_hifzi_veldet_velidedeoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_hifzi_veldet_velidedeoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_hifzi_veldet_velidedeoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_hilmi_ziya_ulken = {
+	set_country_flag = t45_gor_hilmi_ziya_ulken
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_hilmi_ziya_ulken }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_hilmi_ziya_ulken value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_hilmi_ziya_ulken value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_cahit_arf = {
+	set_country_flag = t45_gor_cahit_arf
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_cahit_arf }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_cahit_arf value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_cahit_arf value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_mustafa_inan = {
+	set_country_flag = t45_gor_mustafa_inan
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_mustafa_inan }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_mustafa_inan value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_mustafa_inan value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_emin_onat = {
+	set_country_flag = t45_gor_emin_onat
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_emin_onat }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_emin_onat value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_emin_onat value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_halet_cambel = {
+	set_country_flag = t45_gor_halet_cambel
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_halet_cambel }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_halet_cambel value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_halet_cambel value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_huseyin_nail_kubali = {
+	set_country_flag = t45_gor_huseyin_nail_kubali
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_huseyin_nail_kubali }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_huseyin_nail_kubali value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_huseyin_nail_kubali value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_nadir_nadi = {
+	set_country_flag = t45_gor_nadir_nadi
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_nadir_nadi }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_nadir_nadi value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_nadir_nadi value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_peyami_safa = {
+	set_country_flag = t45_gor_peyami_safa
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_peyami_safa }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_peyami_safa value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_peyami_safa value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_vedat_nedim_tor = {
+	set_country_flag = t45_gor_vedat_nedim_tor
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_vedat_nedim_tor }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_vedat_nedim_tor value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_vedat_nedim_tor value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_carl_ebert = {
+	set_country_flag = t45_gor_carl_ebert
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_carl_ebert }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_carl_ebert value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_carl_ebert value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_resat_nuri_guntekin = {
+	set_country_flag = t45_gor_resat_nuri_guntekin
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_resat_nuri_guntekin }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_resat_nuri_guntekin value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_resat_nuri_guntekin value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_bernar_nahum = {
+	set_country_flag = t45_gor_bernar_nahum
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_bernar_nahum }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_bernar_nahum value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_bernar_nahum value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_nejat_eczacibasi = {
+	set_country_flag = t45_gor_nejat_eczacibasi
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_nejat_eczacibasi }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_nejat_eczacibasi value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_nejat_eczacibasi value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_haci_omer_sabanci = {
+	set_country_flag = t45_gor_haci_omer_sabanci
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_haci_omer_sabanci }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_haci_omer_sabanci value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_haci_omer_sabanci value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_sureyya_agaoglu = {
+	set_country_flag = t45_gor_sureyya_agaoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_sureyya_agaoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_sureyya_agaoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_sureyya_agaoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_hasene_ilgaz = {
+	set_country_flag = t45_gor_hasene_ilgaz
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_hasene_ilgaz }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_hasene_ilgaz value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_hasene_ilgaz value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_tezer_taskiran = {
+	set_country_flag = t45_gor_tezer_taskiran
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_tezer_taskiran }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_tezer_taskiran value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_tezer_taskiran value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_adnan_otuken = {
+	set_country_flag = t45_gor_adnan_otuken
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_adnan_otuken }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_adnan_otuken value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_adnan_otuken value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_celalettin_okten = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_celalettin_okten }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_celalettin_okten value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_celalettin_okten value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_omer_riza_dogrul = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_omer_riza_dogrul }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_omer_riza_dogrul value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_omer_riza_dogrul value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_osman_yuksel_serdengecti = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_osman_yuksel_serdengecti }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_osman_yuksel_serdengecti value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_osman_yuksel_serdengecti value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_fethi_tevetoglu = {
+	set_country_flag = t45_gor_fethi_tevetoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_fethi_tevetoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_fethi_tevetoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_fethi_tevetoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_hasan_ferit_cansever = {
+	set_country_flag = t45_gor_hasan_ferit_cansever
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_hasan_ferit_cansever }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_hasan_ferit_cansever value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_hasan_ferit_cansever value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_ernst_hirsch = {
+	set_country_flag = t45_gor_ernst_hirsch
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_ernst_hirsch }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_ernst_hirsch value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_ernst_hirsch value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_muzaffer_serif = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_muzaffer_serif }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_muzaffer_serif value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_muzaffer_serif value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_tani_yusuf_azizoglu = {
+	set_country_flag = t45_gor_yusuf_azizoglu
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ac_yusuf_azizoglu }
+			check_variable = { var = t45_aday_say value = 8 compare = less_than }
+		}
+		set_country_flag = { flag = t45_ac_yusuf_azizoglu value = 1 days = 400 }
+		set_country_flag = { flag = t45_kap_yusuf_azizoglu value = 1 days = 1000 }
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+}
+t45_ilk_tanisma = {
+	set_variable = { t45_aday_say = 0 }
+	t45_tani_saracoglu = yes
+	t45_tani_yucel = yes
+	t45_tani_peker = yes
+	t45_tani_saka = yes
+	t45_tani_tonguc = yes
+	t45_tani_numan_menemencioglu = yes
+	t45_tani_nihaterim = yes
+}
+t45_adaylar = {
+	set_variable = { t45_aday_say = 0 }
+	if = {
+		limit = {
+			has_country_flag = t45_ac_yucel
+			NOT = { has_country_flag = t45_yucel_gitti }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_tonguc
+			NOT = { has_country_flag = t45_yucel_gitti }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_saracoglu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_peker
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_saka
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_gunaltay
+			date > 1947.1.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_nihaterim
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sarper
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_acikalin
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_aydemir
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_bayar
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_menderes
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_koprulu
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_koraltan
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_cakmak
+			date < 1950.4.10
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_bolukbasi
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_halide
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_nazim
+			has_country_flag = t45_nazim_ozgur
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_esatadil
+			has_country_flag = t45_sol_yasal
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_husnu
+			has_country_flag = t45_sol_yasal
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sertel
+			NOT = { has_country_flag = t45_tan_basildi }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sabahattin
+			NOT = { has_country_flag = t45_sabahattin_oldu }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_nesin
+			has_country_flag = t45_markopasa
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_boran
+			NOT = { has_idea = t45_beyin_gocu }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_aybar
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_atsiz
+			has_country_flag = t45_turkcu_serbest
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_togan
+			has_country_flag = t45_turkcu_serbest
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_turkes
+			has_country_flag = t45_turkcu_serbest
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sancar
+			has_country_flag = t45_turkcu_serbest
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_necipfazil
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_topcu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_akseki
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_demirag
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_hurkus
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_koc
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_resulzade
+			date > 1947.1.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_saidsamil
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_mirzabala
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_caferoglu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_killigil
+			has_country_flag = t45_yol_enver
+			date < 1949.3.2
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_alienver
+			has_country_flag = t45_yol_enver
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_osmanfuad
+			has_country_flag = t45_yol_hanedan
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_durrusehvar
+			has_country_flag = t45_yol_hanedan
+			date < 1948.9.13
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_tokin
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_gulek
+			date > 1950.6.29
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_kurtbek
+			date > 1950.5.14
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_uran
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sirer
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_irmak
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_oral
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sadak
+			date > 1947.9.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_falih
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_karabekir
+			date < 1948.1.26
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_cebesoy
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sazak
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_oner
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_ulas
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_hbayur
+			date > 1946.1.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_aras
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_cami
+			date < 1949.1.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_dervis
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_kivilcimli
+			date > 1950.7.15
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_borkluce
+			has_country_flag = t45_sol_yasal
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_belli
+			has_country_flag = t45_sol_yasal
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_turkkan
+			has_country_flag = t45_turkcu_serbest
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_esref
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_yalman
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_azra
+			NOT = { has_idea = t45_beyin_gocu }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_nurullah_esat_sumer
+			date < 1946.8.7
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sevket_rasit_hatipoglu
+			date < 1946.8.7
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sukru_sokmensuer
+			OR = { has_country_flag = t45_yol_devlet }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_tahsin_banguoglu
+			OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_devlet }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_nafi_atuf_kansu
+			date < 1949.10.28
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_naci_perkel
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_mehmet_serefettin_yaltkaya
+			date < 1947.4.23
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_halil_ozyoruk
+			OR = { has_country_flag = t45_yol_demokrat has_country_flag = t45_yol_senato }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_kemal_zaim_sunel
+			date < 1950.1.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sukru_kocak
+			date < 1947.6.25
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_avni_dogan
+			OR = { has_country_flag = t45_yol_devlet }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_rustu_uzel
+			date < 1950.5.14
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_remzi_oguz_arik
+			OR = { has_country_flag = t45_yol_turan has_country_flag = t45_yol_mukaddes }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_samet_agaoglu
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_feridun_cemal_erkin
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_numan_menemencioglu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_yakup_kadri_karaosmanoglu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_tevfik_kamil_koperler
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_enis_akaygen
+			OR = { has_country_flag = t45_yol_senato has_country_flag = t45_yol_demokrat }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_huseyin_husnu_emir_erkilet
+			OR = { has_country_flag = t45_yol_enver has_country_flag = t45_yol_turan }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_hasan_polatkan
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sadik_aldogan
+			OR = { has_country_flag = t45_yol_senato has_country_flag = t45_yol_mukaddes }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_zeki_bastimar
+			has_country_flag = t45_sol_yasal
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_zehra_kosova
+			has_country_flag = t45_sol_yasal
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_rauf_inan
+			OR = { has_country_flag = t45_yol_aydinlanma }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sadri_maksudi_arsal
+			OR = { has_country_flag = t45_yol_turan }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_omer_nasuhi_bilmen
+			OR = { has_country_flag = t45_yol_mukaddes }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_samiha_ayverdi
+			OR = { has_country_flag = t45_yol_hanedan has_country_flag = t45_yol_mukaddes }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_ismail_hami_danismend
+			OR = { has_country_flag = t45_yol_hanedan }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_siddik_sami_onar
+			date > 1946.6.18
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_omer_lutfi_barkan
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_ali_fuat_basgil
+			OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_senato has_country_flag = t45_yol_demokrat }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_fritz_neumark
+			date < 1952.1.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sedat_simavi
+			date > 1946.6.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_muzaffer_sarisozen
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_kazim_taskent
+			OR = { has_country_flag = t45_yol_demirag has_country_flag = t45_yol_demokrat }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_cemil_sait_barlas
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_faik_ahmet_barutcu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_behcet_uz
+			date > 1946.8.7
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_abdulhalik_renda
+			date < 1946.8.5
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_vildan_asir_savasir
+			date > 1946.6.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_burhan_belge
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_hasan_riza_soyak
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_tevfik_ileri
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_fatin_rustu_zorlu
+			date > 1948.1.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_refik_sevket_ince
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_fevzi_lutfi_karaosmanoglu
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sitki_yircali
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_ahmet_tahtakilic
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_ethem_menderes
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_fethi_celikbas
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_ahmet_hamdi_basar
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_seyfi_demirsoy
+			date > 1947.2.20
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_tevfik_saglam
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_enver_ziya_karal
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_hifzi_veldet_velidedeoglu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_hilmi_ziya_ulken
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_cahit_arf
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_mustafa_inan
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_emin_onat
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_halet_cambel
+			date > 1947.1.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_huseyin_nail_kubali
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_nadir_nadi
+			date > 1945.6.28
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_peyami_safa
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_vedat_nedim_tor
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_carl_ebert
+			date < 1947.9.1
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_resat_nuri_guntekin
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_bernar_nahum
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_nejat_eczacibasi
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_haci_omer_sabanci
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_sureyya_agaoglu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_hasene_ilgaz
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_tezer_taskiran
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_adnan_otuken
+			date > 1946.4.15
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_celalettin_okten
+			OR = { has_country_flag = t45_yol_mukaddes }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_omer_riza_dogrul
+			OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_hanedan }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_osman_yuksel_serdengecti
+			OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_turan }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_fethi_tevetoglu
+			has_country_flag = t45_turkcu_serbest
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_hasan_ferit_cansever
+			has_country_flag = t45_turkcu_serbest
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_ernst_hirsch
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_muzaffer_serif
+			OR = { has_country_flag = t45_yol_aydinlanma has_country_flag = t45_yol_sosyalist }
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ac_yusuf_azizoglu
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_aday_say value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_aday_say value = 7 compare = less_than }
+		}
+		random_list = {
+			1 = { }
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_yucel
+							NOT = { has_country_flag = t45_yucel_gitti }
+							NOT = { has_country_flag = t45_kap_yucel }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_yucel value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_yucel value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_tonguc
+							NOT = { has_country_flag = t45_yucel_gitti }
+							NOT = { has_country_flag = t45_kap_tonguc }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_tonguc value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_tonguc value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_saracoglu
+							NOT = { has_country_flag = t45_kap_saracoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_saracoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_saracoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_peker
+							NOT = { has_country_flag = t45_kap_peker }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_peker value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_peker value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_saka
+							NOT = { has_country_flag = t45_kap_saka }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_saka value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_saka value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_gunaltay
+							date > 1947.1.1
+							NOT = { has_country_flag = t45_kap_gunaltay }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_gunaltay value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_gunaltay value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_nihaterim
+							NOT = { has_country_flag = t45_kap_nihaterim }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_nihaterim value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_nihaterim value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sarper
+							NOT = { has_country_flag = t45_kap_sarper }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sarper value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sarper value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_acikalin
+							NOT = { has_country_flag = t45_kap_acikalin }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_acikalin value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_acikalin value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_aydemir
+							NOT = { has_country_flag = t45_kap_aydemir }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_aydemir value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_aydemir value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_bayar
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_bayar }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_bayar value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_bayar value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_menderes
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_menderes }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_menderes value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_menderes value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_koprulu
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_koprulu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_koprulu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_koprulu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_koraltan
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_koraltan }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_koraltan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_koraltan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_cakmak
+							date < 1950.4.10
+							NOT = { has_country_flag = t45_kap_cakmak }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_cakmak value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_cakmak value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_bolukbasi
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_bolukbasi }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_bolukbasi value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_bolukbasi value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_halide
+							NOT = { has_country_flag = t45_kap_halide }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_halide value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_halide value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_nazim
+							has_country_flag = t45_nazim_ozgur
+							NOT = { has_country_flag = t45_kap_nazim }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_nazim value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_nazim value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_esatadil
+							has_country_flag = t45_sol_yasal
+							NOT = { has_country_flag = t45_kap_esatadil }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_esatadil value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_esatadil value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_husnu
+							has_country_flag = t45_sol_yasal
+							NOT = { has_country_flag = t45_kap_husnu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_husnu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_husnu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sertel
+							NOT = { has_country_flag = t45_tan_basildi }
+							NOT = { has_country_flag = t45_kap_sertel }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sertel value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sertel value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sabahattin
+							NOT = { has_country_flag = t45_sabahattin_oldu }
+							NOT = { has_country_flag = t45_kap_sabahattin }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sabahattin value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sabahattin value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_nesin
+							has_country_flag = t45_markopasa
+							NOT = { has_country_flag = t45_kap_nesin }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_nesin value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_nesin value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_boran
+							NOT = { has_idea = t45_beyin_gocu }
+							NOT = { has_country_flag = t45_kap_boran }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_boran value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_boran value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_aybar
+							NOT = { has_country_flag = t45_kap_aybar }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_aybar value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_aybar value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_atsiz
+							has_country_flag = t45_turkcu_serbest
+							NOT = { has_country_flag = t45_kap_atsiz }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_atsiz value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_atsiz value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_togan
+							has_country_flag = t45_turkcu_serbest
+							NOT = { has_country_flag = t45_kap_togan }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_togan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_togan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_turkes
+							has_country_flag = t45_turkcu_serbest
+							NOT = { has_country_flag = t45_kap_turkes }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_turkes value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_turkes value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sancar
+							has_country_flag = t45_turkcu_serbest
+							NOT = { has_country_flag = t45_kap_sancar }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sancar value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sancar value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_necipfazil
+							NOT = { has_country_flag = t45_kap_necipfazil }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_necipfazil value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_necipfazil value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_topcu
+							NOT = { has_country_flag = t45_kap_topcu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_topcu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_topcu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_akseki
+							NOT = { has_country_flag = t45_kap_akseki }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_akseki value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_akseki value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_demirag
+							NOT = { has_country_flag = t45_kap_demirag }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_demirag value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_demirag value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_hurkus
+							NOT = { has_country_flag = t45_kap_hurkus }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_hurkus value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_hurkus value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_koc
+							NOT = { has_country_flag = t45_kap_koc }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_koc value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_koc value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_resulzade
+							date > 1947.1.1
+							NOT = { has_country_flag = t45_kap_resulzade }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_resulzade value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_resulzade value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_saidsamil
+							NOT = { has_country_flag = t45_kap_saidsamil }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_saidsamil value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_saidsamil value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_mirzabala
+							NOT = { has_country_flag = t45_kap_mirzabala }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_mirzabala value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_mirzabala value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_caferoglu
+							NOT = { has_country_flag = t45_kap_caferoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_caferoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_caferoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							has_country_flag = t45_yol_enver
 							date < 1949.3.2
+							NOT = { has_country_flag = t45_kap_killigil }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_killigil value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_killigil value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_killigil
-			set_country_flag = { flag = t45_ac_killigil value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_alienver
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							has_country_flag = t45_yol_enver
+							NOT = { has_country_flag = t45_kap_alienver }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_alienver value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_alienver value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_alienver
-			set_country_flag = { flag = t45_ac_alienver value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_osmanfuad
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							has_country_flag = t45_yol_hanedan
+							NOT = { has_country_flag = t45_kap_osmanfuad }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_osmanfuad value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_osmanfuad value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_osmanfuad
-			set_country_flag = { flag = t45_ac_osmanfuad value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_durrusehvar
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							has_country_flag = t45_yol_hanedan
 							date < 1948.9.13
+							NOT = { has_country_flag = t45_kap_durrusehvar }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_durrusehvar value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_durrusehvar value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_durrusehvar
-			set_country_flag = { flag = t45_ac_durrusehvar value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_sukru_sokmensuer
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_tokin
+							NOT = { has_country_flag = t45_kap_tokin }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_tokin value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_tokin value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_gulek
+							date > 1950.6.29
+							NOT = { has_country_flag = t45_kap_gulek }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_gulek value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_gulek value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_kurtbek
+							date > 1950.5.14
+							NOT = { has_country_flag = t45_kap_kurtbek }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_kurtbek value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_kurtbek value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_uran
+							NOT = { has_country_flag = t45_kap_uran }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_uran value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_uran value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sirer
+							NOT = { has_country_flag = t45_kap_sirer }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sirer value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sirer value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_irmak
+							NOT = { has_country_flag = t45_kap_irmak }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_irmak value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_irmak value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_oral
+							NOT = { has_country_flag = t45_kap_oral }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_oral value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_oral value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sadak
+							date > 1947.9.1
+							NOT = { has_country_flag = t45_kap_sadak }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sadak value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sadak value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_falih
+							NOT = { has_country_flag = t45_kap_falih }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_falih value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_falih value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_karabekir
+							date < 1948.1.26
+							NOT = { has_country_flag = t45_kap_karabekir }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_karabekir value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_karabekir value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_cebesoy
+							NOT = { has_country_flag = t45_kap_cebesoy }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_cebesoy value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_cebesoy value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sazak
+							NOT = { has_country_flag = t45_kap_sazak }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sazak value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sazak value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_oner
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_oner }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_oner value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_oner value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_ulas
+							NOT = { has_country_flag = t45_kap_ulas }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_ulas value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_ulas value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_hbayur
+							date > 1946.1.1
+							NOT = { has_country_flag = t45_kap_hbayur }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_hbayur value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_hbayur value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_aras
+							NOT = { has_country_flag = t45_kap_aras }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_aras value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_aras value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_cami
+							date < 1949.1.1
+							NOT = { has_country_flag = t45_kap_cami }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_cami value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_cami value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_dervis
+							NOT = { has_country_flag = t45_kap_dervis }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_dervis value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_dervis value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_kivilcimli
+							date > 1950.7.15
+							NOT = { has_country_flag = t45_kap_kivilcimli }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_kivilcimli value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_kivilcimli value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_borkluce
+							has_country_flag = t45_sol_yasal
+							NOT = { has_country_flag = t45_kap_borkluce }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_borkluce value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_borkluce value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_belli
+							has_country_flag = t45_sol_yasal
+							NOT = { has_country_flag = t45_kap_belli }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_belli value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_belli value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_turkkan
+							has_country_flag = t45_turkcu_serbest
+							NOT = { has_country_flag = t45_kap_turkkan }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_turkkan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_turkkan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_esref
+							NOT = { has_country_flag = t45_kap_esref }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_esref value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_esref value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_yalman
+							NOT = { has_country_flag = t45_kap_yalman }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_yalman value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_yalman value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_azra
+							NOT = { has_idea = t45_beyin_gocu }
+							NOT = { has_country_flag = t45_kap_azra }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_azra value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_azra value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_nurullah_esat_sumer
+							date < 1946.8.7
+							NOT = { has_country_flag = t45_kap_nurullah_esat_sumer }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_nurullah_esat_sumer value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_nurullah_esat_sumer value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sevket_rasit_hatipoglu
+							date < 1946.8.7
+							NOT = { has_country_flag = t45_kap_sevket_rasit_hatipoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sevket_rasit_hatipoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sevket_rasit_hatipoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_devlet }
+							NOT = { has_country_flag = t45_kap_sukru_sokmensuer }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_sukru_sokmensuer value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sukru_sokmensuer value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_sukru_sokmensuer
-			set_country_flag = { flag = t45_ac_sukru_sokmensuer value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_tahsin_banguoglu
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_devlet }
+							NOT = { has_country_flag = t45_kap_tahsin_banguoglu }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_tahsin_banguoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_tahsin_banguoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_tahsin_banguoglu
-			set_country_flag = { flag = t45_ac_tahsin_banguoglu value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_halil_ozyoruk
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_nafi_atuf_kansu
+							date < 1949.10.28
+							NOT = { has_country_flag = t45_kap_nafi_atuf_kansu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_nafi_atuf_kansu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_nafi_atuf_kansu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_naci_perkel
+							NOT = { has_country_flag = t45_kap_naci_perkel }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_naci_perkel value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_naci_perkel value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_mehmet_serefettin_yaltkaya
+							date < 1947.4.23
+							NOT = { has_country_flag = t45_kap_mehmet_serefettin_yaltkaya }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_mehmet_serefettin_yaltkaya value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_mehmet_serefettin_yaltkaya value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_demokrat has_country_flag = t45_yol_senato }
+							NOT = { has_country_flag = t45_kap_halil_ozyoruk }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_halil_ozyoruk value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_halil_ozyoruk value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_halil_ozyoruk
-			set_country_flag = { flag = t45_ac_halil_ozyoruk value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_avni_dogan
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_kemal_zaim_sunel
+							date < 1950.1.1
+							NOT = { has_country_flag = t45_kap_kemal_zaim_sunel }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_kemal_zaim_sunel value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_kemal_zaim_sunel value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sukru_kocak
+							date < 1947.6.25
+							NOT = { has_country_flag = t45_kap_sukru_kocak }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sukru_kocak value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sukru_kocak value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_devlet }
+							NOT = { has_country_flag = t45_kap_avni_dogan }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_avni_dogan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_avni_dogan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_avni_dogan
-			set_country_flag = { flag = t45_ac_avni_dogan value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_remzi_oguz_arik
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_rustu_uzel
+							date < 1950.5.14
+							NOT = { has_country_flag = t45_kap_rustu_uzel }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_rustu_uzel value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_rustu_uzel value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_turan has_country_flag = t45_yol_mukaddes }
+							NOT = { has_country_flag = t45_kap_remzi_oguz_arik }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_remzi_oguz_arik value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_remzi_oguz_arik value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_remzi_oguz_arik
-			set_country_flag = { flag = t45_ac_remzi_oguz_arik value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_enis_akaygen
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_samet_agaoglu
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_samet_agaoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_samet_agaoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_samet_agaoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_feridun_cemal_erkin
+							NOT = { has_country_flag = t45_kap_feridun_cemal_erkin }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_feridun_cemal_erkin value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_feridun_cemal_erkin value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_numan_menemencioglu
+							NOT = { has_country_flag = t45_kap_numan_menemencioglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_numan_menemencioglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_numan_menemencioglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_yakup_kadri_karaosmanoglu
+							NOT = { has_country_flag = t45_kap_yakup_kadri_karaosmanoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_yakup_kadri_karaosmanoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_yakup_kadri_karaosmanoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_tevfik_kamil_koperler
+							NOT = { has_country_flag = t45_kap_tevfik_kamil_koperler }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_tevfik_kamil_koperler value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_tevfik_kamil_koperler value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_senato has_country_flag = t45_yol_demokrat }
+							NOT = { has_country_flag = t45_kap_enis_akaygen }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_enis_akaygen value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_enis_akaygen value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_enis_akaygen
-			set_country_flag = { flag = t45_ac_enis_akaygen value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_huseyin_husnu_emir_erkilet
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_enver has_country_flag = t45_yol_turan }
+							NOT = { has_country_flag = t45_kap_huseyin_husnu_emir_erkilet }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_huseyin_husnu_emir_erkilet value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_huseyin_husnu_emir_erkilet value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_huseyin_husnu_emir_erkilet
-			set_country_flag = { flag = t45_ac_huseyin_husnu_emir_erkilet value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_sadik_aldogan
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_hasan_polatkan
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_hasan_polatkan }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_hasan_polatkan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_hasan_polatkan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_senato has_country_flag = t45_yol_mukaddes }
+							NOT = { has_country_flag = t45_kap_sadik_aldogan }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_sadik_aldogan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sadik_aldogan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_sadik_aldogan
-			set_country_flag = { flag = t45_ac_sadik_aldogan value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_rauf_inan
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_zeki_bastimar
+							has_country_flag = t45_sol_yasal
+							NOT = { has_country_flag = t45_kap_zeki_bastimar }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_zeki_bastimar value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_zeki_bastimar value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_zehra_kosova
+							has_country_flag = t45_sol_yasal
+							NOT = { has_country_flag = t45_kap_zehra_kosova }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_zehra_kosova value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_zehra_kosova value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_aydinlanma }
+							NOT = { has_country_flag = t45_kap_rauf_inan }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_rauf_inan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_rauf_inan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_rauf_inan
-			set_country_flag = { flag = t45_ac_rauf_inan value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_sadri_maksudi_arsal
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_turan }
+							NOT = { has_country_flag = t45_kap_sadri_maksudi_arsal }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_sadri_maksudi_arsal value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sadri_maksudi_arsal value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_sadri_maksudi_arsal
-			set_country_flag = { flag = t45_ac_sadri_maksudi_arsal value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_omer_nasuhi_bilmen
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_mukaddes }
+							NOT = { has_country_flag = t45_kap_omer_nasuhi_bilmen }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_omer_nasuhi_bilmen value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_omer_nasuhi_bilmen value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_omer_nasuhi_bilmen
-			set_country_flag = { flag = t45_ac_omer_nasuhi_bilmen value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_samiha_ayverdi
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_hanedan has_country_flag = t45_yol_mukaddes }
+							NOT = { has_country_flag = t45_kap_samiha_ayverdi }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_samiha_ayverdi value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_samiha_ayverdi value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_samiha_ayverdi
-			set_country_flag = { flag = t45_ac_samiha_ayverdi value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_ismail_hami_danismend
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_hanedan }
+							NOT = { has_country_flag = t45_kap_ismail_hami_danismend }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_ismail_hami_danismend value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_ismail_hami_danismend value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_ismail_hami_danismend
-			set_country_flag = { flag = t45_ac_ismail_hami_danismend value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_ali_fuat_basgil
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_siddik_sami_onar
+							date > 1946.6.18
+							NOT = { has_country_flag = t45_kap_siddik_sami_onar }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_siddik_sami_onar value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_siddik_sami_onar value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_omer_lutfi_barkan
+							NOT = { has_country_flag = t45_kap_omer_lutfi_barkan }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_omer_lutfi_barkan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_omer_lutfi_barkan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_senato has_country_flag = t45_yol_demokrat }
+							NOT = { has_country_flag = t45_kap_ali_fuat_basgil }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_ali_fuat_basgil value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_ali_fuat_basgil value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_ali_fuat_basgil
-			set_country_flag = { flag = t45_ac_ali_fuat_basgil value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_kazim_taskent
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_fritz_neumark
+							date < 1952.1.1
+							NOT = { has_country_flag = t45_kap_fritz_neumark }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_fritz_neumark value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_fritz_neumark value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sedat_simavi
+							date > 1946.6.1
+							NOT = { has_country_flag = t45_kap_sedat_simavi }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sedat_simavi value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sedat_simavi value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_muzaffer_sarisozen
+							NOT = { has_country_flag = t45_kap_muzaffer_sarisozen }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_muzaffer_sarisozen value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_muzaffer_sarisozen value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_demirag has_country_flag = t45_yol_demokrat }
+							NOT = { has_country_flag = t45_kap_kazim_taskent }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_kazim_taskent value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_kazim_taskent value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_kazim_taskent
-			set_country_flag = { flag = t45_ac_kazim_taskent value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_celalettin_okten
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_cemil_sait_barlas
+							NOT = { has_country_flag = t45_kap_cemil_sait_barlas }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_cemil_sait_barlas value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_cemil_sait_barlas value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_faik_ahmet_barutcu
+							NOT = { has_country_flag = t45_kap_faik_ahmet_barutcu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_faik_ahmet_barutcu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_faik_ahmet_barutcu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_behcet_uz
+							date > 1946.8.7
+							NOT = { has_country_flag = t45_kap_behcet_uz }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_behcet_uz value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_behcet_uz value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_abdulhalik_renda
+							date < 1946.8.5
+							NOT = { has_country_flag = t45_kap_abdulhalik_renda }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_abdulhalik_renda value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_abdulhalik_renda value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_vildan_asir_savasir
+							date > 1946.6.1
+							NOT = { has_country_flag = t45_kap_vildan_asir_savasir }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_vildan_asir_savasir value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_vildan_asir_savasir value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_burhan_belge
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_burhan_belge }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_burhan_belge value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_burhan_belge value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_hasan_riza_soyak
+							NOT = { has_country_flag = t45_kap_hasan_riza_soyak }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_hasan_riza_soyak value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_hasan_riza_soyak value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_tevfik_ileri
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_tevfik_ileri }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_tevfik_ileri value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_tevfik_ileri value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_fatin_rustu_zorlu
+							date > 1948.1.1
+							NOT = { has_country_flag = t45_kap_fatin_rustu_zorlu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_fatin_rustu_zorlu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_fatin_rustu_zorlu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_refik_sevket_ince
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_refik_sevket_ince }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_refik_sevket_ince value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_refik_sevket_ince value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_fevzi_lutfi_karaosmanoglu
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_fevzi_lutfi_karaosmanoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_fevzi_lutfi_karaosmanoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_fevzi_lutfi_karaosmanoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sitki_yircali
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_sitki_yircali }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sitki_yircali value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sitki_yircali value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_ahmet_tahtakilic
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_ahmet_tahtakilic }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_ahmet_tahtakilic value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_ahmet_tahtakilic value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_ethem_menderes
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_ethem_menderes }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_ethem_menderes value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_ethem_menderes value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_fethi_celikbas
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_fethi_celikbas }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_fethi_celikbas value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_fethi_celikbas value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_ahmet_hamdi_basar
+							NOT = { has_country_flag = t45_kap_ahmet_hamdi_basar }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_ahmet_hamdi_basar value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_ahmet_hamdi_basar value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_seyfi_demirsoy
+							date > 1947.2.20
+							NOT = { has_country_flag = t45_kap_seyfi_demirsoy }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_seyfi_demirsoy value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_seyfi_demirsoy value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_tevfik_saglam
+							NOT = { has_country_flag = t45_kap_tevfik_saglam }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_tevfik_saglam value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_tevfik_saglam value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_enver_ziya_karal
+							NOT = { has_country_flag = t45_kap_enver_ziya_karal }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_enver_ziya_karal value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_enver_ziya_karal value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_hifzi_veldet_velidedeoglu
+							NOT = { has_country_flag = t45_kap_hifzi_veldet_velidedeoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_hifzi_veldet_velidedeoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_hifzi_veldet_velidedeoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_hilmi_ziya_ulken
+							NOT = { has_country_flag = t45_kap_hilmi_ziya_ulken }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_hilmi_ziya_ulken value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_hilmi_ziya_ulken value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_cahit_arf
+							NOT = { has_country_flag = t45_kap_cahit_arf }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_cahit_arf value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_cahit_arf value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_mustafa_inan
+							NOT = { has_country_flag = t45_kap_mustafa_inan }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_mustafa_inan value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_mustafa_inan value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_emin_onat
+							NOT = { has_country_flag = t45_kap_emin_onat }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_emin_onat value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_emin_onat value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_halet_cambel
+							date > 1947.1.1
+							NOT = { has_country_flag = t45_kap_halet_cambel }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_halet_cambel value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_halet_cambel value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_huseyin_nail_kubali
+							NOT = { has_country_flag = t45_kap_huseyin_nail_kubali }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_huseyin_nail_kubali value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_huseyin_nail_kubali value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_nadir_nadi
+							date > 1945.6.28
+							NOT = { has_country_flag = t45_kap_nadir_nadi }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_nadir_nadi value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_nadir_nadi value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_peyami_safa
+							NOT = { has_country_flag = t45_kap_peyami_safa }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_peyami_safa value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_peyami_safa value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_vedat_nedim_tor
+							NOT = { has_country_flag = t45_kap_vedat_nedim_tor }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_vedat_nedim_tor value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_vedat_nedim_tor value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_carl_ebert
+							date < 1947.9.1
+							NOT = { has_country_flag = t45_kap_carl_ebert }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_carl_ebert value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_carl_ebert value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_resat_nuri_guntekin
+							NOT = { has_country_flag = t45_kap_resat_nuri_guntekin }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_resat_nuri_guntekin value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_resat_nuri_guntekin value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_bernar_nahum
+							NOT = { has_country_flag = t45_kap_bernar_nahum }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_bernar_nahum value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_bernar_nahum value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_nejat_eczacibasi
+							NOT = { has_country_flag = t45_kap_nejat_eczacibasi }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_nejat_eczacibasi value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_nejat_eczacibasi value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_haci_omer_sabanci
+							NOT = { has_country_flag = t45_kap_haci_omer_sabanci }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_haci_omer_sabanci value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_haci_omer_sabanci value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_sureyya_agaoglu
+							NOT = { has_country_flag = t45_kap_sureyya_agaoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_sureyya_agaoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_sureyya_agaoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_hasene_ilgaz
+							NOT = { has_country_flag = t45_kap_hasene_ilgaz }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_hasene_ilgaz value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_hasene_ilgaz value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_tezer_taskiran
+							NOT = { has_country_flag = t45_kap_tezer_taskiran }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_tezer_taskiran value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_tezer_taskiran value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_adnan_otuken
+							date > 1946.4.15
+							NOT = { has_country_flag = t45_kap_adnan_otuken }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_adnan_otuken value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_adnan_otuken value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_mukaddes }
+							NOT = { has_country_flag = t45_kap_celalettin_okten }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_celalettin_okten value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_celalettin_okten value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_celalettin_okten
-			set_country_flag = { flag = t45_ac_celalettin_okten value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_omer_riza_dogrul
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_hanedan }
+							NOT = { has_country_flag = t45_kap_omer_riza_dogrul }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_omer_riza_dogrul value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_omer_riza_dogrul value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_omer_riza_dogrul
-			set_country_flag = { flag = t45_ac_omer_riza_dogrul value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_osman_yuksel_serdengecti
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_turan }
+							NOT = { has_country_flag = t45_kap_osman_yuksel_serdengecti }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_osman_yuksel_serdengecti value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_osman_yuksel_serdengecti value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_osman_yuksel_serdengecti
-			set_country_flag = { flag = t45_ac_osman_yuksel_serdengecti value = 1 days = 900 }
-		}
-		5 = {
-			modifier = {
-				factor = 0
-				OR = {
-					has_country_flag = t45_gor_muzaffer_serif
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_fethi_tevetoglu
+							has_country_flag = t45_turkcu_serbest
+							NOT = { has_country_flag = t45_kap_fethi_tevetoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_fethi_tevetoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_fethi_tevetoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_hasan_ferit_cansever
+							has_country_flag = t45_turkcu_serbest
+							NOT = { has_country_flag = t45_kap_hasan_ferit_cansever }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_hasan_ferit_cansever value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_hasan_ferit_cansever value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_ernst_hirsch
+							NOT = { has_country_flag = t45_kap_ernst_hirsch }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_ernst_hirsch value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_ernst_hirsch value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
 					NOT = {
 						AND = {
 							OR = { has_country_flag = t45_yol_aydinlanma has_country_flag = t45_yol_sosyalist }
+							NOT = { has_country_flag = t45_kap_muzaffer_serif }
 						}
 					}
 				}
+				set_country_flag = { flag = t45_ac_muzaffer_serif value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_muzaffer_serif value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
 			}
-			set_country_flag = t45_gor_muzaffer_serif
-			set_country_flag = { flag = t45_ac_muzaffer_serif value = 1 days = 900 }
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						AND = {
+							has_country_flag = t45_gor_yusuf_azizoglu
+							has_country_flag = t45_dp_kuruldu
+							NOT = { has_country_flag = t45_kap_yusuf_azizoglu }
+						}
+					}
+				}
+				set_country_flag = { flag = t45_ac_yusuf_azizoglu value = 1 days = 400 }
+				set_country_flag = { flag = t45_kap_yusuf_azizoglu value = 1 days = 1000 }
+				add_to_variable = { var = t45_aday_say value = 1 }
+			}
 		}
 	}
 }

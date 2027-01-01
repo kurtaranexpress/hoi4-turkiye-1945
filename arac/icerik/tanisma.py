@@ -1,15 +1,18 @@
 """Danışman listesi: kişi listeye kendiliğinden düşmez, bir olayda karşına çıkınca gelir.
 
-Olayın metninde adı geçen kişi o olayla 'tanınır' (t45_ac_<kişi>, süreli bayrak) ve bir buçuk yıl boyunca danışman adayıdır.
-Yolun insanları, yol seçildikten sonra ayda en çok bir kişi gelir. Ataması yapılan danışman süre dolunca görevde kalır: bayrak yalnız listeyi süzer.
+Olayın metninde adı geçen kişi o olayla 'tanınır' (t45_gor_<kişi>) ve listede yer varsa on üç ay danışman adayı olur (t45_ac_<kişi>).
+Yolun insanları, yol seçildikten sonra yer açıldıkça gelir. Ataması yapılan danışman süre dolunca görevde kalır: bayrak yalnız listeyi süzer.
 Ek adlar ve olaysız kişiler AC sözlüğüyle olaya bağlanır. kadro.py'deki özgün görünürlük koşulları ayrıca geçerlidir."""
 import re
 import dsl
 from dsl import *
 from icerik.kadro import KISI
-GUN = 540
-BASTA = ("saracoglu", "yucel", "peker", "saka", "nihaterim", "tonguc", "numan_menemencioglu", "koc")   # Haziran 1945'te masada olanlar
-def ac(*k, gun=GUN): return "".join(f"set_country_flag = {{ flag = t45_ac_{x} value = 1 days = {gun} }}\n" for x in k)
+EN_COK, EN_AZ = 8, 7   # listede 8 kişi varken yenisi alınmaz (Demokratların kuruluşunda dördü birden açılınca en çok 12); 7'nin altına inerse ayda bir, daha önce tanışılan biri yeniden uğrar
+BASTA = ("saracoglu", "yucel", "peker", "saka", "tonguc", "numan_menemencioglu", "nihaterim")   # Haziran 1945'te masada olanlar
+SAY = "check_variable = { var = t45_aday_say value = %d compare = less_than }\n"
+def ac(k): return f"set_country_flag = {{ flag = t45_ac_{k} value = 1 days = 400 }}\nset_country_flag = {{ flag = t45_kap_{k} value = 1 days = 1000 }}\nadd_to_variable = {{ var = t45_aday_say value = 1 }}\n"
+YOLCU = {k[0] for k in KISI if "t45_yol_" in k[4]}
+def tani(k): return ("" if k in YOLCU else f"set_country_flag = t45_gor_{k}\n") + f"if = {{\n\tlimit = {{\n\t\tNOT = {{ has_country_flag = t45_ac_{k} }}\n\t\t{SAY % EN_COK}\t}}\n{gir(ac(k))}\n}}\n"
 UNVAN = r"^(Mareşal|Dr\.|Üsteğmen) "
 # tam adı yazılmadan da kim olduğu belli olanlar
 KISA = {"tonguc": "Tonguç", "saracoglu": "Saracoğlu", "peker": "Peker", "saka": "Saka", "gunaltay": "Günaltay", "sarper": "Sarper", "acikalin": "Açıkalın", "aydemir": "Şevket Süreyya",
@@ -41,16 +44,20 @@ def uygula():
     for i, (id_, g) in enumerate(dsl.OLAY):
         no = int(id_.split(".")[1])
         if no not in e or "hidden = yes" in g: continue
-        blok = f"\thidden_effect = {{\n\t\tTUR = {{\n{gir(ac(*e[no]), 3)}\n\t\t}}\n\t}}"
+        blok = f"\thidden_effect = {{\n\t\tTUR = {{\n{gir(chr(10).join(f't45_tani_{x} = yes' for x in e[no]), 3)}\n\t\t}}\n\t}}"
         if "\n\timmediate = {\n" in g: g = g.replace("\n\timmediate = {\n", "\n\timmediate = {\n" + gir(blok.replace("\t", "", 0)) + "\n", 1)
         else: g = g.replace("\n\toption = {", "\n\timmediate = {\n" + gir(blok) + "\n\t}\n\toption = {", 1)
         dsl.OLAY[i] = (id_, g)
     return e
-# Yolun insanları: yol seçildikten sonra ayda en çok biri, zar üçte bir
-YOLCU = [k[0] for k in KISI if "t45_yol_" in k[4]]
-def yol_betigi():
-    s = "t45_yolcular = {\n\trandom_list = {\n\t\t70 = { }\n"
+# Her ay: kaç aday var say, azaldıysa tanışılmış birini (ya da seçilen yolun insanlarından birini) listeye al
+def betik():
+    s = "".join(f"t45_tani_{k[0]} = {{\n{gir(tani(k[0]))}\n}}\n" for k in KISI)
+    s += "t45_ilk_tanisma = {\n\tset_variable = { t45_aday_say = 0 }\n" + "".join(f"\tt45_tani_{k} = yes\n" for k in BASTA) + "}\nt45_adaylar = {\n\tset_variable = { t45_aday_say = 0 }\n"
     for k in KISI:
-        if k[0] in YOLCU: s += f"\t\t5 = {{\n\t\t\tmodifier = {{\n\t\t\t\tfactor = 0\n\t\t\t\tOR = {{\n\t\t\t\t\thas_country_flag = t45_gor_{k[0]}\n\t\t\t\t\tNOT = {{\n\t\t\t\t\t\tAND = {{\n{gir(k[4], 7)}\n\t\t\t\t\t\t}}\n\t\t\t\t\t}}\n\t\t\t\t}}\n\t\t\t}}\n\t\t\tset_country_flag = t45_gor_{k[0]}\n{gir(ac(k[0], gun=900), 3)}\n\t\t}}\n"
-    return s + "\t}\n}\n"
-yaz("common/scripted_effects/t45_tanisma.txt", "# Danışman adayları: açılışta masada olanlar ve yolun insanları\nt45_ilk_tanisma = {\n" + gir(ac(*BASTA)) + "\n}\n" + yol_betigi())
+        s += f"\tif = {{\n\t\tlimit = {{\n\t\t\thas_country_flag = t45_ac_{k[0]}\n{gir(k[4], 3) + chr(10) if k[4] else ''}\t\t}}\n\t\tadd_to_variable = {{ var = t45_aday_say value = 1 }}\n\t}}\n"
+    s += f"\tif = {{\n\t\tlimit = {{\n\t\t\t{SAY % EN_AZ}\t\t}}\n\t\trandom_list = {{\n\t\t\t1 = {{ }}\n"
+    for k in KISI:
+        tan = "" if "t45_yol_" in k[4] else f"has_country_flag = t45_gor_{k[0]}\n"
+        s += f"\t\t\t10 = {{\n\t\t\t\tmodifier = {{\n\t\t\t\t\tfactor = 0\n\t\t\t\t\tNOT = {{\n\t\t\t\t\t\tAND = {{\n{gir(tan + (k[4] + chr(10) if k[4] else '') + f'NOT = {{ has_country_flag = t45_kap_{k[0]} }}', 7)}\n\t\t\t\t\t\t}}\n\t\t\t\t\t}}\n\t\t\t\t}}\n{gir(ac(k[0]), 4)}\n\t\t\t}}\n"
+    return s + "\t\t}\n\t}\n}\n"
+yaz("common/scripted_effects/t45_tanisma.txt", "# Danışman adayları. Kişi bir olayda karşına çıkınca listeye gelir; liste hiçbir zaman kalabalıklaşmaz.\n" + betik())
