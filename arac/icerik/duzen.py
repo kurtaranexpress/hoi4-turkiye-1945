@@ -1,4 +1,4 @@
-"""Ortak iskelet: kurumlar, borç, kültürel ağırlık, dünyadaki yer ve bitmeyen sınavlar (1945-61).
+"""Ortak iskelet: kurumlar, borç, kültürel ağırlık, dünyadaki yer ve bitmeyen sınavlar (1945-62).
 
 İlke: terazi kararla kayar, kurum yılla kurulur. Terazi kurumların önüne geçerse 'Kabuk Demokrasi' doğar.
 Ülkenin dünyadaki yerini en zayıf ayağı belirler. Ülküye ulaşmak oyunu bitirmez, yeni sınav açar.
@@ -71,6 +71,8 @@ for i in (2, 3, 4): esik(vu("t45_yer", i), f"t45_f_yer{i}", 420 + i, 9000)
 esik(DP + "has_idea = t45_kabuk\n" + "NOT = { has_country_flag = t45_utopya }\n", "t45_f_baston", 401, 9000)
 esik(DP + "has_idea = t45_kabuk\ndate > 1955.5.1\n", "t45_f_ispat", 402, 900)
 esik("has_war_with = SOV\nNOT = { has_government = communism }\nNOT = { has_global_flag = t45_sscb_dagildi }\n", "t45_f_karshukumeti", 480, 1500)
+esik(vu("t45_borc", 55) + "date > 1954.6.1\nNOT = { has_government = communism }\n", "t45_f_kahve", 488, 9000)
+esik(DP + "has_idea = t45_sansur\ndate > 1959.12.1\n", "t45_f_kim", 489, 9000)
 esik(vu("t45_borc", 78) + "NOT = { has_idea = t45_istikrar_programi }\n", "t45_f_borc", 403, 1100)
 SIFIRLA = "NOT = { has_country_flag = t45_f_sinav }\nNOT = { has_country_flag = t45_f_ertesi_bekle }\n" + U
 # Ülküden sonra: önce o ülkünün kendi sınavı, sonra dönüp duran ortak sınavlar
@@ -126,7 +128,7 @@ O("t45.401", "Bastonun Ucu", "Yeni Cumhurbaşkanı trenden indi. Partiler üstü
     "s": "Bastonun ucu fabrikayı gösteriyor, sapı kimde? Sendika sordu, cevabı polis getirdi.",
     "t": "Kürsüde millet, kapıda polis. Kapıdakini tanıyoruz, 1944'te de oydu."})
 O("t45.402", "İspat Hakkı", "Kanun açık: bakanı yolsuzlukla suçlayan gazeteci ceza alır. Yazdığını belgeyle ispat edebilir mi? Hayır, belge göstermesine izin yok. 1955'te on dokuz milletvekili bu hakkı istediği için partisinden koptu. Gazeteci dosyasını koltuğunun altında adliyeye götürdü, mübaşir dosyaya emanet fişi kesti.", [
-    ("İspat hakkını tanı.", kurum(9) + rejim(0.06) + bati(3) + pp(-70), 4), ("On dokuzları ihraç et. (Tarihî gidiş)", kurum(-7) + rejim(-0.08) + pp(50) + pop("democratic", -0.03) + subay(6), 10)], MEC, {
+    ("İspat hakkını tanı.", kurum(9) + rejim(0.06) + bati(3) + pp(-70) + bayrak("t45_fren_ispat"), 4), ("On dokuzları ihraç et. (Tarihî gidiş)", kurum(-7) + rejim(-0.08) + pp(50) + pop("democratic", -0.03) + subay(6), 10)], MEC, {
     "n": "On dokuzlar muhalif değildi, aynı partinin adamlarıydı. Bir iktidarın sertleştiği, önce kendi sırasından duyulur."})
 O("t45.403", "Alacaklılar Koridorda", "Merkez Bankası'nda döviz tükendi. Limanda bir tanker bekliyor: kaptan peşin istiyor. Hastanede röntgen filmi yok, köyde traktörün lastiği. Koridorda altı ülkenin alacaklısı oturuyor, kahve istediler. Kahve de ithal.", [
     ("Listeyi imzala: kur, kredi, bütçe. (Ağustos 1958'de böyle oldu)", sureli("t45_istikrar_programi", 720) + borc(-18) + bati(6) + gecim(10) + ist(-0.05), 10), ("Ödemeyi durdur.", borc(-35) + bati(-22) + gecim(14) + sd(0.04) + itibar(-10), 3),
@@ -148,9 +150,11 @@ O("t45.406", "Ceza Alan Şehir", "Kırşehir 1954 seçiminde Osman Bölükbaşı
     ("Kanunu imzala. (Tarihî)", kurum(-10) + rejim(-0.1) + pp(60) + ist(-0.03) + subay(4), 10), ("Hiçbir şehir oyundan ötürü cezalandırılmaz.", kurum(8) + rejim(0.06) + pp(-50) + ist(0.03), 4)], MEC, {
     "n": "Kırşehir 1957'de yeniden il oldu. Levhanın sahibi haklı çıktı. Arada geçen üç yıl kimsenin nüfus cüzdanından silinmedi.",
     "k": "Tek parti seçim çaldı, doğrudur. Şehir çalmak yeni bir buluştur.", "m": "Millet iradesi dediler. Milletin o kısmı da oradaydı."})
+AGIR = "if = {\n\tlimit = { has_country_flag = t45_izin_salon has_country_flag = t45_izin_meydan has_country_flag = t45_izin_bekle }\n" + gir(ist(-0.04) + itibar(-6) + gecim(3)) + "\n}\n"
 O("t45.407", "6 Eylül, Akşam", "1955. Radyo, Selanik'te Atatürk'ün doğduğu evin bombalandığını duyurdu. Bir akşam gazetesi ikinci baskı yaptı. Taksim'de kalabalık toplandı; ellerinde levye var, adres listesi var. Beyoğlu'nda kumaş topları caddeye serilmiş, üstünde yürüyorlar. Bir Rum terzinin dükkânında kapıyı komşusu tutuyor: bakkal Hasan, “burası benim” diye bağırıyor.\\n\\nRumların, Ermenilerin ve Yahudilerin binlerce dükkânı, evi, onlarca kilisesi kırılıyor. Polis bakıyor.", [
-    ("Listeyi elinde tutanları tutukla, kışlayı şimdi çıkar.", kurum(8) + bati(4) + pp(-60) + ist(-0.02), 3, kosul("kurum", 45)),
-    ("Gece yarısı sıkıyönetim. (Tarihî)", kurum(-8) + bati(-14) + ist(-0.08) + fikir_ekle("t45_sansur") + itibar(-15) + gecim(6) + varsa("GRE", opinyon("GRE", "t45_dusmanlik")) + sonra(408, 6), 10)], PROT, {
+    ("Listeyi elinde tutanları tutukla, kışlayı şimdi çıkar.", bati(-6) + itibar(-6) + pp(-80) + ist(-0.04), 3, kosul("kurum", 45)),
+    ("Komşusunu koruyan subayları bul, emri onlara ver. Albay Reşat Mater gibi.", bati(-10) + itibar(-10) + ist(-0.06) + pp(-40) + gecim(4) + sonra(408, 6), 4),
+    ("Gece yarısı sıkıyönetim. (Tarihî)", kurum(-8) + bati(-14) + ist(-0.08) + fikir_ekle("t45_sansur") + itibar(-15) + gecim(6) + varsa("GRE", opinyon("GRE", "t45_dusmanlik")) + AGIR + sonra(408, 6), 10)], PROT, {
     "n": "Bu bir öfke patlaması olarak anlatıldı. Patlamaların adres listesi olmaz. Yassıada mahkemesi 1961'de hükümetin sorumluluğuna karar verdi; olayın nasıl örgütlendiği hâlâ tartışılıyor, örgütlü olduğu değil.",
     "k": "Atatürk'ün evini bahane edip Atatürk'ün yurttaşını soydular.",
     "m": "Komşunun malı haramdır. O gece bunu bilen de çoktu, bağıran az.",
@@ -172,21 +176,27 @@ O("t45.412", "Radyoda İsim Listesi", "Vatan Cephesi kuruldu. Radyo her akşam k
     ("Çeşmeyi de yazın. (Tarihî)", kurum(-6) + rejim(-0.06) + pp(40) + subay(6) + ist(-0.03), 10), ("Yayını kes. Radyo herkesin.", kurum(7) + rejim(0.05) + pp(-40), 4)], E_ + "journalists_speech", {
     "n": "Yüzde elliyi alan taraf herkesi istedi. Kalanı düşman sayınca cephe gerekti."})
 O("t45.413", "Bağdat'tan Gelmeyen Uçak", "14 Temmuz 1958. Ankara ve İstanbul'da Bağdat Paktı toplantısı için hazırlık var. Karşılama heyeti havaalanında, çelenk hazır. Kral Faysal'ın uçağı gelmedi. Öğlen Bağdat radyosunu açtılar: cumhuriyet. Başbakan uzun süre çelenge baktı. Protokol müdürü sessizce kurdeleyi çözdü.", [
-    ("Yeni hükümeti tanı.", itibar(3) + bati(-2) + varsa("IRQ", opinyon("IRQ", "t45_yardim")), 9), ("Müdahale edelim diye Washington'ı ara.", bati(3) + sov(8) + itibar(-6) + varsa("IRQ", opinyon("IRQ", "t45_gerginlik")), 5), ("Kendi subaylarının maaşına bak.", subay(-14) + gecim(2) + borc(3), 5)], P + "turkish_soldiers", {
+    ("Yeni hükümeti tanı.", itibar(3) + bati(-2) + varsa("IRQ", opinyon("IRQ", "t45_yardim")), 9), ("Müdahale edelim diye Washington'ı ara.", bati(3) + sov(8) + itibar(-6) + varsa("IRQ", opinyon("IRQ", "t45_gerginlik")), 5), ("Kendi subaylarının maaşına bak.", subay(-14) + gecim(2) + borc(3) + bayrak("t45_fren_kisla"), 5)], P + "turkish_soldiers", {
     "n": "Bağdat'taki darbe Ankara'da iki türlü okundu. Hükümet komşuyu düşündü, yüzbaşılar takvimi."})
 O("t45.414", "Sis", "17 Şubat 1959. Kıbrıs antlaşmalarına giden uçak Gatwick yakınında sise düştü. Yolcuların çoğu öldü, Başbakan yürüyerek çıktı. Ankara'da garda muhalefet lideri de karşılamaya geldi; eli sıkıldı. Kurbanlar kesildi. O gece iki parti de birbirine bir gün izin verdi.", [
     ("İzni uzat. Yarın da konuş.", kurum(9) + rejim(0.06) + ist(0.06) + subay(-10) + pp(-40), 4), ("Bu bir işarettir, seçilmişlik işareti. (Tarihî gidiş)", kurum(-4) + ist(0.04) + pp(60) + pop("democratic", 0.03), 10)], P + "upheaval_celebration", {
     "n": "Ölümden dönen siyasetçi iki ders çıkarabilir: vaktim az ya da vaktim kutsal. İkincisi daha yaygındır.",
     "m": "O gün herkes ağladı. Ağlayanların iki yıl sonra nereye baktığını kimse sormadı."})
+loc("t45_gec_tt", "Subaylar bu adımı, son yıllarda atılan başka adımlar varsa ciddiye alır: §Yispat hakkı, kışlanın derdi, adil sandık§!. En az ikisi gerekir. Yoksa karar geç kalmıştır.")
+def gec(s, secim, darbe):
+    """Son ayda geri adım yalnız eski frenlerden en az ikisi varsa tutar."""
+    f = ["t45_fren_ispat", "t45_fren_kisla", "t45_erken_secim"]
+    k = "".join(f"\tAND = {{ has_country_flag = {a} has_country_flag = {b} }}\n" for a, b in ((f[0], f[1]), (f[0], f[2]), (f[1], f[2])))
+    return "custom_effect_tooltip = t45_gec_tt\nif = {\n\tlimit = {\n\t\tOR = {\n" + gir(k, 2) + "\n\t\t}\n\t}\n" + gir(subay(-s) + ist(0.05) + sonra(419, secim)) + "\n\telse = {\n" + gir(sonra(417, darbe), 2) + "\n\t}\n}\n"
 O("t45.415", "On Beş Milletvekili", "18 Nisan 1960. Meclis, muhalefeti ve basını soruşturmak için on beş üyeli komisyon kurdu. Üyelerin hepsi iktidardan. Komisyon gazete kapatabilir, evrak toplayabilir, tutuklayabilir: savcı da o, hâkim de. İnönü kürsüde: “Sizi ben de kurtaramam.” Zabıt kâtibi cümleyi yazdı, kalemin ucu kırıldı.", [
-    ("Komisyon çalışsın. (Tarihî)", kurum(-14) + rejim(-0.15) + subay(22) + bati(-5) + ist(-0.08) + sonra(416, 17), 10), ("Kanunu geri çek, seçime git.", kurum(12) + rejim(0.12) + subay(-20) + pp(-100) + ist(0.05) + bayrak("t45_erken_secim") + sonra(419, 75), 4)], MEC, {
+    ("Komisyon çalışsın. (Tarihî)", kurum(-14) + rejim(-0.15) + subay(22) + bati(-5) + ist(-0.08) + sonra(416, 17), 10), ("Kanunu geri çek, seçime git.", kurum(12) + rejim(0.12) + pp(-100) + gec(20, 75, 39), 4)], MEC, {
     "n": "Bir iktidar soruşturmayı da yargıyı da eline alınca güvende olmaz, tek adreste toplanmış olur.",
     "k": "Peker 1947'de sizi kapatmak istemişti, İnönü durdurmuştu. Bu kez durduracak bir İnönü aranıyor, o da muhalefette."})
 O("t45.416", "555K", "5 Mayıs 1960, saat 17.00, Kızılay. Parola elden ele dolaştı: beşinci ayın beşinde saat beşte Kızılay'da. Birkaç gün önce İstanbul'da polis kurşunu öğrenci Turan Emeksiz'i öldürdü. Başbakan arabasından indi, kalabalığın içine yürüdü. Anlatılana göre yakasını tutan gence ne istediğini sordu, “Hürriyet” cevabını aldı. Bir düğmesi kopmuştu. Kimse yere bakmadı.", [
-    ("Düğmeyi bul, seçim tarihini açıkla.", rejim(0.08) + kurum(5) + subay(-12) + pp(-80) + bayrak("t45_erken_secim") + sonra(419, 60), 4), ("Sıkıyönetim komutanına daha çok yetki. (Tarihî)", rejim(-0.06) + subay(15) + sonra(417, 22), 10)], PROT, {
+    ("Düğmeyi bul, seçim tarihini açıkla.", rejim(0.08) + kurum(5) + pp(-80) + gec(12, 60, 22), 4), ("Sıkıyönetim komutanına daha çok yetki. (Tarihî)", rejim(-0.06) + subay(15) + sonra(417, 22), 10)], PROT, {
     "n": "Sokakta beliren parola hızlı yayılır, çünkü gazeteler yasaktır. Sansür kulağı büyütür."})
 O("t45.417", "27 Mayıs, Sabah Dört", "Radyodaki albay metni okuyor: Alparslan Türkeş. Silahlı kuvvetler idareyi ele aldı, kardeş kavgası önlenecek. Harbiyeliler Çankaya kapısında, çoğu yirmi yaşında. Bayar tabancasına uzandı, elinden aldılar. Menderes Kütahya yolunda durduruldu. Sokakta bazıları bayrak asıyor, bazıları perdeyi çekiyor. Aynı apartmanda.", [
-    ("Silahlı Kuvvetler yönetime el koymuştur. (Tarihî)", "set_politics = { ruling_party = neutrality elections_allowed = no }\n" + bayrak("t45_cunta") + ksil("t45_bayar_secildi") + rejim(-0.3) + kurum(-10) + ist(-0.05) + fikir_ekle("t45_sansur") + subay(-40) + sonra(418, 477), 10, var_ust("t45_subay", 45)),
+    ("Silahlı Kuvvetler yönetime el koymuştur. (Tarihî)", "set_politics = { ruling_party = neutrality elections_allowed = no }\n" + bayrak("t45_cunta") + ksil("t45_bayar_secildi") + rejim(-0.3) + kurum(-10) + ist(-0.05) + fikir_ekle("t45_sansur") + subay(-40) + sonra(465, 6) + sonra(466, 153) + sonra(467, 170), 10, var_ust("t45_subay", 45)),
     ("Kışla kapısında duran albay yok. Kimse çıkmadı.", ist(0.05) + sonra(419, 90), 10, "NOT = {\n\t" + var_ust("t45_subay", 45) + "}\n"),
     ("Radyoevine yürü. Seçilmiş hükümet teslim olmaz.", "start_civil_war = { ideology = neutrality size = 0.45 }\n" + ist(-0.2) + sd(0.05), 1, var_ust("t45_subay", 45))], E_ + "journalists_speech", {
     "n": "27 Mayıs hem bir baskıya son verdi hem bir kapı açtı. O kapıdan sonra da geçtiler. İkisi aynı sabahın işidir.",
@@ -199,7 +209,7 @@ O("t45.418", "Yassıada", "Eylül 1961. On bir ayı aşan duruşmalar bitti. On 
     "m": "İpi çekenler unutuldu. Çekilenler mahalle adı oldu.", "k": "Baskıyı eleştirdik, doğruydu. İpi de eleştirmeliydik, erken.",
     "s": "Bir gün o iskele bizim çocuklar için de kurulur. Kurulan iskele boş durmaz."})
 O("t45.419", "Aynı Sandık", "Sandık yine masada. Mahalledeki ilkokul, aynı sınıf, aynı gıcırdayan kapı. Sandık başkanı bu kez partisiz bir hâkim. 1946'da dayak yiyen müşahit bugün görevli; sandığı açtı, içini herkese gösterdi, boş. “İyice bakın,” dedi.", [
-    ("Sayım açık. Kim kazanırsa.", "set_politics = { ruling_party = democratic elections_allowed = yes }\n" + ksil("t45_cunta") + fikir_sil("t45_sansur") + rejim(0.25) + kurum(6) + bati(5) + ist(0.06), 10)], E_ + "election_vote", {
+    ("Sayım açık. Kim kazanırsa.", "if = {\n\tlimit = { has_country_flag = t45_secim_61 }\n" + gir(sonra(420, 9)) + "\n}\nset_politics = { ruling_party = democratic elections_allowed = yes }\n" + ksil("t45_cunta") + fikir_sil("t45_sansur") + rejim(0.25) + kurum(6) + bati(5) + ist(0.06), 10)], E_ + "election_vote", {
     "n": "Demokrasi sandığın dolması değil, açılmadan önce boş olduğunun gösterilmesidir."})
 
 # ---------------------------------------------------------------- Her ülkünün ertesi sabahı (kurgu)

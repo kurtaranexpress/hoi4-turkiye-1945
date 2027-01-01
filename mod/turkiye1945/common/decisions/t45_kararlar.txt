@@ -3134,6 +3134,35 @@ t45_ic = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	t45_i_tektip = {
+		icon = generic_decision
+		cost = 60
+		fire_only_once = yes
+		visible = {
+			has_idea = t45_yedek_parca
+		}
+		days_remove = 300
+		complete_effect = {
+			army_experience = -5
+			custom_effect_tooltip = t45_borc_p4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 4 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		remove_effect = {
+			if = { limit = { has_idea = t45_yedek_parca } remove_ideas = t45_yedek_parca }
+			army_experience = 15
+			custom_effect_tooltip = t45_subay_azalir_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = -4 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
 }
 t45_kultur = {
 	t45_c_roman_yarismasi = {
