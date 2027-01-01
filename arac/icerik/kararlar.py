@@ -22,7 +22,6 @@ for t, a, d in [("kemalist", "Atatürkçü anlatsın", "Yarım kalan devrimin se
 PASA = lambda n: dsl._g("pasa", n)
 karar("t45_enver_kat", "t45_env_rapor", "Kötü Haberi Getirene Kahve", "Depo memurunu dinle. Çorap eksik, katır eksik, haritada yol yanlış.", 30, PASA(-12) + ulku(2), tekrar=120, ai=5)
 karar("t45_enver_kat", "t45_env_nutuk", "Balkondan Nutuk", "Meydan dolu. Haritadaki her şehrin adında alkış kopuyor, mesafelerde kopmuyor.", 20, PASA(14) + ulku(8) + sd(0.03) + subay(6), tekrar=120, ai=2)
-kategori("t45_kuzey", "Kuzeyin Çatlağı", "Sovyet Çatlağı: §Y[?TUR.t45_catlak|0]§! / 100\\n\\nDışarıdan tek parça görünen komşunun içindeki kırıklar. Açlık, sürgün trenleri, liderin ölümü ve senin fısıltıların büyütür; zaman kapatır. 100'e ulaşırsa birlik dağılabilir. Moskova fısıltıları duyar: her itişin Sovyet Baskısı'nda karşılığı var.", oncelik=140, gorunur="NOT = { has_global_flag = t45_sscb_dagildi }")
 CT = lambda n: dsl._g("catlak", n)
 karar("t45_kuzey", "t45_k_radyo", "Kısa Dalga: Bakü, Tiflis, Erivan", "Üç dilde haber, aralarda türkü. Spikerlerden biri Ermeni, kimse sormadan işe alındı.", 40, CT(5) + sov(5), kosul_="NOT = { has_country_flag = t45_sovyet_anlasma }", tekrar=180, ai=1)
 karar("t45_kuzey", "t45_k_enstitu", "Mülteci Enstitüsü", "Kırımlı bir dilci, Gürcü bir subay, Ukraynalı bir agronom. Ortak dilleri bozuk bir Rusça.", 50, CT(4) + bati(2) + gecim(1), tekrar=240, ai=1)

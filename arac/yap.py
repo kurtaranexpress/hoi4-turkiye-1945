@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dsl
-import icerik.temel, icerik.kadro, icerik.odaklar, icerik.olaylar, icerik.ek, icerik.kirilma, icerik.imparatorluk, icerik.plan, icerik.sovyet, icerik.dunya, icerik.muhacir, icerik.sahneler, icerik.iki_pasa, icerik.birlik, icerik.hayat, icerik.kararlar
+import icerik.temel, icerik.kadro, icerik.odaklar, icerik.olaylar, icerik.ek, icerik.kirilma, icerik.imparatorluk, icerik.plan, icerik.sovyet, icerik.dunya, icerik.muhacir, icerik.sahneler, icerik.iki_pasa, icerik.birlik, icerik.hayat, icerik.duzen, icerik.defter, icerik.uydu, icerik.kararlar
 import harita
 harita.yaz()
 dsl.bitir()

@@ -1,6 +1,7 @@
 """Ruhlar ve kişiler."""
 from dsl import *
 from icerik.ek_kisi import EK_KISI, EK_OZ
+from icerik.kadro_kisi import KADRO_KISI, KADRO_OZ, KOMUTAN
 
 fikir("t45_silah_altinda", "Silah Altında Bir Kuşak", "Savaş boyunca bir milyona yakın genç kışlada tutuldu. Sınır güvende, ama tarlada erkek, hazinede para kalmadı. Her ay Sovyet Baskısı'nı biraz azaltır, Geçim Sıkıntısı'nı artırır.", "generic_reserve_divisions",
       "conscription = 0.01\narmy_org_factor = 0.05\nconsumer_goods_factor = 0.05\nproduction_speed_buildings_factor = -0.15\nmonthly_population = -0.05")
@@ -73,7 +74,7 @@ OZ = {  # kişi özelliği: (ad, etkiler)
     "acikalin": ("Hariciyenin Hafızası", "trade_opinion_factor = 0.12"), "halide": ("Ateşten Gömlek", "democratic_drift = 0.03\nwar_support_factor = 0.04"), "hurkus": ("İnatçı Tayyareci", "experience_gain_air_factor = 0.1"),
     "aybar": ("Hür", "communism_drift = 0.03\ndrift_defence_factor = 0.1"), "nesin": ("Markopaşa", "stability_factor = 0.03\ncommunism_drift = 0.02"), "koc": ("Ankaralı Bakkal", "consumer_goods_factor = -0.03"),
 }
-OZ.update(EK_OZ)
+OZ.update(EK_OZ); OZ.update(KADRO_OZ)
 for k, (a, _) in OZ.items(): loc("t45_oz_" + k, a)
 LT = {"inonu": ("Lozan'dan Kalan Adam", "political_power_factor = 0.1\ntrade_opinion_factor = 0.1"), "l_peker": ("Kürsüden Gelen Gök Gürültüsü", "political_power_factor = 0.2\nstability_factor = -0.05"),
       "l_bayar": ("Komitacıdan Cumhurbaşkanına", "production_speed_buildings_factor = 0.1\nstability_factor = 0.05"), "l_cakmak": ("Son Mareşal", "army_core_defence_factor = 0.1\nstability_factor = 0.05"),
@@ -126,7 +127,7 @@ KISI = [
     ("hurkus", "Vecihi Hürkuş", "GFX_idea_tur_vecihi_hurkus", 80, "", "İlk Türk uçağını yapan, izinsiz uçtuğu için cezalandırılan tayyareci."),
     ("koc", "Vehbi Koç", "GFX_idea_europe_generic_2", 120, "", "Ankaralı tüccar. General Electric'le ampul fabrikası kurmanın peşinde."),
 ]
-KISI = [k for k in KISI if k[0] != "aran"]; OZ.pop("aran"); KISI += EK_KISI
+KISI = [k for k in KISI if k[0] != "aran"]; OZ.pop("aran"); KISI += EK_KISI + KADRO_KISI
 c = ["characters = {"]
 for k, ad, res, bedel, gor, acik in KISI:
     loc("T45_" + k, ad); loc("T45_" + k + "_desc", acik)
@@ -193,9 +194,13 @@ for k, (ad, alt, res, oz, acik) in LDR.items():
 		else = {{ promote_character = {{ character = T45_{k} ideology = {alt} }} }}
 	}}
 }}""")
+for n, (k, ad, be, sa, sv, pl, ik, oz, acik) in enumerate(KOMUTAN):
+    loc("T45_" + k, ad); loc("T45_" + k + "_desc", acik)
+    g = f"GFX_Portrait_Europe_Generic_land_{n % 5 + 1}"
+    c.append(f'\tT45_{k} = {{\n\t\tname = T45_{k}\n\t\tportraits = {{ army = {{ large = "{g}" small = "{g}_small" }} }}\n\t\tcorps_commander = {{\n\t\t\ttraits = {{ {oz} }}\n\t\t\tskill = {be}\n\t\t\tattack_skill = {sa}\n\t\t\tdefense_skill = {sv}\n\t\t\tplanning_skill = {pl}\n\t\t\tlogistics_skill = {ik}\n\t\t\tvisible = {{ has_global_flag = t45_active }}\n\t\t}}\n\t}}')
 c.append("}")
 yaz("common/characters/t45_kadro.txt", "\n".join(c))
-yaz("history/general/t45_kadro.txt", "every_possible_country = {\n\tlimit = { tag = TUR }\n" + "\n".join(f"\trecruit_character = T45_{k}" for k in [x[0] for x in KISI] + list(LDR)) + "\n}")
+yaz("history/general/t45_kadro.txt", "every_possible_country = {\n\tlimit = { tag = TUR }\n" + "\n".join(f"\trecruit_character = T45_{k}" for k in [x[0] for x in KISI] + list(LDR) + [x[0] for x in KOMUTAN]) + "\n}")
 ESKI = ["TUR_celal_bayar", "TUR_sefik_husnu", "TUR_fevzi_cakmak", "TUR_ismet_inonu", "TUR_adnan_menderes", "TUR_nihal_atsiz", "TUR_zeki_velidi_togan", "TUR_nejdet_sancar", "TUR_nazim_hikmet", "TUR_nuri_demirag", "TUR_nuri_demirag_prime_minister",
         "TUR_sukru_saracoglu", "TUR_sukru_saracoglu_prime_minister", "TUR_hasan_saka", "TUR_hilmi_uran", "TUR_fethi_okyar", "TUR_halide_edib_adivar", "TUR_sevket_sureyya_aydemir", "TUR_mehmet_recep_peker", "TUR_said_i_nursi",
         "TUR_mehmet_emin_yurdakul", "TUR_halife_abdulmecid_efendi", "TUR_mustafa_kemal_ataturk", "TUR_refik_saydam", "TUR_riza_nur", "TUR_vecihi_hurkus"]

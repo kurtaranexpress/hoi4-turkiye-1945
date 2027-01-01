@@ -16,7 +16,7 @@ O("t45.352", "Listede Kaç Kadın?", "Aday listeleri yazılıyor. 1943 Meclisi'n
     "n": "Tek parti kadınları yukarıdan koyuyordu, rekabet onları aşağıdan eledi. Demokrasinin gelişi her rakamı yükseltmedi.",
     "k": "Hakkı 1934'te verdik. Sırayı vermeyi unuttuk."})
 O("t45.351", "Arslanköy'ün Sandığı", "1947, Mersin. Arslanköy'de muhtarlık seçimi köylünün istediği gibi yapılmadı. Köylüler sandığı vermedi. Jandarma geldi, kadınlar sandığın üstüne oturdu. Şimdi ağır cezayla yargılanıyorlar. Savcı sandığı delil olarak istedi. Köyden cevap: “Sandık bizde. İçindeki de bizim.”", [
-    ("Davayı düşür, seçimi yenile.", rejim(0.08) + ist(0.03) + pp(-40) + pop("democratic", 0.02), 6), ("Kanun kanundur. (Tarihî)", rejim(-0.04) + ist(-0.03) + pop("democratic", 0.04), 9)], E_ + "gathering_protest", {
+    ("Davayı düşür, seçimi yenile.", rejim(0.08) + ist(0.03) + pp(-40) + pop("democratic", 0.02), 6), ("Kanun kanundur. (Tarihî)", rejim(-0.04) + ist(-0.03) + pop("democratic", 0.04) + sonra("t45.369", 150), 9)], E_ + "gathering_protest", {
     "n": "Demokrasi tarihini genellikle liderlerin nutuklarıyla anlatırız. Bir sandığın üstüne oturan kadınlar daha kısa bir cümle kurmuştu.",
     "s": "Ne parti gönderdi onları ne gazete. Kendileri geldiler."})
 O("t45.341", "Çatı Kapandı mı?", "Zeytinburnu, gece iki. Dört aile aynı anda çalışıyor. Yapı hâlindeyken yakalanırsa polis yıkar, çatısı kapanıp içine girilmişse mahkeme kararı ister. Çatı, fabrikanın attığı tenekelerden. Güneş altıda doğuyor. Yedi yaşındaki Hatice yatağı içeri taşıdı, teneke gelmeden yattı.", [

@@ -43,6 +43,9 @@ GOSTERGE = {
     "gecim": ("t45_hard", "Geçim Sıkıntısı", True),
     "ulku": ("t45_ulku", "Ülküye Yürüyüş", False),
     "catlak": ("t45_catlak", "Sovyet Çatlağı", False),
+    "kurum": ("t45_kurum", "Kurumlar", False),
+    "borc": ("t45_borc", "Dış Borç", True),
+    "itibar": ("t45_itibar", "Kültürel Ağırlık", False),
     "pasa": ("t45_pasa", "Enver Paşa'ya Kayış", True),
 }
 
@@ -60,6 +63,9 @@ def sov(n): return _g("sov", n)
 def bati(n): return _g("bati", n)
 def gecim(n): return _g("gecim", n)
 def ulku(n): return _g("ulku", n)
+def kurum(n): return _g("kurum", n)
+def borc(n): return _g("borc", n)
+def itibar(n): return _g("itibar", n)
 def subay(n):
     """Gizli gösterge: subay huzursuzluğu. Oyuncu yalnızca yönünü görür, sayısını görmez."""
     k = loc("t45_subay_artar_tt", "Kışlada huzursuzluk §Rartar§!") if n > 0 else loc("t45_subay_azalir_tt", "Kışlada huzursuzluk §Gazalır§!")
