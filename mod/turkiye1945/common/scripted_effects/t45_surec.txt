@@ -1052,6 +1052,11 @@ t45_surec_ay = {
 			NOT = {
 				check_variable = { var = t45_kl_kurmay value = 3 compare = equals }
 			}
+			OR = {
+				has_completed_focus = T45_emekli_maresal
+				has_completed_focus = T45_maresalin_gonlu
+				check_variable = { var = t45_subay value = 50 compare = greater_than_or_equals }
+			}
 			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_cakmak }
 		}
@@ -1083,6 +1088,10 @@ t45_surec_ay = {
 			NOT = { has_idea = t45_beyin_gocu }
 			date > 1948.2.21
 			date < 1948.5.1
+			OR = {
+				power_balance_value = { id = t45_rejim value < -0.2 }
+				has_completed_focus = T45_ord_prof
+			}
 			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_kursu }
 		}
@@ -1097,6 +1106,10 @@ t45_surec_ay = {
 			has_country_flag = t45_bayar_secildi
 			date > 1950.9.1
 			date < 1951.9.1
+			OR = {
+				power_balance_value = { id = t45_rejim value < -0.3 }
+				has_completed_focus = T45_cogunluk_sarhoslugu
+			}
 			NOT = { has_country_flag = t45_sr_gulek }
 		}
 		set_country_flag = t45_sr_gulek
@@ -1110,6 +1123,11 @@ t45_surec_ay = {
 			has_country_flag = t45_bayar_secildi
 			date > 1950.6.20
 			date < 1951.3.1
+			OR = {
+				power_balance_value = { id = t45_rejim value < -0.3 }
+				has_completed_focus = T45_hurriyet_misaki
+				has_completed_focus = T45_cogunluk_sarhoslugu
+			}
 			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_halide }
 		}
@@ -1124,6 +1142,11 @@ t45_surec_ay = {
 			NOT = { has_government = fascism }
 			date > 1950.1.5
 			date < 1950.3.1
+			OR = {
+				has_completed_focus = T45_bizim_koy
+				has_completed_focus = T45_tonguc_baba
+				power_balance_value = { id = t45_rejim value < -0.3 }
+			}
 			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_makal }
 		}
@@ -1138,6 +1161,10 @@ t45_surec_ay = {
 			NOT = { has_government = fascism }
 			date > 1951.9.1
 			date < 1951.12.1
+			OR = {
+				has_completed_focus = T45_buyuk_dogu_dergisi
+				check_variable = { var = t45_kurum value = 30 compare = less_than }
+			}
 			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_yalman }
 		}

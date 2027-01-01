@@ -3334,6 +3334,35 @@ t45_dosya = {
 		ai_will_do = { factor = 0 }
 	}
 
+	t45_ds_cakmak = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			has_government = neutrality
+			date > 1945.10.10
+			date < 1946.5.1
+			NOT = {
+				check_variable = { var = t45_kl_kurmay value = 3 compare = equals }
+			}
+			NOT = { has_country_flag = t45_sr_cakmak }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_cakmak
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_cakmak = 0 }
+				country_event = { id = t45.960 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	t45_ds_numan = {
 		icon = generic_decision
 		cost = 30
@@ -3357,6 +3386,80 @@ t45_dosya = {
 				add_to_variable = { var = t45_acik value = 1 }
 				set_variable = { t45_p_numan = 0 }
 				country_event = { id = t45.970 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_kursu = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			has_government = neutrality
+			NOT = { has_idea = t45_beyin_gocu }
+			date > 1948.2.21
+			date < 1948.5.1
+			NOT = { has_country_flag = t45_sr_kursu }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_kursu
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_kursu = 0 }
+				country_event = { id = t45.2000 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_gulek = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			date > 1950.9.1
+			date < 1951.9.1
+			NOT = { has_country_flag = t45_sr_gulek }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_gulek
+			hidden_effect = {
+				# sayılmaz
+				set_variable = { t45_p_gulek = 0 }
+				country_event = { id = t45.2010 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_halide = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			date > 1950.6.20
+			date < 1951.3.1
+			NOT = { has_country_flag = t45_sr_halide }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_halide
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_halide = 0 }
+				country_event = { id = t45.2020 days = 6 random_days = 12 }
 			}
 		}
 		ai_will_do = { factor = 0 }
@@ -3409,6 +3512,56 @@ t45_dosya = {
 				add_to_variable = { var = t45_acik value = 1 }
 				set_variable = { t45_p_sertel = 0 }
 				country_event = { id = t45.2040 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_makal = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1950.1.5
+			date < 1950.3.1
+			NOT = { has_country_flag = t45_sr_makal }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_makal
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_makal = 0 }
+				country_event = { id = t45.2100 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_yalman = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1951.9.1
+			date < 1951.12.1
+			NOT = { has_country_flag = t45_sr_yalman }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_yalman
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_yalman = 0 }
+				country_event = { id = t45.2110 days = 6 random_days = 12 }
 			}
 		}
 		ai_will_do = { factor = 0 }
