@@ -149,10 +149,10 @@ for k, ad, res, bedel, gor, acik in KISI:
 GENEL = "GFX_Portrait_Europe_Generic_"
 LDR = {  # ad: (karakter, ideoloji türü, portre, açıklama)
     "inonu": ("İsmet İnönü", "despotism", "GFX_portrait_TUR_ismet_inonu", "inonu", "Garp Cephesi'nin komutanı, Lozan'ın başdelegesi, Millî Şef. Ülkeyi savaşa sokmadı. Şimdi kendi kurduğu düzeni kendi eliyle açıp açmayacağına karar verecek."),
-    "peker_l": ("Recep Peker", "oligarchism", "GFX_portrait_tur_recep_peker", "l_peker", "Parti ile devletin birleşmesini isteyen adam, sonunda ikisinin de başında."),
+    "peker_l": ("Recep Peker", "oligarchism", GENEL + "3", "l_peker", "Parti ile devletin birleşmesini isteyen adam, sonunda ikisinin de başında."),
     "yucel_l": ("Hasan Âli Yücel", "centrism", GENEL + "1", "l_yucel", "Dünyanın büyük kitaplarını köylünün de okuyabileceğine inanan bakan. Şimdi bu inancın bütçesini de kendisi bulmak zorunda."),
-    "bayar_l": ("Celâl Bayar", "conservatism", "GFX_portrait_tur_celal_bayar", "l_bayar", "Umurbeyli banka memuru, Galip Hoca, başvekil, muhalefet lideri, cumhurbaşkanı."),
-    "cakmak_l": ("Mareşal Fevzi Çakmak", "conservatism", "GFX_portrait_tur_fevzi_cakmak", "l_cakmak", "Sakarya'nın mareşali. Millet Partisi'nin fahrî başkanı, muhafazakâr Anadolu'nun suskun umudu."),
+    "bayar_l": ("Celâl Bayar", "conservatism", GENEL + "2", "l_bayar", "Umurbeyli banka memuru, Galip Hoca, başvekil, muhalefet lideri, cumhurbaşkanı."),
+    "cakmak_l": ("Mareşal Fevzi Çakmak", "conservatism", GENEL + "1", "l_cakmak", "Sakarya'nın mareşali. Millet Partisi'nin fahrî başkanı, muhafazakâr Anadolu'nun suskun umudu."),
     "necipfazil_l": ("Necip Fazıl Kısakürek", "conservatism", GENEL + "2", "l_necipfazil", "Büyük Doğu'nun İdeolocya Örgüsü'nü yazan şair, kâğıttaki devleti kurmaya kalkışıyor."),
     "esatadil_l": ("Esat Adil Müstecaplıoğlu", "marxism", GENEL + "3", "l_esatadil", "Moskova'dan emir almayan bir sosyalizmin mümkün olduğuna inanan eski savcı."),
     "husnu_l": ("Dr. Şefik Hüsnü Değmer", "stalinism", "GFX_portrait_TUR_sefik_husnu", "l_husnu", "Aydınlık'tan beri hareketin başında. Ömrünün on yılı hapiste geçti."),

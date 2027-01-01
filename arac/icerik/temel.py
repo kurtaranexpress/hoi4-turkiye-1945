@@ -11,7 +11,7 @@ tags={
 	"Historical"
 }
 name="Türkiye 1945"
-supported_version="1.20.*"
+supported_version="OYUN_SURUMU"
 ''')
 yaz("common/defines/t45_defines.lua", 'NDefines.NGame.END_DATE = "1956.1.1.1"')
 
@@ -136,11 +136,11 @@ yaz("common/bop/t45_rejim.txt", "t45_rejim = {\n\tinitial_value = -0.6\n\tleft_s
 TRANSFER = {
     "POL": [10, 85, 86, 87, 88, 90, 92, 97, 98, 762, 807, 63, 66, 67, 68, 5],
     "SOV": [89, 91, 93, 94, 95, 96, 784, 763, 73, 78, 80, 766, 146, 147, 722],
-    "CZE": [9, 69, 70, 71, 72, 74, 75, 664], "AUS": [4, 152, 153, 848],
-    "WGR": [42, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 909], "DDR": [60, 61, 62, 64, 65],
-    "ROM": [76, 79, 81, 82, 83, 84, 46], "HUN": [43, 154, 155], "ALB": [44, 805, 934], "YUG": [163, 852], "GRE": [185],
+    "CZE": [9, 69, 70, 71, 72, 74, 75, 664, 972], "AUS": [4, 152, 153, 848, 975, 976],
+    "WGR": [42, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 909, 978], "DDR": [60, 61, 62, 64, 65],
+    "ROM": [76, 79, 81, 82, 83, 84, 46, 971], "HUN": [43, 154, 155], "ALB": [44, 805, 934], "YUG": [163, 852, 102], "GRE": [185],
     "ENG": [273, 448, 449, 450, 451, 661, 662, 663, 550, 559, 844, 164], "ETH": [271] + list(range(835, 844)), "TUR": [799],
-    "DEN": [37, 99, 910, 911, 912],
+    "BEL": [977, 980], "DEN": [37, 99, 910, 911, 912],
 }
 BASKENT = {"POL": 10, "CZE": 9, "AUS": 4, "WGR": 51, "DDR": 64, "ALB": 44, "ETH": 271}
 #      tag: (ideoloji, {oranlar}, lider, alt ideoloji, portre, seçim)
@@ -184,6 +184,7 @@ for t, l in TRANSFER.items():
         if t in ("POL", "CZE", "WGR", "DDR", "AUS", "TUR") or i in (763, 89, 91, 93, 94, 95, 96, 784, 73, 78, 80, 766, 163, 852): s.append(f"\t\t\tadd_state_core = {i}")
     if t in BASKENT: s.append(f"\t\t\tset_capital = {{ state = {BASKENT[t]} }}")
     s.append("\t\t}")
+s.append("\t\tif = { limit = { country_exists = GER } WGR = { annex_country = { target = GER transfer_troops = no } } }  # kalan Alman toprağı")
 s.append("\t\tif = { limit = { country_exists = SLO } CZE = { annex_country = { target = SLO transfer_troops = no } } }")
 for t, (i, p, ad, alt, res) in LIDER.items():
     secim = "elections_allowed = no" if i == "communism" else 'elections_allowed = yes\n\t\t\t\t\tlast_election = "1945.1.1"\n\t\t\t\t\telection_frequency = 48'
@@ -228,11 +229,12 @@ import kaynak
 ruh = kaynak.fikirler()
 CIKAR = [c for c in CIKAR if c in ruh]
 DM = ["kemalist_loyalties", "kurdish_agitation", "kurdish_separatism", "islamist_opposition", "islamist_sedition"]
-BIRLIK = {354: 4, 341: 4, 797: 3, 800: 1, 350: 1, 344: 1}
+BIRLIK = {"KARS_ID": 3, 354: 1, 341: 4, 797: 3, 800: 1, 350: 1, 344: 1}
 yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
     "\n".join(f"\tif = {{ limit = {{ has_idea = {c} }} remove_ideas = {c} }}" for c in CIKAR) + """
 	every_owned_state = {
 """ + "\n".join(f"\t\tif = {{ limit = {{ has_dynamic_modifier = {{ modifier = {d} }} }} remove_dynamic_modifier = {{ modifier = {d} }} }}" for d in DM) + """
+		add_core_of = TUR
 		if = { limit = { has_resistance = yes } force_disable_resistance = TUR }
 	}
 	set_politics = {

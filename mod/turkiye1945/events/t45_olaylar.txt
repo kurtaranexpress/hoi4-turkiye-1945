@@ -1953,7 +1953,7 @@ country_event = {
 			t45_gecim_yansit = yes
 		}
 		set_global_flag = t45_iran_bunalimi
-		hidden_effect = { AZR = { transfer_state = 419 set_politics = { ruling_party = communism elections_allowed = no } } SOV = { puppet = AZR } }
+		hidden_effect = { AZR = { transfer_state = 1000 set_politics = { ruling_party = communism elections_allowed = no } } SOV = { puppet = AZR } }
 	}
 	option = {
 		name = t45_e50_s_b
@@ -1966,7 +1966,7 @@ country_event = {
 		}
 		add_popularity = { ideology = fascism popularity = 0.02 }
 		set_global_flag = t45_iran_bunalimi
-		hidden_effect = { AZR = { transfer_state = 419 set_politics = { ruling_party = communism elections_allowed = no } } SOV = { puppet = AZR } }
+		hidden_effect = { AZR = { transfer_state = 1000 set_politics = { ruling_party = communism elections_allowed = no } } SOV = { puppet = AZR } }
 	}
 	option = {
 		name = t45_e50_s_c
@@ -1985,7 +1985,7 @@ country_event = {
 			t45_gecim_yansit = yes
 		}
 		set_global_flag = t45_iran_bunalimi
-		hidden_effect = { AZR = { transfer_state = 419 set_politics = { ruling_party = communism elections_allowed = no } } SOV = { puppet = AZR } }
+		hidden_effect = { AZR = { transfer_state = 1000 set_politics = { ruling_party = communism elections_allowed = no } } SOV = { puppet = AZR } }
 	}
 }
 
@@ -2011,7 +2011,7 @@ country_event = {
 			t45_gecim_yansit = yes
 		}
 		add_war_support = 0.02
-		hidden_effect = { KUR = { transfer_state = 421 set_politics = { ruling_party = neutrality elections_allowed = no } } }
+		hidden_effect = { KUR = { transfer_state = 419 set_politics = { ruling_party = neutrality elections_allowed = no } } }
 	}
 	option = {
 		name = t45_e51_s_b
@@ -2019,7 +2019,7 @@ country_event = {
 		add_stability = 0.03
 		add_political_power = -30
 		set_country_flag = t45_mahabad_insani
-		hidden_effect = { KUR = { transfer_state = 421 set_politics = { ruling_party = neutrality elections_allowed = no } } }
+		hidden_effect = { KUR = { transfer_state = 419 set_politics = { ruling_party = neutrality elections_allowed = no } } }
 	}
 	option = {
 		name = t45_e51_s_c
@@ -2033,7 +2033,7 @@ country_event = {
 		add_stability = 0.04
 		800 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		350 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-		hidden_effect = { KUR = { transfer_state = 421 set_politics = { ruling_party = neutrality elections_allowed = no } } }
+		hidden_effect = { KUR = { transfer_state = 419 set_politics = { ruling_party = neutrality elections_allowed = no } } }
 	}
 }
 
@@ -2490,7 +2490,7 @@ country_event = {
 			t45_gecim_yansit = yes
 		}
 		add_war_support = 0.03
-		354 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+		1017 = { add_building_construction = { type = bunker level = 1 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
 	}
 }
 
@@ -2625,7 +2625,7 @@ country_event = {
 	option = {
 		name = t45_e62_s_d
 		ai_chance = { factor = 0 }
-		SOV = { transfer_state = 354 }
+		SOV = { transfer_state = 1017 }
 		set_country_flag = t45_sovyet_anlasma
 		set_country_flag = t45_kars_verildi
 		custom_effect_tooltip = t45_sov_m60_tt
@@ -2657,7 +2657,7 @@ country_event = {
 		ai_chance = { factor = 10 }
 		SOV = {
 			remove_ideas = t45_yorgun_dunya
-			declare_war_on = { target = TUR type = take_state_focus generator = { 354 } }
+			declare_war_on = { target = TUR type = take_state_focus generator = { 1017 } }
 		}
 		add_war_support = 0.3
 		if = {
@@ -3499,7 +3499,7 @@ country_event = {
 		ai_chance = { factor = 10 }
 		hidden_effect = {
 			if = { limit = { RAJ = { is_subject = yes } } RAJ = { OVERLORD = { set_autonomy = { target = RAJ autonomous_state = autonomy_free } } } }
-			PAK = { transfer_state = 440 transfer_state = 442 transfer_state = 443 transfer_state = 444 transfer_state = 430 set_politics = { ruling_party = democratic elections_allowed = yes } }
+			PAK = { transfer_state = 440 transfer_state = 442 transfer_state = 443 transfer_state = 444 transfer_state = 988 transfer_state = 989 transfer_state = 987 transfer_state = 1012 transfer_state = 430 set_politics = { ruling_party = democratic elections_allowed = yes } }
 		}
 		add_political_power = 20
 	}
@@ -3673,7 +3673,7 @@ country_event = {
 			NOT = { has_global_flag = t45_wallace }
 		}
 		ai_chance = { factor = 10 }
-		hidden_effect = { USA = { create_faction_from_template = { template = faction_template_generic name = t45_atlantik } if = { limit = { country_exists = ENG } add_to_faction = ENG } if = { limit = { country_exists = FRA } add_to_faction = FRA } if = { limit = { country_exists = ITA } add_to_faction = ITA } if = { limit = { country_exists = HOL } add_to_faction = HOL } if = { limit = { country_exists = BEL } add_to_faction = BEL } if = { limit = { country_exists = LUX } add_to_faction = LUX } if = { limit = { country_exists = NOR } add_to_faction = NOR } if = { limit = { country_exists = DEN } add_to_faction = DEN } if = { limit = { country_exists = POR } add_to_faction = POR } if = { limit = { country_exists = CAN } add_to_faction = CAN } if = { limit = { country_exists = ICE } add_to_faction = ICE } } }
+		hidden_effect = { USA = { create_faction = t45_atlantik if = { limit = { country_exists = ENG } add_to_faction = ENG } if = { limit = { country_exists = FRA } add_to_faction = FRA } if = { limit = { country_exists = ITA } add_to_faction = ITA } if = { limit = { country_exists = HOL } add_to_faction = HOL } if = { limit = { country_exists = BEL } add_to_faction = BEL } if = { limit = { country_exists = LUX } add_to_faction = LUX } if = { limit = { country_exists = NOR } add_to_faction = NOR } if = { limit = { country_exists = DEN } add_to_faction = DEN } if = { limit = { country_exists = POR } add_to_faction = POR } if = { limit = { country_exists = CAN } add_to_faction = CAN } if = { limit = { country_exists = ICE } add_to_faction = ICE } } }
 		custom_effect_tooltip = t45_sov_p2_tt
 		hidden_effect = {
 			add_to_variable = { var = t45_soviet value = 2 }
@@ -4857,7 +4857,7 @@ country_event = {
 			t45_gecim_yansit = yes
 		}
 		add_war_support = 0.08
-		add_state_claim = 354
+		add_state_claim = 1017
 	}
 }
 

@@ -2,9 +2,11 @@
 
 Hearts of Iron IV için ayrı bir mod. 7 Haziran 1945'te, Molotov'un talepleri ile Dörtlü Takrir'in aynı güne düştüğü hafta başlar. Merkezde Türkiye var.
 
-**Durum: 0.1, oyunda henüz açılıp denenmedi.** Yazım denetimi oyunun 1.14 sürümünün dosyalarına göre yapıldı; hedef sürüm 1.20.
+**Durum: 0.1, oyunda henüz açılıp denenmedi.** Hedef sürüm 1.16.7; yazım denetimi bu sürümün dosyalarına göre yapıldı. Daha yeni sürümlerde harita ve bazı etkiler farklı olduğundan uyarlama gerekir (`arac/surum.json`).
 
 ## Kurulum
+
+`map/buildings.txt` oyunun kendi dosyasından üretildiği için depoda yok. Zip paketinde bulunur ya da `arac/yap.py` ile üretilir; onsuz kurma.
 
 1. `mod` klasörünün içindekileri (`turkiye1945` klasörü ve `turkiye1945.mod`) `Belgeler\Paradox Interactive\Hearts of Iron IV\mod\` içine kopyala.
 2. Oyunun başlatıcısında Tüm Modlar bölümünden "Türkiye 1945"i oynatma listesine ekle.
@@ -21,7 +23,6 @@ Hata olursa `Belgeler\Paradox Interactive\Hearts of Iron IV\logs\error.log` dosy
 
 ## Bilinen eksikler
 
-- Kars ayrı bir eyalet değil, oyundaki "Trabzon" eyaletinin içinde.
 - Çoğu ek kişi geçici, genel portre kullanıyor.
 - Türkiye dışındaki ülkelerin içeriği çok sade.
 
@@ -30,7 +31,7 @@ Hata olursa `Belgeler\Paradox Interactive\Hearts of Iron IV\logs\error.log` dosy
 Mod dosyaları elle değil `arac/icerik/` altındaki metinlerden üretilir:
 
 ```
-python3 arac/yap.py        # mod/ klasörünü üretir
+HOI4_KAYNAK="<oyun klasörü>" python3 arac/yap.py   # mod/ klasörünü üretir
 HOI4_KAYNAK="<oyun klasörü>" python3 arac/denetle.py   # hataları arar
 python3 arac/benzetim.py   # göstergelerin dengesini kabaca sınar
 ```

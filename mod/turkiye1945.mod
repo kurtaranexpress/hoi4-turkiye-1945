@@ -6,5 +6,5 @@ tags={
 	"Historical"
 }
 name="Türkiye 1945"
-supported_version="1.20.*"
+supported_version="1.16.*"
 path="mod/turkiye1945"

@@ -351,7 +351,7 @@ focus_tree = {
 		completion_reward = {
 			if = {
 				limit = { SOV = { is_faction_leader = no } }
-				SOV = { create_faction_from_template = { template = faction_template_generic name = t45_dogu_bloku } }
+				SOV = { create_faction = t45_dogu_bloku }
 			}
 			SOV = { add_to_faction = TUR }
 			custom_effect_tooltip = t45_sov_m40_tt
@@ -507,7 +507,7 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			create_faction_from_template = { template = faction_template_generic name = t45_ucuncu }
+			create_faction = t45_ucuncu
 			add_ideas = t45_ucuncu_yol
 			custom_effect_tooltip = t45_sov_m15_tt
 			hidden_effect = {
@@ -1865,7 +1865,7 @@ focus_tree = {
 				limit = { country_exists = GRE }
 				GRE = { add_opinion_modifier = { target = TUR modifier = t45_dusmanlik } }
 			}
-			add_state_claim = 419
+			add_state_claim = 1000
 			add_state_claim = 676
 			add_state_claim = 229
 		}
@@ -1891,7 +1891,7 @@ focus_tree = {
 			}
 			if = {
 				limit = { country_exists = PER }
-				TUR = { create_wargoal = { target = PER type = take_state_focus generator = { 419 } } }
+				TUR = { create_wargoal = { target = PER type = take_state_focus generator = { 1000 } } }
 			}
 			if = {
 				limit = { country_exists = IRQ }
@@ -2745,7 +2745,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_ideas = t45_erzurum_hatti
-			354 = {
+			1017 = {
 				if = {
 					limit = { is_owned_by = TUR }
 					add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } }

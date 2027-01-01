@@ -1,10 +1,12 @@
 """Mod dosyalarını üreten küçük yardımcılar. İçerik arac/icerik/ altında, çıktı mod/turkiye1945/ altında."""
+import json
 import re
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 MOD = KOK / "mod" / "turkiye1945"
 
+SURUM = json.loads((KOK / "arac" / "surum.json").read_text())  # hedef oyun sürümü ve Kars'ın eyalet numarası
 LOC = {}                 # anahtar -> metin
 DOSYA = {}               # yol -> içerik
 FOCUS, OLAY, KARAR, FIKIR = [], [], {}, {}
@@ -20,6 +22,14 @@ def loc(k, v):
 
 def yaz(yol, metin):
     DOSYA[yol] = DOSYA.get(yol, "") + metin.strip("\n") + "\n"
+
+
+def surume_uydur(m):
+    """KARS_ID ve OYUN_SURUMU yer tutucularını doldurur, sürüme göre değişen etkileri çevirir."""
+    m = m.replace("KARS_ID", str(SURUM["kars"])).replace("OYUN_SURUMU", SURUM["surum"])
+    if not SURUM["ittifak_sablonu"]:
+        m = re.sub(r"create_faction_from_template = \{ template = \w+ name = (\w+) \}", r"create_faction = \1", m)
+    return m
 
 
 def gir(s, n=1):
@@ -204,6 +214,7 @@ def loc_yaz():
 
 def bitir():
     odak_yaz(); olay_yaz(); karar_yaz(); fikir_yaz(); loc_yaz()
+    for y in DOSYA: DOSYA[y] = surume_uydur(DOSYA[y])
     (KOK / "mod" / "turkiye1945.mod").write_text(DOSYA["descriptor.mod"] + 'path="mod/turkiye1945"\n', encoding="utf-8")
     eski = {p for p in MOD.rglob("*") if p.is_file() and p.suffix in (".txt", ".yml", ".lua", ".gfx")}
     yeni = set()

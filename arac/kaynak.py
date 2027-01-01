@@ -12,7 +12,6 @@ def fikirler():
 def sprite():
     r = set()
     for f in glob.glob(K + "/interface/**/*.gfx", recursive=True): r |= set(re.findall(r'name\s*=\s*"?(GFX_[\w\-.]+)', oku(f)))
-    for f in glob.glob(K + "/common/characters/*.txt"): r |= set(re.findall(r'(?:large|small)\s*=\s*"?(GFX_[\w\-.]+)', oku(f)))
     return r
 @lru_cache(None)
 def anahtar(alt):
