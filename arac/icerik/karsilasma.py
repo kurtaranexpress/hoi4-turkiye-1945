@@ -1,7 +1,7 @@
 """Kişi karşılaşmaları: kadrodaki insanlar on beş yıla yayılır, tek tek sahnelerle oyuna girer.
 
 Kaynak: arastirma/20-kadro-yayilim-SPOILER.md. Bu dosya 1947-49 ve 1957-59 yıllarını taşır (öteki yıllar mod thread'inde).
-Ölçü: yılda en çok beş sahne, her sahnede en çok üç seçenek. Sahne yalnız tarihle gelmez; bir hükûmet, bayrak ya da gösterge koşulu
+Ölçü: yılda en çok beş sahne, her sahnede en çok üç seçenek. Sahne yalnız tarihle gelmez; bir hükümet, bayrak ya da gösterge koşulu
 ister ve ortak t45_ara bayrağına bakar (45 günde en çok bir küçük olay). Pencere kaçarsa sahne o oyunda hiç gelmez.
 Kişinin görevi ve tarihler gerçektir, "Tarihçinin notu"nda durur; sahnenin ayrıntısı kurgudur. Kilit koltuklardaki (koltuk.py) unvanlar
 metne yazılmaz, çünkü oyuncu o koltuğa başkasını oturtmuş olabilir.
@@ -18,7 +18,7 @@ from icerik.surec import S_M
 PR = "\\n\\n"
 YAZI, MECLIS, MEYDAN, ASKER, DIS, SANAYI = "GFX_report_event_generic_read_write", P + "opposition_party", P + "political_rally", P + "turkish_soldiers", P + "inonu_diplomacy", P + "industry"
 CUNTASIZ = _nb("t45_cunta")
-DPH = _DEM + _b("t45_bayar_secildi") + NU_ + CUNTASIZ   # seçimle gelmiş Demokrat Parti hükûmeti
+DPH = _DEM + _b("t45_bayar_secildi") + NU_ + CUNTASIZ   # seçimle gelmiş Demokrat Parti hükümeti
 
 
 def sahne(no, ad, bas, son, kosul_, metin, secenek, resim, not_):
@@ -89,7 +89,7 @@ sahne(2136, "Grubun İki Ucu", "1948.6.1", "1949.1.1", _TEK + _nb("t45_kr_2201")
 
 sahne(2137, "Tüccarın Kongresi", "1948.11.22", "1949.5.1", _NKOM + CUNTASIZ,
       "İstanbul Tüccar Derneği kendi iktisat kongresini topladı; işi çekip çeviren Ahmet Hamdi Başar. 1930'da Gazi'nin yurt gezisine katılmış, devletçiliği ilk savunanlardan. Şimdi salondan başka bir ses çıkıyor: devlet fabrikayı kurdu, ama tüccarın sahasından çıkmayı bilmedi." + PR +
-      "Ticaret işlerine bakan Cemil Sait Barlas'ın masasında kongrenin kararları duruyor. Sümerbank basması köylünün sırtında, ithal malı tüccarın vitrininde. Hükûmet bu kongreye ne diyecek?",
+      "Ticaret işlerine bakan Cemil Sait Barlas'ın masasında kongrenin kararları duruyor. Sümerbank basması köylünün sırtında, ithal malı tüccarın vitrininde. Hükümet bu kongreye ne diyecek?",
       [("Kararları ciddiye al: devletin sahasını bir kanunla çiz.", kurum(3) + bati(2) + pp(-20), 8),
        ("Dinle, teşekkür et, dosyaya koy.", pp(5), 10),
        ("Fabrikayı kuran devlettir. Kongre tüccarın keyfidir.", pp(15) + bati(-1) + kurum(-1), 4)], SANAYI,
@@ -163,7 +163,7 @@ sahne(2151, "Ortak Liste", "1957.7.1", "1957.10.20", DPH,
 
 sahne(2152, "Grev Sözü", "1957.4.1", "1958.1.1", _NKOM + _NFAS + NU_ + CUNTASIZ + _nb("t45_f_grev"),
       "Seyfi Demirsoy Tekel'in bira fabrikasından geliyor; Türk-İş'in yönetimine yeni seçildi. Elinde on yıllık bir kanun var: sendika serbest, grev yasak. Toplu sözleşme yok; iş uyuşmazlığına hakem kurulu bakıyor, kurulda işçinin sesi bir." + PR +
-      "Pahalılık ücreti geçti. Demirsoy bağırmıyor, sayıyor: kaç sendika, kaç üye, kaç yıldır verilmiş söz. Konfederasyonun partilerden uzak durma ilkesi var. O ilke bugüne dek hükûmetlerin işine yaradı.",
+      "Pahalılık ücreti geçti. Demirsoy bağırmıyor, sayıyor: kaç sendika, kaç üye, kaç yıldır verilmiş söz. Konfederasyonun partilerden uzak durma ilkesi var. O ilke bugüne dek hükümetlerin işine yaradı.",
       [("Grev hakkı kanunu çıksın, toplu sözleşmeyle birlikte.", bayrak("t45_grev_erken") + gecim(-3) + rejim(0.04) + ist(-0.01) + pp(-40), 4),
        ("Toplu sözleşme evet, grev sonra.", gecim(-1) + pp(-15), 10),
        ("Söz sözdür, ama zamanı değil.", pp(15) + gecim(1), 8)], SANAYI,
@@ -214,7 +214,7 @@ sahne(2160, "Montaj Hattı", "1959.2.1", "1959.12.1", _NKOM + NU_ + CUNTASIZ,
 sahne(2158, "Sözcünün Cenazesi", "1959.3.14", "1959.8.1", DPH,
       "Faik Ahmet Barutçu 14 Mart'ta öldü. Trabzonlu gazeteci, Millî Mücadele'de İstikbal'i çıkarmıştı; son yıllarında Halk Partisi'nin Meclis'teki sözcüsüydü. Karşı sıralarda onu sevmeyen çoktu, dinlemeyen yoktu." + PR +
       "Geride bir dolap defter kaldı: 1939'dan bu yana katıldığı toplantıların notları. Cenaze yarın. Meclis'te kavganın eksik olmadığı bir yılda, iktidarın o cenazede nerede duracağına bakan çok.",
-      [("Hükûmet cenazede ön safta dursun.", rejim(0.03) + ist(0.01) + pp(-10), 6),
+      [("Hükümet cenazede ön safta dursun.", rejim(0.03) + ist(0.01) + pp(-10), 6),
        ("Bir çelenk yeter.", pp(5), 10),
        ("Sözcüleri öldü diye tören yapacak değiliz.", rejim(-0.03) + ist(-0.01) + pp(10), 4)], MECLIS,
       "Barutçu 1947-49'da başbakan yardımcısıydı. Tuttuğu notlar 1977'de “Siyasi Anılar” adıyla basıldı; tek parti yıllarının içeriden yazılmış en ayrıntılı tanıklıklarından biridir.")

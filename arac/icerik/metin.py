@@ -132,6 +132,15 @@ M = {
                 "Demokrat Parti'nin cevabı bir kanun oldu. 25 Temmuz 1951'de Atatürk'ün hatırasına hakaret ve heykellerine saldırı için ayrı, ağır bir ceza getirildi. Kanunu çıkaran, Halk Partisi'ni sandıkta yenen parti. Bir insanın hatırası özel kanunla korunur mu diye soranlar da oldu; cevap heykellerin başına dikilen nöbetçilerdi.",
 }
 
+# ---------------------------------------------------------------- ilk ayların işleri (ilkhafta.py)
+# Bu sahneler kurgudur ve zaten kısa; yalnız gerçek kişinin ağzına yazılmış tırnaklı sözler adsız anlatıma çevrildi.
+KUR = "\\n\\n§g(Sahne kurgudur.)§!"
+M.update({
+    "t45_e2240_d": "Bakanlar Kurulu. Saracoğlu gündemi okudu, kırk iki madde. Sonra kalemini bıraktı. Masadaki herkes aynı şeyi biliyor: hepsi söylenirse hiçbiri yapılmaz. Millete bir söz verilecek, bir tane. Masanın etrafında üç ayrı cevap var. Sözün vadesi dört ay, ekimde sana hesabı sorulacak." + KUR,
+    "t45_e2242_d": "Hariciye üç taslak getirdi. Biri tek cümle: hayır. Biri dört sayfa, her maddesinde bir antlaşmanın tarihi. Üçüncüsü çok nazik, hayır kelimesi yedinci satırda geçiyor. Büyükelçi Selim Sarper Moskova'da cevabı bekliyor. Taslakları getiren kâtip kapıdan çıkarken ekledi: “Hangisini gönderirseniz gönderin, bir kopyasını da Londra'ya verin. Moskova'da duvarların kulağı, orada gazetelerin dili var.”" + KUR,
+    "t45_e2247_d": "Masada dört kişi. Falih Rıfkı Atay çayı açık içiyor, Ahmet Emin Yalman demli. Zekeriya Sertel fincana dokunmadı. Hüseyin Cahit Yalçın ise ötekilerin çayını da eleştirdi. Dördü bir şeyde anlaştı: sıkıyönetim komutanının telefonu çaldığında hangi kelimenin yasak olduğunu kimse bilmiyor. Masadan tek istek çıktı: ya yasakların listesi verilsin ya telefon kesilsin." + KUR,
+})
+
 
 def uygula():
     L = dsl.LOC
