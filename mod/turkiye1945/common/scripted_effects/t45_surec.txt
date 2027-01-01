@@ -955,11 +955,10 @@ t45_surec_ay = {
 			date > 1945.11.20
 			date < 1946.3.1
 			check_variable = { var = t45_kl_kurmay value = 1 compare = equals }
-			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_orbay }
 		}
 		set_country_flag = t45_sr_orbay
-		add_to_variable = { var = t45_acik value = 1 }
+		# sayılmaz
 		set_variable = { t45_p_orbay = 0 }
 		country_event = { id = t45.910 days = 6 random_days = 12 }
 	}
@@ -1053,11 +1052,10 @@ t45_surec_ay = {
 			date > 1946.8.10
 			date < 1947.3.1
 			check_variable = { var = t45_kl_bas value = 2 compare = equals }
-			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_peker }
 		}
 		set_country_flag = t45_sr_peker
-		add_to_variable = { var = t45_acik value = 1 }
+		# sayılmaz
 		set_variable = { t45_p_peker = 0 }
 		country_event = { id = t45.980 days = 6 random_days = 12 }
 	}
@@ -1163,7 +1161,7 @@ t45_surec_ay = {
 			has_country_flag = t45_refah_acik
 			NOT = { has_country_flag = t45_bitti_refah }
 		}
-		add_to_variable = { var = t45_beklenti value = 1 }
+		add_to_variable = { var = t45_beklenti value = 0.7 }
 	}
 	if = {
 		limit = {
@@ -1171,7 +1169,7 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_bitti_refah }
 			check_variable = { var = t45_bitti_say value = 6 compare = greater_than_or_equals }
 		}
-		add_to_variable = { var = t45_beklenti value = 0.4 }
+		add_to_variable = { var = t45_beklenti value = 0.3 }
 	}
 	if = {
 		limit = {
@@ -1195,7 +1193,7 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_bitti_refah }
 			date > 1957.1.1
 		}
-		add_to_variable = { var = t45_beklenti value = 0.4 }
+		add_to_variable = { var = t45_beklenti value = 0.3 }
 	}
 	if = {
 		limit = {
@@ -1278,7 +1276,7 @@ t45_surec_ay = {
 			check_variable = { var = t45_beklenti value = 90 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_rf_ara }
 		}
-		set_country_flag = { flag = t45_rf_ara days = 540 value = 1 }
+		set_country_flag = { flag = t45_rf_ara days = 900 value = 1 }
 		country_event = { id = t45.998 days = 4 }
 	}
 	if = {

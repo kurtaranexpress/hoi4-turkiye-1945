@@ -10,8 +10,8 @@ V = "t45_beklenti"; AC_ = _b("t45_refah_acik"); N_ = "t45_bitti_say"
 def bek(n): return f"custom_effect_tooltip = {loc(f't45_bek_{chr(112) if n > 0 else chr(109)}{abs(n)}_tt', f'Beklenti: §{chr(82) if n > 0 else chr(71)}{n:+}§!')}\nhidden_effect = {{\n\tadd_to_variable = {{ var = {V} value = {n} }}\n\tclamp_variable = {{ var = {V} min = 0 max = 100 }}\n}}\n"
 def ayda(k, e): S_M.append(f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n{gir(e)}\n}}")
 PR = "mahalle universite isci isik halef".split()
-SEB = [("", 1, "İnsan iyiye çabuk alışır"), (f"check_variable = {{ var = {N_} value = 6 compare = greater_than_or_equals }}\n", 0.4, "Çözülen dert unutulur, yerine yenisi istenir"),
-       ("has_political_power > 400\n", 0.5, "Kullanmadığın güç göze batıyor"), ("has_political_power > 800\n", 0.7, "Herkes kasada ne olduğunu biliyor"), ("date > 1957.1.1\n", 0.4, "1945'i hatırlamayan bir kuşak"),
+SEB = [("", 0.7, "İnsan iyiye çabuk alışır"), (f"check_variable = {{ var = {N_} value = 6 compare = greater_than_or_equals }}\n", 0.3, "Çözülen dert unutulur, yerine yenisi istenir"),
+       ("has_political_power > 400\n", 0.5, "Kullanmadığın güç göze batıyor"), ("has_political_power > 800\n", 0.7, "Herkes kasada ne olduğunu biliyor"), ("date > 1957.1.1\n", 0.3, "1945'i hatırlamayan bir kuşak"),
        (_b("t45_rf_mahalle"), -0.5, "Şehrin kenarında su ve okul"), (_b("t45_rf_universite"), -0.4, "Açık duran üniversite kapısı"), (_b("t45_rf_isci"), -0.4, "Gurbetten gelen havale"), (_b("t45_rf_isik"), -0.5, "Köyde yanan ampul"), (_b("t45_rf_halef"), -0.6, "Sıranın kendisine geleceğini bilen gençler"),
        (vu("t45_kurum", 75), -0.3, "Şikâyetin gideceği bir daire var"), (vu("t45_hard", 45), 0.5, "Pahalılık"), (vu("t45_borc", 60), 0.3, "Borcun faizi")]
 hal = metin("Beklenti", (vu(V, 80), "§RSabırsız§!"), (vu(V, 50), "§YHomurdanıyor§!"), ("", "§GUmutlu§!"))
@@ -23,7 +23,7 @@ SUR = AC_ + _nb("t45_bitti_refah")
 for k, n, _ in SEB: ayda(SUR + k, ekle(V, n))
 S_M.append(f"clamp_variable = {{ var = {V} min = 0 max = 100 }}")
 ayda(SUR + vu(V, 60), "add_political_power = -12\nadd_stability = -0.003\n")
-ayda(SUR + vu(V, 90) + _nb("t45_rf_ara"), "set_country_flag = { flag = t45_rf_ara days = 540 value = 1 }\ncountry_event = { id = t45.998 days = 4 }\n")
+ayda(SUR + vu(V, 90) + _nb("t45_rf_ara"), "set_country_flag = { flag = t45_rf_ara days = 900 value = 1 }\ncountry_event = { id = t45.998 days = 4 }\n")
 say3 = "OR = {\n" + "".join("\tAND = {\n" + "".join(f"\t\thas_country_flag = t45_rf_{PR[i]}\n" for i in c) + "\t}\n" for c in __import__("itertools").combinations(range(5), 3)) + "}\n"
 ayda(SUR + va(V, 20) + say3, bayrak("t45_bitti_refah") + "country_event = { id = t45.997 days = 5 }\n")
 OLY = [991, 992, 993, 994, 995, 996]
