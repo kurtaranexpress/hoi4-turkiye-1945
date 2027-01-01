@@ -380,6 +380,14 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.44", "1953-05-30"),
     ("TUR", "t45.246", "1953-07-10"),
     ("TUR", "t45.33", "1953-10-12"),
+    # İkinci Adam sahneleri
+    ("TUR", "t45.306", "1946-01-25"),
+    ("TUR", "t45.304", "1946-05-19"),
+    ("TUR", "t45.300", "1946-07-11"),
+    ("TUR", "t45.303", "1946-10-25"),
+    ("TUR", "t45.301", "1947-02-20"),
+    ("TUR", "t45.305", "1947-07-25"),
+    ("TUR", "t45.302", "1947-09-10"),
     # Dünya ve komşular (icerik/dunya.py)
     ("TUR", "t45.233", "1945-09-06"),
     ("TUR", "t45.237", "1946-08-22"),
@@ -438,6 +446,7 @@ SART = {
     164: _NFAS + _NKOM + _nb("t45_sal"), 166: _DEM + _nb("t45_secim_iptal"), 169: _DEM + _b("t45_bayar_secildi"), 173: _TEK, 174: _TEK, 175: _NKOM, 176: _NFAS + _NKOM, 177: _b("t45_nazim_kacacak"), 178: _DEM, 179: _DEM,
     **{n: _DUR for n in range(240, 247)}, 221: _b("t45_yol_hanedan") + "NOT = { has_country_flag = t45_utopya }\n", 222: _DEM + "NOT = { has_idea = t45_utopya_sessiz }\nNOT = { has_idea = t45_utopya_tacli }\n", 229: _TEK + _nb("t45_cunta"), 230: _DP, 231: _DEM + _b("t45_bayar_secildi"), 232: _DP,
     183: _NFAS + _NKOM, 184: _GER + _NKOM + _nb("t45_natoda") + "NOT = { has_global_flag = t45_wallace }\n",
+    300: _DP, 301: "has_completed_focus = T45_oz_rapor\n", 302: "OR = {\n\t" + "\n\t".join(f"has_country_flag = t45_yol_{y}" for y in ("enver", "turan", "hanedan")) + "\n}\n", 303: "has_completed_focus = T45_oz_rapor\n", 306: _TEK,
     233: _BAR, 234: _BAR, 235: _DUR, 236: _DUR, 237: "GRE = { exists = yes }\n", 238: "GRE = { has_civil_war = yes }\n", 239: "GRE = { has_civil_war = yes }\n", 248: "BUL = { has_government = communism }\n", 249: _DUR + "BUL = { has_government = communism }\nYUG = { has_government = communism }\n", 284: "ENG = { exists = yes }\n",
     260: _DUR, 261: "BUL = { has_government = communism }\n", 262: "country_exists = PER\ncountry_exists = IRQ\n", 264: _DUR, 265: _DUR + "NOT = { SOV = { has_war_with = USA } }\n", 266: _NKOM, 267: "country_exists = SYR\n", 268: "country_exists = SYR\n",
     270: "country_exists = IRQ\n", 271: "ROM = { has_government = communism }\n", 272: _NKOM, 273: _BAR + "country_exists = BUL\n", 274: "country_exists = PER\nPER = { NOT = { has_government = communism } }\n", 275: "country_exists = PER\nPER = { NOT = { has_government = communism } }\n",
