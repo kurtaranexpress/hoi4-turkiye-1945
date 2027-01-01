@@ -8,7 +8,7 @@ from icerik.surec import surec, miras, kr, K, DUZ
 T = " (Tarihî)"
 
 # ================================================================ Nâzım: Bursa Cezaevi, 1940-50
-surec("nazim", 710, DUZ + "date > 1946.2.1\n" + _nb("t45_nazim_ozgur"), [
+surec("nazim", 710, DUZ + "date > 1946.2.1\ndate < 1950.7.1\n" + _nb("t45_nazim_ozgur"), [
  ("İplik Karnesi", "Bursa Cezaevi'nden sıradan bir dilekçe: dokuma tezgâhlarına iplik, karneyle, kooperatiften. Kâr ortaklar arasında bölünüyor, hesabı mahkûmlardan biri tutuyor. Memur onaylayacaktı, imzayı gördü: Nâzım Hikmet. Kâğıdı masanın ortasına bıraktı, hiçbir rafa uymuyordu.", [
    ("İplik ipliktir. Ver.", pp(-15) + itibar(1), 2, 6), ("Kooperatifi büyüt, öteki cezaevlerine de kur.", borc(1) + gecim(-1) + pp(-25), 3, 4), ("İmza değişsin, sonra bakarız.", pp(20) + itibar(-2), -2, 7)], YAZ, {
    "n": "Devletin en çok korktuğu şair, devletin karneyle verdiği ipliğin hesabını kuruşuna kadar tutuyordu."}, 200),
@@ -42,7 +42,7 @@ surec("sabahattin", 720, DUZ + "date > 1946.12.10\ndate < 1947.3.1\n" + _nb("t45
  hal=[(vu("t45_kurum", 35), 1), (vu("t45_p_solb", 2), -1)], esikler=(7, 3), dur=_nb("t45_sabahattin_oldu"), sinir=0, dosya=("Üç Kez Silinen Gerekçe", "Pasaport kaleminden bir dosya. Ret gerekçesi üç kez yazılmış, üç kez silinmiş."), tetik="OR = {\n\tpower_balance_value = { id = t45_rejim value < -0.2 }\n}\n")
 
 # ================================================================ Yarım kanat: Etimesgut 1945'te 878, 1949'da 397 kişi
-surec("kanat", 730, DUZ + "date > 1947.10.1\n", [
+surec("kanat", 730, DUZ + "date > 1947.10.1\ndate < 1952.1.1\n", [
  ("Bedava Uçak", "Limana yardım uçakları geldi, kullanılmış, sağlam, bedava. Aynı gün Etimesgut'tan yazı: yerli eğitim uçağı hazır, sipariş bekliyor. Masada iki kâğıt yan yana. Birinde fiyat yok, ötekinde var. Kâtip ikincisini alta koydu, kendiliğinden.", [
    ("Her yıl yirmi yerli uçak. Az ama her yıl.", borc(4) + pp(-30), 4, 4), ("Bedava varken niye?" + T, borc(-3) + bati(2), -3, 10), ("İkisi de: bedava uçar, yerli öğretir.", borc(3) + gecim(1), 2, 5)], "GFX_report_event_tur_industry", {
    "n": "Uçak fabrikasını bomba değil, sipariş defterinin boş sayfası kapatır."}, 200),
@@ -58,7 +58,7 @@ surec("kanat", 730, DUZ + "date > 1947.10.1\n", [
  hal=[("has_idea = t45_havacilik\n", 2), (va("t45_borc", 50), 1), (_b("t45_iz_teknik_iyi"), 1)], esikler=(7, 2), sinir=3, dosya=("Hangardaki Sipariş Defteri", "Etimesgut'tan boş bir defter geldi. Kapağında “Siparişler” yazıyor."))
 
 # ================================================================ Raman: 20 Nisan 1940'ta petrol, 1944'te su; 1954 Petrol Kanunu
-surec("petrol", 740, DUZ + "date > 1947.9.1\n", [
+surec("petrol", 740, DUZ + "date > 1947.9.1\ndate < 1954.3.1\n", [
  ("Dicle'de Kelek", "Sondaj borusu Raman'a gidecek, yol yok. Jeolog Cevat Eyüp Taşman'ın ekibi boruyu kelekle Dicle'den indiriyor: şişirilmiş tulum, üstünde çelik. Kelekçi borunun ne işe yaradığını sordu. “Yerin altını dinleyeceğiz.” Kelekçi kulağını boruya dayadı, başını salladı: bir şey var.", [
    ("Yol, tamirhane, ikinci kule.", borc(5) + dogu(-2) + bina(350, "infrastructure"), 3, 4), ("Kelek iş görüyor.", pp(15), -2, 7), ("Kelekçiyi de ekibe al. Bölgeyi bilen lazım.", dogu(-3) + pp(-15), 2, 5)], GOST, {
    "n": "Raman'daki ilk kuyu 1940'ta günde on ton kadar petrol verdi, 1944'te su bastı. On ton az görünür; ondan önceki gün sıfırdı."}, 220),
@@ -74,7 +74,7 @@ surec("petrol", 740, DUZ + "date > 1947.9.1\n", [
  hal=[(K("eti", 50), 1), (_b("t45_iz_teknik_iyi"), 2)], esikler=(7, 2), dosya=("Raman'dan Bir Şişe", "Mühendis masana siyah bir şişe bıraktı. Mürekkep sanma."))
 
 # ================================================================ Kimin sesi: 1950 kanunu partilere radyoda söz verdi, 1954'te muhalefetten alındı
-surec("radyo", 750, DUZ + "date > 1950.2.20\n" + _nb("t45_sal"), [
+surec("radyo", 750, DUZ + "date > 1950.2.20\ndate < 1957.10.1\n" + _nb("t45_sal"), [
  ("Torbadaki Adlar", "Seçim kanunu partilere radyoda kurayla söz hakkı verdi. Torbaya adlar atılıyor. Görevlinin eli torbada fazla kaldı. “Karıştırıyorum,” dedi. Herkes eline baktı; elin sahibi de baktı, biraz şaşırarak.", [
    ("Kurayı karşı taraf çeksin.", kurum(4) + pp(-25), 3, 5), ("Torba karışık, devam.", pp(30) + kurum(-2), -2, 7), ("Muhalefete bir fazla söz ver.", rejim(0.04) + pp(-40), 3, 3)], E_ + "journalists_speech", {
    "n": "O yıl ülkede üç yüz altmış bin kadar radyo vardı. Her birinin başında bir mahalle oturduğu için sayı yanıltıcıdır."}, 1450),
@@ -122,7 +122,7 @@ surec("senet", 900, DUZ + "date > 1947.4.1\n", [
  hal=[(_b("t45_d_hakim"), 2), (_b("t45_varlik_hesabi"), 1)], esikler=(7, 2), dosya=("Urfa'dan İki Mühür", "Tapu dairesi aynı tarla için iki cevap gönderdi. İkisi de resmî, ikisi de ötekini tanımıyor."))
 
 # ================================================================ Usta: Rüştü Uzel ve teknik okullar
-surec("teknik", 680, DUZ + "date > 1945.12.1\n", [
+surec("teknik", 680, DUZ + "date > 1945.12.1\ndate < 1952.1.1\n", [
  ("Kendi Yaptığı Radyo", "Meslekî ve Teknik Öğretim'in başındaki Rüştü Uzel'in odasında bir cihaz duruyor; gençliğinde kendi yapmış. Kestel köyünden çıkıp Grenoble'da okudu. Bir kasaba heyeti geldi: lise istiyorlar, sanat okulu değil. “Çocuk tornacı mı olacak?” dedi eşraf. Uzel cihazı açtı, içinden müzik geldi.", [
    ("Her liseye bir atölye, her atölyeye bir kütüphane.", borc(4) + pp(-25), 4, 4), ("Lise istiyorlarsa lise.", pp(30), -3, 7), ("Kurs arabası: köy köy gezen atölye.", borc(3) + gecim(-1), 3, 5)], YAZ, {
    "n": "1926'da dört sanat okulunda bin öğrenci vardı. Bir ülkenin kaderi bazen kimsenin istemediği okullardadır."}, 220),

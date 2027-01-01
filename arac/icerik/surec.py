@@ -89,7 +89,7 @@ surec("toprak", 600, "has_idea = t45_toprak\n", [
  hal=[(K("ziraat", 50), 1), (K("tmo", 50), 1), (va("t45_hard", 45), 1), (_b("t45_d_yol"), 1), (K("ziraat", 25).replace("greater_than_or_equals", "less_than"), -1)], esikler=(6, 2))
 
 # ================================================================ 2. Traktör: 1948'de 1.759, 1954'te 37.743 (dergipark 3532)
-surec("traktor", 610, DUZ + "date > 1948.11.1\nOR = {\n\thas_idea = t45_marshall\n\thas_idea = t45_bolluk\n}\n", [
+surec("traktor", 610, DUZ + "date > 1948.11.1\ndate < 1957.1.1\nOR = {\n\thas_idea = t45_marshall\n\thas_idea = t45_bolluk\n}\n", [
  ("Müzikli Sahne", "Sinemada haber filmi: biçerdöverler yan yana, arkada neşeli bir orkestra. Spiker sesini yükseltti: bereket! Salonda Konyalı bir çocuk sordu: “Baba, kim süpürüyor arkasını?” Traktörler gerçekten geliyor, limanda sıra sıra, hepsi yeni boya kokuyor. Kimin alacağı henüz yazılmamış.", [
    ("Parası olana. Hızlı olsun." + T, gecim(-5) + borc(5), -2, 10), ("Köy ortaklıklarına öncelik.", gecim(-3) + borc(4) + pp(-40), 2, 5), ("Yarısı makine parkına: devlet sürsün, köylü saatini ödesin.", gecim(-3) + borc(5) + kr("ziraat", 4), 2, 5)], P + "upheaval_celebration", {
    "n": "Haber filmleri makineyi önden çeker. Tarih çoğu zaman arkasında yürüyenlerdir.", "k": "Mandolinle bir öğretmen yetiştirmek beş yıl sürüyordu. Traktör bir ayda geldi, şaşırdık."}, 180),
@@ -105,7 +105,7 @@ surec("traktor", 610, DUZ + "date > 1948.11.1\nOR = {\n\thas_idea = t45_marshall
  hal=[(_b("t45_toprak_tuttu"), 1), (K("ziraat", 50), 1), (va("t45_borc", 45), 1), (_b("t45_silo"), 1)], esikler=(6, 1), dosya=("Gelen Makineler", "İskelede sandıklar. İçlerinde ne olduğunu herkes biliyor, nereye gideceklerini kimse."))
 
 # ================================================================ 3. Demir ağlar: 1950'de 7.671 km ray; sonra on yılda 224 km eklendi (dergipark 219703)
-surec("ray", 620, DUZ + "date > 1946.11.1\nNOT = { has_war = yes }\n", [
+surec("ray", 620, DUZ + "date > 1946.11.1\ndate < 1955.1.1\nNOT = { has_war = yes }\n", [
  ("Marşın Devamı", "“Demir ağlarla ördük” mısrasını ilkokul çocukları ezbere biliyor, Muşlu çocuk da biliyor. Öğretmen haritayı gösterdi, çocuk kendi köyünü buldu, ağı bulamadı. Parmağıyla baktı: son istasyona kızakla üç gün. Ulaştırma Bakanlığı soruyor: ağ devam mı, yoksa mevcudu onaralım mı?", [
    ("Eldekini onar: ray, travers, lokomotif.", borc(3) + kr("demir", 9), 2, 6), ("Doğuya doğru bir hat daha.", borc(6) + bina(350, "infrastructure") + kr("demir", 3), 2, 5), ("Marş yeter." + T, pp(30) + kr("demir", -6), -2, 9)], E_ + "generic_train", {
    "n": "1923'ten sonra binlerce kilometre ray yapıldı, büyük bölümü kendi bütçemizle. Savaş bitince lokomotifin yaşı, marşın yaşını geçmişti.", "k": "Her kilometresini kendi paramızla ördük. Çocuk haklı, ördüğümüz yetmedi."}, 200),
@@ -120,7 +120,7 @@ surec("ray", 620, DUZ + "date > 1946.11.1\nNOT = { has_war = yes }\n", [
  hal=[(K("demir", 55), 1), (va("t45_borc", 50), 1), (_b("t45_d_yol"), 1)], esikler=(5, 1), dosya=("Makinistin Şikâyeti", "Bir makinistten üç sayfa. İlk ikisi lokomotif hakkında, üçüncüsü de lokomotif hakkında."))
 
 # ================================================================ 4. Köy Enstitüleri: 17 Nisan. Yücel-Öner davası 17 Nisan - 19 Kasım 1947 (dergipark 1876239), 6234 sayılı kanun 1954
-surec("enstitu", 630, _TEK + "date > 1946.8.20\n", [
+surec("enstitu", 630, _TEK + "date > 1946.8.20\ndate < 1953.1.1\n", [
  ("Dolapta Gorki", "Enstitüde teftiş. Müfettiş dolabı açtı: Gorki, Steinbeck, bir de tavuk hastalıkları kitabı. Gorki'yi ayırdı. Köyden gelen on dört yaşındaki Fadime ayağa kalktı: “O kitap iade tarihini geçirdi, cezasını ben öderim.” Müfettiş ömründe ilk kez suç unsurunun cezasının beş kuruş olduğunu gördü.", [
    ("Raporu yaz: kitaplar kalsın, kütüphane büyüsün.", ist(-0.01) + itibar(3) + pp(-30), 2, 4), ("Gorki'yi kaldır, tavuklar kalsın." + T, pp(30) + itibar(-2), -2, 10), ("Veliler gelsin, kitabı birlikte okusunlar.", pp(-45) + ist(0.02), 3, 3)], YAZ, {
    "n": "Enstitüyü savunan da suçlayan da kitap listesine baktı. Duvarı ören çocuğun elindeki nasır listede yoktu.", "m": "Köylü çocuğunun namazını kim öğretiyor, diye sorduk. Cevap yerine bir mandolin çaldılar."}, 170),
@@ -138,7 +138,7 @@ surec("enstitu", 630, _TEK + "date > 1946.8.20\n", [
  hal=[(_b("t45_toprak_tuttu"), 2), (_b("t45_yucele_sahip"), 1), ("num_of_factories > 33\n", 1), (_b("t45_cozum_ekmek"), 1)], esikler=(7, 1), dosya=("Köyden Gelen Kütüphane Defteri", "Bir enstitünün ödünç kitap defteri, yanında müfettişin iki satırı. Defter satırlardan uzun."), tetik="OR = {\n\thas_completed_focus = T45_tonguc_baba\n\thas_completed_focus = T45_imece_kooperatifi\n\thas_completed_focus = T45_bizim_koy\n\thas_completed_focus = T45_agaya_ragmen\n\thas_completed_focus = T45_yol_aydinlanma\n\thas_country_flag = t45_kl_sec_egitim\n}\n")
 
 # ================================================================ 5. Türk Ocağı: 1931'de kapandı, malı partiye geçti, 10 Mayıs 1949'da açıldı (TDV İslâm Ansiklopedisi)
-surec("ocak", 650, DUZ + "date > 1949.5.15\n", [
+surec("ocak", 650, DUZ + "date > 1949.5.15\ndate < 1952.1.1\n", [
  ("Duvarın Altındaki Tabela", "Türk Ocakları on sekiz yıl sonra yeniden açıldı. 1931'de kapatıldığında iki yüz altmış şubesi vardı, binaları partiye geçmişti; bir yıl sonra aynı partinin Halkevleri kuruldu. Taşrada bir Halkevi'nde badana dökülünce alttan eski tabela çıktı. Hademe ikisini birden okudu, süpürgeyi bıraktı.", [
    ("Binalar kasabanın olsun: salonu iki dernek sırayla kullansın.", pp(-50) + ist(0.02), 3, 4), ("Ocağa geri ver.", pp(-20) + pop("fascism", 0.01) + kr("halkev", -8), 0, 4), ("Badanayı yenile." + T, pp(25) + kr("halkev", 2), -2, 10)], GOST, {
    "n": "Ocak'ı kapatan da açan da aynı Cumhuriyet'ti. Türkçülüğü kuran salonun anahtarı, hangi Türkçülüğe izin verildiğine göre el değiştirdi.", "t": "Gökalp'in konuştuğu sahnede parti piyesi oynandı. On sekiz yıl bekledik, piyes uzundu."}, 130),
@@ -152,7 +152,7 @@ surec("ocak", 650, DUZ + "date > 1949.5.15\n", [
  hal=[(K("halkev", 50), 1), (vu("t45_kurum", 40), 1), (_b("t45_cozum_hurriyet"), 1)], esikler=(6, 1), dosya=("Badananın Altı", "Bir kasaba salonunda badana dökülüyor. Altından eski bir yazı çıkıyor, okuyan süpürgeyi bırakıyor."))
 
 # ================================================================ 6. Kinin, röntgen, iğne: Sıtma Savaşı Kanunu 21 Şubat 1946; BCG 1953-59: 7 milyon aşı (ehne.fr, ctad 20/41)
-surec("saglik", 660, "date > 1946.2.21\n", [
+surec("saglik", 660, "date > 1946.2.21\ndate < 1955.1.1\n", [
  ("Sarı Hap", "Çukurova'da harman var, işçi titriyor. Sıtma savaş memuru Cevdet kinin dağıtıyor, hap acı, köylü tükürüp cebine koyuyor: “Çarşıda para eder.” Cevdet dağıtırken başlarında bekliyor, kendi de titreyerek. Bataklığın sahibi ağa, kurutulmasını istemiyor; kışın ördek vuruyor.", [
    ("Ördekleri unut, bataklığı kurut.", borc(5) + gecim(-2) + bina(344, "infrastructure"), 3, 5), ("İlaçla: duvara DDT, cebe kinin.", borc(3) + gecim(-2) + bati(1), 2, 9), ("Cevdet iyi idare ediyor.", pp(20), -2, 6)], YAZ, {
    "n": "Haritadaki imparatorlukları ordular, tarladaki imparatorluğu sivrisinek yönetirdi. Çukurova'nın nüfusu o yenilince arttı."}, 300),
@@ -181,7 +181,7 @@ surec("kuyu", 670, "date > 1945.9.20\ndate < 1947.5.1\n" + _NKOM, [
  hal=[(K("eti", 55), 1), (vu("t45_kurum", 35), 1), (va("t45_hard", 50), 1)], esikler=(6, 1), sinir=3, dosya=("Zonguldak'tan Yoklama Cetveli", "Cetvelde iki sütun: inenler, çıkanlar. Sayılar her gün tutmuyor."), tetik="OR = {\n\thas_completed_focus = T45_zonguldak_iscisi\n\thas_completed_focus = T45_karabuk_eregli\n\tcheck_variable = { var = t45_hard value = 62 compare = greater_than_or_equals }\n}\n")
 
 # ================================================================ 8. Gelir vergisi: 1949'da kabul, 1950'de yürürlük; tarım geliri dışarıda kaldı
-surec("vergi", 690, DUZ + "date > 1945.10.15\n", [
+surec("vergi", 690, DUZ + "date > 1945.10.15\ndate < 1951.1.1\n", [
  ("Hacıağa'nın Masası", "İstanbul'da bir pavyon. Savaşta un saklayıp zengin olmuş bir adam şampanya açtırdı, köpüğünü üfledi, çay gibi içti. Yan masada memur, ay sonu, ortaya bir söğüş. Hesapta ikisi de aynı pulu yapıştırdı. Garson sordu: “Vergi de mi aynı?” Memur acı acı güldü, onunki maaştan kesiliyor.", [
    ("Savaş kazancına tek defalık vergi. Herkese aynı ölçüyle, dine bakmadan.", borc(-8) + ist(0.03) + pop("neutrality", -0.02) + pp(-60), 3, 3), ("Yeni bir kanun için kurul topla.", pp(-25), 2, 7), ("Şampanya ticareti canlandırır.", pp(40) + ist(-0.03), -3, 5)], GOST, {
    "n": "1942'de servet vergisi denendi, ölçü kazanç değil din oldu. Bu yüzden 1945'te doğru soruyu soran herkes önce susmak zorundaydı."}, 300),
@@ -197,7 +197,7 @@ surec("vergi", 690, DUZ + "date > 1945.10.15\n", [
 # ================================================================ 9. Sol: dört tavır. Puan yok, tutarlılık var.
 TAVIR = {"b": "bastir", "m": "musamaha", "e": "erit", "s": "solcu"}
 def tv(t, n=2): return f"custom_effect_tooltip = {IZ}\nhidden_effect = {{ add_to_variable = {{ var = t45_p_sol{t} value = {n} }} }}\n"
-basla("sol", DUZ + "date > 1946.8.25\n", 640, sinir=0, dosya=("Aynı Renkte Dört Klasör", "Emniyetten dört klasör geldi, kapakları aynı renk. Getiren memur içindekilerin de aynı olduğunu söylüyor, açmamış."),
+basla("sol", DUZ + "date > 1946.8.25\ndate < 1951.10.1\n", 640, sinir=0, dosya=("Aynı Renkte Dört Klasör", "Emniyetten dört klasör geldi, kapakları aynı renk. Getiren memur içindekilerin de aynı olduğunu söylüyor, açmamış."),
       tetik="OR = {\n\t" + _b("t45_sol_fisli") + "\tpower_balance_value = { id = t45_rejim value < -0.4 }\n\thas_completed_focus = T45_tspnin_odasi\n\thas_completed_focus = T45_zonguldak_iscisi\n}\n")
 SOLP = [
  ("Dört Dosya", "Emniyette dört dosya, dördünün kapağında aynı kelime: sol. Birincisi Moskova'ya rapor yazan bir adam. İkincisi köyde okul isteyen bir öğretmen. Üçüncüsü aşk şiiri yazan bir memur. Dördüncüsü boş, adı yazılmış, içi sonra doldurulacak. Müdür sordu: “Hepsini aynı rafa mı koyalım?”", [
