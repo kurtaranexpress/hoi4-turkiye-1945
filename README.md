@@ -32,6 +32,7 @@ Mod açıkken ana oyunun 1936-45 olayları ve eski Türkiye kararları kapalıd�
 - Ülküye varmak oyunu bitirmez: her ülkünün kendi ertesi sabahı ve dönüp duran ortak sınavlar var.
 - Dönemin yaklaşık 300 gerçek kişisi danışman, komutan ya da olaylarda. Seçimlerin sonuçları kurgudur.
 - Haziran 1945'ten 1962'ye tarihli olaylar. 27 Mayıs son ayda değil, 1955-58'de verilen kararlarla önlenebilir; olursa komitenin içinde dört ayrı son var. Önemli olaylarda dört anlatı (Atatürkçü, muhafazakâr, Türkçü, sol) ve varsayılan olarak tarihçinin notu. Olgular hepsinde aynıdır, yorum değişir.
+- Kendi yükleme ekranları ve ana menü fonu (1935 Ankara, Kayseri, Adana fotoğrafları; `arac/gorsel/yukleme_ciz.py`). Oyunun `load_8` ve sonraki ekranları yerinde durur. Pencereler aynı renklerde: sıcak siyah, krem, kızıl.
 - Oyun kuralları: Stalin'in sabrı (zorluk), 1948 ABD seçimi, Yunan ve Çin iç savaşlarının sonucu.
 
 ## Bilinen eksikler
