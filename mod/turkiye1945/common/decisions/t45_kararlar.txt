@@ -1831,17 +1831,52 @@ t45_kuzey = {
 		}
 		days_re_enable = 240
 		complete_effect = {
-			custom_effect_tooltip = t45_catlak_p8_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_catlak value = 8 }
-				clamp_variable = { var = t45_catlak min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-			custom_effect_tooltip = t45_sov_p10_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_soviet value = 10 }
-				clamp_variable = { var = t45_soviet min = 0 max = 100 }
-				t45_gecim_yansit = yes
+			if = {
+				limit = { has_country_flag = t45_philby_dustu }
+				custom_effect_tooltip = t45_catlak_p8_tt
+				hidden_effect = {
+					add_to_variable = { var = t45_catlak value = 8 }
+					clamp_variable = { var = t45_catlak min = 0 max = 100 }
+					t45_gecim_yansit = yes
+				}
+				custom_effect_tooltip = t45_sov_p6_tt
+				hidden_effect = {
+					add_to_variable = { var = t45_soviet value = 6 }
+					clamp_variable = { var = t45_soviet min = 0 max = 100 }
+					t45_gecim_yansit = yes
+				}
+				else = {
+					random_list = {
+						30 = {
+							custom_effect_tooltip = t45_catlak_p8_tt
+							hidden_effect = {
+								add_to_variable = { var = t45_catlak value = 8 }
+								clamp_variable = { var = t45_catlak min = 0 max = 100 }
+								t45_gecim_yansit = yes
+							}
+							custom_effect_tooltip = t45_sov_p6_tt
+							hidden_effect = {
+								add_to_variable = { var = t45_soviet value = 6 }
+								clamp_variable = { var = t45_soviet min = 0 max = 100 }
+								t45_gecim_yansit = yes
+							}
+						}
+						70 = {
+							custom_effect_tooltip = t45_catlak_p1_tt
+							hidden_effect = {
+								add_to_variable = { var = t45_catlak value = 1 }
+								clamp_variable = { var = t45_catlak min = 0 max = 100 }
+								t45_gecim_yansit = yes
+							}
+							custom_effect_tooltip = t45_sov_p10_tt
+							hidden_effect = {
+								add_to_variable = { var = t45_soviet value = 10 }
+								clamp_variable = { var = t45_soviet min = 0 max = 100 }
+								t45_gecim_yansit = yes
+							}
+						}
+					}
+				}
 			}
 			army_experience = 3
 		}

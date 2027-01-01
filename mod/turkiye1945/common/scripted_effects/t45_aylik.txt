@@ -455,11 +455,29 @@ t45_aylik = {
 		limit = {
 			NOT = { has_global_flag = t45_sscb_dagildi }
 			NOT = { has_game_rule = { rule = t45_sscb option = TARIHI } }
+			OR = {
+				date > 1953.3.5
+				has_global_flag = t45_moskova_krizi
+				SOV = { has_war_with = USA }
+				SOV = { has_war_with = TUR }
+			}
 			check_variable = { var = t45_catlak value = 100 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_f_dagilma }
 		}
 		set_country_flag = { flag = t45_f_dagilma days = 9000 value = 1 }
 		country_event = { id = t45.250 days = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = t45_sscb_dagildi }
+			NOT = { has_game_rule = { rule = t45_sscb option = TARIHI } }
+			date > 1946.10.1
+			date < 1953.3.1
+			check_variable = { var = t45_catlak value = 60 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_f_madde }
+		}
+		set_country_flag = { flag = t45_f_madde days = 9000 value = 1 }
+		country_event = { id = t45.247 days = 3 }
 	}
 	random_list = {
 		14 = { }

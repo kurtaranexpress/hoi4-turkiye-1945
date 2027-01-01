@@ -1,6 +1,8 @@
 """Araştırmadan gelen, çoğu az bilinen isimler."""
 B = "GFX_idea_europe_generic_"
 EK_OZ = {
+ "resulzade": ("Bir Kere Yükselen Bayrak", "war_support_factor = 0.04\ntrade_opinion_factor = 0.06"), "saidsamil": ("Şamil'in Torunu", "army_core_defence_factor = 0.05\nwar_support_factor = 0.03"),
+ "mirzabala": ("Muhacir Kalemi", "research_speed_factor = 0.02\ndrift_defence_factor = 0.05"), "caferoglu": ("Ağızların Derleyicisi", "research_speed_factor = 0.03"),
  "uran": ("Sandıkların Bakanı", "political_power_factor = 0.08\nstability_factor = -0.03"), "sirer": ("Maarif'te Fren", "political_power_factor = 0.06\nresearch_speed_factor = -0.03"),
  "irmak": ("İlk Çalışma Bakanı", "stability_factor = 0.03\nindustrial_capacity_factory = 0.02"), "oral": ("Çukurova'nın Vekili", "production_speed_buildings_factor = 0.04\nstability_factor = -0.02"),
  "sadak": ("Ölçülü Hariciyeci", "trade_opinion_factor = 0.1"), "falih": ("Çankaya'nın Kalemi", "drift_defence_factor = 0.15"), "karabekir": ("Şark Cephesi Kumandanı", "army_core_defence_factor = 0.08\nwar_support_factor = 0.04"),
@@ -17,6 +19,10 @@ EK_OZ = {
 }
 F = lambda f: f"has_country_flag = {f}"
 EK_KISI = [
+ ("resulzade", "Mehmet Emin Resulzade", B + "3", 110, "date > 1947.1.1", "1918'de kurulan Azerbaycan Cumhuriyeti'nin kurucusu. Ankara'da sürgün. 1949'da Azerbaycan Kültür Derneği'ni kurdu."),
+ ("saidsamil", "Said Şamil", B + "4", 90, "", "Şeyh Şamil'in torunu, İstanbul'da. Kuzey Kafkasyalı muhacirlerin sözcüsü."),
+ ("mirzabala", "Mirza Bala", B + "6", 70, "", "Resulzade'nin yol arkadaşı, tarihçi ve gazeteci. Bakü'nün ansiklopedi maddelerini İstanbul'da yazıyor."),
+ ("caferoglu", "Ahmet Caferoğlu", B + "2", 80, "", "Gence doğumlu Türkolog. Anadolu ağızlarını köy köy derliyor."),
  ("killigil", "Nuri Killigil", "GFX_idea_tur_nuri_killigil", 110, F("t45_yol_enver") + "\ndate < 1949.3.2", "Silah fabrikatörü, 1918'in komutanı. 1942'de Nazi yönetimiyle lejyon pazarlığı yaptı; sonuç çıkmadı, dosyası kaldı."),
  ("alienver", "Ali Enver", B + "5", 80, F("t45_yol_enver"), "Enver Paşa'nın tek oğlu. Özel bir yasayla 1939'da döndü, Hava Kuvvetleri'nde subay. Kürsüye çıkmayı sevmiyor."),
  ("osmanfuad", "Osman Fuad Efendi", B + "6", 80, F("t45_yol_hanedan"), "Savaşta İngilizlerin Almanlara karşı komando komutanlığı teklifini reddeden asker şehzade."),
