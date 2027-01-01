@@ -12,7 +12,7 @@ from PIL import Image
 import isle
 from dsl import MOD
 from icerik.gorsel import TUR
-from icerik.gorsel_esleme import FOTO, ODAK, DANISMAN, LIDER
+from icerik.gorsel_esleme import FOTO, ODAK, DANISMAN, LIDER, YEDEK
 KIRP = json.loads((B / "kirpma.json").read_text("utf-8"))  # anahtar ya da anahtar/tür -> [x, y, yakınlık]
 
 
@@ -22,9 +22,12 @@ def main(klasor):
     kadro = (MOD / "common/characters/t45_kadro.txt").read_text("utf-8")
     isler = [i for i in isler if i[0] not in ("danisman", "lider") or f"\tT45_{i[1]} = {{" in kadro]  # oyunda olmayan kişiye dosya üretme
     for tur, ad, k, ek in isler:
+        if tur == "odak" and (k not in K or not (Path(klasor) / k).exists()): k = YEDEK.get(k, k)
         f = Path(klasor) / k
         if k not in K or not f.exists(): yok.add(k); continue
-        kr = KIRP.get(f"{k}/{tur}", KIRP.get(k)); im = Image.open(f)
+        kr = KIRP.get(f"{k}/{tur}", KIRP.get(k))
+        try: im = Image.open(f).convert("RGB")
+        except OSError: yok.add(k); continue
         if kr is None: kr = [0.5, 0.33 if k.startswith("p_") else 0.45, 1]
         y = MOD / "gfx" / TUR[tur][0] / f"{ad}.dds"
         isle.dds(getattr(isle, tur)(im, ad, *ek, orta=kr[:2], yakin=kr[2]), y); yeni.add(y); n += 1
