@@ -1,0 +1,83 @@
+t45_cubuk_tazele = {
+	if = {
+		limit = { NOT = { has_country_flag = t45_cb_kuruldu } }
+		set_country_flag = t45_cb_kuruldu
+		set_country_flag = t45_cb_gizli_10
+	}
+	clear_array = t45_cubuk
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_1 }
+		}
+		add_to_array = { t45_cubuk = 1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_2 }
+		}
+		add_to_array = { t45_cubuk = 2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_3 }
+		}
+		add_to_array = { t45_cubuk = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_4 }
+		}
+		add_to_array = { t45_cubuk = 4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_5 }
+		}
+		add_to_array = { t45_cubuk = 5 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_6 }
+		}
+		add_to_array = { t45_cubuk = 6 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_7 }
+		}
+		add_to_array = { t45_cubuk = 7 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_8 }
+		}
+		add_to_array = { t45_cubuk = 8 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_9 }
+			OR = {
+				has_country_flag = t45_yol_aydinlanma
+				has_country_flag = t45_yol_demokrat
+				has_country_flag = t45_yol_mukaddes
+				has_country_flag = t45_yol_turan
+				has_country_flag = t45_yol_sosyalist
+				has_country_flag = t45_yol_devlet
+				has_country_flag = t45_yol_demirag
+				has_country_flag = t45_yol_enver
+				has_country_flag = t45_yol_hanedan
+				has_country_flag = t45_yol_karabekir
+				has_country_flag = t45_yol_senato
+			}
+			NOT = { has_country_flag = t45_utopya }
+		}
+		add_to_array = { t45_cubuk = 9 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_cb_gizli_10 }
+			NOT = { has_global_flag = t45_sscb_dagildi }
+		}
+		add_to_array = { t45_cubuk = 10 }
+	}
+}

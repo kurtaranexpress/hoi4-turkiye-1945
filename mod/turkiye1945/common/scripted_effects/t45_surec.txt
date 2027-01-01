@@ -1102,6 +1102,48 @@ t45_surec_ay = {
 		set_variable = { t45_p_halide = 0 }
 		country_event = { id = t45.2020 days = 6 random_days = 12 }
 	}
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1950.1.5
+			date < 1950.3.1
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+			NOT = { has_country_flag = t45_sr_makal }
+		}
+		set_country_flag = t45_sr_makal
+		add_to_variable = { var = t45_acik value = 1 }
+		set_variable = { t45_p_makal = 0 }
+		country_event = { id = t45.2100 days = 6 random_days = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1951.9.1
+			date < 1951.12.1
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+			NOT = { has_country_flag = t45_sr_yalman }
+		}
+		set_country_flag = t45_sr_yalman
+		add_to_variable = { var = t45_acik value = 1 }
+		set_variable = { t45_p_yalman = 0 }
+		country_event = { id = t45.2110 days = 6 random_days = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_kirsehir_ilce
+			date > 1954.9.1
+			date < 1955.6.1
+			NOT = { has_country_flag = t45_sr_kirsehir }
+		}
+		set_country_flag = t45_sr_kirsehir
+		# sayılmaz
+		set_variable = { t45_p_kirsehir = 0 }
+		country_event = { id = t45.2120 days = 6 random_days = 12 }
+	}
 	set_variable = { t45_bitti_say = 0 }
 	if = {
 		limit = {
