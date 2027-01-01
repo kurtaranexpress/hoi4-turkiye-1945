@@ -54,11 +54,28 @@ def catlak(d):  # çatlayan yıldız
     sovyet(d); cizgi(d, (18, 12, 10), 1.9, (11.5, 1), (8.6, 7), (11.8, 10.6), (8.4, 14), (10.4, 19.5))
 
 
-def zemin(w, h, acik=(58, 54, 46), koyu=(30, 28, 25), kenar=(138, 118, 76)):
-    im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
-    for y in range(h): d.line((0, y, w, y), fill=tuple(round(a + (b - a) * y / (h - 1)) for a, b in zip(acik, koyu)) + (238,))
-    d.rectangle((0, 0, w - 1, h - 1), outline=(12, 11, 9, 255)); d.rectangle((1, 1, w - 2, h - 2), outline=kenar + (255,))
+# Tema: yükleme ekranlarıyla aynı üç renk. Sıcak siyah zemin, krem çizgi, kızıl vurgu.
+KREM = (226, 214, 190); KIZIL = (176, 34, 36); CIZGI = (116, 100, 82)
+
+
+def zemin(w, h, acik=(40, 31, 29), koyu=(22, 17, 16), kenar=CIZGI, baslik=0, kose=False):
+    """Pencere, satır ve kutu zemini: hafif kâğıt dokulu koyu yüzey, ince krem çizgi. baslik: üstte kızıl çizgiyle ayrılan şeridin yüksekliği."""
+    import numpy as np
+    t = np.linspace(0, 1, h)[:, None, None]; a = np.array(acik, float) * (1 - t) + np.array(koyu, float) * t
+    a = a + np.random.default_rng(w * 1000 + h).normal(0, 1.6 if w * h > 4000 else 0, (h, w, 1))
+    im = Image.fromarray(np.dstack([a.clip(0, 255), np.full((h, w, 1), 244.0)]).astype("uint8"), "RGBA"); d = ImageDraw.Draw(im)
+    if baslik:
+        d.rectangle((2, 2, w - 3, baslik), fill=(30, 22, 21, 250)); d.line((2, baslik + 1, w - 3, baslik + 1), fill=KIZIL + (255,), width=2)
+    d.rectangle((0, 0, w - 1, h - 1), outline=(8, 6, 6, 255)); d.rectangle((1, 1, w - 2, h - 2), outline=kenar + (255,))
+    if kose:  # alt köşelerde krem iç çentik
+        for x, y, sx, sy in ((5, h - 6, 1, -1), (w - 6, h - 6, -1, -1)):
+            d.line((x, y, x + 12 * sx, y), fill=KREM + (200,)); d.line((x, y, x, y + 12 * sy), fill=KREM + (200,))
     return im
+
+
+def dugme_zemin(w, h):
+    """Basılacak yer: kızıl yüzey, krem çizgi."""
+    return zemin(w, h, (156, 34, 36), (104, 20, 24), (222, 200, 170))
 
 
 def kaydet(im, ad): isle.dds(im, HEDEF / f"{ad}.dds")
@@ -68,8 +85,8 @@ if __name__ == "__main__":
     for i, f in enumerate((sovyet, bati, gecim, kurum, borc, kultur, dogu, yurttas, ulku, catlak), 1):
         im, d = tuval(20, 20); f(d); kaydet(im.resize((20, 20), Image.LANCZOS), f"gosterge_{i}"); kaydet(im.resize((16, 16), Image.LANCZOS), f"kucuk_{i}")
     im, d = tuval(20, 20); cizgi(d, (150, 220, 120), 2.6, (4, 10.5), (8.5, 15), (16.5, 5)); kaydet(im.resize((20, 20), Image.LANCZOS), "tik")
-    kaydet(zemin(57, 18), "kutu"); kaydet(zemin(230, 26), "satir"); kaydet(zemin(250, 326, (40, 37, 32), (22, 20, 18)), "pano")
-    im = zemin(26, 26); d = ImageDraw.Draw(im); d.rectangle((12, 6, 13, 19), fill=(232, 214, 160)); d.rectangle((6, 12, 19, 13), fill=(232, 214, 160)); kaydet(im, "arti")
+    kaydet(zemin(57, 18), "kutu"); kaydet(zemin(230, 26), "satir"); kaydet(zemin(250, 326, (28, 21, 20), (16, 12, 12), baslik=32, kose=True), "pano")
+    im = zemin(26, 26); d = ImageDraw.Draw(im); d.rectangle((12, 6, 13, 19), fill=KREM); d.rectangle((6, 12, 19, 13), fill=KREM); kaydet(im, "arti")
     im = zemin(26, 26); d = ImageDraw.Draw(im)
-    for u in (0, 1): d.line((7 + u, 7, 18 + u, 18), fill=(232, 214, 160)); d.line((18 + u, 7, 7 + u, 18), fill=(232, 214, 160))
+    for u in (0, 1): d.line((7 + u, 7, 18 + u, 18), fill=KREM); d.line((18 + u, 7, 7 + u, 18), fill=KREM)
     kaydet(im, "kapat")

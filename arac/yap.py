@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dsl
-import icerik.temel, icerik.kadro, icerik.odaklar, icerik.olaylar, icerik.ek, icerik.kirilma, icerik.imparatorluk, icerik.plan, icerik.sovyet, icerik.dunya, icerik.muhacir, icerik.sahneler, icerik.iki_pasa, icerik.birlik, icerik.hayat, icerik.duzen, icerik.defter, icerik.uydu, icerik.onyil, icerik.dert, icerik.surec, icerik.yasam, icerik.koltuk, icerik.omur, icerik.itiraz, icerik.yasam2, icerik.karsilasma, icerik.tanidik, icerik.ilkhafta, icerik.refah, icerik.milli, icerik.kararlar, icerik.cubuk, icerik.kabine
+import icerik.temel, icerik.kadro, icerik.odaklar, icerik.olaylar, icerik.ek, icerik.kirilma, icerik.imparatorluk, icerik.plan, icerik.sovyet, icerik.dunya, icerik.muhacir, icerik.sahneler, icerik.iki_pasa, icerik.birlik, icerik.hayat, icerik.duzen, icerik.defter, icerik.uydu, icerik.onyil, icerik.dert, icerik.surec, icerik.yasam, icerik.koltuk, icerik.omur, icerik.itiraz, icerik.yasam2, icerik.karsilasma, icerik.tanidik, icerik.ilkhafta, icerik.refah, icerik.milli, icerik.kararlar, icerik.cubuk, icerik.kabine, icerik.tema
 import harita
 harita.yaz()
 import icerik.tanisma
