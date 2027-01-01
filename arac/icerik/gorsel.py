@@ -1,12 +1,13 @@
 """Görsel eşlemesini üretilen dosyalara işler. dsl.bitir çağırır; içerik dosyalarındaki resim ve ikonlar varsayılan kalır."""
 import re
 import dsl
-from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER
+from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER, RUH
 
 GFX = dsl.MOD / "gfx"
 TUR = {  # tür: (klasör, sprite öneki)
     "olay": ("event_pictures/t45", "GFX_t45_olay_"), "odak": ("interface/goals/t45", "GFX_t45_odak_"),
-    "danisman": ("interface/ideas/t45", "GFX_idea_t45_"), "lider": ("leaders/T45", "GFX_portrait_t45_")}
+    "danisman": ("interface/ideas/t45", "GFX_idea_t45_"), "lider": ("leaders/T45", "GFX_portrait_t45_"),
+    "ruh": ("interface/ideas/t45_ruh", "GFX_idea_t45_ruh_")}
 PARLA = """	SpriteType = {{
 		name = "{ad}_shine"
 		texturefile = "{yol}"
@@ -45,6 +46,8 @@ def uygula():
     for f in dsl.FOCUS:
         k = f["id"].removeprefix("T45_")
         if k in ODAK and var("odak", k): f["ikon"] = isim("odak", k)
+    for k in RUH:
+        if k in dsl.FIKIR and var("ruh", k): dsl.FIKIR[k] = re.sub(r"picture = \S+", "picture = t45_ruh_" + k, dsl.FIKIR[k], count=1)
     y = "common/characters/t45_kadro.txt"
     for tur, esleme, olcu in (("danisman", DANISMAN, "small"), ("lider", LIDER, "large")):
         for k in esleme:

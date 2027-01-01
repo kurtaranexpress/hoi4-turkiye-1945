@@ -87,6 +87,19 @@ def odak(im, ad, renk="gri", orta=(0.5, 0.4), yakin=1.0):
     return golge(T, 0, 2 * Z, 2 * Z, 0.7).resize((96, 88), Image.LANCZOS)
 
 
+def ruh(im, ad, renk="gri", orta=(0.5, 0.4), yakin=1.0):
+    """64x64, köşeleri yuvarlak yaldızlı levha; iç şerit yolun renginde."""
+    N = 64 * Z; T = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(T)
+    for k, c in ((3, (40, 28, 12)), (3.8, (222, 186, 102)), (5.2, (150, 112, 46)), (6, YOL_RENK[renk]), (8.6, (210, 174, 92)), (9.4, (26, 20, 12))):
+        d.rounded_rectangle((k * Z, k * Z, N - k * Z, N - k * Z), radius=(13 - k * .8) * Z, fill=c + (255,))
+    w = int(N - 20 * Z); f = ton(kirp(im, w, w, orta, yakin), karsitlik=1.25).filter(ImageFilter.UnsharpMask(6, 90))
+    ic = Image.new("L", f.size, 130); ImageDraw.Draw(ic).rectangle((w * .1, w * .1, w * .9, w * .9), fill=0)
+    f = Image.composite(Image.new("RGB", f.size, (12, 8, 5)), f, ic.filter(ImageFilter.GaussianBlur(5 * Z)))
+    m = Image.new("L", f.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w, w), radius=5 * Z, fill=255)
+    T.paste(f, (10 * Z, 10 * Z), m)
+    return golge(T, 0, Z, Z, 0.7).resize((64, 64), Image.LANCZOS)
+
+
 def danisman(im, ad, orta=(0.5, 0.35), yakin=1.0):
     """65x67, hafif eğik küçük kart; sağ altta not kâğıdı."""
     w, h = 36 * Z, 48 * Z
