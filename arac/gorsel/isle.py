@@ -100,6 +100,25 @@ def ruh(im, ad, renk="gri", orta=(0.5, 0.4), yakin=1.0):
     return golge(T, 0, Z, Z, 0.7).resize((64, 64), Image.LANCZOS)
 
 
+KARAR_OLCU, KATEGORI_OLCU = (38, 38), (48, 40)
+
+
+def levha(im, olcu, renk, orta, yakin):
+    """Küçük yaldızlı levha: ince çerçeve, yol renginde şerit, içinde fotoğraf."""
+    b = 4 * Z; W, H = olcu[0] * b, olcu[1] * b; T = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(T)
+    for k, c in ((1, (30, 22, 12)), (1.6, (214, 178, 96)), (2.5, YOL_RENK[renk]), (4, (26, 20, 12))):
+        d.rounded_rectangle((k * b, k * b, W - k * b, H - k * b), radius=(6 - k) * b, fill=c + (255,))
+    w, h = W - 9 * b, H - 9 * b
+    f = ton(kirp(im, w, h, orta, yakin), karsitlik=1.25).filter(ImageFilter.UnsharpMask(8, 90))
+    m = Image.new("L", f.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w, h), radius=2 * b, fill=255)
+    T.paste(f, (int(4.5 * b), int(4.5 * b)), m)
+    return T.resize(olcu, Image.LANCZOS)
+
+
+def karar(im, ad, renk="gri", orta=(0.5, 0.35), yakin=1.0): return levha(im, KARAR_OLCU, renk, orta, yakin * 1.15)
+def kategori(im, ad, renk="gri", orta=(0.5, 0.45), yakin=1.0): return levha(im, KATEGORI_OLCU, renk, orta, yakin * 1.1)
+
+
 def danisman(im, ad, orta=(0.5, 0.35), yakin=1.0):
     """65x67, hafif eğik küçük kart; sağ altta not kâğıdı."""
     w, h = 36 * Z, 48 * Z

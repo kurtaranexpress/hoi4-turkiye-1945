@@ -12,20 +12,21 @@ from PIL import Image
 import isle
 from dsl import MOD
 from icerik.gorsel import TUR
-from icerik.gorsel_esleme import FOTO, ODAK, DANISMAN, LIDER, RUH, YEDEK
+from icerik.gorsel_esleme import FOTO, ODAK, DANISMAN, LIDER, RUH, YEDEK, KARARG, KATEGORI
 KIRP = json.loads((B / "kirpma.json").read_text("utf-8"))  # anahtar ya da anahtar/tür -> [x, y, yakınlık]
 
 
 def main(klasor):
     K = json.loads((B / "kaynaklar.json").read_text("utf-8")); n = 0; yok = set(); yeni = set()
     isler = [("olay", k, k, ()) for k in FOTO] + [("odak", o, k, (r,)) for o, (k, r) in ODAK.items()] + [("danisman", d, k, ()) for d, k in DANISMAN.items()] + [("lider", l, k, ()) for l, k in LIDER.items()] + [("ruh", o, k, (r,)) for o, (k, r) in RUH.items()]
+    isler += [("karar", o, k, (r,)) for o, (k, r) in KARARG.items()] + [("kategori", o, k, (r,)) for o, (k, r) in KATEGORI.items()]
     kadro = (MOD / "common/characters/t45_kadro.txt").read_text("utf-8")
     isler = [i for i in isler if i[0] not in ("danisman", "lider") or f"\tT45_{i[1]} = {{" in kadro]  # oyunda olmayan kişiye dosya üretme
     for tur, ad, k, ek in isler:
         if tur in ("odak", "ruh") and (k not in K or not (Path(klasor) / k).exists()): k = YEDEK.get(k, k)
         f = Path(klasor) / k
         if k not in K or not f.exists(): yok.add(k); continue
-        kr = KIRP.get(f"{k}/{tur}", KIRP.get(f"{k}/odak", KIRP.get(k)) if tur == "ruh" else KIRP.get(k))
+        kr = KIRP.get(f"{k}/{tur}", KIRP.get(f"{k}/odak", KIRP.get(k)) if tur in ("ruh", "kategori") else KIRP.get(k))
         try: im = Image.open(f).convert("RGB")
         except OSError: yok.add(k); continue
         if kr is None: kr = [0.5, 0.33 if k.startswith("p_") else 0.45, 1]

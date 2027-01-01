@@ -574,7 +574,6 @@ def _takvim_no(o):
     perde(f"t45.{n + 1000}", o, SART.get(n, ""), *((SEBEP[n][0], f"t45.{SEBEP[n][1]}") if n in SEBEP else ()))
     return f"t45.{n + 1000}"
 yaz("common/scripted_effects/t45_dunya.txt", """t45_ilk_gun = {
-	set_global_flag = t45_ilk_gun_tamam
 	every_country = {
 		limit = { NOT = { original_tag = TUR } }
 		load_focus_tree = { tree = t45_dunya_agaci keep_completed = no }
@@ -592,6 +591,7 @@ yaz("common/scripted_effects/t45_dunya.txt", """t45_ilk_gun = {
 		t45_kadroyu_kur = yes
 """ + "\n".join(f"\t\t{t + ' = { ' if t != 'TUR' else ''}country_event = {{ id = {_takvim_no(o)} days = {g} }}{' }' if t != 'TUR' else ''}" for t, o, g in TAKVIM) + """
 	}
+	set_global_flag = t45_ilk_gun_tamam
 }
 """)
 
