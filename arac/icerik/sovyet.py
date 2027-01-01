@@ -26,6 +26,14 @@ for t, i in CUM.items():
 			}}
 		}}
 	}}""")
+s.append("""	if = {
+		limit = { TUR = { is_subject_of = SOV } }
+		SOV = { end_puppet = TUR }
+		TUR = {
+			clr_country_flag = t45_birlikte
+			if = { limit = { has_idea = t45_birlik_cumhuriyeti } remove_ideas = t45_birlik_cumhuriyeti }
+		}
+	}""")
 # Tebriz hükümeti yaşıyorsa Azerbaycan zaten vardır: Bakü ona katılır
 s.append("""	if = {
 		limit = { country_exists = AZR SOV = { owns_state = 229 } }

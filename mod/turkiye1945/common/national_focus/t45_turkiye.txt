@@ -4610,4 +4610,59 @@ focus_tree = {
 			country_event = { id = t45.320 }
 		}
 	}
+	focus = {
+		id = T45_tuva_dilekcesi
+		icon = GFX_focus_generic_soviet_politics
+		x = 11
+		y = 5
+		cost = 5
+		prerequisite = { focus = T45_halk_demokrasileri }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+			is_subject = no
+			NOT = { has_global_flag = t45_sscb_dagildi }
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			custom_effect_tooltip = t45_sov_m10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -10 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m15_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -15 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_political_power = 30
+			custom_effect_tooltip = t45_subay_artar_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = 20 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
+		}
+	}
+	focus = {
+		id = T45_on_yedinci_yildiz
+		icon = GFX_focus_generic_join_comintern
+		x = 11
+		y = 6
+		cost = 10
+		prerequisite = { focus = T45_tuva_dilekcesi }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+			is_subject = no
+			communism > 0.4
+			NOT = { has_civil_war = yes }
+			NOT = { has_global_flag = t45_sscb_dagildi }
+		}
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			country_event = { id = t45.330 days = 10 }
+		}
+	}
 }

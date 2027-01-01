@@ -857,5 +857,69 @@ ideas = {
 				trade_opinion_factor = -0.1
 			}
 		}
+
+		t45_birlik_cumhuriyeti = {
+			picture = generic_communist_army
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.4
+				industrial_capacity_factory = 0.15
+				production_speed_industrial_complex_factor = 0.2
+				consumer_goods_factor = 0.08
+				stability_factor = -0.15
+				conscription_factor = 0.1
+			}
+		}
+
+		t45_zorla_kolhoz = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.1
+				local_resources_factor = 0.1
+				consumer_goods_factor = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		t45_toros_direnisi = {
+			picture = generic_infantry_bonus
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.08
+				army_org_factor = -0.05
+				production_speed_infrastructure_factor = -0.15
+			}
+		}
+
+		t45_utopya_onyedi = {
+			picture = generic_morale_bonus
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				war_support_factor = 0.15
+				political_power_factor = 0.15
+				production_speed_buildings_factor = 0.1
+				drift_defence_factor = 0.4
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		t45_utopya_cozulme = {
+			picture = generic_communist_army
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.2
+				research_speed_factor = 0.12
+				production_speed_industrial_complex_factor = 0.2
+				stability_factor = 0.03
+				political_power_factor = -0.25
+			}
+		}
 	}
 }

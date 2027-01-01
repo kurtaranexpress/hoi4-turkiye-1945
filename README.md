@@ -16,10 +16,11 @@ Hata olursa `Belgeler\Paradox Interactive\Hearts of Iron IV\logs\error.log` dosy
 
 ## Ne var
 
-- Dokuz görüşün (Envercilik ve Osmanlıcılık dahil) kendi ülküsüne giden yolu. Her yolun iki engeli, bazılarının iki ayrı sonu, her sonun da bir bedeli var.
+- On bir görüşün (Envercilik, Osmanlıcılık, Karabekir ve Millet Partisi dahil) kendi ülküsüne giden yolu. Her yolun iki engeli, bazılarının iki ayrı sonu, her sonun da bir bedeli var.
 - Üç gösterge: Sovyet Baskısı, Batı'nın Güveni, Geçim Sıkıntısı. Komşular her ay bunları iter.
 - Sayısı gösterilmeyen dördüncü bir gösterge: kışladaki huzursuzluk. Hileli seçim, yoksulluk ve kapanan rejim büyütür; büyürse subaylar kendi yoluna gider.
 - Beşinci gösterge Sovyet Çatlağı: Moskova'nın kendi krizinde birlik dağılabilir, her yol buna ayrı cevap verir, gizli bir Kafkasya Konfederasyonu sonu vardır. Dağılma kurgudur; 1945-53'te sınırdaki cumhuriyetler ayrılmaya yaklaşmadı.
+- Ters yön de açık: Sovyetler Birliği'ne on yedinci cumhuriyet olarak katılmak. İç savaş, Kars'ın kaybı, kolhoz, tasfiye ve Stalin'den sonra iki son. Kurgudur, yöntemleri 1940-53 örneklerinden alınmıştır.
 - Komşular ve dünya: Batı Trakya, Bulgaristan, Suriye'nin üç darbesi, Musaddık, Filistin, Kıbrıs, Doğu Türkistan göçü. Bazı zincirlerde tarih değiştirilebilir.
 - Şal kararı, ertelenen seçim, 1950 öncesi sandık sistemi seçimi, seçim gecesi, tasfiyelerin içeride bıraktığı yara.
 - Haziran 1945'ten 1953'e tarihli olaylar. Önemli olaylarda dört anlatı (Atatürkçü, muhafazakâr, Türkçü, sol) ve varsayılan olarak tarihçinin notu. Olgular hepsinde aynıdır, yorum değişir.
