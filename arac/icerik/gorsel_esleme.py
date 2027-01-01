@@ -38,15 +38,20 @@ for _k, _v in {
     "tur_kurdish_guerillas": "386", "tur_kurds_traditionalists_thwarted": "389 432", "gre_diplomacy": "387 424", "worker_protests": "378 457", "generic_dancing": "374 376 401x", "airplane_factory": "436", "airplane_crash": "414", "tur_industry": "392", "generic_construction_site": "394 459",
     "tur_turkish_soldiers": "446 448", "military_planning": "393 423", "tur_upheaval_celebration": "357 397 377", "generic_research_lab": "396", "tur_opposition_party": "431 388 458", "tur_ataturk_writing_desk": "362 370 438", "IRQ_ghazi_i_death": "413", "ENG_middle_eastern_conflict": "409", "generic_train": "422", "tur_soviets": "364",
     "tur_kemalists_positive": "365 371", "generic_rifles": "441", "SWI_open_air_gathering": "445 390", "gre_rural_rebels": "460", "tur_politician_march": "406 456", "SOV_mongolia_fortify_border": "440", "merchant_ship_01": "111 385",
-}.items(): OYUN[_k] = (OYUN.get(_k, "") + " " + " ".join(n for n in _v.split() if not n.endswith("x"))).strip()
+    "tur_politician_march ": "483", "gathering_protest ": "484 427", "tur_military_affair": "485 467", "election_vote ": "486x 469", "tur_kemalist_officers ": "487 420", "generic_dancing ": "491x", "tur_upheaval_celebration ": "491", "generic_read_write ": "492 466",
+    "generic_construction_site ": "490", "journalists_speech ": "489", "SOV_purge_administration ": "493", "generic_bombers": "495", "generic_train ": "486x", "tur_inonu_diplomacy": "463", "tur_ataturk_inonu_parliament": "465", "tur_industry ": "468 494", "tur_turkish_soldiers ": "464x", "generic_lend_lease": "464",
+    "SOV_tank_column ": "421", "molotov_signing_pact": "496", "SWI_open_air_gathering ": "488x",
+}.items():
+    _k = _k.strip()
+    OYUN[_k] = (OYUN.get(_k, "") + " " + " ".join(n for n in _v.split() if not n.endswith("x"))).strip()
 
 # "p_" ile başlayanlar kişi portresi, ötekiler olay ve yer fotoğrafı.
 # Önce bunlar, sonra FOTO uygulanır: aynı olay ikisinde de varsa ve FOTO'daki görsel hazırsa o kazanır.
 FOTO_ONCE = {
-    "missouri46": "13", "istsiluet": "115 292", "bogazgecis": "16 471", "potsdam_n": "5 330", "ziraatb": "17 425", "radyoevi": "151 348 374 412", "gazeteci": "18", "gazetebayi": "382", "istsinema": "345 355", "ddt": "114", "mekke": "121",
+    "missouri46": "13", "istsiluet": "115 292", "bogazgecis": "16 471", "potsdam_n": "5 330", "ziraatb": "17 425", "radyoevi": "151 348 374 412", "gazeteci": "18", "gazetebayi": "382 489", "istsinema": "345 355", "ddt": "114", "mekke": "121",
     "nurnberg": "277", "bmafis": "278", "panmunjom": "280", "kore_siper": "38", "ivy": "282", "berlinyolcu": "265", "musaddik": "274", "faruk": "276", "sam": "219", "bagdat": "270", "batumsahil": "254", "berlintank": "45", "yetimler": "310 445",
-    "tito_ankara": "287", "tito_masa": "479", "marshall_atina": "24", "yamut52": "32", "ulgen49": "27 424", "tahran43": "303", "yalta": "302", "meclis2": "135 367 415", "meclisbahce": "218", "kosk": "167 431", "mahalle": "365", "saglikb": "396", "kizilaygm": "416",
-    "opera52": "106 394", "konservatuvar": "107 375", "etnografya": "370", "gaziens": "21 371", "merdiven": "92", "ankaraev": "342 459", "izmirliman": "422 462", "cibali": "183 380", "ballik": "70 434", "koysinema": "178 80", "london48": "377 26", "dizgi": "99 383", "baski": "84 451",
+    "tito_ankara": "287", "tito_masa": "479", "marshall_atina": "24", "yamut52": "32", "ulgen49": "27 424", "tahran43": "303", "yalta": "302", "meclis2": "135 367 415", "meclisbahce": "218", "kosk": "167 431", "mahalle": "365", "saglikb": "396", "kizilaygm": "416 486",
+    "opera52": "106 394", "konservatuvar": "107 375", "etnografya": "370", "gaziens": "21 371", "merdiven": "92", "ankaraev": "342 459", "izmirliman": "422 462", "cibali": "183 380", "ballik": "70 434 488", "koysinema": "178 80", "london48": "377 26", "dizgi": "99 383 493", "baski": "84 451",
     "kizilaypark": "95", "guvenpark": "85", "ulusmeclis": "456", "genclik": "91 304", "hintharita": "202",
 }
 FOTO = {
