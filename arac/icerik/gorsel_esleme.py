@@ -202,10 +202,12 @@ ADAYLI = dict(x.split("=") for x in """
 2020=p_halide 2021=p_halide 2022=ulusgar 2026=p_halide 2027=gazetebayi 2028=meclis28
 2030=izmirliman 2031=gazetebayi 2032=sayistay 2036=izmirliman 2037=kayserimeydan 2038=baski
 2040=p_sertel2/baski 2041=p_sertel2/baski 2042=p_sertel2/disisleri 2046=dizgi 2047=baski 2048=radyoevi 2060=kosk
-990=eskimeclis 991=ankaraev 992=genclik 993=dtcf 994=ziraatb 995=taksim49 996=anafartalar 997=kizilaygm 998=ulusgar 999=artvin
+990=eskimeclis 991=ankaraev 992=genclik 993=dtcf 994=ziraatb 995=istsinema 996=anafartalar 997=kizilaygm 998=ulusgar 999=artvin
 2100=gazetebayi 2101=artvin 2102=kosk 2106=sayistay 2107=kosk 2108=artvin
 2110=p_yalman 2111=baski 2112=p_yalman 2116=ankgar 2117=baski 2118=dizgi
 2120=p_bolukbasi 2121=p_bolukbasi 2122=meclis2 2126=p_bolukbasi 2127=sayistay 2128=ulusmeclis
+2130=ankkale50 2131=p_nafi_atuf_kansu 2132=baski 2133=p_sukru_kocak 2135=p_tito 2136=p_oral 2137=p_ahmet_hamdi_basar 2138=p_omer_riza_dogrul 2139=p_huseyin_husnu_emir_erkilet 2140=p_hasene_ilgaz 2141=sergievi 2142=ulgen49 2143=dizgi
+2206=mahalle 2207=p_cebesoy 2208=p_sadri_maksudi_arsal 2211=p_tevfik_ileri 2215=p_hilmi_ziya_ulken 2216=ankcadde 2218=p_enis_akaygen 2219=p_hasan_riza_soyak 2220=p_faik_ahmet_barutcu 2221=kayseribayram 2223=p_resulzade/bagdatkale 2226=dizgi 2229=p_peyami_safa/baski 2209=sokak20
 """.split())
 # 910-989 kişi süreçleri: her onluk bir kişinin; ilk numaralar sahne, 6-8 sonuç
 for _o, _p, _t in (("91", "orbay", "kosk yamut52 ulusgece"), ("92", "koprulu", "dtcf meclis28 disisleri"), ("93", "gunaltay", "dtcf meclis2 ulusmeclis"), ("94", "sarper", "disisleri disisleri disisleri"),
