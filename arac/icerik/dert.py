@@ -40,7 +40,7 @@ SIRA = "moskova ekmek doviz hurriyet kisla dogu azinlik".split()
 B = lambda d: f"t45_bitti_{d}"
 CZ = lambda d: f"t45_cozum_{d}"
 JAN, YOLV = _nb("t45_jandarma_cekildi"), _nb("t45_yolvergisi_kalkti")
-GEVSEK = "OR = {\n\thas_country_flag = t45_cozum_ekmek\n\thas_idea = t45_toprak\n}\n"
+GEVSEK = "OR = {\n\thas_country_flag = t45_cozum_ekmek\n\thas_country_flag = t45_toprak_tuttu\n}\n"  # tapu yetmez; tohum, öküz, kredi ve yol da gerekir (surec.py)
 DERT = {  # ad, değişken, yüksek mi kötü, eşik, ek koşul (metin, koşul), açıklama, sebepler, kendi aylığı var mı
  "moskova": ("Moskova'nın Gölgesi", "t45_soviet", True, 15, "", "", "Kars ve Ardahan'ı, Boğazlar'da üssü isteyen bir komşu. Kuzeydeki asker tarladaki adamdır.", [
     (_nb("t45_sovyet_anlasma") + "NOT = { has_global_flag = t45_sscb_dagildi }\n", 1.5, "Talepler masada duruyor (Stalin kuralına göre 0,7 ile 2,5 arası)"),
@@ -154,7 +154,7 @@ def cozum(d, k, ad, acik, bedel, hemen, sonuc, sart, gun=365):
 cozum("moskova", "atlantik", "Atlantik Kapısı", "Yalnız olmayan bir ülkeye nota yazmak zordur. Bedeli: kapının anahtarı ortak.", 140, pp(-10), sov(-12) + bati(5) + "army_experience = 20\n", "OR = {\n\thas_country_flag = t45_natoda\n" + gir(vu("t45_west", 65)) + "\n}\n")
 cozum("moskova", "komsu", "Sessiz Komşu", "Üs yok, ittifak yok, her yıl yenilenen sıkıcı bir antlaşma var. Hariciyede bir kâtip yalnız virgüllere bakıyor.", 140, bati(-8), sov(-18) + itibar(3), _nb("t45_natoda") + "NOT = { has_idea = t45_sovyet_ustleri }\n" + kosul("sov", 55, False))
 cozum("moskova", "kirpi", "Kirpi", "Kars'tan Erzurum'a her köyün bir planı, her okulun bir sığınağı var. Kimseyi yenmez, kimseye de yutulmaz.", 165, gecim(6) + borc(4), sov(-14) + sd(0.08) + "army_experience = 30\n" + bina(353, "infrastructure"), "has_idea = t45_erzurum_hatti\n")
-cozum("ekmek", "toprak", "Kanun Sonuna Kadar", "On yedinci madde, kadastro, tapu, tohum, öküz. Ağa Meclis'te, köylü tarlada, kadastrocu ikisinin arasında.", 165, ist(-0.06) + pop("neutrality", -0.03), gecim(-12) + ist(0.08), "has_idea = t45_toprak\n")
+cozum("ekmek", "toprak", "Kanun Sonuna Kadar", "On yedinci madde, kadastro, tapu, tohum, öküz. Ağa Meclis'te, köylü tarlada, kadastrocu ikisinin arasında.", 165, ist(-0.06) + pop("neutrality", -0.03), gecim(-12) + ist(0.08), "has_country_flag = t45_toprak_tuttu\n")
 cozum("ekmek", "traktor", "Traktör ve Kasaba", "Traktör gelince açıkta kalan yarıcıya kasabada iş. Un fabrikası, kiremit ocağı, bir de sinema. Yarıcı ilk maaşıyla sinemaya gitti, filmde traktör vardı.", 150, borc(9), gecim(-10) + bina(344, "industrial_complex") + bina(346, "industrial_complex"), kosul("borc", 65, False))
 cozum("ekmek", "kooperatif", "Ortağın Harmanı", "Kredi, ambar ve pazar köylünün ortaklığında. Başkan her yıl değişiyor, bu yüzden hesap defteri okunaklı.", 150, pp(-20), gecim(-10) + kurum(5) + ist(0.04), kosul("kurum", 28))
 cozum("doviz", "plan", "Plan ve Çelik", "Önce elektrik, sonra ara malı, en son ağır sanayi. Sıra atlayan bakan kapıda bekletiliyor.", 180, borc(9) + gecim(3), bina(355, "industrial_complex", 2) + bina(343, "industrial_complex") + bina(347, "industrial_complex"), "has_country_flag = t45_d_plan\n", 540)
@@ -282,4 +282,3 @@ kategori("t45_dertler", "Ana Dertler", "1945'in Türkiye'si yedi dertle uyanıyo
          "\\n\\nHer derdin altında kendi kategorisi var: sebepleri, sebebi kaldıran kararlar, aralarından birini seçeceğin üç büyük çözüm. §RKolay Yol§! bugünü kurtarır, yarına yeni bir sebep bırakır.", oncelik=188)
 yaz("common/scripted_effects/t45_dert.txt", "# Demokratların gücü: sebeplerin toplamı\nt45_dp_hesap = {\n" + gir("\n".join(HESAP)) + "\n}\n")
 yaz("common/scripted_effects/t45_dert.txt", "# Yedi ana dert: sebepler, sayaçlar, bitiş ve Demokratların gücü\nt45_dert_ay = {\n" + gir("\n".join(M)) + "\n}\n")
-yaz("common/scripted_localisation/t45_dert.txt", "\n".join(SL) + "\n")

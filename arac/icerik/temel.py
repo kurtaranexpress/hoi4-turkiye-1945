@@ -292,6 +292,7 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_dogu = 60 }
 	set_variable = { t45_azinlik = 60 }
 	set_variable = { t45_dpguc = 81 }
+	t45_surec_kur = yes
 	add_ideas = t45_yer_0
 	t45_gecim_yansit = yes
 	add_dynamic_modifier = { modifier = t45_gecim_dm }
@@ -554,6 +555,7 @@ SEBEP = {
     411: (_KR(55), 545), 412: (_KR(50), 546), 487: (_nb("t45_cozum_kisla") + var_ust("t45_subay", 20), 547), 415: (_nb("t45_erken_secim") + _KR(55), 548), 292: (_nb("t45_varlik_hesabi"), 549),
     12: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\tNOT = { has_country_flag = t45_takrir_kabul }\n\t" + var_ust("t45_dpguc", 45) + "}\n", 530),
     15: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\thas_country_flag = t45_dp_yasak\n}\n", 532), 552: (_nb("t45_bitti_dogu") + _nb("t45_cozum_dogu"), 553)}
+for _n in (43, 161, 230): SART[_n] += "check_variable = { var = t45_kl_bas value = 2 compare = equals }\n"
 SART[415] = _DEM + _b("t45_bayar_secildi") + NU_
 SART[22] += SEBEP[15][0]; SART[6] += _nb("t45_takrir_kabul"); SART[552] = _NKOM + _nb("t45_cunta")
 SART[550] = SART[483] + _nb("t45_izin_bekle"); SART[551] = _NKOM + _nb("t45_kibris_formul") + "GRE = { exists = yes }\nENG = { exists = yes }\n"
@@ -690,6 +692,7 @@ A.append("""if = {
 }
 t45_duzen_ay = yes
 t45_dert_ay = yes
+t45_surec_ay = yes
 t45_kelepce = yes""")
 ay(var_ust("t45_west", 55) + "NOT = { is_in_faction_with = USA }", ("bati", -0.6))  # ilgi başka yere kayar, güven her yıl yeniden kazanılır
 ay(var_ust("t45_west", 75), ("bati", -0.8))

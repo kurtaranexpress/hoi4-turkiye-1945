@@ -33,6 +33,7 @@ class D:
         s.pop = dict(democratic=.24, neutrality=.62, fascism=.07, communism=.07); s.gov = "neutrality"; s.kuy = []; s.gor = []; s.yapilan = {}
         T = "".join(f.read_text("utf-8-sig") for f in (M / "history").rglob("*.txt")) + "".join(f.read_text("utf-8-sig") for f in (M / "common/bookmarks").glob("*.txt")) + "".join(f.read_text("utf-8-sig") for f in (M / "common/scripted_effects").glob("*.txt") if "t45_dogu = " in f.read_text("utf-8-sig"))
         for a, b in re.findall(r"set_variable = \{ (t45_\w+) = ([\d.]+) \}", T): s.v[a] = float(b)
+        s.e(ETKI["t45_surec_kur"])
         for i in "t45_silah_altinda t45_milli_sef t45_karneli_yillar".split(): s.i[i] = None
         for l in re.findall(r"country_event = \{ id = (t45\.\d+) days = (\d+) \}", str((M / "common/scripted_effects/t45_dunya.txt").read_text())): s.kuy.append((BAS + timedelta(int(l[1])), l[0]))
     def say(s, x):

@@ -113,7 +113,7 @@ O("t45.16", "7 Ağustos: Sovyet Notası", "Moskova Boğazlar için beş maddelik
     "m": "Ayasofya'nın gölgesine göz diken, sonunda notayla geldi.",
     "t": "Nota karşısında uyanan devletin önünde iki yıllık bir Türkçü uyarısı duruyordu.",
     "s": "Moskova'nın her notası Türkiye'de bir sendikanın kapısına kilit oldu."})
-O("t45.17", "7 Eylül Kararları", "Peker hükümeti ilk büyük devalüasyonu ilan etti. Dolar 131 kuruştan 280 kuruşa çıktı, ithalat serbestleşti. Resmî gerekçe ihracattı, uluslararası kuruluşlara katılma hazırlığı da sayıldı.", [
+O("t45.17", "7 Eylül Kararları", "Hükümet ilk büyük devalüasyonu ilan etti. Dolar 131 kuruştan 280 kuruşa çıktı, ithalat serbestleşti. Resmî gerekçe ihracattı, uluslararası kuruluşlara katılma hazırlığı da sayıldı.", [
     ("Acı ilaç.", gecim(8) + bati(6), 12), ("İthalatı açma, yalnızca kuru düzelt.", gecim(4) + bati(2) + pp(-25), 5), ("Devalüasyon yok.", bati(-6) + gecim(2) + pp(40), 2)], P + "industry")
 O("t45.18", "Markopaşa", "Sabahattin Ali, Aziz Nesin, Rıfat Ilgaz ve çizer Mustafa Uykusuz'un haftalık mizah gazetesi altı bin basılıp altıncı sayısında yetmiş bini buldu. Kapatıldıkça adı değişiyor: Malumpaşa, Merhumpaşa, Alibaba. Künyesinde şu yazıyor: “Yazarları hapishanede olmadığı zamanlarda çıkar.”", [
     ("Gülmek serbest.", bayrak("t45_markopasa") + rejim(0.06) + ist(0.02) + pp(-25), 5), ("Topla.", bayrak("t45_markopasa") + rejim(-0.06) + pop("communism", 0.02), 10)], E_ + "journalists_speech")
@@ -143,8 +143,8 @@ O("t45.21", "Fakültede Tasfiye", "Dil ve Tarih-Coğrafya Fakültesi'nde Pertev 
     "m": "Üniversiteyi fikir kavgasına meydan eden zihniyet, yıllarca dindarı zaten kapıdan almamıştı.",
     "t": "Kızıl kürsüler meselesi bizim 1944'te söylediğimizdi. Bize kulak verseler mahkemeye değil kürsüye gidilirdi.",
     "s": "Köyleri gezen kadın hocaya “köyde ne arıyordun” diye soruldu."})
-O("t45.22", "12 Temmuz 1947: Hakem", "Aynı gün iki metin: Ankara'da ABD yardım antlaşması imzalandı, akşam radyoda İnönü'nün beyannamesi okundu. İki partiye eşit mesafede olduğunu, muhalefetin hayat hakkını güvenceye aldığını bildirdi. Peker eylülde istifa etti.", [
-    ("Cumhurbaşkanı partiler üstüdür.", bayrak("t45_hakem") + "clr_country_flag = t45_dp_yasak\n" + subay(-10) + rejim(0.15) + ist(0.06) + bati(5) + fikir_sil("t45_sansur") + pop("democratic", 0.03), 15), ("Peker haklı, geri adım yok.", rejim(-0.15) + ist(-0.05) + bati(-7) + subay(12) + pp(80), 1)], P + "inonu_diplomacy")
+O("t45.22", "12 Temmuz 1947: Hakem", "Aynı gün iki metin: Ankara'da ABD yardım antlaşması imzalandı, akşam radyoda İnönü'nün beyannamesi okundu. İki partiye eşit mesafede olduğunu, muhalefetin hayat hakkını güvenceye aldığını bildirdi.", [
+    ("Cumhurbaşkanı partiler üstüdür.", bayrak("t45_hakem") + "clr_country_flag = t45_dp_yasak\n" + subay(-10) + rejim(0.15) + ist(0.06) + bati(5) + fikir_sil("t45_sansur") + pop("democratic", 0.03), 15), ("Muhalefet haddini bilsin, geri adım yok.", rejim(-0.15) + ist(-0.05) + bati(-7) + subay(12) + pp(80), 1)], P + "inonu_diplomacy")
 O("t45.23", "Istranca'da Bir Ceset", "Sabahattin Ali, yeni bir mahkûmiyetten kaçmak için Bulgaristan'a geçmek isterken 2 Nisan 1948'de Kırklareli yakınında başına vurularak öldürüldü. Yanındaki kılavuz Ali Ertekin'in emniyetle bağı olduğu söyleniyor.", [
     ("Dosyayı kapat.", bayrak("t45_sabahattin_oldu") + rejim(-0.08) + bati(-3) + ist(-0.02), 10),
     ("Ertekin'in arkasında kim var, araştır.", bayrak("t45_sabahattin_oldu") + rejim(0.08) + pp(-70), 3),
