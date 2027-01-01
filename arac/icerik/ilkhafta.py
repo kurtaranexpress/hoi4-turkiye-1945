@@ -10,7 +10,7 @@ from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT
 from icerik.dert import vu, va
 from icerik.tanidik import R, KUR, eger
 U = _nb("t45_cunta") + "date < 1946.7.1\n"
-kategori("t45_ilk", "İlk Ayların İşi", "Savaş bitti, masa dolu. Bu işleri kimse senin yerine başlatmaz. Her biri birkaç hafta sürer, sonucu sana döner. 1946 yazında masa toplanır, yapılmayan iş yapılmamış kalır.\\n\\nKimi hangi koltuğa oturtacağını alttaki §YKabine§! başlığında seçersin.", oncelik=199, gorunur=U)
+kategori("t45_ilk", "İlk Ayların İşi", "Savaş bitti, masa dolu. Bu işleri kimse senin yerine başlatmaz. Her biri birkaç hafta sürer, sonucu sana döner. 1946 yazında masa toplanır, yapılmayan iş yapılmamış kalır.\\n\\nKimi hangi koltuğa oturtacağını en üst çubukta, komuta gücünün sağındaki §YBakanlar Kurulu§! düğmesinden ya da alttaki §YKabine§! başlığından seçersin.", oncelik=199, gorunur=U)
 def is_(no, k, ad, acik, bedel, gun, bas, metin, sec, resim, nt=None, gor=""):
     karar("t45_ilk", f"t45_ilk_{k}", ad, acik, bedel, f"custom_effect_tooltip = {loc(f't45_ilk_{k}_tt', f'Sonucu {gun} gün sonra önüne gelir.')}\n", U + gor, "", bir_kez=True, ai=0, sure=gun, bitince=olay(f"t45.{no}"))
     O(f"t45.{no}", bas, metin + KUR, sec, resim, nt)
