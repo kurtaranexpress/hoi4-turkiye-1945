@@ -141,6 +141,26 @@ M.update({
     "t45_e2247_d": "Masada dört kişi. Falih Rıfkı Atay çayı açık içiyor, Ahmet Emin Yalman demli. Zekeriya Sertel fincana dokunmadı. Hüseyin Cahit Yalçın ise ötekilerin çayını da eleştirdi. Dördü bir şeyde anlaştı: sıkıyönetim komutanının telefonu çaldığında hangi kelimenin yasak olduğunu kimse bilmiyor. Masadan tek istek çıktı: ya yasakların listesi verilsin ya telefon kesilsin." + KUR,
 })
 
+# ---------------------------------------------------------------- tanıdık yüzler (tanidik.py): cümle düzeltmeleri
+# Sahneler kurgu diye işaretli; yine de gerçek kişiye bir görüş söyleten tırnaklı sözler adsız anlatıma çevrildi. Anahtar: (eski parça, yeni parça).
+D = {
+    "t45_e2206_d": ("ve sabırsız: “Yirmi yıl bekledik.” Akseki", "ve sabırsız; yirmi yıl beklemiş herkesin sabırsızlığı bu. Akseki"),
+    "t45_e2207_d": ("Sonra Sadak sordu: “Paşam, hariciyeyi kime teslim ettik?”", "Masadaki soru sorulmadan da belliydi: hariciye kime teslim edildi?"),
+    "t45_e2208_d": ("okudu, kenarına not düştü: “Millet mi, ümmet mi? Önce tarif.”", "okudu. Dinleyenlerin aklındaki soru aynıydı: millet mi, ümmet mi? Önce tarif gerek."),
+    "t45_e2212_d": ("Perkel dosyayı uzattı ve alışılmadık bir şey söyledi: “Yarısı suç. Yarısı arkadaşlık. Ayırmak benim işim değil.”", "Perkel dosyayı uzattı. Okuyan herkes aynı şeyi görüyor: yarısı suç, yarısı arkadaşlık. Ayırmak istihbaratın işi değil."),
+    "t45_e2225_d": ("Karaosmanoğlu: “Makas nerede, onu soruyoruz.”", "Ayrılanların derdi tren değil, makastı."),
+    "t45_e2227_d": ("Sabaha karşı Kubalı başını kaldırdı: “Bir sorum var: biz bu kâğıdı kimin adına yazıyoruz?”", "Sabaha karşı masada bir soru dolaştı: bu kâğıt kimin adına yazılıyor?"),
+}
+
+
+def duzelt():
+    for k, (eski, yeni) in D.items():
+        bulundu = False
+        for a in [x for x in dsl.LOC if x == k or x.startswith(k + "_")]:
+            if eski in dsl.LOC[a]: dsl.LOC[a] = dsl.LOC[a].replace(eski, yeni); bulundu = True
+        if not bulundu: raise KeyError(f"metin.py: {k} içinde beklenen cümle yok; kaynak metin değişmiş")
+
+
 
 def uygula():
     L = dsl.LOC
@@ -160,3 +180,4 @@ def uygula():
 
 
 uygula()
+duzelt()
