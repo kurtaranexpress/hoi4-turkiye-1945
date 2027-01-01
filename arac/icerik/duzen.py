@@ -15,7 +15,7 @@ def ksil(f): return f"clr_country_flag = {f}\n"
 def sonra(i, g): return f"hidden_effect = {{ country_event = {{ id = t45.{i} days = {g} }} }}\n"
 
 # ---------------------------------------------------------------- Ruhlar
-fikir("t45_kabuk", "Kabuk Demokrasi", "Seçim var, sandık var, kürsü var. Hâkim telefonla atanıyor, radyo tek sesle konuşuyor. Kazanan kendini milletin tamamı sanıyor.\\n\\nRejim terazisi kurumların önüne geçtiği sürece kalır. Çaresi daha çok hürriyet nutku değil, §YDüzen ve Yer§! kategorisindeki kurum adımlarıdır.", "generic_disjointed_gov", "political_power_factor = 0.1\nstability_factor = -0.08\ndemocratic_drift = -0.02\nresearch_speed_factor = -0.03")
+fikir("t45_kabuk", "Kabuk Demokrasi", "Seçim var, sandık var, kürsü var. Hâkim telefonla atanıyor, radyo tek sesle konuşuyor. Kazanan kendini milletin tamamı sanıyor.\\n\\nRejim terazisi kurumların önüne geçtiği sürece kalır. Kolay Yol kararları bugün işe yarar, 1954'ten sonra faturası gelir. Çaresi daha çok hürriyet nutku değil, §YDüzen ve Yer§! kategorisindeki kurum adımlarıdır.", "generic_disjointed_gov", "political_power_factor = 0.1\nstability_factor = -0.08\ndemocratic_drift = -0.02\nresearch_speed_factor = -0.03")
 fikir("t45_bolluk", "İyi Yağmur, İyi Fiyat", "Üç yıl üst üste yağmur yağdı, Kore'deki savaş buğdayın fiyatını yükseltti. Vitrinler dolu, kasadaki döviz azalıyor.", "generic_agrarian_reform", "consumer_goods_factor = -0.06\nproduction_speed_buildings_factor = 0.1\nstability_factor = 0.04")
 fikir("t45_istikrar_programi", "İstikrar Programı", "Alacaklılar kur, kredi ve bütçe için liste verdi. Kahve yine yok, ama limanda gemi var.", "generic_economic_crisis", "consumer_goods_factor = 0.05\nproduction_speed_buildings_factor = -0.15\nstability_factor = -0.05\ntrade_opinion_factor = 0.15")
 fikir("t45_yipranma", "Yıpranan Ülkü", "Sözler aynı, söyleyenler yorgun. Ülküye varmak bir gündü, orada kalmak her gün.", "generic_disjointed_gov", "stability_factor = -0.07\npolitical_power_factor = -0.1")
@@ -54,6 +54,7 @@ KABUK = ("OR = {\n\tAND = {\n\t\t" + rj(">", 0.15).strip() + "\n\t\t" + var_alt(
          "\n\t}\n\tAND = {\n\t\t" + rj(">", 0.7).strip() + "\n\t\t" + var_alt("t45_kurum", 60).strip() + "\n\t}\n}\n")
 eger(KABUK + "NOT = { has_idea = t45_kabuk }", "add_ideas = t45_kabuk\n")
 eger("has_idea = t45_kabuk\nNOT = {\n" + gir(KABUK) + "\n}", "remove_ideas = t45_kabuk\n")
+eger("date > 1954.8.1\n" + vu("t45_kolay", 3), ekle("t45_subay", 0.4) + ekle("t45_hard", 0.3) + ekle("t45_kurum", -0.15))
 eger("has_idea = t45_kabuk", "add_power_balance_value = { id = t45_rejim value = -0.015 }\n" + ekle("t45_subay", 0.5) + ekle("t45_kurum", -0.1))
 # Yer
 M.append("set_variable = { t45_yer = 0 }")
@@ -95,8 +96,9 @@ merdiven("kurum", [
  ("hakim", "Hâkimin Koltuğu", "Hâkim, kararından sonra da aynı şehirde otursun. Tayin emri dosyası kilitlendi, anahtar Bakan'dan alındı. Bakan anahtarı üç kez sordu.", 50, 210, ist(-0.01), kurum(9) + rejim(0.04), ""),
  ("memur", "Partisiz Memur", "Valinin yakasından parti rozeti çıktı, yerinde iki iğne deliği kaldı. Kaymakam kongreye gitmedi, ilk kez pazar günü çocuklarını gördü.", 60, 240, pp(-20), kurum(9) + rejim(0.06) + subay(-5), "NOT = { has_idea = t45_hileli_sandik }"),
  ("universite", "Kürsüye Dokunma", "Profesörü senato alır, senato çıkarır. Rektör bir telefonu cevapsız bıraktı, elleri titredi, telefon bir daha çalmadı.", 65, 270, "", kurum(9) + itibar(5), kosul("kurum", 28)),
- ("sendika", "Grev Hakkı, Radyo Saati", "İki kanun aynı gün. İşçi durabilir, muhalefet radyoda konuşabilir. İlk muhalefet konuşması yedi dakika sürdü, beşi teşekkürdü.", 75, 300, gecim(3), kurum(10) + rejim(0.08) + bati(3), kosul("kurum", 38) + "NOT = { has_idea = t45_sansur }"),
- ("yuksek", "Kanunu Yargılayan Mahkeme", "On beş kişi, meclisin yaptığını bozabilecek. Meclis bunu kendi eliyle kurdu, kendine rağmen. (Gerçekte 1961 Anayasası'yla kurulacaktı.)", 100, 330, pp(-40), kurum(13) + rejim(0.1) + bati(4) + subay(-10), kosul("kurum", 50) + rj(">", 0))])
+ ("sendika", "Grev Hakkı, Radyo Saati", "İki kanun aynı gün. İşçi durabilir, muhalefet radyoda konuşabilir. İlk muhalefet konuşması yedi dakika sürdü, beşi teşekkürdü.", 75, 300, gecim(3) + subay(8), kurum(10) + rejim(0.08) + bati(3), kosul("kurum", 38) + "NOT = { has_idea = t45_sansur }"),
+ ("yuksek", "Kanunu Yargılayan Mahkeme", "On beş kişi, meclisin yaptığını bozabilecek. Meclis bunu kendi eliyle kurdu, kendine rağmen. (Gerçekte 1961 Anayasası'yla kurulacaktı.)", 100, 330, pp(-40), kurum(13) + rejim(0.1) + bati(4) + subay(-10), kosul("kurum", 50) + rj(">", 0)),
+ ("nispi", "Kazanan Her Şeyi Alamaz", "Oyların yarısıyla sandalyelerin yarısı. İktidar kendi sırasını kendi eliyle sökecek. Marangoz sordu: “Emin misiniz?” (Gerçekte 1961 seçiminde uygulandı.)", 120, 240, pp(-60), kurum(10) + rejim(0.06) + subay(-6) + ist(0.04), kosul("kurum", 60) + "has_government = democratic")])
 merdiven("iktisat", [
  ("seker", "Şeker, Çimento, Dokuma", "Önce en çok yenen, en çok örülen, en çok giyilen. Pancar tarlasının yanına baca dikildi. Köylü bacaya şapkasını çıkardı, sonra güldü.", 55, 240, borc(5), bina(346, "industrial_complex") + gecim(-5), ""),
  ("yol", "Kamyonun Girdiği Köy", "Demiryolu devletindi, kamyon kimin parası varsa onun. Domates ilk kez çürümeden şehre vardı, köyün delikanlısı da.", 60, 210, borc(6), bina(49, "infrastructure") + bina(344, "infrastructure") + gecim(-5), ""),
@@ -115,7 +117,7 @@ for k, ad, acik, bedel, etki, sart, tek in [
     karar("t45_duzen", "t45_dz_" + k, ad, acik, bedel, etki, "", sart, tekrar=tek, ai=1)
 
 # ---------------------------------------------------------------- Kabuk, borç, yer
-O("t45.401", "Bastonun Ucu", "Yeni Cumhurbaşkanı trenden indi. Partiler üstü olması beklenen makamda, elinde bastonu, kalabalığa sırayla gösteriyor: şuraya fabrika, buraya köprü, sana kredi. Her işaretten sonra alkış. Yaşlı bir köylü bastonun ucunu takip etti; en son kendisine döndü, telaşlandı.\\n\\nAkşam kompartımanda Başbakan gazeteleri okuyor. İnsanlar onu sahiden seviyor. Kendini liberal biliyor, altında da sahiden imzalar var: af, ithalat serbestisi, ezan. Bir muharrir fabrikanın yerini sormuş. Kenarına not düştü: “Kim bu?”", [
+O("t45.401", "Bastonun Ucu", "Yeni Cumhurbaşkanı trenden indi. Partiler üstü olması beklenen makamda, elinde üstünde parti arması olan bastonu, kalabalığa sırayla gösteriyor: şuraya fabrika, buraya köprü, sana kredi. Her işaretten sonra alkış. Yaşlı bir köylü bastonun ucunu takip etti; en son kendisine döndü, telaşlandı.\\n\\nAkşam kompartımanda Başbakan gazeteleri okuyor. İnsanlar onu sahiden seviyor. Kendini liberal biliyor, altında da sahiden imzalar var: af, ithalat serbestisi, ezan. Bir muharrir fabrikanın yerini sormuş. Kenarına not düştü: “Kim bu?”", [
     ("“Kim bu” sorusunu sil. Sorusuna cevap yaz.", kurum(6) + rejim(0.04) + pp(-40) + ist(0.02), 4), ("Muharriri bulun. (Tarihî gidiş)", kurum(-5) + rejim(-0.08) + pp(40) + pop("democratic", 0.02) + subay(5), 10), ("Cumhurbaşkanı partiden istifa etsin.", kurum(8) + rejim(0.06) + pp(-90) + pop("democratic", -0.02), 2)], GOST, {
     "n": "Tek partinin okulunda yetişenler tek partiyi sandıkta yendi. Bayar kurucu kadrodan eski bir başbakandı, Menderes'i meclise tek parti sokmuştu. Rakibi yenmek bir gecede oldu. Alışkanlığın seçimi yapılmadı.",
     "k": "Bize diktatör dediler. Koltuğumuza oturunca yastığını bile değiştirmediler.",

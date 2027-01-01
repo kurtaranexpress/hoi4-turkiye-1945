@@ -288,6 +288,7 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_kurum = 15 }
 	set_variable = { t45_borc = 10 }
 	set_variable = { t45_itibar = 12 }
+	set_variable = { t45_kolay = 0 }
 	add_ideas = t45_yer_0
 	t45_gecim_yansit = yes
 	add_dynamic_modifier = { modifier = t45_gecim_dm }
@@ -409,6 +410,14 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.44", "1953-05-30"),
     ("TUR", "t45.246", "1953-07-10"),
     ("TUR", "t45.33", "1953-10-12"),
+    # Ankara'nın Defteri (icerik/defter.py)
+    ("TUR", "t45.360", "1945-06-23"),
+    ("TUR", "t45.383", "1945-06-29"),
+    ("TUR", "t45.425", "1945-07-02"),
+    ("TUR", "t45.429", "1946-02-20"),
+    ("TUR", "t45.375", "1946-03-28"),
+    ("TUR", "t45.426", "1959-05-02"),
+    ("TUR", "t45.428", "1957-11-04"),
     # Ortak iskelet (icerik/duzen.py)
     ("TUR", "t45.404", "1950-10-15"),
     ("TUR", "t45.405", "1954-08-20"),
@@ -498,7 +507,7 @@ def _nb(f): return f"NOT = {{ has_country_flag = {f} }}\n"
 _DP = _TEK + _b("t45_dp_kuruldu") + _nb("t45_dp_yasak") + _nb("t45_sal")
 NU_ = "NOT = { has_country_flag = t45_utopya }\n"
 SART = {
-    406: _DEM + _b('t45_bayar_secildi') + NU_, 407: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n", 409: _BAR + "country_exists = EGY\nHUN = { has_government = communism }\n", 410: _BAR + "country_exists = SYR\n", 411: _DEM + _b('t45_bayar_secildi') + NU_, 412: _DEM + _b('t45_bayar_secildi') + NU_, 413: "country_exists = IRQ\n", 414: _DEM + _b('t45_bayar_secildi') + NU_, 415: _DEM + _b('t45_bayar_secildi') + NU_ + "NOT = { has_country_flag = t45_erken_secim }\n",
+    429: _b('t45_altin'), 426: _DEM + _b('t45_bayar_secildi') + NU_, 428: _DEM + _b('t45_bayar_secildi') + NU_, 406: _DEM + _b('t45_bayar_secildi') + NU_, 407: _DEM + _b('t45_bayar_secildi') + NU_ + "GRE = { exists = yes }\nNOT = { has_war = yes }\n", 409: _BAR + "country_exists = EGY\nHUN = { has_government = communism }\n", 410: _BAR + "country_exists = SYR\n", 411: _DEM + _b('t45_bayar_secildi') + NU_, 412: _DEM + _b('t45_bayar_secildi') + NU_, 413: "country_exists = IRQ\n", 414: _DEM + _b('t45_bayar_secildi') + NU_, 415: _DEM + _b('t45_bayar_secildi') + NU_ + "NOT = { has_country_flag = t45_erken_secim }\nNOT = {\n\t" + var_ust("t45_kurum", 55) + "}\n",
     6: _TEK, 7: _TEK, 8: _BAR, 9: _NKOM, 11: _GER, 12: _TEK, 13: _BAR, 14: _TEK, 15: _TEK + _nb("t45_sal"), 16: _GER, 17: _TEK, 18: _NFAS + _NKOM,
     19: _NKOM + _b("t45_sol_yasal"), 20: _GER + _NKOM + "NOT = { has_idea = t45_truman_yardimi }\n", 21: _NKOM, 22: _TEK + _nb("t45_hakem") + _nb("t45_truman_ret"), 23: _NKOM, 24: _GER + _NKOM,
     25: _NFAS + _NKOM, 27: _BAR, 30: _DEM, 31: _BAR + _NKOM, 32: _BAR + "NOT = { has_global_flag = t45_wallace }\n", 34: _NKOM + _nb("t45_nazim_ozgur"), 39: _TEK, 40: _GER, 41: _TEK, 43: _TEK,
