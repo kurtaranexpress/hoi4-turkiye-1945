@@ -512,31 +512,44 @@ t45_aylik = {
 		set_country_flag = { flag = t45_f_madde days = 9000 value = 1 }
 		country_event = { id = t45.247 days = 3 }
 	}
-	random_list = {
-		14 = { }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k100 } country_event = { id = t45.100 random_hours = 200 } set_country_flag = t45_k100 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k101 } country_event = { id = t45.101 random_hours = 200 } set_country_flag = t45_k101 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k102 } country_event = { id = t45.102 random_hours = 200 } set_country_flag = t45_k102 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k103 } country_event = { id = t45.103 random_hours = 200 } set_country_flag = t45_k103 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k104 } country_event = { id = t45.104 random_hours = 200 } set_country_flag = t45_k104 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k105 } country_event = { id = t45.105 random_hours = 200 } set_country_flag = t45_k105 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k106 } country_event = { id = t45.106 random_hours = 200 } set_country_flag = t45_k106 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k107 } country_event = { id = t45.107 random_hours = 200 } set_country_flag = t45_k107 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k108 } country_event = { id = t45.108 random_hours = 200 } set_country_flag = t45_k108 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k109 } country_event = { id = t45.109 random_hours = 200 } set_country_flag = t45_k109 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k110 } country_event = { id = t45.110 random_hours = 200 } set_country_flag = t45_k110 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k111 } country_event = { id = t45.111 random_hours = 200 } set_country_flag = t45_k111 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k112 } country_event = { id = t45.112 random_hours = 200 } set_country_flag = t45_k112 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k113 } country_event = { id = t45.113 random_hours = 200 } set_country_flag = t45_k113 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k114 } country_event = { id = t45.114 random_hours = 200 } set_country_flag = t45_k114 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k115 } country_event = { id = t45.115 random_hours = 200 } set_country_flag = t45_k115 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k116 } country_event = { id = t45.116 random_hours = 200 } set_country_flag = t45_k116 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k117 } country_event = { id = t45.117 random_hours = 200 } set_country_flag = t45_k117 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k118 } country_event = { id = t45.118 random_hours = 200 } set_country_flag = t45_k118 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k119 } country_event = { id = t45.119 random_hours = 200 } set_country_flag = t45_k119 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k120 } country_event = { id = t45.120 random_hours = 200 } set_country_flag = t45_k120 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k121 } country_event = { id = t45.121 random_hours = 200 } set_country_flag = t45_k121 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k122 } country_event = { id = t45.122 random_hours = 200 } set_country_flag = t45_k122 }
-		1 = { modifier = { factor = 0 has_country_flag = t45_k123 } country_event = { id = t45.123 random_hours = 200 } set_country_flag = t45_k123 }
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ara }
+			OR = {
+				check_variable = { var = t45_kultur_say value = 9 compare = less_than }
+				AND = {
+					check_variable = { var = t45_kultur_say value = 16 compare = less_than }
+					check_variable = { var = t45_itibar value = 35 compare = greater_than_or_equals }
+				}
+				check_variable = { var = t45_itibar value = 60 compare = greater_than_or_equals }
+			}
+		}
+		random_list = {
+			24 = { }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k100 } country_event = { id = t45.100 random_hours = 200 } set_country_flag = t45_k100 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k101 } country_event = { id = t45.101 random_hours = 200 } set_country_flag = t45_k101 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k102 } country_event = { id = t45.102 random_hours = 200 } set_country_flag = t45_k102 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k103 } country_event = { id = t45.103 random_hours = 200 } set_country_flag = t45_k103 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k104 } country_event = { id = t45.104 random_hours = 200 } set_country_flag = t45_k104 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k105 } country_event = { id = t45.105 random_hours = 200 } set_country_flag = t45_k105 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k106 } country_event = { id = t45.106 random_hours = 200 } set_country_flag = t45_k106 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k107 } country_event = { id = t45.107 random_hours = 200 } set_country_flag = t45_k107 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k108 } country_event = { id = t45.108 random_hours = 200 } set_country_flag = t45_k108 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k109 } country_event = { id = t45.109 random_hours = 200 } set_country_flag = t45_k109 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k110 } country_event = { id = t45.110 random_hours = 200 } set_country_flag = t45_k110 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k111 } country_event = { id = t45.111 random_hours = 200 } set_country_flag = t45_k111 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k112 } country_event = { id = t45.112 random_hours = 200 } set_country_flag = t45_k112 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k113 } country_event = { id = t45.113 random_hours = 200 } set_country_flag = t45_k113 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k114 } country_event = { id = t45.114 random_hours = 200 } set_country_flag = t45_k114 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k115 } country_event = { id = t45.115 random_hours = 200 } set_country_flag = t45_k115 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k116 } country_event = { id = t45.116 random_hours = 200 } set_country_flag = t45_k116 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k117 } country_event = { id = t45.117 random_hours = 200 } set_country_flag = t45_k117 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k118 } country_event = { id = t45.118 random_hours = 200 } set_country_flag = t45_k118 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k119 } country_event = { id = t45.119 random_hours = 200 } set_country_flag = t45_k119 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k120 } country_event = { id = t45.120 random_hours = 200 } set_country_flag = t45_k120 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k121 } country_event = { id = t45.121 random_hours = 200 } set_country_flag = t45_k121 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k122 } country_event = { id = t45.122 random_hours = 200 } set_country_flag = t45_k122 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+			1 = { modifier = { factor = 0 has_country_flag = t45_k123 } country_event = { id = t45.123 random_hours = 200 } set_country_flag = t45_k123 set_country_flag = { flag = t45_ara days = 45 value = 1 } add_to_variable = { var = t45_kultur_say value = 1 } }
+		}
 	}
 }

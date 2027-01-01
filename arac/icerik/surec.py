@@ -30,16 +30,21 @@ HATIRA = []
 S_M = []   # aylık başlangıç denetimleri
 IZ = loc("t45_iz_tt", "§YBu, unutulmayacak.§!")
 def iz(key, n): return f"custom_effect_tooltip = {IZ}\nhidden_effect = {{ add_to_variable = {{ var = t45_p_{key} value = {n} }} }}\n" if n else ""
+DOSYA = []
+kategori("t45_dosya", "Masadaki Dosyalar", "Kimsenin aceleyle istemediği, açılırsa iş çıkaracak dosyalar. Açmazsan kimse sormaz. Açarsan peşini bırakamazsın; aynı anda en çok iki üç iş yürür.", oncelik=165)
 AC = lambda n: f"add_to_variable = {{ var = t45_acik value = {n} }}\n"
-def basla(key, kosul_, ilk, gun=6, sinir=2):
+def basla(key, kosul_, ilk, gun=6, sinir=2, dosya=None):
     """sinir: aynı anda açık süreç sayısı bu kadarsa bekler (0: beklemez)."""
+    if dosya:   # kendiliğinden gelmez: oyuncu masadaki dosyayı açarsa başlar
+        karar("t45_dosya", f"t45_ds_{key}", dosya[0], dosya[1], dosya[2] if len(dosya) > 2 else 30, f"set_country_flag = t45_sr_{key}\nhidden_effect = {{\n\t{AC(1).strip() if sinir else '# sayılmaz'}\n\tset_variable = {{ t45_p_{key} = 0 }}\n\tcountry_event = {{ id = t45.{ilk} days = {gun} random_days = 12 }}\n}}\n", kosul_ + _nb('t45_sr_' + key), va('t45_acik', sinir) if sinir else "", bir_kez=True, ai=0)
+        DOSYA.append("t45_ds_" + key); return
     kosul_ += va('t45_acik', sinir) if sinir else ''
     S_M.append(f"if = {{\n\tlimit = {{\n{gir(kosul_ + _nb('t45_sr_' + key), 2)}\n\t}}\n\tset_country_flag = t45_sr_{key}\n\t{AC(1).strip() if sinir else '# sayılmaz'}\n\tset_variable = {{ t45_p_{key} = 0 }}\n\tcountry_event = {{ id = t45.{ilk} days = {gun} random_days = 12 }}\n}}")
-def surec(key, no, kosul_, perdeler, sonlar, hal=(), esikler=(3, 0), dur="", sinir=2):
+def surec(key, no, kosul_, perdeler, sonlar, hal=(), esikler=(3, 0), dur="", sinir=2, dosya=None):
     # dur: bu koşul bozulursa süreç yarıda kapanır
     """perdeler: [(başlık, metin, [(seçenek, etki, puan, ai[, koşul])], resim, notlar, sonrakine gün)]; sonlar: iyi, orta, kötü -> (başlık, metin, [(seçenek, etki)], resim, not).
     hal: son gün ülkenin hâlinden gelen puan [(koşul, puan)]."""
-    basla(key, kosul_, no, sinir=sinir)
+    basla(key, kosul_, no, sinir=sinir, dosya=dosya)
     n = len(perdeler)
     for i, (bas, met, sec, resim, nt, gun) in enumerate(perdeler):
         sira = (no + i + 1 + (1000 if dur else 0)) if i < n - 1 else no + 9 + 1000
@@ -94,7 +99,7 @@ surec("traktor", 610, DUZ + "date > 1948.11.1\nOR = {\n\thas_idea = t45_marshall
  [("Makineyi Yöneten Köy", "Polatlı'da bir atölye, tabelası elle yazılmış: “Conta bulunur.” Traktörler sırayla çalışıyor, çayır yerinde, Veli'nin koyunları şişman. Haber filmi ekibi geldi, çekecek bir şey bulamadı. Her şey olağandı.", [("Orkestra yine çalsın.", gecim(-8) + miras("traktor_iyi", "Conta bulunur", yapi=0.05, tuketim=-0.02))], OL, "Başarılı tarım filme gelmez. Biçerdöver bir kez güzeldir, conta her gün lazımdır."),
   ("Yarısı Ahırda", "Traktörlerin yarısı sürüyor, yarısı paslanıyor. Köylü pratik: paslananı kümes yaptı, lastiğini ayakkabı. Banka taksiti ikisi için de aynı.", [("Yedek parçayı burada yap, geç de olsa.", borc(5) + bina(49, "industrial_complex") + miras("traktor_orta", "Yarısı sürüyor", yapi=0.02)), ("Kümesler iyiymiş.", gecim(4))], YAZ, "İthal edilen makine değil, alışkanlıktır. Makine gelir, alışkanlık gümrükte bekler."),
   ("Toz", "Kurak bir öğlen. Sürülen tepenin toprağı havada, güneş kahverengi. Traktör gölgede duruyor, mazotu yok, taksidi var. Haber filmindeki çocuk büyümüş, babasına artık soru sormuyor: süpürülecek bir şey kalmadı.", [("Tepeye ağaç, köye yeni hesap.", borc(7) + gecim(6) + pp(-60)), ("Yağmur duası.", gecim(12) + borc(4) + miras("traktor_kotu", "Sürülen çayırın tozu", tuketim=0.03, nufus=-0.03))], PROT, "Üretim artışının bir kısmı verim değildi, yeni sürülmüş yerdi. O hesap bir kez yapılır.")],
- hal=[(_b("t45_toprak_tuttu"), 1), (K("ziraat", 50), 1), (va("t45_borc", 45), 1), (_b("t45_silo"), 1)], esikler=(6, 1))
+ hal=[(_b("t45_toprak_tuttu"), 1), (K("ziraat", 50), 1), (va("t45_borc", 45), 1), (_b("t45_silo"), 1)], esikler=(6, 1), dosya=("Gelen Makineler", "İskelede sandıklar. İçlerinde ne olduğunu herkes biliyor, nereye gideceklerini kimse."))
 
 # ================================================================ 3. Demir ağlar: 1950'de 7.671 km ray; sonra on yılda 224 km eklendi (dergipark 219703)
 surec("ray", 620, DUZ + "date > 1946.11.1\nNOT = { has_war = yes }\n", [
@@ -109,7 +114,7 @@ surec("ray", 620, DUZ + "date > 1946.11.1\nNOT = { has_war = yes }\n", [
  [("Aktarma", "Muşlu bir çocuk kızakla değil kamyonla istasyona indi, trene bindi, ertesi gün Ankara'da. Tek bilet, üç araç. Biletin arkasına marşın öbür mısrasını yazdı. Öğretmeni puan kırdı: “Bilete yazı yazılmaz.”", [("Bileti sakla.", gecim(-4) + miras("ray_iyi", "Tek bilet, üç araç", yapi=0.04, ikmal=-0.06, sanayi=0.03))], OL, "İyi ulaştırma kimsenin aklına gelmez. İnsan yolu, ancak yol kötüyse düşünür."),
   ("İki Saat Rötar", "Tren geç geliyor, otobüs erken kalkıyor. Vatandaş ikisinin arasında, istasyon bahçesinde domates yetiştirdi.", [("Domatesler iyi, tarifeyi düzelt.", pp(-50) + miras("ray_orta", "İstasyonda domates", ikmal=-0.02)), ("Herkes alışır.", gecim(3))], E_ + "generic_train", "Gecikme, yoksul ülkelerde saat değil, mevsim birimiyle ölçülür."),
   ("Paslı Makas", "Makas paslandı, hat kapandı. Yol var, kamyon var; dövizin bittiği ay mazot yok. Erzurum'a kömür gitmedi, Erzurum'dan patates gelmedi. Rıza emekli maaşını almaya yürüyerek gitti, raylardan: en düz yol hâlâ orasıydı.", [("Rayı aç.", borc(8) + kr("demir", 12)), ("Kamyon kiralayın.", borc(5) + gecim(5) + miras("ray_kotu", "Mazotun varsa yol var", ikmal=0.06, tuketim=0.02))], PROT, "Ucuz görünen yol, petrolü kendinin olmayan ülkede taksitle ödenir.")],
- hal=[(K("demir", 55), 1), (va("t45_borc", 50), 1), (_b("t45_d_yol"), 1)], esikler=(5, 1))
+ hal=[(K("demir", 55), 1), (va("t45_borc", 50), 1), (_b("t45_d_yol"), 1)], esikler=(5, 1), dosya=("Makinistin Şikâyeti", "Bir makinistten üç sayfa. İlk ikisi lokomotif hakkında, üçüncüsü de lokomotif hakkında."))
 
 # ================================================================ 4. Köy Enstitüleri: 17 Nisan. Yücel-Öner davası 17 Nisan - 19 Kasım 1947 (dergipark 1876239), 6234 sayılı kanun 1954
 surec("enstitu", 630, _TEK + "date > 1946.8.20\n", [
@@ -141,7 +146,7 @@ surec("ocak", 650, DUZ + "date > 1949.5.15\n", [
  [("Kasabanın Salonu", "Salonun yeni tabelasında yalnız “Salon” yazıyor. Pazartesi Gökalp, salı Nâzım tartışılıyor, çarşamba düğün var. Düğünde ikisinin hatibi de halay başı olmak istedi. Gelin karar verdi.", [("Çarşambaları artır.", ist(0.03) + miras("ocak_iyi", "Tabelada yalnız Salon yazıyor", ist=0.03, arge=0.02))], P + "political_rally", "Bir kurumu partiden ayırmanın yolu onu kapatmak değil, anahtarını kasabaya vermektir. Gerçekte bunu kimse denemedi."),
   ("İki Anahtar", "Salonda iki kilit var, iki anahtar, bir hademe. Hademe ikisini de taşıyor, memlekette en çok barışı o sağladı, asgari ücretle.", [("Hademeye maaş zammı.", borc(1) + miras("ocak_orta", "İki kilit, bir hademe", ist=0.01)), ("Üçüncü kilit.", kurum(-2) + pp(40))], YAZ, "Uzlaşma çoğu zaman tarihe geçmez, kapıcı odasında oturur."),
   ("Boş Salon", "Salon boş. Piyano açık artırmada, alan adam bar işletiyor. Gençler iki ayrı kahvede, birbirinin adını duvara yazıyor. Kahveci boyacı çağırdı, boyacı sordu: “Hangi renk?” Kahveci uzun düşündü, griyi seçti.", [("Salonu yeniden aç, piyanoyu geri al.", borc(3) + pp(-60)), ("Gri iyidir.", pop("fascism", 0.02) + pop("communism", 0.02) + miras("ocak_kotu", "Gençler iki ayrı kahvede", ist=-0.03, arge=-0.02))], GOST, "Gençler tartışacak yer bulamayınca tartışmayı bırakmaz, sokakta sürdürür. 1970'lerde bu cümle kısaldı.")],
- hal=[(K("halkev", 50), 1), (vu("t45_kurum", 40), 1), (_b("t45_cozum_hurriyet"), 1)], esikler=(6, 1))
+ hal=[(K("halkev", 50), 1), (vu("t45_kurum", 40), 1), (_b("t45_cozum_hurriyet"), 1)], esikler=(6, 1), dosya=("Badananın Altı", "Bir kasaba salonunda badana dökülüyor. Altından eski bir yazı çıkıyor, okuyan süpürgeyi bırakıyor."))
 
 # ================================================================ 6. Kinin, röntgen, iğne: Sıtma Savaşı Kanunu 21 Şubat 1946; BCG 1953-59: 7 milyon aşı (ehne.fr, ctad 20/41)
 surec("saglik", 660, "date > 1946.2.21\n", [
@@ -156,7 +161,7 @@ surec("saglik", 660, "date > 1946.2.21\n", [
  [("Nermin'in Filmi", "Nermin'in yeni filminde leke yok. Annesi filmi pencereye astı, perde niyetine. Sokaktan geçen herkes kızın ciğerlerini gördü, tertemiz. Cevdet emekli oldu, kinin kutusuna tütün koyuyor.", [("Sanatoryuma bir de bahçe.", gecim(-5) + miras("saglik_iyi", "Nermin'in ciğerleri tertemiz", nufus=0.12, ist=0.02))], OL, "Kazanılan en büyük savaşın anıtı yoktur. Mezarlıkta küçük mezarların azalmasıyla anlaşılır."),
   ("Yaz Gidip Kış Gelen", "Sıtma gitti, verem oturuyor. Sanatoryumda yatak on iki oldu, sıra yüz yirmi. Bekleyenler birbirinin öksürüğünü tanıyor.", [("Yatakları çoğalt.", borc(6) + miras("saglik_orta", "Sıra yüz yirmi", nufus=0.05)), ("Sıra ilerliyor.", ist(-0.02) + miras("saglik_orta", "Sıra yüz yirmi", nufus=0.02))], YAZ, "Yarısı kazanılmış sağlık savaşında ölenler, yanlış mahallede oturanlardır."),
   ("Karne Defterinde Çizgi", "Öğretmen yoklama defterinde üç ismin üstünü çizdi. Kalemi cetvelle yürüttü ki düzgün olsun. Sınıf sustu. Arkadan bir çocuk öksürdü, kimse arkasına bakmadı.", [("Ne gerekiyorsa. Bugün.", borc(10) + gecim(3) + miras("saglik_orta", "Sıra yüz yirmi", nufus=0.02)), ("Kader.", ist(-0.04) + miras("saglik_kotu", "Defterde üç çizgi", nufus=-0.08, sanayi=-0.02))], GOST, "İstatistikte “önlenebilir ölüm” diye bir sütun vardır. O yıllarda doldurulmadı.")],
- hal=[(K("hifzi", 60), 1), (va("t45_hard", 45), 1), (_b("t45_dogu_hastane"), 1)], esikler=(6, 2))
+ hal=[(K("hifzi", 60), 1), (va("t45_hard", 45), 1), (_b("t45_dogu_hastane"), 1)], esikler=(6, 2), dosya=("Çukurova'dan Acı Bir Hap", "Zarfta bir hap, yanında tek satır: “Çarşıda bundan pahalısı var.”"))
 
 # ================================================================ 7. Kuyunun ağzı: Zonguldak iş mükellefiyeti 1940-47
 surec("kuyu", 670, "date > 1945.9.20\ndate < 1946.9.1\n" + _NKOM, [
