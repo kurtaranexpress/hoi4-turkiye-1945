@@ -3604,7 +3604,10 @@ focus_tree = {
 				t45_gecim_yansit = yes
 			}
 			SOV = { add_ideas = t45_milliyetler }
-			create_wargoal = { target = SOV type = take_state_focus generator = { 229 } }
+			if = {
+				limit = { NOT = { has_global_flag = t45_sscb_dagildi } }
+				create_wargoal = { target = SOV type = take_state_focus generator = { 229 } }
+			}
 			custom_effect_tooltip = t45_bati_p5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_west value = 5 }
@@ -3631,7 +3634,10 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_ulku_ust100_tt check_variable = { var = t45_ulku value = 100 compare = greater_than_or_equals } }
 			custom_trigger_tooltip = { tooltip = t45_pasa_alt50_tt check_variable = { var = t45_pasa value = 50 compare = less_than } }
-			owns_state = 229
+			OR = {
+				owns_state = 229
+				AND = { has_global_flag = t45_sscb_dagildi country_exists = AZR }
+			}
 			NOT = { has_war_with = SOV }
 		}
 		ai_will_do = { factor = 5 }
@@ -3641,9 +3647,16 @@ focus_tree = {
 			set_country_flag = t45_utopya
 			country_event = { id = t45.223 }
 			if = {
-				limit = { country_exists = AZR }
+				limit = { NOT = { owns_state = 229 } is_in_faction = no }
+				create_faction = t45_kafkas_masasi
+				if = { limit = { country_exists = AZR } add_to_faction = AZR }
+				if = { limit = { country_exists = GEO } add_to_faction = GEO }
+				if = { limit = { country_exists = DAG } add_to_faction = DAG }
+			}
+			if = {
+				limit = { owns_state = 229 country_exists = AZR }
 				AZR = { transfer_state = 229 }
-				else = { release_puppet = AZR }
+				else = { if = { limit = { owns_state = 229 } release_puppet = AZR } }
 			}
 		}
 	}
@@ -3658,6 +3671,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_pasa_ust50_tt check_variable = { var = t45_pasa value = 50 compare = greater_than_or_equals } }
+			NOT = { has_global_flag = t45_sscb_dagildi }
 		}
 		ai_will_do = { factor = 0 }
 		completion_reward = {

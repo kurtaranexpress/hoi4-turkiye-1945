@@ -42,6 +42,7 @@ GOSTERGE = {
     "bati": ("t45_west", "Batı'nın Güveni", False),
     "gecim": ("t45_hard", "Geçim Sıkıntısı", True),
     "ulku": ("t45_ulku", "Ülküye Yürüyüş", False),
+    "catlak": ("t45_catlak", "Sovyet Çatlağı", False),
     "pasa": ("t45_pasa", "Enver Paşa'ya Kayış", True),
 }
 

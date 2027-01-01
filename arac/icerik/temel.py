@@ -67,6 +67,10 @@ kural("t45_yunan", "Yunan iç savaşı", [
     ("SERBEST", "Cephede belli olsun", "Savaşı ordular ve senin yardımların belirler."),
     ("TARIHI", "Hükümet kazanır", "1949 sonbaharında sürmekteyse hükümet üstün gelir."),
     ("DSE", "Demokratik Ordu kazanır", "1949 sonbaharında sürmekteyse Vafiadis'in ordusu Atina'ya girer.")])
+kural("t45_sscb", "Sovyetler Birliği'nin kaderi", [
+    ("ACIK", "Kapı açık", "Sovyet Çatlağı 100'e ulaşırsa birlik dağılır. Kendiliğinden ulaşması zordur, itmek gerekir."),
+    ("TARIHI", "Dağılmaz", "Çatlak ne kadar büyürse büyüsün birlik ayakta kalır."),
+    ("KAOS", "Stalin'den sonra tufan", "5 Mart 1953 çatlağı bir anda büyütür.")])
 kural("t45_cin", "Çin iç savaşı", [
     ("MAO", "Mao kazanır", "1949'da Halk Cumhuriyeti ilan edilir."),
     ("CAN", "Çan Kay-şek kazanır", "Milliyetçiler anakarada kalır.")])
@@ -112,6 +116,7 @@ t45_kelepce = {
 	clamp_variable = { var = t45_hard min = 0 max = 100 }
 	clamp_variable = { var = t45_subay min = 0 max = 100 }
 	clamp_variable = { var = t45_pasa min = 0 max = 100 }
+	clamp_variable = { var = t45_catlak min = 0 max = 100 }
 	t45_gecim_yansit = yes
 }
 ''')
@@ -254,6 +259,7 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_west = 15 }
 	set_variable = { t45_hard = 55 }
 	set_variable = { t45_subay = 20 }
+	set_variable = { t45_catlak = 5 }
 	t45_gecim_yansit = yes
 	add_dynamic_modifier = { modifier = t45_gecim_dm }
 	add_dynamic_modifier = { modifier = t45_golge_dm }
@@ -293,6 +299,7 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.45", "1945-10-27"),
     ("TUR", "t45.7", "1945-11-01"),
     ("TUR", "t45.8", "1945-11-02"),
+    ("TUR", "t45.240", "1945-11-28"),
     ("TUR", "t45.9", "1945-12-04"),
     ("TUR", "t45.50", "1945-12-12"),
     ("TUR", "t45.11", "1945-12-20"),
@@ -320,6 +327,7 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.19", "1946-12-16"),
     ("TUR", "t45.161", "1946-12-18"),
     ("TUR", "t45.230", "1947-01-20"),
+    ("TUR", "t45.241", "1947-02-05"),
     ("TUR", "t45.20", "1947-03-12"),
     ("TUR", "t45.21", "1947-04-10"),
     ("TUR", "t45.163", "1947-06-10"),
@@ -340,8 +348,10 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.229", "1948-11-14"),
     ("TUR", "t45.173", "1949-02-01"),
     ("TUR", "t45.213", "1949-03-02"),
+    ("TUR", "t45.242", "1949-03-29"),
     ("TUR", "t45.27", "1949-04-04"),
     ("TUR", "t45.206", "1949-04-05"),
+    ("TUR", "t45.243", "1949-09-23"),
     ("TUR", "t45.207", "1949-10-01"),
     ("TUR", "t45.208", "1949-10-16"),
     ("TUR", "t45.58", "1950-01-20"),
@@ -361,17 +371,21 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.178", "1951-08-10"),
     ("TUR", "t45.184", "1951-09-20"),
     ("TUR", "t45.175", "1951-10-26"),
+    ("TUR", "t45.244", "1951-11-20"),
     ("TUR", "t45.32", "1952-02-18"),
     ("TUR", "t45.222", "1952-06-16"),
     ("TUR", "t45.183", "1952-07-31"),
     ("TUR", "t45.176", "1952-11-23"),
+    ("TUR", "t45.245", "1953-03-06"),
     ("TUR", "t45.44", "1953-05-30"),
+    ("TUR", "t45.246", "1953-07-10"),
     ("TUR", "t45.33", "1953-10-12"),
 ]]
 # Tarihî olay, dünyası hâlâ duruyorsa gelir
 _TEK, _DEM = "has_government = neutrality\n", "has_government = democratic\n"
 _NKOM, _NFAS = "NOT = { has_government = communism }\n", "NOT = { has_government = fascism }\n"
-_BAR = "NOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
+_DUR = "NOT = { has_global_flag = t45_sscb_dagildi }\n"
+_BAR = _DUR + "NOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
 _GER = _BAR + "NOT = { has_country_flag = t45_sovyet_anlasma }\n"
 def _b(f): return f"has_country_flag = {f}\n"
 def _nb(f): return f"NOT = {{ has_country_flag = {f} }}\n"
@@ -383,7 +397,7 @@ SART = {
     44: _BAR, 45: _GER, 46: _GER, 48: _TEK,
     153: _TEK, 157: _b("t45_dp_kuruldu") + _nb("t45_ad_dogangunes") + _nb("t45_dp_yasak"), 158: _DP, 159: "has_idea = t45_hileli_sandik\n" + _TEK, 160: "has_idea = t45_hileli_sandik\n" + _DP, 161: _DP, 162: _TEK + _b("t45_hakem"), 163: _DP,
     164: _NFAS + _NKOM + _nb("t45_sal"), 166: _DEM + _nb("t45_secim_iptal"), 169: _DEM + _b("t45_bayar_secildi"), 173: _TEK, 174: _TEK, 175: _NKOM, 176: _NFAS + _NKOM, 177: _b("t45_nazim_kacacak"), 178: _DEM, 179: _DEM,
-    221: _b("t45_yol_hanedan") + "NOT = { has_country_flag = t45_utopya }\n", 222: _DEM + "NOT = { has_idea = t45_utopya_sessiz }\nNOT = { has_idea = t45_utopya_tacli }\n", 229: _TEK + _nb("t45_cunta"), 230: _DP, 231: _DEM + _b("t45_bayar_secildi"), 232: _DP,
+    **{n: _DUR for n in range(240, 247)}, 221: _b("t45_yol_hanedan") + "NOT = { has_country_flag = t45_utopya }\n", 222: _DEM + "NOT = { has_idea = t45_utopya_sessiz }\nNOT = { has_idea = t45_utopya_tacli }\n", 229: _TEK + _nb("t45_cunta"), 230: _DP, 231: _DEM + _b("t45_bayar_secildi"), 232: _DP,
     183: _NFAS + _NKOM, 184: _GER + _NKOM + _nb("t45_natoda") + "NOT = { has_global_flag = t45_wallace }\n",
 }
 def _takvim_no(o):
@@ -469,6 +483,14 @@ ay("has_country_flag = t45_iran_destek\nhas_global_flag = t45_iran_bunalimi", ("
 ay("has_country_flag = t45_tebriz_yasiyor", ("sov", 0.3), ("bati", -0.3))
 ay("has_country_flag = t45_atina_destek\nany_country = { original_tag = GRE has_civil_war = yes }", ("bati", 0.3))
 ay("has_country_flag = t45_dse_destek\nany_country = { original_tag = GRE has_civil_war = yes }", ("bati", -0.5), ("sov", -0.4))
+# Sovyet Çatlağı
+ay("NOT = { has_global_flag = t45_sscb_dagildi }", ("t45_catlak", -0.2))
+ay("date > 1948.6.28\nYUG = { has_government = communism is_subject = no }", ("t45_catlak", 0.2))
+ay("date > 1953.3.6", ("t45_catlak", 0.4))
+ay("SOV = { has_war_with = USA }", ("t45_catlak", 3))
+ay("SOV = { has_war_with = TUR }", ("t45_catlak", 1.5))
+ay("SOV = { has_idea = t45_milliyetler }", ("t45_catlak", 1.5))
+ay("has_global_flag = t45_sscb_dagildi", ("sov", -4))
 # Kışla: görünmeyen gösterge
 ay(None, ("t45_subay", -0.3))
 ay("has_idea = t45_hileli_sandik", ("t45_subay", 0.9))
@@ -505,7 +527,7 @@ A.append("""if = {
 t45_kelepce = yes""")
 # Eşikler
 def esik(ko, fl, ol, gun): A.append(f"if = {{\n\tlimit = {{\n{gir(ko, 2)}\n\t\tNOT = {{ has_country_flag = {fl} }}\n\t}}\n\tset_country_flag = {{ flag = {fl} days = {gun} value = 1 }}\n\tcountry_event = {{ id = {ol} days = 3 }}\n}}")
-BARIS = "NOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
+BARIS = "NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
 esik(BARIS + var_ust("t45_soviet", 45), "t45_f_sinir", "t45.60", 300)
 esik(BARIS + var_ust("t45_soviet", 65), "t45_f_yiginak", "t45.61", 365)
 esik(BARIS + var_ust("t45_soviet", 85), "t45_f_ultimatom", "t45.62", 540)
@@ -519,6 +541,7 @@ SIVIL = "NOT = { has_government = fascism }\nNOT = { has_government = communism 
 esik(SIVIL + "date > 1946.8.15\n" + var_ust("t45_subay", 45), "t45_f_salon", "t45.150", 540)
 esik(SIVIL + "date > 1947.1.1\n" + var_ust("t45_subay", 80), "t45_f_cunta", "t45.151", 540)
 esik(var_ust("t45_west", 50) + "has_government = neutrality\ndate > 1946.6.1", "t45_f_rotatif", "t45.171", 9000)
+esik("NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_game_rule = { rule = t45_sscb option = TARIHI } }\n" + var_ust("t45_catlak", 100), "t45_f_dagilma", "t45.250", 9000)
 # Rastgele kültür ve toplum
 K = [f"1 = {{ modifier = {{ factor = 0 has_country_flag = t45_k{i} }} country_event = {{ id = t45.{i} random_hours = 200 }} set_country_flag = t45_k{i} }}" for i in range(100, 124)]
 A.append("random_list = {\n\t14 = { }\n" + gir("\n".join(K)) + "\n}")
