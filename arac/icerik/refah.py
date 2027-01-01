@@ -61,11 +61,11 @@ O("t45.997", "Sıradan Bir Salı", "Bugün önemli bir şey olmadı. Gazeteler b
     ("Evet, başbakandı.", ist(0.05) + kurum(5) + miras("refah_iyi", "Sıradan bir salı", ist=0.04, pp=0.05), 5), ("Kedinin adı neymiş?", ist(0.06) + itibar(5) + miras("refah_iyi", "Sıradan bir salı", ist=0.05, arge=0.03), 5)], OL, {"n": "Tarih kitapları olaylı günleri yazar. Siyasetin gayesi, tarihçiyi işsiz bırakan günlerdir."})
 
 # ---------------------------------------------------------------- 1956-61: işler yolundayken gelen sorular
-# Yalnız en az üç büyük derdi çözmüş ülkeye gelir. Her biri bir kez, kendi penceresinde, ayda yarı yarıya ihtimalle.
+# Yalnız en az üç büyük derdi çözmüş ülkeye gelir. Her biri en çok bir kez, kendi penceresinde; her oyunda bir bölümü eksik kalır.
 def gec(no, bas, son, baslik, metin_, sec, resim, notu, ek=""):
     O(f"t45.{no}", baslik, metin_ + "\\n\\n§g(Sahne kurgudur.)§!", sec, resim, {"n": notu})
     ayda(AC_ + vu(N_, 3) + _nb("t45_cunta") + f"date > {bas}\ndate < {son}\n" + ek + _nb("t45_ara") + _nb(f"t45_kr_{no}"),
-         f"random = {{\n\tchance = 50\n\tset_country_flag = t45_kr_{no}\n\tset_country_flag = {{ flag = t45_ara days = 45 value = 1 }}\n\tcountry_event = {{ id = t45.{no} days = 4 random_days = 14 }}\n}}\n")
+         f"random_list = {{\n\t45 = {{ }}\n\t15 = {{ set_country_flag = t45_kr_{no} }}\n\t40 = {{\n\t\tset_country_flag = t45_kr_{no}\n\t\tset_country_flag = {{ flag = t45_ara days = 45 value = 1 }}\n\t\tcountry_event = {{ id = t45.{no} days = 4 random_days = 14 }}\n\t}}\n}}\n")   # dörtte biri o oyunda hiç gelmez
 R = lambda a: "GFX_t45_olay_" + a
 gec(2163, "1956.10.1", "1957.9.1", "Meclis'in Arkasındaki Barakalar", "Meclis binasının arkasında birkaç baraka, kapısında İngilizce bir levha: teknik üniversite. Dersler İngilizce, sıralar ödünç. Koridorda iki profesör tartışıyor. Biri dünyanın dilini öğrenmeyen mühendisin köprüyü iki kere icat edeceğini söylüyor. Öteki, kendi dilinde hesap yapamayan memleketin köprüyü başkasına çizdireceğini. Talebe saate bakıyor, ikisi de onun hocası.", [
     ("İngilizce sürsün, her ders kitabı Türkçeye çevrilsin.", borc(3) + itibar(3) + kurum(2) + pp(-40), 5), ("Yalnız İngilizce. Hoca da dışarıdan gelsin.", bati(3) + borc(4) + miras("teknik_ing", "Barakadan çıkan mühendis", arge=0.03), 6), ("Parayı önce mevcut üniversitelere ver.", kurum(2) + bek(2) + itibar(-1), 4)], YAZ,
@@ -97,3 +97,9 @@ gec(2171, "1956.6.1", "1958.1.1", "Tahran'dan Gelen Defterler", "Komşu başkent
 gec(2172, "1957.9.1", "1959.6.1", "Köşkün Yerine Apartman", "Bir müteahhit eski bir köşkün sahibine geldi: “Bahçeyi ver, sana iki kat.” Aynı hafta sokakta dört köşk daha kâğıt imzaladı. Dut ağacını kesen işçi, çocukken oradan dut çaldığını söyledi. Belediye reisi memnun, su müdürü değil: borunun çapı hâlâ köşk sayısına göre.", [
     ("Önce boru, yol, park; sonra ruhsat.", kurum(4) + bek(3) + borc(2), 4), ("Yapsınlar, herkes ev sahibi olsun.", gecim(-3) + bek(-6) + kurum(-3) + borc(-1), 7), ("Köşkleri listele, arkasına yeni mahalle kur.", itibar(4) + borc(5) + bek(-2), 4)], R("sokak20"),
     "Şehirlerin yüzü çoğu zaman bir plana göre değil, tek tek iyi görünen bin anlaşmaya göre değişti.")
+gec(2173, "1961.4.15", "1961.11.1", "Gökte Bir Binbaşı", "12 Nisan'da bir Sovyet pilotu dünyanın etrafını yüz sekiz dakikada döndü. Haber köy kahvesine ulaştığında imam göğün kaç kat olduğunu biliyordu, öğretmen kaç kilometre olduğunu. İkisi de ilk kez aynı masaya oturdu. Arka sırada bir çocuk elini kaldırdı: “Bizden kim gidecek?” Öğretmen cevabı size yolladı.", [
+    ("Her liseye bir teleskop.", borc(3) + bek(-4) + itibar(2), 6), ("Çocuk haklı: fen lisesi kurulsun.", borc(5) + bek(-3) + miras("fen", "“Bizden kim gidecek?”", arge=0.03), 4), ("Önce köyün yolu, sonra göğün yolu.", bina(350, "infrastructure") + bek(2), 5)], YAZ,
+    "Yuri Gagarin 12 Nisan 1961'de uzaya çıkan ilk insan oldu; kalkarken üsteğmendi, inerken binbaşı. İlk fen lisesi Ankara'da 1964'te açıldı.")
+gec(2174, "1961.9.1", "1962.1.1", "İkiye Bölünen Sokak", "Ağustosta Berlin'de bir sokağın ortasına duvar çekildi. Hariciye'deki genç kâtip haritaya baktı, sonra Lefkoşa'nın, sonra Kars'ın haritasına. Masadakiler onun neyi düşündüğünü anladı. Bir ihtiyar elçi gözlüğünü sildi: “Duvarı ören de bir zamanlar, geçici demişti.”", [
+    ("Komşularla sınır kapılarını artır.", sov(-2) + itibar(3) + bek(-2), 5), ("Müttefiklerin yanında açıkça dur.", bati(5) + sov(3), 6), ("Kıbrıs dosyasını bugün aç, yarına bırakma.", kurum(2) + pp(-40) + itibar(2), 4)], R("disisleri"),
+    "Berlin Duvarı'nın yapımına 13 Ağustos 1961'de başlandı, yirmi sekiz yıl durdu.", "NOT = { has_government = communism }\n")
