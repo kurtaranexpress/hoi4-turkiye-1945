@@ -1,13 +1,14 @@
 """Görsel eşlemesini üretilen dosyalara işler. dsl.bitir çağırır; içerik dosyalarındaki resim ve ikonlar varsayılan kalır."""
 import re
 import dsl
-from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER, RUH, ADAYLI
+from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER, RUH, ADAYLI, KARARG, KATEGORI
 
 GFX = dsl.MOD / "gfx"
 TUR = {  # tür: (klasör, sprite öneki)
     "olay": ("event_pictures/t45", "GFX_t45_olay_"), "odak": ("interface/goals/t45", "GFX_t45_odak_"),
     "danisman": ("interface/ideas/t45", "GFX_idea_t45_"), "lider": ("leaders/T45", "GFX_portrait_t45_"),
-    "ruh": ("interface/ideas/t45_ruh", "GFX_idea_t45_ruh_")}
+    "ruh": ("interface/ideas/t45_ruh", "GFX_idea_t45_ruh_"),
+    "karar": ("interface/decisions/t45", "GFX_decision_"), "kategori": ("interface/decisions/t45_kategori", "GFX_decision_category_")}
 PARLA = """	SpriteType = {{
 		name = "{ad}_shine"
 		texturefile = "{yol}"
@@ -51,6 +52,13 @@ def uygula():
         if k in ODAK and var("odak", k): f["ikon"] = isim("odak", k)
     for k in RUH:
         if k in dsl.FIKIR and var("ruh", k): dsl.FIKIR[k] = re.sub(r"picture = \S+", "picture = t45_ruh_" + k, dsl.FIKIR[k], count=1)
+    for l in dsl.KARAR.values():  # karar kimliği = simge adı
+        for i, m in enumerate(l):
+            k = m.split(" =", 1)[0].strip()
+            if k in KARARG and var("karar", k): l[i] = re.sub(r"icon = \S+", "icon = " + k, m, count=1)
+    y = "common/decisions/categories/t45_kategoriler.txt"
+    for k in KATEGORI:
+        if var("kategori", k): dsl.DOSYA[y] = re.sub(r"(^%s = \{\n\ticon = )\S+" % k, r"\g<1>" + k, dsl.DOSYA[y], count=1, flags=re.M)
     y = "common/characters/t45_kadro.txt"
     for tur, esleme, olcu in (("danisman", DANISMAN, "small"), ("lider", LIDER, "large")):
         for k in esleme:

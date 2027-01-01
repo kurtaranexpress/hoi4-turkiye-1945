@@ -194,3 +194,15 @@ ADAYLI = dict(x.split("=") for x in """
 ADAYLI = {k: [f for f in v.split("/") if f != "x"] for k, v in ADAYLI.items()}
 for _v in ADAYLI.values():
     for _k in _v: FOTO.setdefault(_k, "")
+
+# Karar simgeleri: koltuk adaylarının portreleri (koltuk -> sıradaki kişiler, koltuk.py ile aynı sıra) ve karar kategorilerinin fotoğrafları.
+_K = """bas lacivert saracoglu peker saka gunaltay menderes koprulu
+dis gok saka sadak aras numan_menemencioglu acikalin koprulu fatin_rustu_zorlu
+ic gri uran sukru_sokmensuer erisirgil - - -
+egitim kirmizi yucel - tahsin_banguoglu - tevfik_ileri
+tarim yesil sevket_rasit_hatipoglu oral - -
+kurmay haki orbay omurtak cakmak abdurrahman_nafiz_gurman nuri_yamut"""
+KARARG = {f"t45_kl_{s}_{n}": ("p_" + k, r) for s, r, *v in map(str.split, _K.splitlines()) for n, k in enumerate(v, 1) if k != "-"}
+KATEGORI = {"t45_" + a: (k, r) for a, k, r in (x.split("/") for x in """duzen/meclis2/lacivert defter/meclis28/gri kuzey/leninakan/kizil dr_moskova/bogaz/kizil dr_ekmek/ziraatb/yesil dr_doviz/zonguldak/bakir dr_hurriyet/baski/lacivert
+ dr_kisla/ulusgece/haki dr_dogu/kurtkoy/toprak dr_azinlik/kibrisbag/gok sandik/ulusmeclis/kirmizi dertler/ankaraev/gri koltuk/eskimeclis/altin kr_toprak/mulkgar/yesil kr_kasa/merkezbank/bakir kr_soz/radyoevi/gok
+ hafiza/etnografya/mor durum/kayserimeydan/toprak anlatici/dizgi/gri ulku_kat/angorameclis/altin enver_kat/enver/zumrut komsular/disisleri/gok ic/ankgar/kirmizi kultur/opera52/mor savas/yamut52/haki""".split())}
