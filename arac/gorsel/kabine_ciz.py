@@ -14,6 +14,7 @@ from cubuk_ciz import zemin, dugme_zemin, KREM, KIZIL
 from icerik.gorsel_esleme import KARARG
 MOD = B.parents[1] / "mod/turkiye1945"; G = MOD / "gfx"; HEDEF = G / "interface/kabine/t45"
 W, H = 48, 64
+KARARG = {**KARARG, "t45_kl_bas_7": ("p_urguplu", "lacivert")}  # karar simgesi olmayan aday
 KIRP = json.loads((B / "kirpma.json").read_text("utf-8"))
 
 
