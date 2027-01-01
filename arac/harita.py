@@ -39,7 +39,7 @@ def yaz():
     def eyalet(i, l, n, tur, ek):
         return (f'state = {{\n\tid = {i}\n\tname = "STATE_{i}"\n\tmanpower = {n}\n\tstate_category = {tur}\n\thistory = {{\n\t\towner = TUR\n{zafer(l)}\n'
                 f"\t\tbuildings = {{\n\t\t\tinfrastructure = {ek}\n\t\t}}\n\t\tadd_core_of = TUR\n\t}}\n\tprovinces = {{ {' '.join(map(str, l))} }}\n\tlocal_supplies = 0.0\n}}\n")
-    DOSYA["history/states/" + os.path.basename(f[0])] = eyalet(354, kalan, nufus - KARS_NUFUS, "town", "2\n\t\t\t9932 = { naval_base = 2 }")
+    DOSYA["history/states/" + os.path.basename(f[0])] = eyalet(354, kalan, nufus - KARS_NUFUS, "town", "2\n\t\t\tair_base = 1\n\t\t\t9932 = { naval_base = 2 }")
     DOSYA[f"history/states/{no}-Kars.txt"] = eyalet(no, KARS, KARS_NUFUS, "rural", "1")
     # Bina noktaları: her nokta hangi ilin üstündeyse o ilin eyaletine gider; eksik kalan türler il merkezlerine konur
     il, mrk = _merkez(set(iller))

@@ -96,7 +96,7 @@ def yer(x, y): return f"position = {{ x = {x} y = {y} }}\n"
 def dugme(ad, sp, x, y, ipucu=""): return blok("buttonType", f'name = "{ad}"\nspriteType = "{sp}"\n{yer(x, y)}orientation = "UPPER_LEFT"\n' + (f'pdx_tooltip = "{ipucu}"\n' if ipucu else "") + "clicksound = click_default\noversound = ui_menu_over")
 def resim(ad, sp, x, y): return blok("iconType", f'name = "{ad}"\nspriteType = "{sp}"\n{yer(x, y)}orientation = "UPPER_LEFT"\nalwaystransparent = yes')
 def metin(ad, t, x, y, w, hiza, font="hoi_18mbs"): return blok("instantTextBoxType", f'name = "{ad}"\n{yer(x, y)}font = "{font}"\ntext = "{t}"\nformat = {hiza}\nmaxWidth = {w}\nmaxHeight = 22\nfixedsize = yes\nalwaystransparent = yes')
-def pencere(ad, x, y, w, h, ic): return blok("containerWindowType", f'name = "{ad}"\n{yer(x, y)}size = {{ width = {w} height = {h} }}\norientation = "UPPER_LEFT"\n{ic}')
+def pencere(ad, x, y, w, h, ic): return blok("containerWindowType", f'name = "{ad}"\n{yer(x, y)}size = {{ width = {w} height = {h} }}\norientation = UPPER_LEFT\n{ic}')
 
 
 # Soldaki ülke pencereleri 544. noktada biter, uyarı simgelerinin ilk sırası 76'da; çubuk ikisine de değmesin diye buradan başlar.
