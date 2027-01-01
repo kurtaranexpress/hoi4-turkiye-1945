@@ -7,16 +7,18 @@ Kişinin görevi ve tarihler gerçektir, "Tarihçinin notu"nda durur; sahnenin a
 metne yazılmaz, çünkü oyuncu o koltuğa başkasını oturtmuş olabilir.
 Kimlikler 2130-2199. icerik.milli'den önce içe aktarılır (S_M'yi milli.py yazar).
 
-Seçeneklerin bıraktığı, ileride bağlanabilecek bayraklar: t45_halkevi_vakif, t45_thk_siparis, t45_belgrad_erken, t45_kamp_kabul, t45_kibris_erken.
+Seçeneklerin bıraktığı, ileride bağlanabilecek bayraklar: t45_halkevi_vakif, t45_thk_siparis, t45_belgrad_erken, t45_kamp_kabul, t45_kibris_erken,
+t45_grev_erken, t45_montaj.
 """
 from dsl import *
-from icerik.temel import _b, _nb, _TEK, _NKOM, _NFAS, _BAR, ARA
+from icerik.temel import _b, _nb, _TEK, _DEM, _NKOM, _NFAS, _BAR, NU_, ARA
 from icerik.olaylar import O, P
 from icerik.surec import S_M
 
 PR = "\\n\\n"
 YAZI, MECLIS, MEYDAN, ASKER, DIS, SANAYI = "GFX_report_event_generic_read_write", P + "opposition_party", P + "political_rally", P + "turkish_soldiers", P + "inonu_diplomacy", P + "industry"
 CUNTASIZ = _nb("t45_cunta")
+DPH = _DEM + _b("t45_bayar_secildi") + NU_ + CUNTASIZ   # seçimle gelmiş Demokrat Parti hükûmeti
 
 
 def sahne(no, ad, bas, son, kosul_, metin, secenek, resim, not_):
@@ -59,6 +61,14 @@ sahne(2133, "Kapanan Tezgâh", "1947.6.25", "1948.2.1", "has_idea = t45_truman_y
        ("Bedava uçak varken para verilmez. Fabrika bakım atölyesi olsun.", bati(2) + gecim(-1), 10),
        ("Tezgâhı Hürkuş'a ve kulüplere bırak, devlet karışmasın.", itibar(1) + pp(-10), 5)], SANAYI,
       "Kurumun fabrikası 1952'de Makina ve Kimya'ya devredildi, uçak yapımı bitti. Hürkuş 1954'te kendi hava yolu şirketini kurdu, borç içinde öldü.")
+
+sahne(2134, "Osmanlı'yı Kim Yazacak?", "1947.9.1", "1948.5.1", _NKOM + CUNTASIZ,
+      "İsmail Hami Danişmend Osmanlı tarihini gün gün yazmaya oturdu; “İzahlı Osmanlı Tarihi Kronolojisi”nin ilk cildi vitrinde. İktisat Fakültesi'nde Ömer Lütfi Barkan başka bir yoldan gidiyor: tahrir defterlerinden köyü, tımarı, vergiyi sayıyor. Biri hanedanın takvimini kuruyor, öteki köylünün hesabını." + PR +
+      "Okul kitabı hâlâ 1930'ların tezini okutuyor; altı yüz yıl birkaç sayfa. Arşivde tasnif bekleyen milyonlarca belge var, tasnif edecek memur bir avuç. Maarif soruyor: ödenek kitaba mı, arşive mi, yoksa hiçbirine mi?",
+      [("Arşive kadro ve ödenek. Belge okunmadan tarih yazılmaz.", itibar(3) + kurum(2) + pp(-20), 10),
+       ("Ders kitabındaki Osmanlı bölümü yeniden yazılsın.", itibar(1) + pp(-10), 6),
+       ("Cumhuriyet'in işi geçmişle değil, gelecekle.", pp(10) + itibar(-1), 5)], YAZI,
+      "Danişmend'in dört ciltlik kronolojisi 1947-1955 arasında çıktı. Barkan'ın tahrir defterlerine dayanan çalışmaları Osmanlı köylüsünü dünya tarihçiliğinin konusu yaptı.")
 
 # ---------------------------------------------------------------- 1948
 sahne(2135, "Tito'nun Kapısı", "1948.7.10", "1949.3.1", _NKOM + _BAR + "YUG = { exists = yes }\n" + CUNTASIZ,
@@ -133,3 +143,70 @@ sahne(2143, "Zincirli Hürriyet", "1949.1.10", "1949.10.1", _TEK + CUNTASIZ,
        ("Hakaret maddesini daralt: yazı yüzünden hapis olmasın.", rejim(0.05) + kurum(2) + bati(1) + pp(-30), 5),
        ("Ceza kesinleşsin, ibret olsun.", rejim(-0.05) + itibar(-1) + pp(15), 4)], YAZI,
       "Aybar 1949'da Cumhurbaşkanı'na hakaretten mahkûm oldu, 1950 affıyla çıktı. 1962'de Türkiye İşçi Partisi'nin genel başkanıydı.")
+
+# ---------------------------------------------------------------- 1957
+sahne(2150, "Kadro'nun İki Yazarı", "1957.11.5", "1958.7.1", DPH,
+      "Yirmi beş yıl önce aynı derginin, Kadro'nun masasında oturuyorlardı. Dergi 1934'te kapandı; Yakup Kadri Karaosmanoğlu elçiliklere yollandı, Burhan Belge Matbuat'ta kaldı. Şimdi biri emekli elçi olarak Ulus'un başyazarı, öteki iktidar partisinin milletvekili ve radyo yorumcusu. Falih Rıfkı Atay da kendi gazetesinden, Dünya'dan yazıyor." + PR +
+      "Üç kalem, üç ayrı yerden aynı soruyu kaşıyor: inkılabın sahibi kim? Basın kanunu sert, savcılar hazır. Başyazıları her sabah sana getiriyorlar.",
+      [("İspat hakkını tanı, basın davalarını düşür.", rejim(0.06) + kurum(3) + pp(-35), 4),
+       ("Yazsınlar. Cevabı bizim gazete verir.", rejim(0.01) + pp(-5), 10),
+       ("Kâğıt ve resmî ilan musluğu bizde. Kıs.", rejim(-0.05) + kurum(-2) + pp(20), 8)], YAZI,
+      "Yakup Kadri 1957'de Ulus'un başyazarı oldu, Burhan Belge aynı yıl Demokrat Parti'den Meclis'e girdi. Kadro'yu 1932'de birlikte çıkarmışlardı.")
+
+sahne(2151, "Ortak Liste", "1957.7.1", "1957.10.20", DPH,
+      "Muhalefet ilk kez aynı masada. Halk Partisi, Cumhuriyetçi Millet Partisi ve iki yıl önce ispat hakkı yüzünden senin partinden kopanların kurduğu Hürriyet Partisi ortak listeyi konuşuyor. Hürriyet'in başında Fevzi Lütfi Karaosmanoğlu var, yanında Fethi Çelikbaş; ikisi de dün senin sıralarında oturuyordu." + PR +
+      "Çoğunluk usulünde bir ilde bir oy fazla alan bütün sandalyeleri alır. Üçü birleşirse hesap değişir. Grup senden bir kanun istiyor: ortak liste yasak, parti değiştiren aday olamaz.",
+      [("Kanun çıksın. Ortak liste yasak.", rejim(-0.06) + kurum(-3) + pp(30), 10),
+       ("Kanuna dokunma. Sandık ne derse o.", rejim(0.05) + kurum(3) + pp(-30), 4),
+       ("Yasak yok. Radyo muhalefete kapalı kalsın, o yeter.", rejim(-0.02) + pp(10), 6)], MECLIS,
+      "Eylül 1957'de seçim kanunu değişti, ortak liste yasaklandı. Ekim seçiminde Hürriyet Partisi yalnız Burdur'u kazandı, bir yıl sonra Halk Partisi'ne katıldı.")
+
+sahne(2152, "Grev Sözü", "1957.4.1", "1958.1.1", _NKOM + _NFAS + NU_ + CUNTASIZ + _nb("t45_f_grev"),
+      "Seyfi Demirsoy Tekel'in bira fabrikasından geliyor; Türk-İş'in yönetimine yeni seçildi. Elinde on yıllık bir kanun var: sendika serbest, grev yasak. Toplu sözleşme yok; iş uyuşmazlığına hakem kurulu bakıyor, kurulda işçinin sesi bir." + PR +
+      "Pahalılık ücreti geçti. Demirsoy bağırmıyor, sayıyor: kaç sendika, kaç üye, kaç yıldır verilmiş söz. Konfederasyonun partilerden uzak durma ilkesi var. O ilke bugüne dek hükûmetlerin işine yaradı.",
+      [("Grev hakkı kanunu çıksın, toplu sözleşmeyle birlikte.", bayrak("t45_grev_erken") + gecim(-3) + rejim(0.04) + ist(-0.01) + pp(-40), 4),
+       ("Toplu sözleşme evet, grev sonra.", gecim(-1) + pp(-15), 10),
+       ("Söz sözdür, ama zamanı değil.", pp(15) + gecim(1), 8)], SANAYI,
+      "Grev hakkı seçim programlarına 1950'de girdi, anayasaya 1961'de, kanuna 1963'te. Demirsoy 1960'tan ölümüne dek Türk-İş'in genel başkanıydı.")
+
+sahne(2153, "Eyüp Nutku", "1957.11.1", "1958.5.1", _NKOM + _NFAS + NU_ + CUNTASIZ + _nb("t45_sol_yasal"),
+      "Dr. Hikmet Kıvılcımlı yirmi yılı aşan mahpusluktan sonra 1954'te yasal bir parti kurdu: Vatan Partisi. Tüzüğü savcılıktan geçti; üyeleri tütün deposundan, tersaneden. Aralarında Kavala doğumlu tütün işçisi Zehra Kosova da var. Seçim günlerinde Eyüp'te konuştu; dinleyen azdı, not tutan çoktu." + PR +
+      "Emniyetin önerisi hazır: partiyi kapatmaya gerek yok, yöneticileri toplamak yeter. Dosyada nutkun metni var, suçun adı henüz yok.",
+      [("Yasal partinin nutku suç olmaz. Dosya kapansın.", rejim(0.04) + kurum(2) + pp(-15), 5),
+       ("İzlensin, dokunulmasın.", kurum(1), 8),
+       ("Toplayın.", rejim(-0.04) + kurum(-2) + pp(15), 10)], MEYDAN,
+      "Kıvılcımlı ve arkadaşları Eyüp konuşmasından sonra tutuklandı, iki yıla yakın yargılandı. Parti bir daha toparlanamadı.")
+
+# ---------------------------------------------------------------- 1958
+sahne(2155, "Dersten Alınan Hoca", "1958.2.1", "1958.9.1", DPH,
+      "Hüseyin Nail Kubalı İstanbul Hukuk'ta anayasa okutuyor. Bir gazeteye verdiği demeç yüzünden bakanlık emrine alındı; kürsüsü boş, amfi dolu. Öğrenciler dersin saatinde sıralara oturup boş tahtaya bakıyor." + PR +
+      "Yetki kanunda yazılı: bakanlık, siyasete karıştığını düşündüğü hocayı görevinden uzaklaştırabilir. İki yıl önce Ankara'da bir dekana uygulandı, arkasından istifalar geldi. Şimdi rektör randevu istiyor, gazeteler de manşet.",
+      [("Hoca kürsüsüne dönsün, o yetki kanundan çıksın.", rejim(0.05) + kurum(3) + itibar(1) + pp(-30), 4),
+       ("Kubalı dönsün. Kanun yerinde dursun.", kurum(1) + pp(-10), 8),
+       ("Kürsü siyaset yeri değil. Karar kalır.", rejim(-0.04) + itibar(-2) + pp(15), 10)], YAZI,
+      "Kubalı Şubat 1958'de bakanlık emrine alındı. 1960'ta yeni anayasa taslağını hazırlayan profesörler arasındaydı.")
+
+sahne(2156, "İlyada Türkçe Konuşuyor", "1958.3.1", "1959.1.1", _NKOM + _NFAS + CUNTASIZ,
+      "İlyada'nın ilk cildi çıktı, aslından, Yunancadan. Çevirenlerden Azra Erhat on yıl önce Dil-Tarih'teki kürsüsünden uzaklaştırılmıştı. Öteki A. Kadir: Harp Okulu davasının sanığı, bir şiir kitabı yüzünden yıllarca sürgün gezmiş şair. Geçimini çeviriyle sağlıyor." + PR +
+      "Hasan Âli'nin Tercüme Bürosu'ndan kalan raflarda Homeros'un yeri boştu. Kitap bir ödüle aday, okul kitaplıkları için de teklif var. Teklifin altına iki imza gerekiyor; birini atacak olan, çevirenlerin dosyasını istemiş.",
+      [("Okul kitaplıklarına girsin. Dosya değil, çeviri okunur.", itibar(3) + rejim(0.02) + pp(-10), 6),
+       ("Ödülünü alsın, okula girmesi beklesin.", itibar(1), 10),
+       ("Dosyası olanın kitabı okula girmez.", itibar(-2) + pp(10), 6)], YAZI,
+      "İlyada'nın ilk cildi 1958'de çıktı, çeviri ertesi yıl Habib Törehan ödülünü aldı. Öteki ciltler yıllar içinde tamamlandı.")
+
+sahne(2157, "İstikrar Paketi", "1958.6.1", "1959.6.1", _NKOM + NU_ + CUNTASIZ + var_ust("t45_borc", 45),
+      "Hazine'nin döviz kasası boş, ithalat durdu; kahve yok, lastik yok, ilaç kuyrukta. Alacaklılar tek masada toplandı: Amerika, Avrupa'nın ödeme birliği, Para Fonu. Paket belli. Liranın değeri düşecek, devlet fabrikaları zam yapacak, kredi kısılacak. Karşılığında üç yüz milyon doları aşan taze para ve borç ertelemesi." + PR +
+      "Savaş yıllarının Maliye Bakanı Nurullah Esat Sümer böyle bir sabahı hatırlayanlardan: 1946'da lira bir gecede düşürülmüştü. O günün pahalılığını unutmayan çok.",
+      [("Paketi olduğu gibi kabul et.", borc(-10) + gecim(6) + bati(4) + pp(-30), 10),
+       ("Parayı al, zamları seçimden sonraya bırak.", borc(-4) + gecim(2) + bati(-2) + kurum(-2), 6),
+       ("Reddet. Kendi yağımızla kavruluruz.", borc(3) + gecim(3) + bati(-5) + pp(10), 2)], SANAYI,
+      "4 Ağustos 1958 kararlarıyla dolar 2,80 liradan 9 liraya çıktı, 359 milyon dolar kredi sağlandı. Borçların ertelenmesi ertesi yıl Paris'te bağlandı.")
+
+# ---------------------------------------------------------------- 1959
+sahne(2160, "Montaj Hattı", "1959.2.1", "1959.12.1", _NKOM + NU_ + CUNTASIZ,
+      "Vehbi Koç ile ortağı Bernar Nahum yıllardır aynı kapıyı çalıyor: Ford, Türkiye'de otomobil ve kamyon monte etsin. Parça dışarıdan gelecek, cıvatayı İstanbul'da bir işçi sıkacak. Amerikalılar sonunda evet dedi; şimdi senin evetin lazım: ithal izni ve döviz tahsisi." + PR +
+      "Plancılar itiraz ediyor: bu sanayi değil, sandık açmak; her araba döviz yer. Şirketin cevabı bir takvim: bugün cıvata, on yılda yerli parça, sonra motor. İkisinin de haklı çıkma ihtimali var.",
+      [("İzin ve döviz verilsin, beş yılda yerli parça şartıyla.", bayrak("t45_montaj") + borc(2) + kurum(1) + gecim(-1), 10),
+       ("Şartsız izin. Fabrika kurulsun, gerisi gelir.", bayrak("t45_montaj") + borc(4) + gecim(-2) + bati(1), 8),
+       ("Döviz yok. Kamyonu ithal etmek daha ucuz.", borc(-1) + itibar(-1), 4)], SANAYI,
+      "Otosan 1959'da kuruldu, ilk araçlar ertesi yıl montaj hattından çıktı. İlk yerli otomobil Anadol 1966'da aynı fabrikada üretildi.")
