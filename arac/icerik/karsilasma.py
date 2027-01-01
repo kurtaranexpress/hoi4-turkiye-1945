@@ -194,7 +194,7 @@ sahne(2156, "İlyada Türkçe Konuşuyor", "1958.3.1", "1959.1.1", _NKOM + _NFAS
        ("Dosyası olanın kitabı okula girmez.", itibar(-2) + pp(10), 6)], YAZI,
       "İlyada'nın ilk cildi 1958'de çıktı, çeviri ertesi yıl Habib Törehan ödülünü aldı. Öteki ciltler yıllar içinde tamamlandı.")
 
-sahne(2157, "İstikrar Paketi", "1958.6.1", "1959.6.1", _NKOM + NU_ + CUNTASIZ + var_ust("t45_borc", 45),
+sahne(2157, "İstikrar Paketi", "1958.6.1", "1959.6.1", _NKOM + NU_ + CUNTASIZ + var_ust("t45_borc", 45) + "NOT = { has_idea = t45_istikrar_programi }\n" + _nb("t45_f_borc"),
       "Hazine'nin döviz kasası boş, ithalat durdu; kahve yok, lastik yok, ilaç kuyrukta. Alacaklılar tek masada toplandı: Amerika, Avrupa'nın ödeme birliği, Para Fonu. Paket belli. Liranın değeri düşecek, devlet fabrikaları zam yapacak, kredi kısılacak. Karşılığında üç yüz milyon doları aşan taze para ve borç ertelemesi." + PR +
       "Savaş yıllarının Maliye Bakanı Nurullah Esat Sümer böyle bir sabahı hatırlayanlardan: 1946'da lira bir gecede düşürülmüştü. O günün pahalılığını unutmayan çok.",
       [("Paketi olduğu gibi kabul et.", borc(-10) + gecim(6) + bati(4) + pp(-30), 10),

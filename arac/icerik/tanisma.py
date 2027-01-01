@@ -17,7 +17,7 @@ UNVAN = r"^(Mareşal|Dr\.|Üsteğmen) "
 # tam adı yazılmadan da kim olduğu belli olanlar
 KISA = {"tonguc": "Tonguç", "saracoglu": "Saracoğlu", "peker": "Peker", "saka": "Saka", "gunaltay": "Günaltay", "sarper": "Sarper", "acikalin": "Açıkalın", "aydemir": "Şevket Süreyya",
         "koprulu": "Köprülü", "koraltan": "Koraltan", "bolukbasi": "Bölükbaşı", "cakmak": "Mareşal", "halide": "Halide Edib", "atsiz": "Atsız", "togan": "Zeki Velidi", "sertel": "Sertel", "boran": "Boran",
-        "necipfazil": "Necip Fazıl", "topcu": "Topçu'", "resulzade": "Resulzade", "gulek": "Gülek", "sirer": "Sirer", "hbayur": "Hikmet Bayur", "sokmensuer": "Sökmensüer", "feridun_cemal_erkin": "Erkin",
+        "necipfazil": "Necip Fazıl", "topcu": "Topçu'", "resulzade": "Resulzade", "gulek": "Gülek", "sirer": "Sirer", "hbayur": "Hikmet Bayur", "sukru_sokmensuer": "Sökmensüer", "feridun_cemal_erkin": "Erkin",
         "numan_menemencioglu": "Menemencioğlu", "yakup_kadri_karaosmanoglu": "Yakup Kadri", "fatin_rustu_zorlu": "Zorlu", "samet_agaoglu": "Samet Ağaoğlu", "osmanfuad": "Osman Fuad",
         "durrusehvar": "Dürrüşehvar", "falih": "Falih Rıfkı", "yalman": "Yalman", "nazim": "Nâzım", "adnan_otuken": "Ötüken", "koc": "Vehbi", "nesin": "Aziz Nesin", "esatadil": "Esat Adil", "husnu": "Şefik Hüsnü"}
 AC = {}   # olay no: (kişiler) ; metinde adı geçmeyenler
@@ -31,7 +31,7 @@ def esle():
         if m: govde.setdefault(int(m[1]), []).append(v.split("§YTarihçinin")[0])
     r = {}
     for no, l in govde.items():
-        t = " ".join(l)
+        t = " ".join(l).replace("\\n", " ")
         for k in KISI:
             if _sinir(re.sub(UNVAN, "", k[1])).search(t) or (k[0] in KISA and _sinir(KISA[k[0]]).search(t)): r.setdefault(no, []).append(k[0])
     for no, l in AC.items():
