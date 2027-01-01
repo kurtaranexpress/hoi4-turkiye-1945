@@ -89,7 +89,7 @@ surec("toprak", 600, "has_idea = t45_toprak\n", [
  hal=[(K("ziraat", 50), 1), (K("tmo", 50), 1), (va("t45_hard", 45), 1), (_b("t45_d_yol"), 1), (K("ziraat", 25).replace("greater_than_or_equals", "less_than"), -1)], esikler=(6, 2))
 
 # ================================================================ 2. Traktör: 1948'de 1.759, 1954'te 37.743 (dergipark 3532)
-surec("traktor", 610, DUZ + "date > 1948.11.1\ndate < 1957.1.1\nOR = {\n\thas_idea = t45_marshall\n\thas_idea = t45_bolluk\n}\n", [
+surec("traktor", 610, DUZ + "date > 1948.11.1\ndate < 1960.1.1\nOR = {\n\thas_idea = t45_marshall\n\thas_idea = t45_bolluk\n}\n", [
  ("Müzikli Sahne", "Sinemada haber filmi: biçerdöverler yan yana, arkada neşeli bir orkestra. Spiker sesini yükseltti: bereket! Salonda Konyalı bir çocuk sordu: “Baba, kim süpürüyor arkasını?” Traktörler gerçekten geliyor, limanda sıra sıra, hepsi yeni boya kokuyor. Kimin alacağı henüz yazılmamış.", [
    ("Parası olana. Hızlı olsun." + T, gecim(-5) + borc(5), -2, 10), ("Köy ortaklıklarına öncelik.", gecim(-3) + borc(4) + pp(-40), 2, 5), ("Yarısı makine parkına: devlet sürsün, köylü saatini ödesin.", gecim(-3) + borc(5) + kr("ziraat", 4), 2, 5)], P + "upheaval_celebration", {
    "n": "Haber filmleri makineyi önden çeker. Tarih çoğu zaman arkasında yürüyenlerdir.", "k": "Mandolinle bir öğretmen yetiştirmek beş yıl sürüyordu. Traktör bir ayda geldi, şaşırdık."}, 180),
@@ -105,7 +105,7 @@ surec("traktor", 610, DUZ + "date > 1948.11.1\ndate < 1957.1.1\nOR = {\n\thas_id
  hal=[(_b("t45_toprak_tuttu"), 1), (K("ziraat", 50), 1), (va("t45_borc", 45), 1), (_b("t45_silo"), 1)], esikler=(6, 1), dosya=("Gelen Makineler", "İskelede sandıklar. İçlerinde ne olduğunu herkes biliyor, nereye gideceklerini kimse."))
 
 # ================================================================ 3. Demir ağlar: 1950'de 7.671 km ray; sonra on yılda 224 km eklendi (dergipark 219703)
-surec("ray", 620, DUZ + "date > 1946.11.1\ndate < 1955.1.1\nNOT = { has_war = yes }\n", [
+surec("ray", 620, DUZ + "date > 1946.11.1\ndate < 1960.1.1\nNOT = { has_war = yes }\n", [
  ("Marşın Devamı", "“Demir ağlarla ördük” mısrasını ilkokul çocukları ezbere biliyor, Muşlu çocuk da biliyor. Öğretmen haritayı gösterdi, çocuk kendi köyünü buldu, ağı bulamadı. Parmağıyla baktı: son istasyona kızakla üç gün. Ulaştırma Bakanlığı soruyor: ağ devam mı, yoksa mevcudu onaralım mı?", [
    ("Eldekini onar: ray, travers, lokomotif.", borc(3) + kr("demir", 9), 2, 6), ("Doğuya doğru bir hat daha.", borc(6) + bina(350, "infrastructure") + kr("demir", 3), 2, 5), ("Marş yeter." + T, pp(30) + kr("demir", -6), -2, 9)], E_ + "generic_train", {
    "n": "1923'ten sonra binlerce kilometre ray yapıldı, büyük bölümü kendi bütçemizle. Savaş bitince lokomotifin yaşı, marşın yaşını geçmişti.", "k": "Her kilometresini kendi paramızla ördük. Çocuk haklı, ördüğümüz yetmedi."}, 200),
@@ -152,7 +152,7 @@ surec("ocak", 650, DUZ + "date > 1949.5.15\ndate < 1952.1.1\n", [
  hal=[(K("halkev", 50), 1), (vu("t45_kurum", 40), 1), (_b("t45_cozum_hurriyet"), 1)], esikler=(6, 1), dosya=("Badananın Altı", "Bir kasaba salonunda badana dökülüyor. Altından eski bir yazı çıkıyor, okuyan süpürgeyi bırakıyor."))
 
 # ================================================================ 6. Kinin, röntgen, iğne: Sıtma Savaşı Kanunu 21 Şubat 1946; BCG 1953-59: 7 milyon aşı (ehne.fr, ctad 20/41)
-surec("saglik", 660, "date > 1946.2.21\ndate < 1955.1.1\n", [
+surec("saglik", 660, "date > 1946.2.21\ndate < 1960.1.1\n", [
  ("Sarı Hap", "Çukurova'da harman var, işçi titriyor. Sıtma savaş memuru Cevdet kinin dağıtıyor, hap acı, köylü tükürüp cebine koyuyor: “Çarşıda para eder.” Cevdet dağıtırken başlarında bekliyor, kendi de titreyerek. Bataklığın sahibi ağa, kurutulmasını istemiyor; kışın ördek vuruyor.", [
    ("Ördekleri unut, bataklığı kurut.", borc(5) + gecim(-2) + bina(344, "infrastructure"), 3, 5), ("İlaçla: duvara DDT, cebe kinin.", borc(3) + gecim(-2) + bati(1), 2, 9), ("Cevdet iyi idare ediyor.", pp(20), -2, 6)], YAZ, {
    "n": "Haritadaki imparatorlukları ordular, tarladaki imparatorluğu sivrisinek yönetirdi. Çukurova'nın nüfusu o yenilince arttı."}, 300),
