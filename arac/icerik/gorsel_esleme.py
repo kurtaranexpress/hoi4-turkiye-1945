@@ -187,8 +187,8 @@ ADAYLI = dict(x.split("=") for x in """
 830=p_acikalin/bevin 831=p_acikalin/trumanmarshall 832=p_acikalin/yamut52 833=p_acikalin/disisleri 835=p_fatin_rustu_zorlu/disisleri 836=lefkosa 837=p_fatin_rustu_zorlu/lefkosa 838=p_fatin_rustu_zorlu/disisleri
 840=p_sukru_sokmensuer/sayistay 841=cibali 842=p_sukru_sokmensuer/ulusmeclis 843=p_sukru_sokmensuer/sayistay 845=p_erisirgil/dtcf 846=p_erisirgil/eskimeclis 847=p_erisirgil/kayserimeydan 848=p_erisirgil/ulusgar
 850=p_fevzi_lutfi_karaosmanoglu 851=gazetebayi 852=p_fevzi_lutfi_karaosmanoglu 853=meclis28 855=p_sirer 856=gaziens 857=p_sirer 858=aoc
-860=p_tahsin_banguoglu/dtcf 861=dizgi 862=p_tahsin_banguoglu/dtcf 863=p_tahsin_banguoglu/baski 865=ulusmeclis 866=meclis28 867=aoc 868=angorameclis
-870=p_oral/adanairmak 871=kayseribayram 872=izmirliman 873=ddt 875=adanairmak 876=ankbanka 877=merkezbank 878=sayistay
+860=p_tahsin_banguoglu/dtcf 861=dizgi 862=p_tahsin_banguoglu/dtcf 863=p_tahsin_banguoglu/baski 865=p_tonguc 866=meclis28 867=p_tonguc 868=angorameclis
+870=p_oral/adanairmak 871=kayseribayram 872=izmirliman 873=ddt 875=p_aydemir 876=ankbanka 877=p_aydemir 878=sayistay
 880=p_omurtak/kosk 881=ulgen49 882=p_omurtak/yamut52 883=p_omurtak/radyoevi 885=p_cakmak 886=merdiven 887=p_cakmak 888=p_cakmak
 890=p_abdurrahman_nafiz_gurman/kosk 891=ulusgece 892=p_abdurrahman_nafiz_gurman/radyoevi 893=p_abdurrahman_nafiz_gurman/ulusgece
 700=p_demirag 701=p_demirag 702=p_demirag 703=bogaz 706=nud36 707=p_demirag 708=p_demirag
@@ -203,12 +203,16 @@ ADAYLI = dict(x.split("=") for x in """
 2030=izmirliman 2031=gazetebayi 2032=sayistay 2036=izmirliman 2037=kayserimeydan 2038=baski
 2040=p_sertel2/baski 2041=p_sertel2/baski 2042=p_sertel2/disisleri 2046=dizgi 2047=baski 2048=radyoevi 2060=kosk
 990=eskimeclis 991=ankaraev 992=genclik 993=dtcf 994=ziraatb 995=taksim49 996=anafartalar 997=kizilaygm 998=ulusgar 999=artvin
+2100=gazetebayi 2101=artvin 2102=kosk 2106=sayistay 2107=kosk 2108=artvin
+2110=p_yalman 2111=baski 2112=p_yalman 2116=ankgar 2117=baski 2118=dizgi
+2120=p_bolukbasi 2121=p_bolukbasi 2122=meclis2 2126=p_bolukbasi 2127=sayistay 2128=ulusmeclis
 """.split())
 # 910-989 kişi süreçleri: her onluk bir kişinin; ilk numaralar sahne, 6-8 sonuç
 for _o, _p, _t in (("91", "orbay", "kosk yamut52 ulusgece"), ("92", "koprulu", "dtcf meclis28 disisleri"), ("93", "gunaltay", "dtcf meclis2 ulusmeclis"), ("94", "sarper", "disisleri disisleri disisleri"),
                    ("95", "urguplu", "meclis2 gazetebayi disisleri"), ("96", "cakmak", "ulusgar ulusmeclis merdiven"), ("97", "numan_menemencioglu", "disisleri izmirliman bogazgecis"), ("98", "peker", "meclis28 ulusmeclis sayistay")):
     _t = _t.split()
     for _n in range(10): ADAYLI[_o + str(_n)] = f"p_{_p}/{_t[_n % 3]}" if _n in (0, 2, 6, 8) else f"{_t[_n % 3]}/p_{_p}"
+for _k in ("tonguc", "aydemir"): DANISMAN[_k] = LIDER[_k] = "p_" + _k
 ADAYLI = {k: [f for f in v.split("/") if f != "x"] for k, v in ADAYLI.items()}
 for _v in ADAYLI.values():
     for _k in _v: FOTO.setdefault(_k, "")
@@ -217,8 +221,8 @@ for _v in ADAYLI.values():
 _K = """bas lacivert saracoglu peker saka gunaltay menderes koprulu
 dis gok saka sadak aras numan_menemencioglu acikalin koprulu fatin_rustu_zorlu
 ic gri uran sukru_sokmensuer erisirgil fevzi_lutfi_karaosmanoglu gedik nasuhioglu gole
-egitim kirmizi yucel sirer tahsin_banguoglu - tevfik_ileri
-tarim yesil sevket_rasit_hatipoglu oral - okmen - kurdoglu coskan
+egitim kirmizi yucel sirer tahsin_banguoglu tonguc tevfik_ileri
+tarim yesil sevket_rasit_hatipoglu oral aydemir okmen - kurdoglu coskan
 kurmay haki orbay omurtak cakmak abdurrahman_nafiz_gurman nuri_yamut"""
 KARARG = {f"t45_kl_{s}_{n}": ("p_" + k, r) for s, r, *v in map(str.split, _K.splitlines()) for n, k in enumerate(v, 1) if k != "-"}
 KATEGORI = {"t45_" + a: (k, r) for a, k, r in (x.split("/") for x in """duzen/meclis2/lacivert defter/meclis28/gri kuzey/leninakan/kizil dr_moskova/bogaz/kizil dr_ekmek/ziraatb/yesil dr_doviz/zonguldak/bakir dr_hurriyet/baski/lacivert
