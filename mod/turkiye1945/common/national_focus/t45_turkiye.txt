@@ -107,6 +107,7 @@ focus_tree = {
 			date > 1947.3.1
 			custom_trigger_tooltip = { tooltip = t45_bati_ust35_tt check_variable = { var = t45_west value = 35 compare = greater_than_or_equals } }
 			NOT = { has_global_flag = t45_wallace }
+			NOT = { has_country_flag = t45_truman_ret }
 		}
 		ai_will_do = { factor = 15 }
 		completion_reward = {
@@ -653,6 +654,11 @@ focus_tree = {
 				clamp_variable = { var = t45_west min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
+			custom_effect_tooltip = t45_subay_artar_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = 10 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
 			add_political_power = 100
 		}
 	}
@@ -676,6 +682,11 @@ focus_tree = {
 			}
 			add_stability = 0.03
 			add_popularity = { ideology = democratic popularity = 0.05 }
+			custom_effect_tooltip = t45_subay_azalir_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = -6 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
 		}
 	}
 	focus = {
@@ -709,7 +720,10 @@ focus_tree = {
 		ai_will_do = { factor = 20 }
 		completion_reward = {
 			set_country_flag = t45_dp_kuruldu
-			set_party_name = { ideology = democratic long_name = T45_dp_uzun name = T45_dp }
+			if = {
+				limit = { NOT = { has_country_flag = t45_ad_dogangunes } }
+				set_party_name = { ideology = democratic long_name = T45_dp_uzun name = T45_dp }
+			}
 			add_power_balance_value = { id = t45_rejim value = 0.15 }
 			add_popularity = { ideology = democratic popularity = 0.1 }
 			add_political_power = 50
@@ -928,6 +942,11 @@ focus_tree = {
 			custom_trigger_tooltip = { tooltip = t45_gecim_alt35_tt check_variable = { var = t45_hard value = 35 compare = less_than } }
 			power_balance_value = { id = t45_rejim value > 0.3 }
 			has_idea = t45_koy_enstituleri_2
+			has_idea = t45_toprak
+			OR = {
+				has_completed_focus = T45_yeni_plan
+				num_of_factories > 40
+			}
 		}
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1021,6 +1040,12 @@ focus_tree = {
 			add_power_balance_value = { id = t45_rejim value = 0.15 }
 			add_stability = 0.05
 			if = { limit = { has_idea = t45_sansur } remove_ideas = t45_sansur }
+			set_country_flag = t45_hakem
+			custom_effect_tooltip = t45_subay_azalir_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = -8 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
 		}
 	}
 	focus = {
@@ -1095,6 +1120,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			if = { limit = { has_idea = t45_ezici_cogunluk } remove_ideas = t45_ezici_cogunluk }
 			custom_effect_tooltip = t45_ulku_p15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 15 }
@@ -2411,6 +2437,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			if = {
+				limit = { has_country_flag = t45_toprak_ciddi }
+				custom_effect_tooltip = t45_gecim_m5_tt
+				hidden_effect = {
+					add_to_variable = { var = t45_hard value = -5 }
+					clamp_variable = { var = t45_hard min = 0 max = 100 }
+					t45_gecim_yansit = yes
+				}
+			}
 			add_ideas = t45_toprak
 			custom_effect_tooltip = t45_gecim_m8_tt
 			hidden_effect = {
@@ -2857,6 +2892,11 @@ focus_tree = {
 				clamp_variable = { var = t45_west min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
+			custom_effect_tooltip = t45_subay_azalir_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = -10 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
 			army_experience = 25
 		}
 	}
@@ -2887,6 +2927,11 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			army_experience = 30
+			custom_effect_tooltip = t45_subay_azalir_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = -18 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
 			add_stability = -0.03
 			add_command_power = 30
 		}

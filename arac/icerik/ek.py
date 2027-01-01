@@ -36,7 +36,7 @@ O("t45.98", "Haritanın Yanık Kenarı", "Maltepe'deki ev şimdi bir kütüphane
 O("t45.99", "Cebindeki Kelime", "Mürettip şimdi devlet matbaasının müdürü. Masasında yarınki gazetenin provası, kenarında Rusça bir not: üç satır çıkacak.\\n\\nElini cebine attı. Kurşun harfler hâlâ orada. Diziyi bozmadı, notu da atmadı.", [("Prova onaylandı.", pp(100), 10)], YAZ)
 
 O("t45.39", "Ankara Cinayeti", "16 Ekim'de Dr. Naci Arzan muayenehanesinde öldürüldü. Kısa sürede yakalanan bir genç suçu üstlendi. Başkentte herkesin bildiği, kimsenin yazmadığı şey başka: silah Genelkurmay Başkanı Kâzım Orbay'ın oğluna çıkıyor. Vali Nevzat Tandoğan dosyayla bizzat ilgileniyor.", [
-    ("Dosya olduğu gibi kapansın.", bayrak("t45_ortbas") + pp(30) + rejim(-0.05) + "hidden_effect = { country_event = { id = t45.48 days = 260 } }\n", 12),
+    ("Dosya olduğu gibi kapansın.", bayrak("t45_ortbas") + pp(30) + rejim(-0.05) + subay(5) + "hidden_effect = { country_event = { id = t45.48 days = 260 } }\n", 12),
     ("Kim olursa olsun, yargılansın.", rejim(0.08) + ist(0.03) + "army_experience = -10\n" + pp(-60) + sov(2), 4)], YAZ, {
     "n": "Devlet dediğimiz şey tek parça değildir: bir vali, bir paşa, bir savcı ve bir gazeteci, her birinin kendi hesabı var. Dosyanın nereye gideceğini kanundan çok bu hesaplar belirler."})
 O("t45.48", "Tandoğan'ın Ölümü", "Dava bozuldu, tanıklar konuştu. Ankara Valisi Nevzat Tandoğan 9 Temmuz'da evinde kendini vurdu. Seçime on iki gün var. Genelkurmay Başkanı Orbay'ın istifası konuşuluyor.", [

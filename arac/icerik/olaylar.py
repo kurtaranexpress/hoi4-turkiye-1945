@@ -4,6 +4,11 @@ from icerik.odaklar import iktidar, parti
 P, E_ = "GFX_report_event_tur_", "GFX_report_event_"
 O = olay_tanim
 SOVY, GOST, PROT, MEC, YAZ = P + "soviets", P + "political_rally", E_ + "gathering_protest", E_ + "generic_parliament", E_ + "generic_read_write"
+INONU = "promote_character = TUR_ismet_inonu"
+def durust_secim():
+    """Sayımı açık bir erken seçim: kim öndeyse o."""
+    return ("if = {\n\tlimit = { democratic > 0.45 }\n" + gir(iktidar("democratic", "bayar_l", True) + bayrak("t45_bayar_secildi") + fikir_sil("t45_milli_sef")) +
+            "\n\telse = { set_politics = { ruling_party = neutrality elections_allowed = yes } " + INONU + " }\n}\n")
 DEM = "power_balance_value = { id = t45_rejim value > 0 }"
 
 O("t45.4", "Bu Hikâyeyi Kim Anlatıyor?", "1945'te aynı sokakta yürüyen dört insan dört ayrı Türkiye görüyordu. Bu modda olaylar herkes için aynıdır: aynı gün, aynı rakam, aynı ölüler. Değişen, olayın altına düşülen nottur.\\n\\nSeçimini Anlatıcı kararlarından istediğin zaman değiştirebilirsin; seçtiğin anlatı, yürüyeceğin yolu bağlamaz.", [
@@ -70,8 +75,8 @@ O("t45.9", "4 Aralık: Tan Matbaası", "Hüseyin Cahit Yalçın'ın “Kalkın E
 O("t45.11", "İki Profesörün Mektubu", "20 Aralık'ta Gürcü akademisyenler Canaşia ile Berdzenişvili'nin Sovyet gazetelerinde çıkan yazısı Ardahan, Artvin, Oltu, Tortum, İspir, Bayburt, Gümüşhane ve Giresun'a kadar Doğu Karadeniz'i “eski Gürcü toprağı” diye istedi.", [
     ("Basına belge ver, sesini yükselt.", sd(0.06) + sov(3) + bati(3), 12), ("Profesörlere profesörler cevap versin.", sov(1) + pp(20), 5)], SOVY)
 O("t45.12", "7 Ocak 1946: Demokrat Parti", "Bayar partinin kuruluş dilekçesini verdi. Genel başkan Bayar, kurucular Menderes, Köprülü, Koraltan. İlk gün “danışıklı dövüş” diyenler çoğunluktaydı, birkaç ayda teşkilatın yetişemediği kadar üye yazıldı.", [
-    ("Hayırlı olsun.", bayrak("t45_dp_kuruldu") + parti("democratic", "dp") + rejim(0.1) + pop("democratic", 0.08) + bati(4), 15),
-    ("Dilekçeyi işleme koyma.", rejim(-0.25) + bati(-12) + ist(-0.08) + pop("democratic", 0.06) + bayrak("t45_dp_yasak"), 0)], P + "menderes_opposition", {
+    ("Hayırlı olsun.", bayrak("t45_dp_kuruldu") + parti("democratic", "dp") + rejim(0.1) + pop("democratic", 0.08) + bati(4) + "hidden_effect = { country_event = { id = t45.156 days = 1 } }\n", 15),
+    ("Dilekçeyi işleme koyma.", rejim(-0.25) + bati(-12) + ist(-0.08) + pop("democratic", 0.06) + subay(8) + bayrak("t45_dp_yasak"), 0)], P + "menderes_opposition", {
     "n": "Yeni parti yabancı bir şey önermedi: laiklik, milliyetçilik, devletin biraz geri çekilmesi. Asıl yenilik programda değil, köylünün ilk kez bir memurdan şikâyet edebileceği adres bulmasındaydı.",
     "k": "Programında altı ok duruyordu. Hangisinin süs, hangisinin temel olduğunu zaman gösterecek.",
     "m": "Demirkırat dediler, çünkü şahlanışı gördüler. Köylü yirmi yıl sonra kasabaya başı dik indi.",
@@ -88,9 +93,11 @@ O("t45.14", "Altı Aylık Bahar", "Cemiyetler Kanunu'nun değişmesiyle Esat Adi
     ("İzin ver. Demokrasi seçici olmaz.", bayrak("t45_sol_yasal") + rejim(0.12) + pop("communism", 0.06) + bati(-1), 8),
     ("İzin ver, kayıtlarını tut.", bayrak("t45_sol_yasal") + bayrak("t45_sol_fisli") + rejim(0.05) + pop("communism", 0.04) + pp(40), 12)], E_ + "worker_protests")
 O("t45.15", "21 Temmuz 1946: İlk Tek Dereceli Seçim", "Seçim öne alındı; muhalefet hazırlıksız. Kanuna göre oy açıkta kullanılacak, sayım gizli yapılacak, sandık kurullarında yargıç bulunmayacak. Sayımdan sonra oy pusulaları yakılacak. Bazı illerden tutanakların değiştirildiği haberi geliyor.", [
-    ("Sonuç neyse o. (Tarihî: CHP 397, DP 61)", fikir_ekle("t45_hileli_sandik") + bayrak("t45_46_secimi") + rejim(-0.1) + bati(-5) + pp(75), 14),
-    ("Açık sayım, gizli oy. Kaybedersek kaybedelim.", bayrak("t45_46_secimi") + bayrak("t45_serbest_secim") + rejim(0.25) + bati(12) + "if = {\n\tlimit = { democratic > 0.45 }\n" + gir(iktidar("democratic", "bayar_l", True)) + "\n\telse = { set_politics = { ruling_party = neutrality elections_allowed = yes } }\n}\n", 3),
-    ("Seçimi bir yıl ertele.", rejim(-0.15) + ist(-0.05) + bati(-8) + pop("democratic", 0.05), 1)], E_ + "election_vote", {
+    ("Sonuç neyse o. (Tarihî: CHP 397, DP 61)", fikir_ekle("t45_hileli_sandik") + rejim(-0.1) + bati(-5) + subay(15) + pp(75), 14, "NOT = { has_country_flag = t45_dp_yasak }"),
+    ("Açık sayım, gizli oy. Kaybedersek kaybedelim.", bayrak("t45_serbest_secim") + rejim(0.25) + bati(12) + subay(-15) + durust_secim(), 3, "NOT = { has_country_flag = t45_dp_yasak }"),
+    ("Tek liste, tek parti. Muhalefet zaten yasak.", fikir_ekle("t45_hileli_sandik") + rejim(-0.15) + bati(-12) + subay(12) + pp(50), 5, "has_country_flag = t45_dp_yasak"),
+    ("Yasağı kaldır, Demokratlar da girsin.", "clr_country_flag = t45_dp_yasak\n" + bayrak("t45_dp_kuruldu") + parti("democratic", "dp") + rejim(0.25) + bati(8) + pp(-80) + subay(-8) + durust_secim(), 5, "has_country_flag = t45_dp_yasak"),
+    ("Seçimi bir yıl ertele.", rejim(-0.15) + ist(-0.05) + bati(-8) + pop("democratic", 0.05) + subay(8) + "hidden_effect = { country_event = { id = t45.155 days = 365 } }\n", 1)], E_ + "election_vote", {
     "n": "Kimin gerçekten kazandığını bilemeyiz, çünkü bilmemizi sağlayacak kâğıtlar yakıldı. Bildiğimiz şu: usul hileye elverişliydi, kullanıldı ve DP ülke çapında yeterli aday bile çıkaramamıştı. Seçim çalındı demek de, yine kazanırdı demek de bu boşluğu doldurmaz.",
     "k": "Geçiş kusurluydu, ama durdurulmadı. Lekeyi silmenin tek yolu, bir sonraki sandığı hâkime teslim etmek.",
     "m": "Milletin oyunu sobada yaktılar. Anadolu buna tek kelimeyle ad koydu: “sopalı seçim”.",
@@ -110,7 +117,7 @@ O("t45.17", "7 Eylül Kararları", "Peker hükümeti ilk büyük devalüasyonu i
 O("t45.18", "Markopaşa", "Sabahattin Ali, Aziz Nesin, Rıfat Ilgaz ve çizer Mustafa Uykusuz'un haftalık mizah gazetesi altı bin basılıp altıncı sayısında yetmiş bini buldu. Kapatıldıkça adı değişiyor: Malumpaşa, Merhumpaşa, Alibaba. Künyesinde şu yazıyor: “Yazarları hapishanede olmadığı zamanlarda çıkar.”", [
     ("Gülmek serbest.", bayrak("t45_markopasa") + rejim(0.06) + ist(0.02) + pp(-25), 5), ("Topla.", bayrak("t45_markopasa") + rejim(-0.06) + pop("communism", 0.02), 10)], E_ + "journalists_speech")
 O("t45.19", "16 Aralık: Bahar Bitti", "İstanbul Sıkıyönetim Komutanlığı iki sosyalist partiyi, sendikaları, Sendika, Ses, Gün, Yığın gibi yayınları kapattı. Kırktan fazla kişi tutuklandı.", [
-    ("Kapatma kararını uygula.", "clr_country_flag = t45_sol_yasal\n" + rejim(-0.12) + bati(2) + pop("communism", -0.04) + sov(3), 12),
+    ("Kapatma kararını uygula.", "clr_country_flag = t45_sol_yasal\n" + rejim(-0.12) + bati(2) + pop("communism", -0.04) + sov(3) + "if = {\n\tlimit = { has_country_flag = t45_sol_fisli }\n" + gir(pop("communism", -0.03) + pp(40)) + "\n}\n", 12),
     ("Mahkemeye bırak, sıkıyönetime değil.", rejim(0.08) + pp(-60) + ist(-0.02) + pop("communism", 0.02), 3),
     ("Açık kalsınlar.", rejim(0.15) + bati(-4) + pop("communism", 0.06) + pp(-90), 1)], E_ + "worker_protests", {
     "n": "Altı ay, bir hareketin olgunlaşması için kısa, listelenmesi için yeterli bir süreydi. Denetimli geçişin sınırı çizilmişti: merkezin sağında rekabet var, solunda yok.",
@@ -119,27 +126,28 @@ O("t45.19", "16 Aralık: Bahar Bitti", "İstanbul Sıkıyönetim Komutanlığı 
     "t": "Moskova'nın kolu kesildi. Ama aynı sıkıyönetim bizi de bilirdi.",
     "s": "Sendikanın tabelasını indirirken bir işçi sordu: “Biz ne yaptık?” Üye olmuştunuz."})
 O("t45.20", "12 Mart 1947", "Truman Kongre'de konuştu: “Silahlı azınlıkların ya da dış baskıların boyunduruk girişimlerine direnen özgür halkları desteklemek.” Yunanistan ve Türkiye için 400 milyon dolar istedi, 100 milyonu Türkiye'nin.", [
-    ("Yardımı kabul et.", bati(8) + sov(-6) + bayrak("t45_truman_kabul") + fikir_ekle("t45_truman_yardimi"), 15),
-    ("Kabul et ama denetim maddesini tartış.", bati(4) + sov(-4) + bayrak("t45_truman_kabul") + pp(-30) + sd(0.03), 5),
-    ("Teşekkür et, alma.", bati(-15) + sov(-8) + ist(-0.02) + sd(0.05), 1)], P + "britain", {
+    ("Yardımı kabul et.", bati(8) + sov(-6) + fikir_ekle("t45_truman_yardimi"), 15),
+    ("Kabul et ama denetim maddesini tartış.", bati(4) + sov(-4) + fikir_ekle("t45_truman_yardimi") + pp(-30) + sd(0.03), 5),
+    ("Teşekkür et, alma.", bayrak("t45_truman_ret") + bati(-15) + sov(-8) + ist(-0.02) + sd(0.05), 1)], P + "britain", {
     "n": "Londra 21 Şubat'ta Yunanistan ile Türkiye'nin yükünü taşıyamayacağını bildirmişti. İki ay içinde bir imparatorluk çekildi, yerine başkası geldi. Türkiye tercih yapmadan önce tercihlerin listesi değişti.",
     "k": "Para geldi, traktör geldi, denetim maddesi de geldi. Silahı veren, nerede kullanılacağını da söylüyor.",
     "m": "Komünizme karşı hür dünyanın yanında olmak doğruydu. Yanında olmakla içinde erimek arasındaki farkı sonra öğrendik.",
     "t": "Moskof'a karşı silah kimden gelirse gelsin; ama asıl silah Türk'ün iradesidir.",
     "s": "Yüz milyonun çoğu silahtı. Ekmek isteyen köye top geldi."}, )
 O("t45.21", "Fakültede Tasfiye", "Dil ve Tarih-Coğrafya Fakültesi'nde Pertev Naili Boratav, Behice Boran, Niyazi Berkes ve Muzaffer Şerif'in çevresi hedefte. Kürsülerin ödeneğinin kaldırılması konuşuluyor.", [
-    ("Kürsüleri kapat.", fikir_ekle("t45_beyin_gocu") + rejim(-0.08) + pp(40), 10), ("Üniversite özerktir, dokunma.", rejim(0.1) + pp(-70) + bati(2) + "add_tech_bonus = { name = t45_ordprof bonus = 0.5 uses = 1 category = electronics }\n", 4)], YAZ, {
+    ("Kürsüleri kapat.", fikir_ekle("t45_beyin_gocu") + rejim(-0.08) + pp(40), 10), ("Üniversite özerktir, dokunma.", rejim(0.1) + pp(-70) + bati(2) + "add_tech_bonus = { name = t45_ordprof bonus = 0.5 uses = 1 category = electronics }\n", 4),
+    ("Kürsü artık halkın. Kapatmaya kalkan, derlemecinin türkülerini de kapatır.", rejim(0.06) + pp(-25) + ist(0.02), 6, "has_country_flag = t45_boratav_kurtuldu")], YAZ, {
     "n": "Üniversiteler bir ülkenin en yavaş büyüyen, en hızlı yıkılan kurumlarıdır. Yıkanların çoğu o gün memleketi kurtardığına gerçekten inanır.",
     "k": "Atatürk'ün “en hakiki mürşit” dediği kapı, onun partisinin eliyle kilitlendi.",
     "m": "Üniversiteyi fikir kavgasına meydan eden zihniyet, yıllarca dindarı zaten kapıdan almamıştı.",
     "t": "Kızıl kürsüler meselesi bizim 1944'te söylediğimizdi. Bize kulak verseler mahkemeye değil kürsüye gidilirdi.",
     "s": "Köyleri gezen kadın hocaya “köyde ne arıyordun” diye soruldu."})
 O("t45.22", "12 Temmuz 1947: Hakem", "Aynı gün iki metin: Ankara'da ABD yardım antlaşması imzalandı, akşam radyoda İnönü'nün beyannamesi okundu. İki partiye eşit mesafede olduğunu, muhalefetin hayat hakkını güvenceye aldığını bildirdi. Peker eylülde istifa etti.", [
-    ("Cumhurbaşkanı partiler üstüdür.", rejim(0.15) + ist(0.06) + bati(5) + fikir_sil("t45_sansur") + pop("democratic", 0.03), 15), ("Peker haklı, geri adım yok.", rejim(-0.15) + ist(-0.05) + bati(-7) + pp(80), 1)], P + "inonu_diplomacy")
+    ("Cumhurbaşkanı partiler üstüdür.", bayrak("t45_hakem") + "clr_country_flag = t45_dp_yasak\n" + subay(-10) + rejim(0.15) + ist(0.06) + bati(5) + fikir_sil("t45_sansur") + pop("democratic", 0.03), 15), ("Peker haklı, geri adım yok.", rejim(-0.15) + ist(-0.05) + bati(-7) + subay(12) + pp(80), 1)], P + "inonu_diplomacy")
 O("t45.23", "Istranca'da Bir Ceset", "Sabahattin Ali, yeni bir mahkûmiyetten kaçmak için Bulgaristan'a geçmek isterken 2 Nisan 1948'de Kırklareli yakınında başına vurularak öldürüldü. Yanındaki kılavuz Ali Ertekin'in emniyetle bağı olduğu söyleniyor.", [
     ("Dosyayı kapat.", bayrak("t45_sabahattin_oldu") + rejim(-0.08) + bati(-3) + ist(-0.02), 10),
     ("Ertekin'in arkasında kim var, araştır.", bayrak("t45_sabahattin_oldu") + rejim(0.08) + pp(-70), 3),
-    ("O gece sınıra haber ver: vurulmayacak.", bayrak("t45_sabahattin_kurtuldu") + rejim(0.05) + pp(-100) + pop("communism", 0.02), 1)], YAZ, {
+    ("O gece sınıra haber ver: vurulmayacak.", "hidden_effect = { country_event = { id = t45.186 days = 420 } }\n" + rejim(0.05) + pp(-100) + pop("communism", 0.02), 1)], YAZ, {
     "n": "Cinayetin arkasındaki karar zinciri belgeyle kapanmış değil; katilin emniyetle ilişkisi ise kendi ifadesinde geçiyor.",
     "k": "Cumhuriyet'in Almanya'ya okumaya gönderdiği öğretmen, kendi ülkesinden kaçarken öldürüldü.",
     "m": "Fikrine katılmadığımız bir adamın ormanda öldürülmesine susan, yarın kendi mahkûmuna da susulacağını bilmelidir.",
@@ -148,7 +156,7 @@ O("t45.23", "Istranca'da Bir Ceset", "Sabahattin Ali, yeni bir mahkûmiyetten ka
 O("t45.24", "Marshall Listesi", "4 Temmuz 1948'de Türkiye ile ABD arasındaki iktisadi iş birliği antlaşması imzalandı. Washington'ın uzmanları ağır sanayi değil tarım ve yol öneriyor.", [
     ("Traktör ve yol.", gecim(-7) + bati(6) + bina(346, "industrial_complex"), 14), ("Çelik isteriz.", bati(-2) + pp(-40) + bina(356, "industrial_complex"), 4)], P + "industry")
 O("t45.25", "Millet Partisi Kuruluyor", "DP'den kopanlar, Mareşal Çakmak'ın fahrî başkanlığında 20 Temmuz'da yeni bir parti kurdu. Demokratları CHP ile danışıklı olmakla suçluyorlar; geleneklere ve dine saygı programın ilk sayfasında.", [
-    ("Üçüncü bir ses. İyi olur.", rejim(0.06) + bayrak("t45_mp_kuruldu"), 12), ("Takibe al.", rejim(-0.05) + pp(25) + bayrak("t45_mp_kuruldu"), 5)], GOST)
+    ("Üçüncü bir ses. İyi olur.", rejim(0.06) + pop("democratic", -0.02), 12), ("Takibe al.", rejim(-0.05) + pp(25) + subay(2), 5)], GOST)
 O("t45.26", "Londra 1948: Altı Altın", "Güreşçiler minderden altı altın madalyayla indi: Nasuh Akar, Gazanfer Bilge, Celal Atik, Yaşar Doğu, Mehmet Oktav, Ahmet Kireççi. Atletizmde Ruhi Sarıalp üç adımda bronz aldı. Yeşilköy'de yüz binler bekliyor.", [
     ("Omuzlarda taşıyın!", fikir_ekle("t45_olimpiyat") + ist(0.05) + "if = { limit = { has_country_flag = t45_olimpiyat_hazirligi } add_political_power = 75 }\n", 10)], P + "upheaval_celebration")
 O("t45.27", "Atlantik Paktı Bizsiz", "4 Nisan 1949'da on iki devlet Washington'da imza attı. Türkiye yok. İtalya'nın alınıp Türkiye'nin dışarıda kalması Ankara'da “terk edildik” duygusu yarattı.", [
@@ -161,13 +169,19 @@ O("t45.28", "Mareşal'in Cenazesi", "Fevzi Çakmak 10 Nisan'da öldü. Radyo ola
     "t": "1944'te bizi savunmaya çağrılan, sessizce emekli edilen adamdı. Onu da unuttular.",
     "s": "Mareşal Nâzım'ın mahkemesinde de vardı. Yine de radyonun susması halkın gözünde ayıptı."})
 SEC = "if = {\n\tlimit = { NOT = { has_government = %s } }\n%s\n}\n"
-O("t45.29", "14 Mayıs 1950", "Gizli oy, açık sayım, hâkim denetimi. Katılım yüzde 89. Tarihte DP yüzde 55 oyla 416 sandalye aldı, CHP yüzde 40 oyla 69'da kaldı. Çoğunluk sistemini CHP korumuştu.\\n\\nSenin Türkiye'nde sandıktan ne çıkacağını kurduğun ülke belirliyor.", [
-    ("Demokratlar kazandı.", iktidar("democratic", "bayar_l", True) + rejim(0.2) + bati(8) + bayrak("t45_serbest_secim") + gecim(-4) + fikir_sil("t45_milli_sef") + fikir_sil("t45_hileli_sandik"), 15, "democratic > 0.38\nNOT = { has_country_flag = t45_yol_mukaddes }\nNOT = { has_country_flag = t45_yol_demirag }\nNOT = { has_country_flag = t45_utopya }"),
-    ("Milli Kalkınma Partisi kazandı. Kimse inanamıyor.", iktidar("democratic", "demirag_l", True) + parti("democratic", "mkp") + rejim(0.15) + bati(4) + fikir_sil("t45_milli_sef") + fikir_sil("t45_hileli_sandik"), 10, "democratic > 0.38\nhas_country_flag = t45_yol_demirag"),
-    ("Millet Partisi ve Büyük Doğu kazandı.", iktidar("democratic", "necipfazil_l", True) + parti("democratic", "bd") + rejim(0.15) + bati(2) + fikir_sil("t45_milli_sef") + fikir_sil("t45_hileli_sandik"), 10, "democratic > 0.45\nhas_country_flag = t45_yol_mukaddes"),
-    ("Halk Partisi bu kez hakkıyla kazandı.", "set_politics = { ruling_party = neutrality elections_allowed = yes }\n" + rejim(0.2) + bati(8) + bayrak("t45_serbest_secim") + fikir_sil("t45_hileli_sandik"), 5, "neutrality > 0.42"),
-    ("Halk cephesi kazandı.", iktidar("communism", "esatadil_l", True) + rejim(0.1) + bati(-15) + bayrak("t45_serbest_secim"), 5, "communism > 0.35"),
-    ("Seçim yapılmayacak.", rejim(-0.3) + bati(-15) + ist(-0.12) + pp(100) + pop("democratic", 0.08), 0, "NOT = { has_government = democratic }"),
+GECE = "hidden_effect = {\n\tif = {\n\t\tlimit = { has_government = neutrality NOT = { has_country_flag = t45_cunta } }\n\t\tcountry_event = { id = t45.167 hours = 8 }\n\t}\n}\n"  # devirden önce sorulur
+TEMIZ = fikir_sil("t45_milli_sef") + fikir_sil("t45_hileli_sandik") + fikir_sil("t45_cunta_ruhu") + "clr_country_flag = t45_cunta\n" + parti("neutrality", "chp") + bayrak("t45_serbest_secim")
+NISPI = "has_country_flag = t45_nispi\ndemocratic < 0.55\n"
+_S50 = [
+    ("Demokratlar kazandı.", GECE + iktidar("democratic", "bayar_l", True) + bayrak("t45_bayar_secildi") + fikir_ekle("t45_ezici_cogunluk") + rejim(0.2) + bati(8) + gecim(-4) + TEMIZ, 15, "democratic > 0.38\nNOT = { AND = { " + NISPI.replace("\n", " ") + "} }\nNOT = { has_country_flag = t45_yol_mukaddes }\nNOT = { has_country_flag = t45_yol_demirag }\nNOT = { has_country_flag = t45_utopya }"),
+    ("Kimse tek başına kazanamadı: koalisyon.", GECE + iktidar("democratic", "bayar_l", True) + bayrak("t45_bayar_secildi") + fikir_ekle("t45_koalisyon") + rejim(0.3) + bati(8) + TEMIZ, 14, NISPI + "democratic > 0.25\nNOT = { has_country_flag = t45_yol_mukaddes }\nNOT = { has_country_flag = t45_yol_demirag }\nNOT = { has_country_flag = t45_utopya }"),
+    ("Milli Kalkınma Partisi kazandı. Kimse inanamıyor.", GECE + iktidar("democratic", "demirag_l", True) + parti("democratic", "mkp") + rejim(0.15) + bati(4) + TEMIZ, 10, "democratic > 0.38\nhas_country_flag = t45_yol_demirag"),
+    ("Millet Partisi ve Büyük Doğu kazandı.", GECE + iktidar("democratic", "necipfazil_l", True) + parti("democratic", "bd") + rejim(0.15) + bati(2) + TEMIZ, 10, "democratic > 0.45\nhas_country_flag = t45_yol_mukaddes"),
+    ("Halk Partisi bu kez hakkıyla kazandı.", "set_politics = { ruling_party = neutrality elections_allowed = yes }\n" + rejim(0.2) + bati(8) + subay(-10) + bayrak("t45_serbest_secim") + fikir_sil("t45_hileli_sandik"), 5, "neutrality > 0.42\nNOT = { has_country_flag = t45_cunta }"),
+    ("Halk cephesi kazandı.", iktidar("communism", "esatadil_l", True) + rejim(0.1) + bati(-15) + bayrak("t45_serbest_secim"), 5, "communism > 0.35")]
+O("t45.29", "14 Mayıs 1950", "Gizli oy, açık sayım, hâkim denetimi. Katılım yüzde 89. Tarihte DP yüzde 55 oyla 416 sandalye aldı, CHP yüzde 40 oyla 69'da kaldı. Çoğunluk sistemini CHP korumuştu.\\n\\nSenin Türkiye'nde sandıktan ne çıkacağını kurduğun ülke belirliyor.", _S50 + [
+    ("Sandık düzeni değiştirmedi, hükümet yenilendi.", rejim(0.12) + bati(5) + ist(0.03) + bayrak("t45_serbest_secim") + fikir_sil("t45_hileli_sandik"), 8, yedek(_S50, "NOT = { has_government = fascism }\nNOT = { has_government = communism }")),
+    ("Seçim yapılmayacak.", rejim(-0.3) + bati(-15) + ist(-0.12) + subay(20) + pp(100) + pop("democratic", 0.08), 0, "NOT = { has_government = democratic }"),
     ("Mevcut düzen sandığa gerek duymuyor.", pp(25), 3, "OR = {\n\thas_government = fascism\n\thas_government = communism\n}")], E_ + "election_vote", {
     "n": "Bir parti yirmi yedi yıl sonra seçimle gitti ve gitti. Bunun için hem gitmeyi kabul eden birine, hem de onu gönderecek kadar değişmiş bir topluma ihtiyaç vardı. Seçim sistemi ise on beş puanlık farkı ezici bir çoğunluğa çevirdi. Kazananın sınavı burada başlar.",
     "k": "Kaybedeceği seçimi yaptırmak büyük iştir. Ama açılan kapıdan devrimlerle hesabı olanlar da girdi.",
@@ -181,9 +195,10 @@ O("t45.30", "Haziran 1950: Ezan", "Yeni Meclis 16 Haziran'da Arapça ezanı suç
     "m": "Bursa'da ikindi ezanını duyanlar secdeye kapandı. Bunu yaşamayan anlayamaz.",
     "t": "Ezanın Türkçesi de bizim, aslı da. Kavga çıkaranın derdi ezan değildi.",
     "s": "Ezan geri geldi, grev hakkı gelmedi. Sembol ucuz, ekmek pahalı."})
+HAZIR = "if = {\n\tlimit = { has_country_flag = t45_kore_hazir }\n\tarmy_experience = 15\n" + gir(bati(3)) + "\n}\n"  # Kunuri odağı yapıldıysa
 O("t45.31", "Kore'ye Asker", "25 Temmuz 1950'de hükümet, Meclis'e sormadan Kore'ye 4.500 kişilik bir tugay göndereceğini açıkladı. Behice Boran'ın Barışseverler Cemiyeti karşı çıktı, tutuklandılar.", [
-    ("Tugay gitsin.", bati(18) + sov(3) + "add_manpower = -4500\n" + bayrak("t45_korede"), 14),
-    ("Önce Meclis'e sor, sonra gönder.", bati(14) + rejim(0.08) + pp(-50) + "add_manpower = -4500\n" + bayrak("t45_korede"), 5),
+    ("Tugay gitsin.", HAZIR + bati(18) + sov(3) + "add_manpower = -4500\n" + bayrak("t45_korede"), 14),
+    ("Önce Meclis'e sor, sonra gönder.", HAZIR + bati(14) + rejim(0.08) + pp(-50) + "add_manpower = -4500\n" + bayrak("t45_korede"), 5),
     ("Hastane gemisi gönder, asker değil.", bati(3) + ist(0.03), 3)], P + "turkish_soldiers", {
     "n": "Tugay, Atlantik kapısının bedeli; karar alanlar bunu saklamıyor. Hükümetin Meclis'e sormaması ise ayrı bir hesap.",
     "k": "“Zorunlu olmadıkça savaş cinayettir” diyenin ülkesi, Meclis kararı olmadan savaşa gitti.",
@@ -231,14 +246,15 @@ O("t45.51", "Mahabad", "Aralıkta ilan edilen Mahabad Kürt Cumhuriyeti'nde Kad�
     ("Doğu illerine yol, okul, doktor. Korkunun ilacı bu.", gecim(2) + ist(0.04) + "800 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }\n350 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }\nhidden_effect = { KUR = { transfer_state = 419 set_politics = { ruling_party = neutrality elections_allowed = no } } }\n", 4)], P + "kurdish_guerillas")
 O("t45.52", "Tahran Geri Dönüyor", "Kavam'ın Stalin'e petrol imtiyazı sözü vermesinden ve ABD baskısından sonra Kızıl Ordu mayısta çekilmişti. Aralıkta İran ordusu Tebriz'e, ardından Mahabad'a girdi. Pişeveri Bakü'ye kaçtı. Kadı Muhammed tutuklu, Barzani savaşçılarıyla dağlarda. Petrol sözleşmesi ise hâlâ Meclis'in onayını bekliyor.", [
     ("Stalin geri adım atabiliyormuş.", "clr_global_flag = t45_iran_bunalimi\n" + sov(-8) + bati(3) + varsa("PER", "if = { limit = { country_exists = AZR } PER = { annex_country = { target = AZR transfer_troops = no } } }\nif = { limit = { country_exists = KUR } PER = { annex_country = { target = KUR transfer_troops = no } } }"), 14),
-    ("Tebriz'den kaçanlara sınırı aç.", "clr_global_flag = t45_iran_bunalimi\n" + sov(-6) + "add_manpower = 5000\n" + gecim(1) + varsa("PER", "if = { limit = { country_exists = AZR } PER = { annex_country = { target = AZR transfer_troops = no } } }\nif = { limit = { country_exists = KUR } PER = { annex_country = { target = KUR transfer_troops = no } } }"), 5),
+    ("Tebriz'den kaçanlara sınırı aç.", "if = {\n\tlimit = { has_country_flag = t45_mahabad_insani }\n\tadd_manpower = 5000\n\tadd_stability = 0.02\n}\n" + "clr_global_flag = t45_iran_bunalimi\n" + sov(-6) + "add_manpower = 5000\n" + gecim(1) + varsa("PER", "if = { limit = { country_exists = AZR } PER = { annex_country = { target = AZR transfer_troops = no } } }\nif = { limit = { country_exists = KUR } PER = { annex_country = { target = KUR transfer_troops = no } } }"), 5),
     ("Pişeveri'yi destekle. Tebriz düşmesin.", pp(-100) + bati(-15) + sov(5) + bayrak("t45_tebriz_yasiyor") + varsa("PER", opinyon("PER", "t45_dusmanlik") + "if = { limit = { country_exists = KUR } PER = { annex_country = { target = KUR transfer_troops = no } } }"), 1, "has_country_flag = t45_tebriz_hatti")], P + "the_saadabad_pact")
 O("t45.53", "Bağdat'la İmza", "29 Mart 1946. Türkiye ile Irak dostluk ve iyi komşuluk antlaşması imzaladı. Nuri Said'in ısrarıyla suların düzenlenmesi, sınır güvenliği ve kaçaklar da metinde.", [
     ("İmzala. Petrol ve hurma iyi gider.", bayrak("t45_irak_antlasmasi") + gecim(-4) + varsa("IRQ", opinyon("IRQ", "t45_dostluk")), 14), ("Dicle için ayrı bir protokol iste.", gecim(-1) + pp(30) + varsa("IRQ", opinyon("IRQ", "t45_gerginlik")), 3)], P + "the_saadabad_pact")
+def YUNAN(guc): return "hidden_effect = {\n\tGRE = {\n\t\tif = {\n\t\t\tlimit = { has_government = democratic has_civil_war = no }\n\t\t\tremove_ideas = t45_yorgun_dunya\n\t\t\tstart_civil_war = { ideology = communism size = %s }\n\t\t}\n\t}\n}\n" % guc
 O("t45.54", "Yunanistan'da İç Savaş", "Seçimi boykot eden komünistler Litohoro karakolunu bastı. Dağda Markos Vafiadis, Atina'da Çaldaris ve kral. Savaştan açlıkla çıkan, 1941'de Kurtuluş vapuruyla buğday gönderdiğimiz ülke şimdi kendisiyle savaşıyor.", [
-    ("Atina'ya elinden geleni ver.", bayrak("t45_atina_destek") + bati(6) + sov(2) + gecim(2) + varsa("GRE", opinyon("GRE", "t45_yardim") + "GRE = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = TUR } }"), 12),
-    ("Sınırı tut, karışma.", sov(1), 10),
-    ("Dağdakilere göz yum.", bayrak("t45_dse_destek") + bati(-12) + sov(-6) + bayrak("t45_ege_kapisi"), 1)], E_ + "generic_riot", {
+    ("Atina'ya elinden geleni ver.", YUNAN(0.2) + bayrak("t45_atina_destek") + bati(6) + sov(2) + gecim(2) + varsa("GRE", opinyon("GRE", "t45_yardim") + "GRE = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = TUR } }"), 12),
+    ("Sınırı tut, karışma.", YUNAN(0.3) + sov(1), 10),
+    ("Dağdakilere göz yum.", YUNAN(0.42) + bayrak("t45_dse_destek") + bati(-12) + sov(-6) + bayrak("t45_ege_kapisi"), 1)], E_ + "generic_riot", {
     "n": "Stalin Yunanistan'ı 1944'te Churchill'e bırakmıştı; dağdakileri besleyen Tito'ydu. Bunu o gün ne Atina ne Ankara biliyordu.",
     "k": "Atatürk ile Venizelos'un kurduğu dostluğun en ağır sınavı.",
     "m": "Batı Trakya'daki Müslüman köyler iki ateş arasında kaldı; onlardan kimse söz etmedi.",
@@ -347,10 +363,23 @@ O("t45.207", "Pekin'de Kızıl Bayrak", "1 Ekim 1949. Dünyanın en kalabalık �
     ("Mao Tienanmen'de konuşuyor.", "hidden_effect = { PRC = { if = { limit = { country_exists = CHI } every_enemy_country = { white_peace = PRC } } } if = { limit = { country_exists = CHI } every_state = { limit = { is_owned_by = CHI NOT = { state = 524 } } PRC = { transfer_state = PREV } } CHI = { set_capital = { state = 524 } } } }\n" + sov(2), 10, "has_game_rule = { rule = t45_cin option = MAO }"),
     ("Çan Kay-şek Nankin'de kaldı.", "hidden_effect = { if = { limit = { country_exists = PRC } CHI = { annex_country = { target = PRC transfer_troops = no } } } }\n" + bati(2), 10, "has_game_rule = { rule = t45_cin option = CAN }")], YAZ)
 YS = "any_country = { original_tag = GRE has_civil_war = yes }"
+KOM_YUN = "any_country = { original_tag = GRE has_government = communism has_civil_war = no }"
+def BITIR(ideo): return """hidden_effect = {
+	every_country = {
+		limit = { original_tag = GRE has_government = %s has_civil_war = yes }
+		every_enemy_country = {
+			limit = { original_tag = GRE }
+			PREV = { annex_country = { target = PREV transfer_troops = yes } }
+		}
+	}
+}
+""" % ideo
+_SUR = YS + "\nhas_game_rule = { rule = t45_yunan option = SERBEST }"
 O("t45.208", "Grammos'un Sonu", "Ekim 1949. Yunan iç savaşı son perdesinde. Tito sınırı kapattı, dağdakilerin ikmali kesildi.", [
-    ("Hükümet kazandı.", "set_global_flag = t45_yunan_bitti\n" + bati(4) + sov(-4) + "hidden_effect = { GRE = { if = { limit = { has_civil_war = yes has_government = democratic } every_enemy_country = { limit = { original_tag = GRE } GRE = { annex_country = { target = PREV transfer_troops = no } } } } } }\n", 10, "NOT = { has_game_rule = { rule = t45_yunan option = DSE } }\nNOT = { any_country = { original_tag = GRE has_government = communism has_civil_war = no } }"),
-    ("Vafiadis Atina'ya girdi.", "set_global_flag = t45_yunan_bitti\n" + sov(12) + bati(6) + sd(0.06) + "hidden_effect = { GRE = { set_politics = { ruling_party = communism elections_allowed = no } } }\n", 10, "has_game_rule = { rule = t45_yunan option = DSE }"),
-    ("Dağdakiler zaten başkentte.", sov(4), 10, "any_country = { original_tag = GRE has_government = communism has_civil_war = no }")], E_ + "generic_riot")
+    ("Hükümet kazandı.", bati(4) + sov(-4) + BITIR("democratic"), 10, "NOT = { has_game_rule = { rule = t45_yunan option = DSE } }\nNOT = { " + KOM_YUN + " }\nNOT = { AND = { " + _SUR.replace("\n", " ") + " } }"),
+    ("Dağlar hâlâ yanıyor.", sov(2) + bati(2), 10, _SUR + "\nNOT = { " + KOM_YUN + " }"),
+    ("Vafiadis Atina'ya girdi.", sov(12) + bati(6) + sd(0.06) + BITIR("communism") + "hidden_effect = { GRE = { if = { limit = { NOT = { has_government = communism } } set_politics = { ruling_party = communism elections_allowed = no } } } }\n", 10, "has_game_rule = { rule = t45_yunan option = DSE }\nNOT = { " + KOM_YUN + " }"),
+    ("Dağdakiler zaten başkentte.", sov(4), 10, KOM_YUN)], E_ + "generic_riot")
 
 # ============ KÜLTÜR VE TOPLUM ============
 KUL = [

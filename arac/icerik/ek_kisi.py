@@ -10,9 +10,14 @@ EK_OZ = {
  "kivilcimli": ("Mahpus Kuramcı", "communism_drift = 0.04\nresearch_speed_factor = 0.02"), "borkluce": ("Sendika Sorumlusu", "industrial_capacity_factory = 0.04\ncommunism_drift = 0.02"), "belli": ("Dağa Giden Öğrenci", "communism_drift = 0.03\narmy_attack_factor = 0.02"),
  "turkkan": ("Rakip Bozkurt", "fascism_drift = 0.05\nstability_factor = -0.03"), "esref": ("Sebilürreşad", "democratic_drift = 0.02\nstability_factor = 0.03"), "yalman": ("Vatan Gazetesi", "democratic_drift = 0.04"),
  "azra": ("Homeros'un Dili", "research_speed_factor = 0.03"),
+ "erim": ("Partinin Genç Hukukçusu", "political_power_factor = 0.06\ndrift_defence_factor = 0.05"), "gulek": ("Jeepli Genel Sekreter", "political_power_factor = 0.05\ndrift_defence_factor = 0.1"),
+ "kurtbek": ("Hücum Ordusu", "experience_gain_army_factor = 0.06\nstability_factor = -0.03"),
 }
 F = lambda f: f"has_country_flag = {f}"
 EK_KISI = [
+ ("erim", "Nihat Erim", B + "1", 90, "", "Genç bir hukuk profesörü ve milletvekili. 1946'da hürriyetin üstüne şal örtülmesini, 1947'de Peker'e muhalefeti savundu."),
+ ("gulek", "Kasım Gülek", B + "2", 90, "date > 1950.6.29", "1950 yenilgisinden sonra partinin genel sekreteri. Köy köy geziyor, herkesin elini sıkıyor."),
+ ("kurtbek", "Seyfi Kurtbek", B + "4", 90, "date > 1950.5.14", "Savaş yıllarında subaylar arasında gizlice örgütlendi. Sonra üniformasını çıkarıp Demokratlardan milletvekili oldu."),
  ("uran", "Hilmi Uran", "GFX_idea_tur_hilmi_uran", 100, "", "İçişleri Bakanı. 1946 sandıkları onun masasından geçecek."),
  ("sirer", "Reşat Şemsettin Sirer", B + "3", 80, "", "Sivas milletvekili. Enstitülere parti içinden karşı çıkanların başında."),
  ("irmak", "Sadi Irmak", B + "4", 90, "", "Hekim, profesör, Çalışma Bakanı."),

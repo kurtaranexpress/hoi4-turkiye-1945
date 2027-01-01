@@ -78,7 +78,126 @@ t45_aylik = {
 		}
 		add_to_variable = { t45_hard = 0.3 }
 	}
-	add_to_variable = { t45_hard = -0.5 }
+	add_to_variable = { t45_hard = -0.7 }
+	if = {
+		limit = {
+			date > 1947.1.1
+		}
+		add_to_variable = { t45_hard = -0.3 }
+	}
+	if = {
+		limit = {
+			date > 1948.7.4
+		}
+		add_to_variable = { t45_hard = -0.4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_revizyonist
+		}
+		add_to_variable = { t45_west = -0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_insan_haklari
+			date < 1948.1.1
+		}
+		add_to_variable = { t45_west = 0.2 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_dp_yasak
+		}
+		add_to_variable = { t45_west = -0.4 }
+		add_to_variable = { t45_subay = 0.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_secim_iptal
+		}
+		add_to_variable = { t45_west = -0.6 }
+		add_to_variable = { t45_subay = 0.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sal
+		}
+		add_to_variable = { t45_west = -0.3 }
+		add_to_variable = { t45_subay = 0.4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_iran_destek
+			has_global_flag = t45_iran_bunalimi
+		}
+		add_to_variable = { t45_west = 0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_tebriz_yasiyor
+		}
+		add_to_variable = { t45_soviet = 0.3 }
+		add_to_variable = { t45_west = -0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_atina_destek
+			any_country = { original_tag = GRE has_civil_war = yes }
+		}
+		add_to_variable = { t45_west = 0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_dse_destek
+			any_country = { original_tag = GRE has_civil_war = yes }
+		}
+		add_to_variable = { t45_west = -0.5 }
+		add_to_variable = { t45_soviet = -0.4 }
+	}
+	add_to_variable = { t45_subay = -0.3 }
+	if = {
+		limit = {
+			has_idea = t45_hileli_sandik
+		}
+		add_to_variable = { t45_subay = 0.9 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_silah_altinda
+		}
+		add_to_variable = { t45_subay = 0.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ortbas
+			date < 1948.1.1
+		}
+		add_to_variable = { t45_subay = 0.3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_hard value = 70 compare = greater_than_or_equals }
+		}
+		add_to_variable = { t45_subay = 0.7 }
+	}
+	if = {
+		limit = {
+			power_balance_value = { id = t45_rejim value < -0.45 }
+		}
+		add_to_variable = { t45_subay = 0.6 }
+	}
+	if = {
+		limit = {
+			power_balance_value = { id = t45_rejim value > 0.3 }
+		}
+		add_to_variable = { t45_subay = -1 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_truman_yardimi
+		}
+		add_to_variable = { t45_subay = -0.4 }
+	}
 	if = {
 		limit = {
 			has_global_flag = t45_iran_bunalimi
@@ -241,6 +360,42 @@ t45_aylik = {
 		}
 		set_country_flag = { flag = t45_f_asker days = 300 value = 1 }
 		country_event = { id = t45.72 days = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = fascism }
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_war_with = SOV }
+			date > 1946.8.15
+			check_variable = { var = t45_subay value = 45 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_f_salon }
+		}
+		set_country_flag = { flag = t45_f_salon days = 540 value = 1 }
+		country_event = { id = t45.150 days = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = fascism }
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_war_with = SOV }
+			date > 1947.1.1
+			check_variable = { var = t45_subay value = 80 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_f_cunta }
+		}
+		set_country_flag = { flag = t45_f_cunta days = 540 value = 1 }
+		country_event = { id = t45.151 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_west value = 50 compare = greater_than_or_equals }
+			has_government = neutrality
+			date > 1946.6.1
+			NOT = { has_country_flag = t45_f_rotatif }
+		}
+		set_country_flag = { flag = t45_f_rotatif days = 9000 value = 1 }
+		country_event = { id = t45.171 days = 3 }
 	}
 	random_list = {
 		14 = { }

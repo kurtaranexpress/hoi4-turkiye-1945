@@ -79,6 +79,7 @@ LT = {"inonu": ("Lozan'dan Kalan Adam", "political_power_factor = 0.1\ntrade_opi
       "l_bayar": ("Komitacıdan Cumhurbaşkanına", "production_speed_buildings_factor = 0.1\nstability_factor = 0.05"), "l_cakmak": ("Son Mareşal", "army_core_defence_factor = 0.1\nstability_factor = 0.05"),
       "l_esatadil": ("Hürriyetçi Sosyalist", "industrial_capacity_factory = 0.05\nstability_factor = 0.05"), "l_husnu": ("Eski Tüfek", "political_power_factor = 0.1\ncommunism_drift = 0.05"),
       "l_atsiz": ("Ruh Adam", "war_support_factor = 0.1\narmy_attack_factor = 0.05"), "l_turkes": ("İhtilalci Subay", "army_org_factor = 0.05\npolitical_power_factor = 0.1"), "l_yucel": ("Hümanist Cumhurbaşkanı", "research_speed_factor = 0.1\nstability_factor = 0.05"),
+      "l_belen": ("Kışladan Gelen General", "army_org_factor = 0.05\nstability_factor = -0.03"),
       "l_necipfazil": ("Başyüce", "political_power_factor = 0.1\nwar_support_factor = 0.1")}
 for k, (a, _) in LT.items(): loc("t45_oz_" + k, a)
 yaz("common/country_leader/t45_ozellikler.txt", "leader_traits = {\n" + "\n".join(f"\tt45_oz_{k} = {{\n\t\trandom = no\n{gir(m, 2)}\n\t}}" for k, (_, m) in {**OZ, **LT}.items()) + "\n}")
@@ -161,6 +162,7 @@ LDR = {  # ad: (karakter, ideoloji türü, portre, açıklama)
 }
 LDR["basyuce_l"] = ("Necip Fazıl Kısakürek", "rexism", GENEL + "2", "l_necipfazil", "Kâğıttaki devletin Başyüce'si. Şairin susturulduğu yıllar bitti, susturduğu yıllar başladı.")
 LDR["demirag_l"] = ("Nuri Demirağ", "liberalism", GENEL + "3", "demirag", "Demiryollarının müteahhidi, gökyüzünün meraklısı. Devletin fabrikadan çekilmesini, cumhurbaşkanını halkın seçmesini istiyor.")
+LDR["belen_l"] = ("Fahri Belen", "oligarchism", GENEL + "1", "l_belen", "Genç subayların aradığı general. Bu senaryoda teklifi kabul etti.")
 le = []
 for k, (ad, alt, res, oz, acik) in LDR.items():
     loc("T45_" + k, ad); loc("T45_" + k + "_hayat", acik)
@@ -199,5 +201,5 @@ yaz("common/scripted_effects/t45_kadro.txt", "\n".join(le) + "\nt45_kadroyu_kur 
 }
 """)
 for k, a, u in [("chp", "CHP", "Cumhuriyet Halk Partisi"), ("mkp", "MKP", "Milli Kalkınma Partisi"), ("dp", "Demokratlar", "Dörtlü Takrir Grubu ve Demokrat Parti"), ("sol", "Sol", "Yasadışı TKP ve sosyalist çevreler"), ("turkcu", "Türkçüler", "Türkçü dergiler ve gençlik çevreleri"),
-                ("mp", "Millet Partisi", "Millet Partisi"), ("tsp", "TSP", "Türkiye Sosyalist Partisi"), ("tkp", "TKP", "Türkiye Komünist Partisi"), ("bd", "Büyük Doğu", "Büyük Doğu Cemiyeti")]:
+                ("mp", "Millet Partisi", "Millet Partisi"), ("tsp", "TSP", "Türkiye Sosyalist Partisi"), ("tkp", "TKP", "Türkiye Komünist Partisi"), ("dg", "Doğan Güneş", "Doğan Güneş Partisi"), ("cunta", "Komite", "Genç Subaylar Komitesi"), ("bd", "Büyük Doğu", "Büyük Doğu Cemiyeti")]:
     loc("T45_" + k, a); loc("T45_" + k + "_uzun", u)

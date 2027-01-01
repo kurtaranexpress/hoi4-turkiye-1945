@@ -78,6 +78,7 @@ for t, k, v in gez(dosya["events/t45_olaylar.txt"]):
         i = al(v, "id")[0]
         if i in E: hata("olay iki kez", i)
         E[i] = v
+        if al(v, "hidden"): continue
         if al(v, "picture")[0] not in spr: hata("olay resmi yok", i, al(v, "picture")[0])
         if not al(v, "option"): hata("seçeneksiz olay", i)
 # ruhlar
@@ -119,6 +120,38 @@ for y, a in dosya.items():
             if not re.fullmatch(r"\d+|[A-Z]{3}|t45_\w+", k) and k not in bil: hata(y, "bilinmeyen anahtar", k, "<", "/".join(map(str, t[-3:])))
 for f, y in bayrakH.items():
     if f not in bayrakS: hata("hiç verilmeyen bayrak", f, y)
+for f in bayrakS - set(bayrakH):
+    if not f.startswith("t45_rol_"): hata("verilip hiç okunmayan bayrak", f)
+# Her durumda en az bir geçerli seçenek var mı? Koşul atomlarının bütün birleşimleri denenir.
+import itertools
+def atom(a, s):
+    for k, o, v in a:
+        if k in ("AND", "OR", "NOT"): atom(v, s)
+        else: s.add(anah(k, o, v))
+def anah(k, o, v):
+    if k == "has_game_rule": return ("kural:" + al(v, "rule")[0], al(v, "option")[0])
+    if k == "has_government": return ("hükümet", v)
+    return (str(k) + o + str(v), True)
+def dogru(a, d, b=all):
+    def bir(k, o, v):
+        if k == "AND": return dogru(v, d)
+        if k == "OR": return dogru(v, d, any)
+        if k == "NOT": return not dogru(v, d, any)
+        x = anah(k, o, v); return d[x[0]] == x[1]
+    return b(bir(*x) for x in a)
+DEGER = {"hükümet": ["democratic", "neutrality", "fascism", "communism"]}
+for rid, body in dosya.get("common/game_rules/t45_kurallar.txt", []) and [(k, v) for k, _, v in dosya["common/game_rules/t45_kurallar.txt"]]:
+    DEGER["kural:" + rid] = [al(x, "name")[0] for kk, _, x in body if kk in ("option", "default")]
+for i, v in E.items():
+    op = al(v, "option")
+    if not op or any(not al(o, "trigger") for o in op): continue
+    s = set(); [atom(al(o, "trigger")[0], s) for o in op]
+    ad = sorted({x[0] for x in s})
+    if len(ad) > 18: hata("çok karmaşık seçenek koşulu", i); continue
+    for c in itertools.product(*[DEGER.get(x, [True, False]) for x in ad]):
+        d = dict(zip(ad, c))
+        if not any(dogru(al(o, "trigger")[0], d) for o in op):
+            hata("seçeneksiz kalabilen olay", i, {k: z for k, z in d.items() if z}); break
 for i in E:
     if i not in gorulen_olay: hata("çağrılmayan olay", i)
 # değiştiriciler

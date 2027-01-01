@@ -51,6 +51,14 @@ N = [
 for k, a, d, b, e, g, ko, t in N: karar("t45_komsular", "t45_n_" + k, a, d, b, e, g, ko, tekrar=t, bir_kez=(t == 0), ai=2)
 
 # --- Ankara
+YARA = """if = {
+	limit = { has_idea = t45_ic_yara }
+	remove_ideas = t45_ic_yara
+	add_ideas = t45_ic_yara_2
+	else = { add_ideas = t45_ic_yara }
+}
+hidden_effect = { country_event = { id = t45.170 days = 300 } }
+"""
 I = [
  ("bugday", "Ofis Buğdayı Piyasaya", "Toprak Mahsulleri Ofisi'nin ambarları açılıyor.", 50, gecim(-7), "", "", 180),
  ("komur", "Zonguldak'tan Kömür Treni", "Ankara'nın sobalarına, hastanelere, fırınlara.", 35, gecim(-4), "", "", 180),
@@ -60,6 +68,9 @@ I = [
  ("karneye_son", "Karneye Son", "Son karne defteri bir müzeye.", 70, fikir_sil("t45_karneli_yillar") + ist(0.04) + gecim(-3), "has_idea = t45_karneli_yillar", kosul("gecim", 45, False), 0),
  ("dis_gucler", "Suçu Dışarıda Ara", "Radyo her akşam aynı cümleyi kuruyor: arkasında dış güçler var. Bir süre işe yarıyor.", 15, ist(0.06) + pp(20) + "country_event = { id = t45.47 days = 200 }\n", "", "", 365),
  ("takas", "Romanya'yla Takas", "Pamuk ver, petrol al. Moskova bilecek.", 30, gecim(-4) + sov(-2) + bati(-2), "", "", 300),
+ ("jest_moskova", "Moskova'ya Jest: Türkçüleri Topla", "1944'te denenmişti. Kremlin bir akşam daha sakin olur. Hücredeki ise bunu ömür boyu unutmaz.", 40, sov(-12) + pop("fascism", -0.04) + rejim(-0.06) + YARA, "NOT = { has_government = fascism }\nNOT = { has_country_flag = t45_yol_turan }", "", 0),
+ ("jest_vasington", "Washington'a Jest: Solu Topla", "Büyükelçilik listeyi istemedi. İstemesine de gerek kalmadı.", 40, bati(9) + pop("communism", -0.04) + rejim(-0.06) + YARA, "NOT = { has_government = communism }\nNOT = { has_country_flag = t45_yol_sosyalist }", "", 0),
+ ("subay_lojman", "Subay Lojmanları", "Ankara'da ve Erzurum'da sıra sıra taş ev. Anahtarı bir yüzbaşının eşi teslim alıyor.", 60, subay(-14) + gecim(3), "", "", 365),
 ]
 for k, a, d, b, e, g, ko, t in I: karar("t45_ic", "t45_i_" + k, a, d, b, e, g, ko, tekrar=t, bir_kez=(t == 0), ai=3)
 

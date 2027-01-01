@@ -58,6 +58,11 @@ def sov(n): return _g("sov", n)
 def bati(n): return _g("bati", n)
 def gecim(n): return _g("gecim", n)
 def ulku(n): return _g("ulku", n)
+def subay(n):
+    """Gizli gösterge: subay huzursuzluğu. Oyuncu yalnızca yönünü görür, sayısını görmez."""
+    k = loc("t45_subay_artar_tt", "Kışlada huzursuzluk §Rartar§!") if n > 0 else loc("t45_subay_azalir_tt", "Kışlada huzursuzluk §Gazalır§!")
+    return (f"custom_effect_tooltip = {k}\nhidden_effect = {{\n\tadd_to_variable = {{ var = t45_subay value = {n} }}\n"
+            f"\tclamp_variable = {{ var = t45_subay min = 0 max = 100 }}\n}}\n")
 def rejim(x): return f"add_power_balance_value = {{ id = t45_rejim value = {x} }}\n"
 def pp(n): return f"add_political_power = {n}\n"
 def ist(x): return f"add_stability = {x}\n"
@@ -67,6 +72,13 @@ def bayrak(f): return f"set_country_flag = {f}\n"
 def olay(i, d=0): return f"country_event = {{ id = {i} days = {d} }}\n" if d else f"country_event = {{ id = {i} }}\n"
 def fikir_ekle(*i): return "add_ideas = { " + " ".join(i) + " }\n" if len(i) > 1 else f"add_ideas = {i[0]}\n"
 def sureli(i, g): return f"add_timed_idea = {{ idea = {i} days = {g} }}\n"
+def tazele(i, g):
+    """Süreli ruh: yoksa ekle, varsa süresini uzat. Üst üste binmez."""
+    return f"if = {{\n\tlimit = {{ has_idea = {i} }}\n\tmodify_timed_idea = {{ idea = {i} days = {g} }}\n\telse = {{ add_timed_idea = {{ idea = {i} days = {g} }} }}\n}}\n"
+def moral(etki):
+    """Tekrarlanan kararlarda kalıcı istikrarı süreli ruha çevirir; yoksa kararlar yılda yüzde 35 kalıcı istikrar veriyordu."""
+    def c(m): return tazele("t45_moral_2" if float(m[1]) >= 0.03 else "t45_moral_1", 120)
+    return re.sub(r"add_stability = (0\.\d+)\n", c, etki)
 def fikir_sil(i): return f"if = {{ limit = {{ has_idea = {i} }} remove_ideas = {i} }}\n"
 def var_ust(v, n): return f"check_variable = {{ var = {v} value = {n} compare = greater_than_or_equals }}\n"
 def var_alt(v, n): return f"check_variable = {{ var = {v} value = {n} compare = less_than }}\n"
@@ -156,11 +168,22 @@ def olay_tanim(id, baslik, metin, secenek, resim="GFX_report_event_generic_read_
     if haber: s.append("major = yes")
     if oncelik: s.append(oncelik)
     for i, o in enumerate(secenek):
-        h = "abcdefgh"[i]
+        h = "abcdefghij"[i]
         loc(f"{k}_s_{h}", o[0])
         t = f"\ttrigger = {{\n{gir(o[3], 2)}\n\t}}\n" if len(o) > 3 and o[3] else ""
         s.append(f"option = {{\n\tname = {k}_s_{h}\n{t}\tai_chance = {{ factor = {o[2]} }}\n" + (gir(o[1]) + "\n" if o[1].strip() else "") + "}")
     OLAY.append((id, ("news_event" if haber else "country_event") + " = {\n" + gir("\n".join(s)) + "\n}\n"))
+
+
+def yedek(secenekler, ek=""):
+    """Verilen seçeneklerin hiçbiri geçerli değilse doğru olan koşul."""
+    return "NOT = {\n\tOR = {\n" + "\n".join("\t\tAND = {\n" + gir(o[3], 3) + "\n\t\t}" for o in secenekler) + "\n\t}\n}\n" + ek
+
+
+def perde(id, olay_id, kosul_):
+    """Gizli kapı olayı: takvim bunu çağırır, koşul o gün hâlâ geçerliyse asıl olay gelir."""
+    OLAY.append((id, f"country_event = {{\n\tid = {id}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(kosul_, 4)}\n\t\t\t}}\n"
+                 f"\t\t\tcountry_event = {{ id = {olay_id} }}\n\t\t}}\n\t}}\n}}\n"))
 
 
 def olay_yaz():
@@ -178,6 +201,7 @@ def kategori(id, ad, acik, ikon="generic_political_actions", oncelik=50, gorunur
 
 def karar(kat, id, ad, acik, maliyet, etki, gorunur="", kosul_="", tekrar=0, bir_kez=False, ikon="generic_decision", ai=1, sure=0, bitince=""):
     loc(id, ad); loc(id + "_desc", acik)
+    if tekrar: etki = moral(etki)
     b = [f"icon = {ikon}", f"cost = {maliyet}", f"fire_only_once = {'yes' if bir_kez else 'no'}"]
     if gorunur: b.append("visible = {\n" + gir(gorunur) + "\n}")
     if kosul_: b.append("available = {\n" + gir(kosul_) + "\n}")

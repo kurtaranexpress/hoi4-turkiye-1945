@@ -594,6 +594,57 @@ characters = {
 			ai_will_do = { factor = 1 }
 		}
 	}
+	T45_erim = {
+		name = T45_erim
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_erim
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_erim_desc
+			cost = 90
+			traits = { t45_oz_erim }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_gulek = {
+		name = T45_gulek
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_gulek
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date > 1950.6.29
+			}
+			desc = T45_gulek_desc
+			cost = 90
+			traits = { t45_oz_gulek }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_kurtbek = {
+		name = T45_kurtbek
+		portraits = { army = { small = "GFX_idea_europe_generic_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_kurtbek
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				date > 1950.5.14
+			}
+			desc = T45_kurtbek_desc
+			cost = 90
+			traits = { t45_oz_kurtbek }
+			ai_will_do = { factor = 1 }
+		}
+	}
 	T45_uran = {
 		name = T45_uran
 		portraits = { army = { small = "GFX_idea_tur_hilmi_uran" } }
@@ -1015,5 +1066,9 @@ characters = {
 	T45_demirag_l = {
 		name = T45_demirag_l
 		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_3" } }
+	}
+	T45_belen_l = {
+		name = T45_belen_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_1" } }
 	}
 }

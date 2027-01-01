@@ -101,7 +101,11 @@ t45_ulku_kat = {
 				clamp_variable = { var = t45_ulku min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			add_stability = 0.01
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -299,7 +303,11 @@ t45_ulku_kat = {
 				clamp_variable = { var = t45_ulku min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			add_stability = 0.02
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 			add_power_balance_value = { id = t45_rejim value = 0.03 }
 		}
 		ai_will_do = { factor = 3 }
@@ -742,7 +750,11 @@ t45_komsular = {
 				clamp_variable = { var = t45_west min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			add_stability = 0.03
+			if = {
+				limit = { has_idea = t45_moral_2 }
+				modify_timed_idea = { idea = t45_moral_2 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_2 days = 120 } }
+			}
 			if = {
 				limit = { country_exists = GRE }
 				GRE = { add_opinion_modifier = { target = TUR modifier = t45_yardim } }
@@ -760,7 +772,11 @@ t45_komsular = {
 		}
 		days_re_enable = 300
 		complete_effect = {
-			add_stability = 0.02
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 			add_war_support = 0.02
 		}
 		ai_will_do = { factor = 2 }
@@ -877,7 +893,11 @@ t45_komsular = {
 		}
 		days_re_enable = 300
 		complete_effect = {
-			add_stability = 0.02
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 			custom_effect_tooltip = t45_sov_p1_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_soviet value = 1 }
@@ -942,7 +962,11 @@ t45_komsular = {
 		}
 		days_re_enable = 200
 		complete_effect = {
-			add_stability = 0.02
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 			custom_effect_tooltip = t45_bati_m3_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_west value = -3 }
@@ -1022,7 +1046,11 @@ t45_ic = {
 				t45_gecim_yansit = yes
 			}
 			add_ideas = t45_sansur
-			add_stability = 0.03
+			if = {
+				limit = { has_idea = t45_moral_2 }
+				modify_timed_idea = { idea = t45_moral_2 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_2 days = 120 } }
+			}
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -1079,7 +1107,11 @@ t45_ic = {
 		fire_only_once = no
 		days_re_enable = 365
 		complete_effect = {
-			add_stability = 0.06
+			if = {
+				limit = { has_idea = t45_moral_2 }
+				modify_timed_idea = { idea = t45_moral_2 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_2 days = 120 } }
+			}
 			add_political_power = 20
 			country_event = { id = t45.47 days = 200 }
 		}
@@ -1113,6 +1145,83 @@ t45_ic = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	t45_i_jest_moskova = {
+		icon = generic_decision
+		cost = 40
+		fire_only_once = yes
+		visible = {
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_yol_turan }
+		}
+		complete_effect = {
+			custom_effect_tooltip = t45_sov_m12_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -12 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = fascism popularity = -0.04 }
+			add_power_balance_value = { id = t45_rejim value = -0.06 }
+			if = {
+				limit = { has_idea = t45_ic_yara }
+				remove_ideas = t45_ic_yara
+				add_ideas = t45_ic_yara_2
+				else = { add_ideas = t45_ic_yara }
+			}
+			hidden_effect = { country_event = { id = t45.170 days = 300 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_i_jest_vasington = {
+		icon = generic_decision
+		cost = 40
+		fire_only_once = yes
+		visible = {
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_yol_sosyalist }
+		}
+		complete_effect = {
+			custom_effect_tooltip = t45_bati_p9_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = 9 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_popularity = { ideology = communism popularity = -0.04 }
+			add_power_balance_value = { id = t45_rejim value = -0.06 }
+			if = {
+				limit = { has_idea = t45_ic_yara }
+				remove_ideas = t45_ic_yara
+				add_ideas = t45_ic_yara_2
+				else = { add_ideas = t45_ic_yara }
+			}
+			hidden_effect = { country_event = { id = t45.170 days = 300 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_i_subay_lojman = {
+		icon = generic_decision
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			custom_effect_tooltip = t45_subay_azalir_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = -14 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
+			custom_effect_tooltip = t45_gecim_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
 }
 t45_kultur = {
 	t45_c_roman_yarismasi = {
@@ -1121,7 +1230,11 @@ t45_kultur = {
 		fire_only_once = no
 		days_re_enable = 365
 		complete_effect = {
-			add_stability = 0.02
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 			add_political_power = 5
 		}
 		ai_will_do = { factor = 2 }
@@ -1133,7 +1246,11 @@ t45_kultur = {
 		fire_only_once = no
 		days_re_enable = 365
 		complete_effect = {
-			add_stability = 0.03
+			if = {
+				limit = { has_idea = t45_moral_2 }
+				modify_timed_idea = { idea = t45_moral_2 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_2 days = 120 } }
+			}
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -1144,7 +1261,11 @@ t45_kultur = {
 		fire_only_once = no
 		days_re_enable = 300
 		complete_effect = {
-			add_stability = 0.02
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 			custom_effect_tooltip = t45_ulku_p1_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 1 }
@@ -1162,7 +1283,11 @@ t45_kultur = {
 		days_re_enable = 365
 		complete_effect = {
 			add_war_support = 0.02
-			add_stability = 0.01
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -1174,7 +1299,11 @@ t45_kultur = {
 		days_re_enable = 540
 		complete_effect = {
 			air_experience = 15
-			add_stability = 0.01
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -1189,7 +1318,11 @@ t45_kultur = {
 		days_re_enable = 365
 		complete_effect = {
 			add_power_balance_value = { id = t45_rejim value = 0.05 }
-			add_stability = 0.03
+			if = {
+				limit = { has_idea = t45_moral_2 }
+				modify_timed_idea = { idea = t45_moral_2 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_2 days = 120 } }
+			}
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -1200,7 +1333,11 @@ t45_kultur = {
 		fire_only_once = no
 		days_re_enable = 365
 		complete_effect = {
-			add_stability = 0.02
+			if = {
+				limit = { has_idea = t45_moral_1 }
+				modify_timed_idea = { idea = t45_moral_1 days = 120 }
+				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
+			}
 			add_tech_bonus = { name = t45_tercume bonus = 0.15 uses = 1 category = industry }
 		}
 		ai_will_do = { factor = 2 }
