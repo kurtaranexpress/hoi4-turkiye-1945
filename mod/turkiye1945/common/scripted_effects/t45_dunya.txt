@@ -680,7 +680,6 @@ t45_turkiyeyi_kur = {
 	344 = { create_unit = { division = "division_template = \"Piyade Tümeni\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = 1 } }
 }
 t45_ilk_gun = {
-	set_global_flag = t45_ilk_gun_tamam
 	every_country = {
 		limit = { NOT = { original_tag = TUR } }
 		load_focus_tree = { tree = t45_dunya_agaci keep_completed = no }
@@ -890,4 +889,5 @@ t45_ilk_gun = {
 		country_event = { id = t45.280 days = 2973 }
 		country_event = { id = t45.1275 days = 2995 }
 	}
+	set_global_flag = t45_ilk_gun_tamam
 }

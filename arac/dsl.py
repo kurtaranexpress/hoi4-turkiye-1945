@@ -135,7 +135,7 @@ def odak_yaz():
             if f["id"] not in idx[d]["dislar"]:
                 idx[d]["dislar"].append(f["id"])
     s = ["focus_tree = {\n\tid = t45_turkiye\n\tcountry = {\n\t\tfactor = 0\n\t\tmodifier = {\n\t\t\tadd = 1000\n\t\t\toriginal_tag = TUR\n"
-         "\t\t\tdate > 1945.6.1\n\t\t}\n\t}\n\tdefault = no\n\tcontinuous_focus_position = { x = 1200 y = 1500 }\n"
+         "\t\t}\n\t}\n\tdefault = no\n\tcontinuous_focus_position = { x = 1200 y = 1500 }\n"
          "\tinitial_show_position = { focus = T45_molotovun_talepleri }"]
     for f in FOCUS:
         b = [f"id = {f['id']}", f"icon = {f['ikon']}", f"x = {f['x']}", f"y = {f['y']}", f"cost = {f['sure']}"]
