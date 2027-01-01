@@ -1040,6 +1040,91 @@ t45_komsular = {
 		ai_will_do = { factor = 2 }
 	}
 
+	t45_n_abadan = {
+		icon = generic_decision
+		cost = 40
+		fire_only_once = no
+		visible = {
+			country_exists = PER
+			has_country_flag = t45_musaddik_dost
+		}
+		days_re_enable = 200
+		complete_effect = {
+			custom_effect_tooltip = t45_gecim_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -5 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -4 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = {
+				limit = { country_exists = PER }
+				PER = { add_opinion_modifier = { target = TUR modifier = t45_yardim } }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	t45_n_musaddik_ziyaret = {
+		icon = generic_decision
+		cost = 60
+		fire_only_once = yes
+		visible = {
+			country_exists = PER
+			has_country_flag = t45_musaddik_yasadi
+		}
+		complete_effect = {
+			custom_effect_tooltip = t45_ulku_p5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_ulku value = 5 }
+				clamp_variable = { var = t45_ulku min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_war_support = 0.02
+			custom_effect_tooltip = t45_bati_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -5 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_power_balance_value = { id = t45_rejim value = 0.03 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	t45_n_balkan_kurmay = {
+		icon = generic_decision
+		cost = 45
+		fire_only_once = no
+		visible = {
+			has_country_flag = t45_balkan_pakti
+		}
+		days_re_enable = 300
+		complete_effect = {
+			custom_effect_tooltip = t45_sov_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_soviet value = -4 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			army_experience = 5
+			if = {
+				limit = { country_exists = YUG }
+				YUG = { add_opinion_modifier = { target = TUR modifier = t45_yardim } }
+			}
+			if = {
+				limit = { country_exists = GRE }
+				GRE = { add_opinion_modifier = { target = TUR modifier = t45_yardim } }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
 	t45_n_tahran = {
 		icon = generic_decision
 		cost = 45

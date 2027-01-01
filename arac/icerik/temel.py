@@ -380,6 +380,33 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.44", "1953-05-30"),
     ("TUR", "t45.246", "1953-07-10"),
     ("TUR", "t45.33", "1953-10-12"),
+    # Dünya ve komşular (icerik/dunya.py)
+    ("TUR", "t45.277", "1945-11-21"),
+    ("TUR", "t45.288", "1945-12-15"),
+    ("TUR", "t45.260", "1946-03-06"),
+    ("TUR", "t45.262", "1947-05-28"),
+    ("TUR", "t45.261", "1947-09-24"),
+    ("TUR", "t45.271", "1947-12-31"),
+    ("TUR", "t45.270", "1948-01-28"),
+    ("TUR", "t45.279", "1948-01-31"),
+    ("TUR", "t45.273", "1948-02-10"),
+    ("TUR", "t45.264", "1948-03-11"),
+    ("TUR", "t45.265", "1948-06-26"),
+    ("TUR", "t45.278", "1948-12-11"),
+    ("TUR", "t45.266", "1948-12-14"),
+    ("TUR", "t45.285", "1949-02-05"),
+    ("TUR", "t45.267", "1949-03-31"),
+    ("TUR", "t45.268", "1949-08-13"),
+    ("TUR", "t45.272", "1949-08-20"),
+    ("TUR", "t45.274", "1951-04-29"),
+    ("TUR", "t45.286", "1951-07-21"),
+    ("TUR", "t45.276", "1952-07-24"),
+    ("TUR", "t45.282", "1952-11-05"),
+    ("TUR", "t45.281", "1952-11-28"),
+    ("TUR", "t45.287", "1953-02-28"),
+    ("TUR", "t45.283", "1953-06-04"),
+    ("TUR", "t45.280", "1953-07-28"),
+    ("TUR", "t45.275", "1953-08-19"),
 ]]
 # Tarihî olay, dünyası hâlâ duruyorsa gelir
 _TEK, _DEM = "has_government = neutrality\n", "has_government = democratic\n"
@@ -399,6 +426,10 @@ SART = {
     164: _NFAS + _NKOM + _nb("t45_sal"), 166: _DEM + _nb("t45_secim_iptal"), 169: _DEM + _b("t45_bayar_secildi"), 173: _TEK, 174: _TEK, 175: _NKOM, 176: _NFAS + _NKOM, 177: _b("t45_nazim_kacacak"), 178: _DEM, 179: _DEM,
     **{n: _DUR for n in range(240, 247)}, 221: _b("t45_yol_hanedan") + "NOT = { has_country_flag = t45_utopya }\n", 222: _DEM + "NOT = { has_idea = t45_utopya_sessiz }\nNOT = { has_idea = t45_utopya_tacli }\n", 229: _TEK + _nb("t45_cunta"), 230: _DP, 231: _DEM + _b("t45_bayar_secildi"), 232: _DP,
     183: _NFAS + _NKOM, 184: _GER + _NKOM + _nb("t45_natoda") + "NOT = { has_global_flag = t45_wallace }\n",
+    260: _DUR, 261: "BUL = { has_government = communism }\n", 262: "country_exists = PER\ncountry_exists = IRQ\n", 264: _DUR, 265: _DUR + "NOT = { SOV = { has_war_with = USA } }\n", 266: _NKOM, 267: "country_exists = SYR\n", 268: "country_exists = SYR\n",
+    270: "country_exists = IRQ\n", 271: "ROM = { has_government = communism }\n", 272: _NKOM, 273: _BAR + "country_exists = BUL\n", 274: "country_exists = PER\nPER = { NOT = { has_government = communism } }\n", 275: "country_exists = PER\nPER = { NOT = { has_government = communism } }\n",
+    276: "country_exists = EGY\n", 281: _b("t45_bayar_secildi") + "GRE = { exists = yes NOT = { has_government = communism } }\n", 285: "country_exists = PER\nPER = { NOT = { has_government = communism } }\n", 286: "country_exists = JOR\n",
+    287: _BAR + _NKOM + "country_exists = YUG\nGRE = { exists = yes NOT = { has_government = communism } }\n",
 }
 def _takvim_no(o):
     n = int(o.split(".")[1])
