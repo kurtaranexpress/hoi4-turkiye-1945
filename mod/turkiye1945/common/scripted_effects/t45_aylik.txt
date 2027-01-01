@@ -353,7 +353,21 @@ t45_aylik = {
 		clamp_variable = { var = t45_ulku min = 0 max = 100 }
 	}
 	t45_duzen_ay = yes
+	t45_dert_ay = yes
 	t45_kelepce = yes
+	if = {
+		limit = {
+			check_variable = { var = t45_west value = 55 compare = greater_than_or_equals }
+			NOT = { is_in_faction_with = USA }
+		}
+		add_to_variable = { t45_west = -0.6 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_west value = 75 compare = greater_than_or_equals }
+		}
+		add_to_variable = { t45_west = -0.8 }
+	}
 	if = {
 		limit = {
 			NOT = { has_global_flag = t45_sscb_dagildi }

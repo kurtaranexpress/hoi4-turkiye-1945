@@ -9,7 +9,7 @@ from icerik.temel import _DEM, _NKOM, _NFAS, _BAR, _b, _nb
 from icerik.odaklar import iktidar, parti
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT, INONU
 DP = _DEM + _b("t45_bayar_secildi")
-U = "has_country_flag = t45_utopya\n"
+U = "OR = {\n\thas_country_flag = t45_utopya\n\thas_country_flag = t45_bes_bitti\n}\n"  # ülkü ya da beş dert: iki türlü de yeni sınav başlar
 def rj(op, v): return f"power_balance_value = {{ id = t45_rejim value {op} {v} }}\n"
 def ksil(f): return f"clr_country_flag = {f}\n"
 def sonra(i, g): return f"hidden_effect = {{ country_event = {{ id = t45.{i} days = {g} }} }}\n"
@@ -81,6 +81,7 @@ eger(U + "NOT = { has_country_flag = t45_ertesi_basladi }", bayrak("t45_ertesi_b
 for n, u in enumerate(UT):
     eger(SIFIRLA + f"has_idea = t45_utopya_{u}\nNOT = {{ has_country_flag = t45_ertesi_tamam }}\nhas_country_flag = t45_ertesi_basladi", bayrak("t45_ertesi_tamam") + f"set_country_flag = {{ flag = t45_f_sinav days = 240 value = 1 }}\ncountry_event = {{ id = t45.{430 + n} days = 5 }}\n")
 ORTAK = range(455, 463)
+eger(SIFIRLA + "NOT = { has_country_flag = t45_utopya }\nNOT = { has_country_flag = t45_ertesi_tamam }\nhas_country_flag = t45_ertesi_basladi", bayrak("t45_ertesi_tamam"))
 eger(SIFIRLA + "has_country_flag = t45_ertesi_tamam", "set_country_flag = { flag = t45_f_sinav days = 240 value = 1 }\nrandom_list = {\n" + "\n".join(
     f"\t10 = {{\n\t\tmodifier = {{ factor = 0 has_country_flag = t45_s{n} }}\n\t\tset_country_flag = {{ flag = t45_s{n} days = 1500 value = 1 }}\n\t\tcountry_event = {{ id = t45.{n} days = 4 }}\n\t}}" for n in ORTAK) + "\n}\n")
 yaz("common/scripted_effects/t45_duzen.txt", "# Kurum, borç, dünyadaki yer ve ülkü sonrası sınavlar\nt45_duzen_ay = {\n" + gir("\n".join(M)) + "\n}\n")
@@ -144,24 +145,24 @@ O("t45.404", "Yağmur", "1950 güzü. Yağmur tam gününde yağdı. Kore'deki s
     ("Vitrinleri doldur. (Tarihî)", sureli("t45_bolluk", 1260) + gecim(-6), 10), ("Yarısını kasaya koy.", sureli("t45_bolluk", 720) + borc(-10) + ist(-0.02) + pp(-20), 4), ("Dövizi makineye ver.", bina(346, "industrial_complex") + bina(340, "industrial_complex") + gecim(3) + ist(-0.03), 4)], P + "upheaval_celebration", {
     "n": "İyi yıllarda gelen para, kötü yılların nasıl geçeceğini belirler. İyi yıllarda bunu söyleyen memur sevilmez."})
 O("t45.405", "Yağmur Gelmedi", "1954 yazı. Harman yerinde duran yok. Birkaç yıl önce buğday satan ülke bu kış buğday soruyor. Yağmur duasına parti il başkanı da geldi, şapkasını çıkarmadı, sonra çıkardı.", [
-    ("Silo yaptıysak şimdi aç.", gecim(3) + ist(0.03), 9, "OR = { has_country_flag = t45_d_plan has_country_flag = t45_d_seker }"), ("Amerikan buğdayı iste. (Tarihî)", gecim(4) + borc(9) + bati(3), 10), ("Köylünün borcunu sil.", gecim(6) + borc(5) + ist(0.05), 5), ("Fiyat artıranı hapse at.", gecim(9) + kurum(-4) + rejim(-0.04), 4)], PROT, {
+    ("Silo yaptıysak şimdi aç.", gecim(3) + ist(0.03), 9, "OR = { has_country_flag = t45_d_plan has_country_flag = t45_d_seker has_country_flag = t45_silo }"), ("Amerikan buğdayı iste. (Tarihî)", gecim(4) + borc(9) + bati(3), 10), ("Köylünün borcunu sil.", gecim(6) + borc(5) + ist(0.05), 5), ("Fiyat artıranı hapse at.", gecim(9) + kurum(-4) + rejim(-0.04), 4)], PROT, {
     "n": "Mucizenin bir kısmı traktördü, bir kısmı hava durumu. Hangisinin ne kadar olduğu kuraklıkta anlaşıldı."})
 O("t45.406", "Ceza Alan Şehir", "Kırşehir 1954 seçiminde Osman Bölükbaşı'na oy verdi. Birkaç hafta sonra kanun çıktı: Kırşehir artık il değil, ilçe. Vali konağında perdeler söküldü. Terzi, levhayı yazan adama sordu: “Küçük mü yazayım?” Yazıcı cevap verdi: “Aynı yaz. Geri gelir.”", [
     ("Kanunu imzala. (Tarihî)", kurum(-10) + rejim(-0.1) + pp(60) + ist(-0.03) + subay(4), 10), ("Hiçbir şehir oyundan ötürü cezalandırılmaz.", kurum(8) + rejim(0.06) + pp(-50) + ist(0.03), 4)], MEC, {
     "n": "Kırşehir 1957'de yeniden il oldu. Levhanın sahibi haklı çıktı. Arada geçen üç yıl kimsenin nüfus cüzdanından silinmedi.",
     "k": "Tek parti seçim çaldı, doğrudur. Şehir çalmak yeni bir buluştur.", "m": "Millet iradesi dediler. Milletin o kısmı da oradaydı."})
-AGIR = "if = {\n\tlimit = { has_country_flag = t45_izin_salon has_country_flag = t45_izin_meydan has_country_flag = t45_izin_bekle }\n" + gir(ist(-0.04) + itibar(-6) + gecim(3)) + "\n}\n"
+AGIR = "if = {\n\tlimit = { has_country_flag = t45_izin_salon has_country_flag = t45_izin_meydan has_country_flag = t45_izin_bekle }\n" + gir(ist(-0.04) + itibar(-6) + gecim(3) + dsl._g("azinlik", 12)) + "\n}\n"
 O("t45.407", "6 Eylül, Akşam", "1955. Radyo, Selanik'te Atatürk'ün doğduğu evin bombalandığını duyurdu. Bir akşam gazetesi ikinci baskı yaptı. Taksim'de kalabalık toplandı; ellerinde levye var, adres listesi var. Beyoğlu'nda kumaş topları caddeye serilmiş, üstünde yürüyorlar. Bir Rum terzinin dükkânında kapıyı komşusu tutuyor: bakkal Hasan, “burası benim” diye bağırıyor.\\n\\nRumların, Ermenilerin ve Yahudilerin binlerce dükkânı, evi, onlarca kilisesi kırılıyor. Polis bakıyor.", [
-    ("Listeyi elinde tutanları tutukla, kışlayı şimdi çıkar.", bati(-6) + itibar(-6) + pp(-80) + ist(-0.04), 3, kosul("kurum", 45)),
-    ("Komşusunu koruyan subayları bul, emri onlara ver. Albay Reşat Mater gibi.", bati(-10) + itibar(-10) + ist(-0.06) + pp(-40) + gecim(4) + sonra(408, 6), 4),
-    ("Gece yarısı sıkıyönetim. (Tarihî)", kurum(-8) + bati(-14) + ist(-0.08) + fikir_ekle("t45_sansur") + itibar(-15) + gecim(6) + varsa("GRE", opinyon("GRE", "t45_dusmanlik")) + AGIR + sonra(408, 6), 10)], PROT, {
+    ("Listeyi elinde tutanları tutukla, kışlayı şimdi çıkar.", dsl._g("azinlik", 8) + bati(-6) + itibar(-6) + pp(-80) + ist(-0.04), 3, kosul("kurum", 45)),
+    ("Komşusunu koruyan subayları bul, emri onlara ver. Albay Reşat Mater gibi.", dsl._g("azinlik", 12) + bati(-10) + itibar(-10) + ist(-0.06) + pp(-40) + gecim(4) + sonra(408, 6), 4),
+    ("Gece yarısı sıkıyönetim. (Tarihî)", dsl._g("azinlik", 18) + kurum(-8) + bati(-14) + ist(-0.08) + fikir_ekle("t45_sansur") + itibar(-15) + gecim(6) + varsa("GRE", opinyon("GRE", "t45_dusmanlik")) + AGIR + sonra(408, 6), 10)], PROT, {
     "n": "Bu bir öfke patlaması olarak anlatıldı. Patlamaların adres listesi olmaz. Yassıada mahkemesi 1961'de hükümetin sorumluluğuna karar verdi; olayın nasıl örgütlendiği hâlâ tartışılıyor, örgütlü olduğu değil.",
     "k": "Atatürk'ün evini bahane edip Atatürk'ün yurttaşını soydular.",
     "m": "Komşunun malı haramdır. O gece bunu bilen de çoktu, bağıran az.",
     "s": "Ertesi gün bizi tutukladılar. Alışkınız, suç kimde bulunmazsa bizde bulunur.",
     "t": "Kıbrıs'ı seven Beyoğlu'nda kumaş çiğnemez. Türklüğü böyle öğrenenler bizden değildir."})
 O("t45.408", "Tasnif", "Cadde hâlâ toplanıyor. Kaldırımda çırak kumaşları renklerine göre ayırıyor, kimin olduğunu kimse bilmiyor. Hükümet suçluyu açıkladı: komünistler. Aziz Nesin, Kemal Tahir ve arkadaşları birkaç gün içinde tutuklandı; o gece evlerindeydiler.\\n\\nTerzi, bakkal Hasan'a anahtarı verdi. “Atina'ya mı?” “Şimdilik.” Hasan anahtarı çekmeceye koydu, üstüne isim yazdı.", [
-    ("Dosya kapansın. (Tarihî)", kurum(-5) + bati(-3) + ist(-0.03) + gecim(3), 10), ("Gerçek sorumluları yargıla, zararı tam öde.", kurum(8) + rejim(0.05) + bati(8) + itibar(6) + borc(5) + pp(-100) + pop("fascism", -0.02), 3), ("Meclis soruştursun, bakan istifa etsin.", kurum(4) + bati(4) + pp(-50), 5)], YAZ, {
+    ("Dosya kapansın. (Tarihî)", kurum(-5) + bati(-3) + ist(-0.03) + gecim(3), 10), ("Gerçek sorumluları yargıla, zararı tam öde.", dsl._g("azinlik", -6) + kurum(8) + rejim(0.05) + bati(8) + itibar(6) + borc(5) + pp(-100) + pop("fascism", -0.02), 3), ("Meclis soruştursun, bakan istifa etsin.", kurum(4) + bati(4) + pp(-50), 5)], YAZ, {
     "n": "1955'i izleyen yıllarda İstanbul'un Rumları azaldı, 1964 sürgünüyle çok azaldı. Şehir bir gecede bir şey kaybetmez; bir gecede gitmeye karar verir."})
 O("t45.409", "İki Kriz, Bir Hafta", "Kasım 1956. Budapeşte'de Sovyet tankları, Port Said'de İngiliz ve Fransız paraşütçüleri. Aynı hafta. Dışişlerinde iki telgraf yan yana: birine lanet yazmak kolay, öteki müttefikten. Genç kâtip ikisine de aynı kelimeyi yazdı, müsteşar birini sildi.", [
     ("İkisine de aynı kelime.", itibar(9) + bati(-6) + sov(3) + varsa("EGY", opinyon("EGY", "t45_yardim")), 5), ("Yalnız Budapeşte'ye.", bati(5) + itibar(-5) + sov(3), 10), ("Yalnız Süveyş'e.", bati(-9) + sov(-4) + itibar(3), 2)], P + "inonu_diplomacy", {

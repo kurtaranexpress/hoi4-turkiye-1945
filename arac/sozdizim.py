@@ -4,7 +4,7 @@ from pathlib import Path
 K = Path(os.environ["HOI4_KAYNAK"]); M = Path(__file__).resolve().parent.parent / "mod" / "turkiye1945"
 bil = set("decision_category days_re_enable on_monthly_TUR opinion_modifiers initial_value visible_when_empty".split())  # belgede olmayan ama ana oyunda kullanılanlar
 for f in (K / "documentation").glob("*"): bil |= set(re.findall(r"\w+", f.read_text(encoding="utf-8", errors="ignore")))
-for f in [*(K / "common").rglob("*.txt"), *(K.parent / "common--Hearts of Iron IV" / "events").glob("*.txt")]: bil |= set(re.findall(r"(\w+)\s*[=<>]", f.read_text(encoding="utf-8-sig", errors="ignore")))
+for f in [*(K / "common").rglob("*.txt"), *(K.parent / "common--Hearts of Iron IV" / "events").glob("*.txt"), *(K.parent / "common--Hearts of Iron IV" / "common").rglob("*.txt")]: bil |= set(re.findall(r"(\w+)\s*[=<>]", f.read_text(encoding="utf-8-sig", errors="ignore")))
 n = 0
 for f in M.rglob("*.txt"):
     if "map" in f.parts or "history" in f.parts: continue

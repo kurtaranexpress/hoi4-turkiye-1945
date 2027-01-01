@@ -19,6 +19,69 @@ t45_kuzey = {
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active NOT = { has_global_flag = t45_sscb_dagildi } }
 }
+t45_dr_moskova = {
+	icon = generic_political_actions
+	priority = 180
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_moskova } NOT = { has_country_flag = t45_birlikte } NOT = { is_in_faction_with = SOV } }
+}
+t45_dr_ekmek = {
+	icon = generic_political_actions
+	priority = 179
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_ekmek } }
+}
+t45_dr_doviz = {
+	icon = generic_political_actions
+	priority = 178
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_doviz } }
+}
+t45_dr_hurriyet = {
+	icon = generic_political_actions
+	priority = 177
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_hurriyet } }
+}
+t45_dr_kisla = {
+	icon = generic_political_actions
+	priority = 176
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_kisla } }
+}
+t45_dr_dogu = {
+	icon = generic_political_actions
+	priority = 175
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_dogu } }
+}
+t45_dr_azinlik = {
+	icon = generic_political_actions
+	priority = 174
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_azinlik } }
+}
+t45_sandik = {
+	icon = generic_political_actions
+	priority = 185
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality }
+}
+t45_dertler = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
 t45_durum = {
 	icon = generic_political_actions
 	priority = 200

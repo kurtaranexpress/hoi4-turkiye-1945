@@ -31,7 +31,7 @@ O("t45.1", "Kremlin'de Bir Akşam", "Molotov, Büyükelçi Selim Sarper'i kabul 
 O("t45.2", "Dört İmza", "Celâl Bayar, Adnan Menderes, Fuad Köprülü ve Refik Koraltan'ın parti grubuna verdiği önerge 12 Haziran'da görüşüldü ve reddedildi. Önerge anayasadaki hakların gerçekten kullanılabilmesini, Meclis denetimini ve parti içinde serbestliği istiyordu.", [
     ("Grup reddetti, mesele kapandı.", rejim(-0.05) + pp(30), 5),
     ("“Bunu parti içinde değil, karşımıza geçerek yapsınlar.”", rejim(0.08) + pop("democratic", 0.04), 15),
-    ("Önergeyi kabul ettir.", rejim(0.15) + pp(-75) + bati(4), 1)], P + "opposition_party", {
+    ("Önergeyi kabul ettir.", bayrak("t45_takrir_kabul") + rejim(0.15) + pp(-75) + bati(4), 1)], P + "opposition_party", {
     "n": "Dördü de sistemin içindendi: bir eski başbakan, bir toprak sahibi, bir profesör, bir vali. Tek partinin çözülmesi aşağıdan bir devrimle değil, üst katta bir çatlakla başladı. Çatlağı büyüten ise savaşın yoksullaştırdığı geniş kitleydi.",
     "k": "İmzaların ikisi, toprak reformuna direnenlerin imzasıydı. Hürriyet talebi gerçekti; toprağa dokunulmasın talebi de.",
     "m": "Yirmi yıldır ilk kez birileri milletin lafını milletin meclisinde etti. Bedeli partiden kovulmaktı, mükâfatı Anadolu'nun duasıydı.",
@@ -174,8 +174,8 @@ GECE = "hidden_effect = {\n\tif = {\n\t\tlimit = { has_government = neutrality N
 TEMIZ = fikir_sil("t45_milli_sef") + fikir_sil("t45_hileli_sandik") + fikir_sil("t45_cunta_ruhu") + "clr_country_flag = t45_cunta\n" + parti("neutrality", "chp") + bayrak("t45_serbest_secim")
 NISPI = "has_country_flag = t45_nispi\ndemocratic < 0.55\n"
 _S50 = [
-    ("Demokratlar kazandı.", GECE + iktidar("democratic", "bayar_l", True) + bayrak("t45_bayar_secildi") + fikir_ekle("t45_ezici_cogunluk") + rejim(0.2) + bati(8) + gecim(-4) + TEMIZ, 15, "democratic > 0.38\nNOT = { AND = { " + NISPI.replace("\n", " ") + "} }\nNOT = { has_country_flag = t45_yol_mukaddes }\nNOT = { has_country_flag = t45_yol_demirag }\nNOT = { has_country_flag = t45_utopya }"),
-    ("Kimse tek başına kazanamadı: koalisyon.", GECE + iktidar("democratic", "bayar_l", True) + bayrak("t45_bayar_secildi") + fikir_ekle("t45_koalisyon") + rejim(0.3) + bati(8) + TEMIZ, 14, NISPI + "democratic > 0.25\nNOT = { has_country_flag = t45_yol_mukaddes }\nNOT = { has_country_flag = t45_yol_demirag }\nNOT = { has_country_flag = t45_utopya }"),
+    ("Demokratlar kazandı.", GECE + iktidar("democratic", "bayar_l", True) + bayrak("t45_bayar_secildi") + fikir_ekle("t45_ezici_cogunluk") + rejim(0.2) + bati(8) + gecim(-4) + TEMIZ, 15, "democratic > 0.38\nhas_country_flag = t45_dp_kuruldu\nNOT = { AND = { " + NISPI.replace("\n", " ") + "} }\nNOT = { has_country_flag = t45_yol_mukaddes }\nNOT = { has_country_flag = t45_yol_demirag }\nNOT = { has_country_flag = t45_utopya }"),
+    ("Kimse tek başına kazanamadı: koalisyon.", GECE + iktidar("democratic", "bayar_l", True) + bayrak("t45_bayar_secildi") + fikir_ekle("t45_koalisyon") + rejim(0.3) + bati(8) + TEMIZ, 14, NISPI + "democratic > 0.25\nhas_country_flag = t45_dp_kuruldu\nNOT = { has_country_flag = t45_yol_mukaddes }\nNOT = { has_country_flag = t45_yol_demirag }\nNOT = { has_country_flag = t45_utopya }"),
     ("Milli Kalkınma Partisi kazandı. Kimse inanamıyor.", GECE + iktidar("democratic", "demirag_l", True) + parti("democratic", "mkp") + rejim(0.15) + bati(4) + TEMIZ, 10, "democratic > 0.38\nhas_country_flag = t45_yol_demirag"),
     ("Millet Partisi kazandı, Mareşal'i göremeden.", GECE + iktidar("democratic", "hbayur_l", True) + parti("democratic", "mp") + rejim(0.2) + bati(4) + TEMIZ, 10, "democratic > 0.42\nhas_country_flag = t45_yol_senato"),
     ("Millet Partisi ve Büyük Doğu kazandı.", GECE + iktidar("democratic", "necipfazil_l", True) + parti("democratic", "bd") + rejim(0.15) + bati(2) + TEMIZ, 10, "democratic > 0.45\nhas_country_flag = t45_yol_mukaddes"),

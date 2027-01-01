@@ -63,7 +63,7 @@ odak("eksigimiz_muhalefet", "“Tek Eksiğimiz Muhalefet”", "1 Kasım 1945. İ
 odak("turancilik_davasi", "Tabutluktan Çıkanlar", "Irkçılık-Turancılık davasının mahkûmiyetleri Askerî Yargıtay'da bozuldu. Atsız, Togan, Türkeş ve ötekiler dışarıda. Ne yapacağımız belli değil.", G + "major_war", 62, 1,
      bayrak("t45_turkcu_serbest") + pop("fascism", 0.05) + sov(3), ["dortlu_takrir"])
 odak("dortler_parti_kuruyor", "Dörtler Parti Kuruyor", "Bayar Çankaya'ya çıkıyor. İnönü'nün sordukları kısa: laiklik, dış politika, ilköğretim seferberliği. Üçünde de ayrılık olmadığını duyunca kapıyı açıyor. Kapının ne kadar açıldığını iki taraf da sonra öğrenecek.", F + "treaty", 36, 2,
-     bayrak("t45_dp_kuruldu") + "if = {\n\tlimit = { NOT = { has_country_flag = t45_ad_dogangunes } }\n" + gir(parti("democratic", "dp")) + "\n}\n" + rejim(0.15) + pop("democratic", 0.1) + pp(50), ["eksigimiz_muhalefet"], ai=20)
+     bayrak("t45_dp_kuruldu") + "clr_country_flag = t45_dort_iceride\n" + "if = {\n\tlimit = { NOT = { has_country_flag = t45_ad_dogangunes } }\n" + gir(parti("democratic", "dp")) + "\n}\n" + rejim(0.15) + pop("democratic", 0.1) + pp(50), ["eksigimiz_muhalefet"], ai=20)
 odak("sinif_esasi", "Sınıf Esasına Dayalı Cemiyet", "5 Haziran 1946. Cemiyetler Kanunu değişiyor, sınıf esasına dayalı örgütlenme yasağı kalkıyor. Kapının ne kadar açık kalacağı belli değil.", F + "workers", 52, 2,
      bayrak("t45_sol_yasal") + rejim(0.1) + pop("communism", 0.06) + sov(-2), ["eksigimiz_muhalefet"])
 

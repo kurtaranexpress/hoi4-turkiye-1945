@@ -289,6 +289,9 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_borc = 10 }
 	set_variable = { t45_itibar = 12 }
 	set_variable = { t45_kolay = 0 }
+	set_variable = { t45_dogu = 60 }
+	set_variable = { t45_azinlik = 60 }
+	set_variable = { t45_dpguc = 81 }
 	add_ideas = t45_yer_0
 	t45_gecim_yansit = yes
 	add_dynamic_modifier = { modifier = t45_gecim_dm }
@@ -441,6 +444,11 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.410", "1957-10-10"),
     ("TUR", "t45.411", "1957-10-27"),
     ("TUR", "t45.412", "1958-10-20"),
+    ("TUR", "t45.533", "1954-05-02"),
+    ("TUR", "t45.534", "1957-10-27"),
+    ("TUR", "t45.550", "1955-08-28"),
+    ("TUR", "t45.551", "1957-05-10"),
+    ("TUR", "t45.552", "1959-12-17"),
     ("TUR", "t45.413", "1958-07-14"),
     ("TUR", "t45.414", "1959-02-20"),
     ("TUR", "t45.415", "1960-04-18"),
@@ -537,10 +545,27 @@ SART = {
     276: "country_exists = EGY\n", 281: _b("t45_bayar_secildi") + "GRE = { exists = yes NOT = { has_government = communism } }\n", 285: "country_exists = PER\nPER = { NOT = { has_government = communism } }\n", 286: "country_exists = JOR\n",
     287: _BAR + _NKOM + "country_exists = YUG\nGRE = { exists = yes NOT = { has_government = communism } }\n",
 }
+# İç olayların sebebi: sebep kalkmışsa olay gelmez, yerine dert.py'deki 'olmayan olay' gelir
+def _rj(op, v): return f"power_balance_value = {{ id = t45_rejim value {op} {v} }}\n"
+_KR = lambda n: var_alt("t45_kurum", n)
+_TAKRIR = _nb("t45_takrir_kabul") + _nb("t45_dp_kuruldu")
+SEBEP = {
+    9: (_rj("<", -0.25), 540), 21: ("OR = {\n\t" + _rj("<", -0.2) + "\t" + _KR(25) + "}\n", 541), 351: (_nb("t45_jandarma_cekildi"), 542), 175: (_KR(45), 543), 406: (_KR(45), 544),
+    411: (_KR(55), 545), 412: (_KR(50), 546), 487: (_nb("t45_cozum_kisla") + var_ust("t45_subay", 20), 547), 415: (_nb("t45_erken_secim") + _KR(55), 548), 292: (_nb("t45_varlik_hesabi"), 549),
+    12: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\tNOT = { has_country_flag = t45_takrir_kabul }\n\t" + var_ust("t45_dpguc", 45) + "}\n", 530),
+    15: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\thas_country_flag = t45_dp_yasak\n}\n", 532), 552: (_nb("t45_bitti_dogu") + _nb("t45_cozum_dogu"), 553)}
+SART[415] = _DEM + _b("t45_bayar_secildi") + NU_
+SART[22] += SEBEP[15][0]; SART[6] += _nb("t45_takrir_kabul"); SART[552] = _NKOM + _nb("t45_cunta")
+SART[550] = SART[483] + _nb("t45_izin_bekle"); SART[551] = _NKOM + _nb("t45_kibris_formul") + "GRE = { exists = yes }\nENG = { exists = yes }\n"
+SART[533] = SART[534] = _TEK + _b("t45_dp_kuruldu") + _nb("t45_dp_yasak") + _b("t45_serbest_secim") + _nb("t45_cunta")
+for _n in (483, 484, 485, 407): SART[_n] += _nb("t45_bitti_azinlik")
+_ONLEM = "NOT = {\n\tAND = {\n\t\thas_country_flag = t45_hazirlik\n\t\tNOT = { has_country_flag = t45_izin_bekle }\n\t}\n}\n"
+SART[407] += _ONLEM
+SART[486] = SART[483].replace(_nb("t45_bitti_azinlik"), "") + "OR = {\n\thas_country_flag = t45_bitti_azinlik\n\tAND = {\n\t\thas_country_flag = t45_hazirlik\n\t\tNOT = { has_country_flag = t45_izin_bekle }\n\t}\n\tNOT = {\n\t\tOR = {\n\t\t\thas_country_flag = t45_izin_salon\n\t\t\thas_country_flag = t45_izin_meydan\n\t\t\thas_country_flag = t45_izin_bekle\n\t\t}\n\t}\n}\n"
 def _takvim_no(o):
     n = int(o.split(".")[1])
-    if n not in SART: return o
-    perde(f"t45.{n + 1000}", o, SART[n])
+    if n not in SART and n not in SEBEP: return o
+    perde(f"t45.{n + 1000}", o, SART.get(n, ""), *((SEBEP[n][0], f"t45.{SEBEP[n][1]}") if n in SEBEP else ()))
     return f"t45.{n + 1000}"
 yaz("common/scripted_effects/t45_dunya.txt", """t45_ilk_gun = {
 	set_global_flag = t45_ilk_gun_tamam
@@ -664,7 +689,10 @@ A.append("""if = {
 	clamp_variable = { var = t45_ulku min = 0 max = 100 }
 }
 t45_duzen_ay = yes
+t45_dert_ay = yes
 t45_kelepce = yes""")
+ay(var_ust("t45_west", 55) + "NOT = { is_in_faction_with = USA }", ("bati", -0.6))  # ilgi başka yere kayar, güven her yıl yeniden kazanılır
+ay(var_ust("t45_west", 75), ("bati", -0.8))
 # Eşikler
 def esik(ko, fl, ol, gun): A.append(f"if = {{\n\tlimit = {{\n{gir(ko, 2)}\n\t\tNOT = {{ has_country_flag = {fl} }}\n\t}}\n\tset_country_flag = {{ flag = {fl} days = {gun} value = 1 }}\n\tcountry_event = {{ id = {ol} days = 3 }}\n}}")
 BARIS = "NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_country_flag = t45_birlikte }\nNOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"

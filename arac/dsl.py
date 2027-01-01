@@ -46,6 +46,8 @@ GOSTERGE = {
     "kurum": ("t45_kurum", "Kurumlar", False),
     "borc": ("t45_borc", "Dış Borç", True),
     "itibar": ("t45_itibar", "Kültürel Ağırlık", False),
+    "dogu": ("t45_dogu", "Doğu'nun Kırgınlığı", True),
+    "azinlik": ("t45_azinlik", "Azınlıkların Güvensizliği", True),
     "pasa": ("t45_pasa", "Enver Paşa'ya Kayış", True),
 }
 
@@ -188,8 +190,13 @@ def yedek(secenekler, ek=""):
     return "NOT = {\n\tOR = {\n" + "\n".join("\t\tAND = {\n" + gir(o[3], 3) + "\n\t\t}" for o in secenekler) + "\n\t}\n}\n" + ek
 
 
-def perde(id, olay_id, kosul_):
+def perde(id, olay_id, kosul_, sebep="", yerine=""):
     """Gizli kapı olayı: takvim bunu çağırır, koşul o gün hâlâ geçerliyse asıl olay gelir."""
+    if sebep:  # sebebi kalkmış tarihî olay gelmez, yerine 'olmayan olay' gelir
+        yok = f"if = {{\n\tlimit = {{\n{gir(kosul_, 2)}\n\t\tNOT = {{\n\t\t\tAND = {{\n{gir(sebep, 4)}\n\t\t\t}}\n\t\t}}\n\t}}\n\tcountry_event = {{ id = {yerine} }}\n}}"
+        var = f"if = {{\n\tlimit = {{\n{gir(kosul_ + sebep, 2)}\n\t}}\n\tcountry_event = {{ id = {olay_id} }}\n}}"
+        OLAY.append((id, f"country_event = {{\n\tid = {id}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n{gir(var, 2)}\n{gir(yok, 2)}\n\t}}\n}}\n"))
+        return
     OLAY.append((id, f"country_event = {{\n\tid = {id}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(kosul_, 4)}\n\t\t\t}}\n"
                  f"\t\t\tcountry_event = {{ id = {olay_id} }}\n\t\t}}\n\t}}\n}}\n"))
 
