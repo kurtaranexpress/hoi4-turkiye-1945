@@ -28,6 +28,13 @@ scripted_gui = {
 					else = { set_country_flag = t45_cb_pano }
 				}
 			}
+			t45_cubuk_zemin_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_pano }
+					clr_country_flag = t45_cb_pano
+					else = { set_country_flag = t45_cb_pano }
+				}
+			}
 			t45_cubuk_zemin_right_click = {
 				if = {
 					limit = { check_variable = { t45_c = 1 } }
@@ -70,6 +77,11 @@ scripted_gui = {
 					set_country_flag = t45_cb_gizli_10
 				}
 				t45_cubuk_tazele = yes
+			}
+		}
+		triggers = {
+			t45_cubuk_arti_visible = {
+				check_variable = { t45_cubuk^num < 1 }
 			}
 		}
 	}

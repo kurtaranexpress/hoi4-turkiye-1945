@@ -22,7 +22,7 @@ GOSTERGELER = [
 ]
 KAPALI = [10]  # başta gizli gelen kutular
 SEN = "has_global_flag = t45_active\noriginal_tag = TUR\n"
-GEN = 82
+GEN = 58
 
 
 def _renkler(var, kotu, a, b):
@@ -42,8 +42,8 @@ deger, ikon, ipucu = [], [], []
 for i, (ad, var, kotu, a, b, _, acik) in enumerate(GOSTERGELER, 1):
     for kosul, r in _renkler(var, kotu, a, b):
         deger.append((i, kosul, loc(f"t45_cubuk_deger_{i}_{r}", f"§{r}[?TUR.{var}|0]§!")))
-    ikon.append((i, "", loc(f"t45_cubuk_ikon_{i}", f"GFX_t45_cubuk_{i}")))
-    ipucu.append((i, "", loc(f"t45_cubuk_ipucu_{i}", f"§Y{ad}:§! [?TUR.{var}|0] / 100\\n\\n{acik}\\n\\n§gSağ tık gizler, baştaki artı geri getirir.§!")))
+    ikon.append((i, "", loc(f"t45_cubuk_ikon_{i}", f"GFX_t45_cubuk_k{i}")))
+    ipucu.append((i, "", loc(f"t45_cubuk_ipucu_{i}", f"§Y{ad}:§! [?TUR.{var}|0] / 100\\n\\n{acik}\\n\\n§gTıkla: göstergeleri seç. Sağ tık: bunu gizle.§!")))
     loc(f"t45_cubuk_ad_{i}", ad)
 loc("t45_cubuk_ipucu", "[GetT45CubukIpucu]")
 loc("t45_cubuk_arti_ipucu", "Göstergeleri seç"); loc("t45_cubuk_baslik", "Göstergeler")
@@ -86,7 +86,8 @@ yaz("common/scripted_guis/t45_cubuk.txt", blok("scripted_gui",
     blok("t45_cubuk_gui", "context_type = player_context\nwindow_name = \"t45_cubuk_pencere\"\nparent_window_token = top_bar\n" + blok("visible", SEN)
          + blok("dynamic_lists", blok("t45_cubuk_liste", "array = t45_cubuk\nvalue = t45_c\nindex = t45_ci\nentry_container = \"t45_cubuk_kutu\""))
          + blok("properties", blok("t45_cubuk_simge", 'image = "[GetT45CubukIkon]"'))
-         + blok("effects", blok("t45_cubuk_arti_click", pano) + blok("t45_cubuk_zemin_right_click", gizle)))
+         + blok("effects", blok("t45_cubuk_arti_click", pano) + blok("t45_cubuk_zemin_click", pano) + blok("t45_cubuk_zemin_right_click", gizle))
+         + blok("triggers", blok("t45_cubuk_arti_visible", "check_variable = { t45_cubuk^num < 1 }")))
     + blok("t45_cubuk_pano_gui", "context_type = player_context\nwindow_name = \"t45_cubuk_pano\"\nparent_window_token = top_bar\n" + blok("visible", SEN + "has_country_flag = t45_cb_pano")
            + blok("effects", blok("t45_cubuk_kapat_click", "clr_country_flag = t45_cb_pano") + "".join(blok(f"t45_cubuk_satir_{i}_click", cevir(i)) for i in N))
            + blok("triggers", "".join(blok(f"t45_cubuk_tik_{i}_visible", f"NOT = {{ has_country_flag = t45_cb_gizli_{i} }}") for i in N)))))
@@ -99,15 +100,31 @@ def metin(ad, t, x, y, w, hiza, font="hoi_18mbs"): return blok("instantTextBoxTy
 def pencere(ad, x, y, w, h, ic): return blok("containerWindowType", f'name = "{ad}"\n{yer(x, y)}size = {{ width = {w} height = {h} }}\norientation = UPPER_LEFT\n{ic}')
 
 
-# Soldaki ülke pencereleri 544. noktada biter, uyarı simgelerinin ilk sırası 76'da; çubuk ikisine de değmesin diye buradan başlar.
-X, Y = 552, 82
+# Yer: ana çubuğun içi. Kara, deniz ve hava deneyimi kutuları buradaydı; sayıları subay ve tasarım ekranlarında duruyor.
+# 1536 genişlikte tarih bölümü 1133'te başlıyor, bu yüzden iki sıra ve sırada beş kutu.
+X, Y = 834, 3
+
+
+def ust_cubuk():
+    """Oyunun topbar.gui dosyasında üç deneyim kutusunu ekran dışına, atom bombası kutusunu bayrağın altına alır. Dosya oyundan üretilir, depoya konmaz."""
+    import os, re, kaynak
+    f = kaynak.K + "/interface/topbar.gui"
+    if not os.path.exists(f): print("UYARI: oyun klasörü yok, topbar.gui yenilenmedi; göstergeler deneyim kutularının üstüne biner"); return
+    t = kaynak.oku(f)
+    for ad, x, y in (("land", -9000, -9000), ("navy", -9000, -9000), ("air", -9000, -9000), ("nukes", 20, 58)):
+        t, n = re.subn(r'(containerWindowType\s*=\s*\{\s*name\s*=\s*"%s"\s*position\s*=\s*)\{[^}]*\}' % ad, lambda m: f"{m[1]}{{ x = {x} y = {y} }}", t)
+        assert n == 1, f"topbar.gui içinde {ad} kutusu bulunamadı"
+    yaz("interface/topbar.gui", t)
+
+
+ust_cubuk()
 satirlar = "".join(dugme(f"t45_cubuk_satir_{i}", "GFX_t45_cubuk_satir", 10, 10 + 28 * i, "t45_cubuk_satir_ipucu") + resim(f"t45_cubuk_satir_simge_{i}", f"GFX_t45_cubuk_{i}", 14, 13 + 28 * i)
                    + metin(f"t45_cubuk_satir_ad_{i}", f"t45_cubuk_ad_{i}", 40, 14 + 28 * i, 168, "left") + resim(f"t45_cubuk_tik_{i}", "GFX_t45_cubuk_tik", 214, 13 + 28 * i) for i in N)
 yaz("interface/t45_cubuk.gui", blok("guiTypes",
-    pencere("t45_cubuk_pencere", X, Y, 30 + GEN * len(GOSTERGELER), 26, dugme("t45_cubuk_arti", "GFX_t45_cubuk_arti", 0, 0, "t45_cubuk_arti_ipucu")
-            + blok("gridboxtype", f'name = "t45_cubuk_liste"\n{yer(28, 0)}size = {{ width = {GEN * len(GOSTERGELER)} height = 26 }}\nslotsize = {{ width = {GEN} height = 26 }}\nmax_slots_vertical = 1\nadd_horizontal = no\nformat = "UPPER_LEFT"'))
-    + pencere("t45_cubuk_kutu", 0, 0, GEN, 26, dugme("t45_cubuk_zemin", "GFX_t45_cubuk_kutu", 0, 0, "t45_cubuk_ipucu") + resim("t45_cubuk_simge", "GFX_t45_cubuk_1", 5, 3) + metin("t45_cubuk_sayi", "[GetT45CubukDeger]", 28, 4, 46, "center"))
-    + pencere("t45_cubuk_pano", X, Y + 30, 250, 326, resim("t45_cubuk_pano_zemin", "GFX_t45_cubuk_pano", 0, 0).replace("alwaystransparent = yes", "alwaystransparent = no") + metin("t45_cubuk_pano_baslik", "t45_cubuk_baslik", 12, 10, 190, "left")
+    pencere("t45_cubuk_pencere", X, Y, 5 * GEN, 37, dugme("t45_cubuk_arti", "GFX_t45_cubuk_arti", 0, 5, "t45_cubuk_arti_ipucu")
+            + blok("gridboxtype", f'name = "t45_cubuk_liste"\n{yer(0, 0)}size = {{ width = {5 * GEN} height = 37 }}\nslotsize = {{ width = {GEN} height = 19 }}\nmax_slots_horizontal = 5\nadd_horizontal = yes\nformat = "UPPER_LEFT"'))
+    + pencere("t45_cubuk_kutu", 0, 0, GEN, 19, dugme("t45_cubuk_zemin", "GFX_t45_cubuk_kutu", 0, 0, "t45_cubuk_ipucu") + resim("t45_cubuk_simge", "GFX_t45_cubuk_k1", 4, 1) + metin("t45_cubuk_sayi", "[GetT45CubukDeger]", 22, 1, 32, "center", "hoi_16mbs"))
+    + pencere("t45_cubuk_pano", X, 84, 250, 326, resim("t45_cubuk_pano_zemin", "GFX_t45_cubuk_pano", 0, 0).replace("alwaystransparent = yes", "alwaystransparent = no") + metin("t45_cubuk_pano_baslik", "t45_cubuk_baslik", 12, 10, 190, "left")
               + dugme("t45_cubuk_kapat", "GFX_t45_cubuk_kapat", 214, 7, "CLOSE") + satirlar)))
 def sprite(ad, dosya, dug=False): return blok("spriteType", f'name = "GFX_t45_cubuk_{ad}"\ntexturefile = "gfx/interface/cubuk/t45/{dosya}.dds"' + ('\neffectFile = "gfx/FX/buttonstate.lua"' if dug else ""))
-yaz("interface/t45_cubuk.gfx", blok("spriteTypes", "".join(sprite(i, f"gosterge_{i}") for i in N) + sprite("tik", "tik") + sprite("pano", "pano") + "".join(sprite(a, a, True) for a in ("kutu", "satir", "arti", "kapat"))))
+yaz("interface/t45_cubuk.gfx", blok("spriteTypes", "".join(sprite(i, f"gosterge_{i}") for i in N) + "".join(sprite(f"k{i}", f"kucuk_{i}") for i in N) + sprite("tik", "tik") + sprite("pano", "pano") + "".join(sprite(a, a, True) for a in ("kutu", "satir", "arti", "kapat"))))
