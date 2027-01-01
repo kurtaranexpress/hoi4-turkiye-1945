@@ -208,6 +208,8 @@ ADAYLI = dict(x.split("=") for x in """
 2120=p_bolukbasi 2121=p_bolukbasi 2122=meclis2 2126=p_bolukbasi 2127=sayistay 2128=ulusmeclis
 2130=ankkale50 2131=p_nafi_atuf_kansu 2132=baski 2133=p_sukru_kocak 2135=p_tito 2136=p_oral 2137=p_ahmet_hamdi_basar 2138=p_omer_riza_dogrul 2139=p_huseyin_husnu_emir_erkilet 2140=p_hasene_ilgaz 2141=sergievi 2142=ulgen49 2143=dizgi
 2206=mahalle 2207=p_cebesoy 2208=p_sadri_maksudi_arsal 2211=p_tevfik_ileri 2215=p_hilmi_ziya_ulken 2216=ankcadde 2218=p_enis_akaygen 2219=p_hasan_riza_soyak 2220=p_faik_ahmet_barutcu 2221=kayseribayram 2223=p_resulzade/bagdatkale 2226=dizgi 2229=p_peyami_safa/baski 2209=sokak20
+2134=etnografya 2150=p_yakup_kadri_karaosmanoglu 2151=p_fethi_celikbas 2152=cibali 2153=sokak20 2155=dtcf 2156=ilyada 2157=p_nurullah_esat_sumer 2158=p_faik_ahmet_barutcu 2159=p_osman_turan 2160=p_koc/izmirliman 2161=bogaz 2162=ankkale50
+2230=p_sukru_sokmensuer 2231=p_halil_ozyoruk 2232=p_remzi_oguz_arik
 """.split())
 # 910-989 kişi süreçleri: her onluk bir kişinin; ilk numaralar sahne, 6-8 sonuç
 for _o, _p, _t in (("91", "orbay", "kosk yamut52 ulusgece"), ("92", "koprulu", "dtcf meclis28 disisleri"), ("93", "gunaltay", "dtcf meclis2 ulusmeclis"), ("94", "sarper", "disisleri disisleri disisleri"),

@@ -119,15 +119,28 @@ def tahkimat(eyalet, n, tip="bunker", sinir="limit_to_border = yes"):
 # --- Odak --------------------------------------------------------------------
 def odak(id, ad, acik, ikon, x, y, odul, on=(), dislar=(), sure=5, kosul_="", ai=1, atla="", filtre="FOCUS_FILTER_POLITICAL"):
     """on: liste; her öğe metin (VE) ya da demet (VEYA)."""
-    if id.startswith("yol_"): kosul_ = "date > 1946.6.1\n" + kosul_.replace("date > 1946.6.1", "")   # yol, ilk bir yılın kararlarından sonra adını alır
+    if id.startswith("yol_"): kosul_ = f"custom_trigger_tooltip = {{\n\ttooltip = {loc('t45_yol_vakti_tt', '1946 yazından sonra açılır. Ülke yönünü, ilk yılda verdiğin kararların ardından seçer.')}\n\tdate > 1946.6.1\n}}\n" + kosul_.replace("date > 1946.6.1", "")   # yol, ilk bir yılın kararlarından sonra adını alır
     id = "T45_" + id
     loc(id, ad); loc(id + "_desc", acik)
     FOCUS.append(dict(id=id, ikon=ikon, x=x, y=y, odul=odul, on=[(o,) if isinstance(o, str) else tuple(o) for o in on],
                       dislar=list(dislar), sure=sure, kosul=kosul_, ai=ai, atla=atla, filtre=filtre))
 
 
+# Ekranın üstündeki kestirmeler: (ad, hedef odak). Ağaç geniştir; başlıklar olmadan sağdaki dallar fark edilmiyor.
+KESTIRME = [("Dışişleri", "molotovun_talepleri"), ("Kültür", "tercume_burosu"), ("Toprak ve Sanayi", "ciftciyi_topraklandirma"), ("Ordu", "orbayin_karargahi"), ("Meclis", "dortlu_takrir"), ("Ülküler: 1946 yazından sonra", "yol_demokrat")]
+
+
+def _kok(i, idx):
+    while idx[i]["on"]: i = "T45_" + idx[i]["on"][0][0]
+    return i
+
+
 def odak_yaz():
     idx = {f["id"]: f for f in FOCUS}
+    # Kültür, toprak ve ordu dalları dışişlerinin hemen sağına; uzun siyaset ağacı onların arkasına
+    KAY = {"T45_tercume_burosu": -84, "T45_ciftciyi_topraklandirma": -84, "T45_orbayin_karargahi": -88, "T45_dortlu_takrir": 23}
+    for f, k in [(f, KAY.get(_kok(f["id"], idx), 0)) for f in FOCUS]: f["x"] += k
+    for o in ("toganin_yolu", "turkiyat", "utopya_kultur"): idx["T45_" + o]["x"] -= 1   # komşusuna değiyordu
     for f in FOCUS:
         f["on"] = [tuple("T45_" + o for o in g) for g in f["on"]]
         f["dislar"] = ["T45_" + d for d in f["dislar"]]
@@ -138,6 +151,7 @@ def odak_yaz():
     s = ["focus_tree = {\n\tid = t45_turkiye\n\tcountry = {\n\t\tfactor = 0\n\t\tmodifier = {\n\t\t\tadd = 1000\n\t\t\toriginal_tag = TUR\n"
          "\t\t}\n\t}\n\tdefault = no\n\tcontinuous_focus_position = { x = 1200 y = 1500 }\n"
          "\tinitial_show_position = { focus = T45_molotovun_talepleri }"]
+    s += [f"\tshortcut = {{\n\t\tname = {loc(f't45_kestirme_{i}', a)}\n\t\ttarget = T45_{h}\n\t}}" for i, (a, h) in enumerate(KESTIRME, 1)]
     for f in FOCUS:
         b = [f"id = {f['id']}", f"icon = {f['ikon']}", f"x = {f['x']}", f"y = {f['y']}", f"cost = {f['sure']}"]
         b += ["prerequisite = { " + " ".join(f"focus = {o}" for o in g) + " }" for g in f["on"]]

@@ -337,6 +337,12 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.2", "1945-06-12"),
     ("TUR", "t45.3", "1945-06-14"),
     ("TUR", "t45.228", "1945-06-28"),
+    ("TUR", "t45.2250", "1945-06-17"),
+    ("TUR", "t45.2251", "1945-06-26"),
+    ("TUR", "t45.2252", "1945-08-18"),
+    ("TUR", "t45.2254", "1946-02-13"),
+    ("TUR", "t45.2255", "1946-05-06"),
+    ("TUR", "t45.2253", "1945-09-27"),
     ("TUR", "t45.10", "1945-07-07"),
     ("ENG", "t45.200", "1945-07-26"),
     ("TUR", "t45.5", "1945-08-02"),
@@ -582,7 +588,8 @@ SART[486] = SART[483].replace(_nb("t45_bitti_azinlik"), "") + "OR = {\n\thas_cou
 SART[25] += _b("t45_dp_kuruldu"); SART[153] += _b("t45_dp_kuruldu")
 # Küçük iç olaylar: her oyunda bir bölümü gelir, üst üste gelmez. Ana olaylar bu sınıra girmez.
 KUCUK = {240, 232, 46, 158, 241, 163, 162, 221, 229, 242, 231, 179, 222, 246, 383, 490, 491, 492, 463, 236, 301, 306, 300, 277, 264, 265, 278, 234, 356, 228, 360, 375, 425, 464, 348, 354, 42, 58, 304, 305, 312, 341, 343, 345, 347, 350, 358, 290, 7, 40, 41, 174, 183, 340, 346, 349, 352, 353, 494}
-ARA = "set_country_flag = { flag = t45_ara days = 45 value = 1 }\n"
+# İlk bir buçuk yılda küçük olaylar sıklaşır (oyuncu daha uzun süreli işler başlatmamıştır), sonra seyrelir.
+ARA = "if = {\n\tlimit = { date < 1947.1.1 }\n\tset_country_flag = { flag = t45_ara days = 16 value = 1 }\n\telse = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }\n}\n"
 def _takvim_no(o):
     n = int(o.split(".")[1])
     if n in KUCUK:

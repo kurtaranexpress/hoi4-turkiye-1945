@@ -1,6 +1,7 @@
 """Bakanlar Kurulu penceresi: altı koltuk, oturan kişi, adaylar, güç ve zaaf, bedel, atama düğmesi.
 
-Atamanın mantığı icerik/koltuk.py'dedir; burada yalnız çağrılır: t45_atanir_<koltuk>_<no> koşulu, t45_ata_<koltuk>_<no> etkisi.
+Atamanın mantığı icerik/koltuk.py'dedir. Buradaki t45_atanir_<koltuk>_<no> koşulu ile t45_ata_<koltuk>_<no> etkisi, üretim sırasında
+aynı adlı atama kararının (t45_kl_<koltuk>_<no>) visible ve complete_effect bölümünden alınır; karar değişirse pencere de değişir.
 Pencere aylık sayıları ve atamanın açtığı süreci göstermez.
 """
 import dsl
@@ -36,6 +37,17 @@ yaz("common/scripted_localisation/t45_kabine.txt", "".join(
     + secim(f"GetT45KbResim_{s}", [(ACIK + oturan(s, n), f"t45_kb_resim_{k}") for q, n, k, _ in KISI if q == s], "t45_kb_resim_bos") for s in S)
     + "".join(secim(f"GetT45Kb{ad}", [(kod(k), f"t45_kb_{an}_{k}") for _, _, k, _ in KISI], son) for ad, an, son in (("Ad", "ad", "t45_kb_bos"), ("Guc", "guc", "t45_kb_bos"), ("Zaaf", "zaaf", "t45_kb_bos"), ("Resim", "resim", "t45_kb_resim_bos"), ("Tanit", "tanit", "t45_kb_bos")))
     + secim("GetT45KbKoltuk", [(sec(s), f"t45_kb_koltuk_{s}") for s in S], "t45_kb_bos") + secim("GetT45KbBedel", [(sec(s), f"t45_kb_bedel_{s}") for s in S], "t45_kb_bos"))
+
+def bolum(karar, ad):
+    """Kararın metninden bir bölümün içini alır."""
+    i = karar.index(f"\n\t{ad} = {{") + len(f"\n\t{ad} = {{"); d, j = 1, i
+    while d: d += {"{": 1, "}": -1}.get(karar[j], 0); j += 1
+    return "\n".join(x[2:] for x in karar[i:j - 1].strip("\n").split("\n") if x.strip())
+
+
+KARARI = {m.split(" =", 1)[0].strip(): m for m in dsl.KARAR["t45_koltuk"]}
+yaz("common/scripted_triggers/t45_kabine.txt", "".join(blok(f"t45_atanir_{s}_{n}", bolum(KARARI[f"t45_kl_{s}_{n}"], "visible")) for s, n, _, _ in KISI))
+yaz("common/scripted_effects/t45_kabine.txt", "".join(blok(f"t45_ata_{s}_{n}", bolum(KARARI[f"t45_kl_{s}_{n}"], "complete_effect")) for s, n, _, _ in KISI))
 
 # Aday dizisi: önce oturan, sonra o an atanabilenler
 doldur = "clear_array = t45_kb_aday\n" + "".join(eger(sec(s) + ACIK, "".join(eger(oturan(s, n), f"add_to_array = {{ t45_kb_aday = {k} }}") for q, n, k, _ in KISI if q == s)
