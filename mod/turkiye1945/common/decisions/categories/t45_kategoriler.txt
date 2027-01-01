@@ -17,7 +17,14 @@ t45_ulku_kat = {
 	priority = 180
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active OR = { has_country_flag = t45_yol_aydinlanma has_country_flag = t45_yol_demokrat has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_turan has_country_flag = t45_yol_sosyalist has_country_flag = t45_yol_devlet has_country_flag = t45_yol_demirag } }
+	visible = { has_global_flag = t45_active OR = { has_country_flag = t45_yol_aydinlanma has_country_flag = t45_yol_demokrat has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_turan has_country_flag = t45_yol_sosyalist has_country_flag = t45_yol_devlet has_country_flag = t45_yol_demirag has_country_flag = t45_yol_enver has_country_flag = t45_yol_hanedan } }
+}
+t45_enver_kat = {
+	icon = generic_political_actions
+	priority = 170
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_country_flag = t45_yol_enver NOT = { has_country_flag = t45_utopya } }
 }
 t45_komsular = {
 	icon = generic_political_actions

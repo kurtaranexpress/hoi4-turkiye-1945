@@ -41,6 +41,7 @@ O("t45.2", "Dört İmza", "Celâl Bayar, Adnan Menderes, Fuad Köprülü ve Refi
 O("t45.3", "On Yedinci Madde", "Çiftçiyi Topraklandırma Kanunu 11 Haziran'da kabul edildi. Kanunun on yedinci maddesi, topraksız köylünün ya da ortakçının işlediği araziden, sahibine belli bir bölüm bırakılarak toprak dağıtılmasına imkân veriyordu. Yurdun 37 ilinde yapılan ankete göre 61 bin aile tümüyle topraksız.", [
     ("Kanun çıktı, uygulamayı zamana bırakalım.", ist(0.03) + pp(25), 12),
     ("Kadastro ekipleri bu yaz köye insin.", gecim(-5) + ist(-0.05) + bayrak("t45_toprak_ciddi"), 4),
+    ("Tek madde: toprak işleyenin. Uran itiraz ederse etsin.", bayrak("t45_toprak_ciddi") + fikir_ekle("t45_toprak") + gecim(-8) + ist(-0.1) + pop("neutrality", -0.08) + pop("democratic", 0.04) + pp(-60), 1),
     ("Yalnızca hazine toprağını dağıt.", gecim(-3) + ist(0.01), 8)], E_ + "peasant_revolt", {
     "n": "Türkiye'de toprak boldu, kıt olan öküz, tohum ve sermayeydi. Kanunu geçirmek ilk iştir, uygulamak bambaşka bir iş. Kadastro memuru köye indiğinde onu kimin arabası karşılıyor, asıl ona bak.",
     "k": "Toprak reformu Atatürk'ün 1937 Meclis konuşmasındaki vasiyetiydi: topraksız çiftçi bırakılmamalı. Onu kendi sıralarımızdaki ağalar boğdu.",

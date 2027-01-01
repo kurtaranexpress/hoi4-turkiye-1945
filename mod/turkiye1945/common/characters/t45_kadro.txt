@@ -594,6 +594,93 @@ characters = {
 			ai_will_do = { factor = 1 }
 		}
 	}
+	T45_killigil = {
+		name = T45_killigil
+		portraits = { army = { small = "GFX_idea_tur_nuri_killigil" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_killigil
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_yol_enver
+				date < 1949.3.2
+			}
+			desc = T45_killigil_desc
+			cost = 110
+			traits = { t45_oz_killigil }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_alienver = {
+		name = T45_alienver
+		portraits = { army = { small = "GFX_idea_europe_generic_5" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_alienver
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_yol_enver
+			}
+			desc = T45_alienver_desc
+			cost = 80
+			traits = { t45_oz_alienver }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_osmanfuad = {
+		name = T45_osmanfuad
+		portraits = { army = { small = "GFX_idea_europe_generic_6" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_osmanfuad
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_yol_hanedan
+			}
+			desc = T45_osmanfuad_desc
+			cost = 80
+			traits = { t45_oz_osmanfuad }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_durrusehvar = {
+		name = T45_durrusehvar
+		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_durrusehvar
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+				has_country_flag = t45_yol_hanedan
+				date < 1948.9.13
+			}
+			desc = T45_durrusehvar_desc
+			cost = 110
+			traits = { t45_oz_durrusehvar }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	T45_tokin = {
+		name = T45_tokin
+		portraits = { army = { small = "GFX_idea_europe_generic_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = T45_d_tokin
+			allowed = { original_tag = TUR }
+			visible = {
+				has_global_flag = t45_active
+
+			}
+			desc = T45_tokin_desc
+			cost = 80
+			traits = { t45_oz_tokin }
+			ai_will_do = { factor = 1 }
+		}
+	}
 	T45_erim = {
 		name = T45_erim
 		portraits = { army = { small = "GFX_idea_europe_generic_1" } }
@@ -1065,6 +1152,18 @@ characters = {
 	}
 	T45_demirag_l = {
 		name = T45_demirag_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_3" } }
+	}
+	T45_killigil_l = {
+		name = T45_killigil_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_2" } }
+	}
+	T45_nihad_l = {
+		name = T45_nihad_l
+		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_1" } }
+	}
+	T45_omerfaruk_l = {
+		name = T45_omerfaruk_l
 		portraits = { civilian = { large = "GFX_Portrait_Europe_Generic_3" } }
 	}
 	T45_belen_l = {

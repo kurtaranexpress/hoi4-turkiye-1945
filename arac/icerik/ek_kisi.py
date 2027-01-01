@@ -10,11 +10,18 @@ EK_OZ = {
  "kivilcimli": ("Mahpus Kuramcı", "communism_drift = 0.04\nresearch_speed_factor = 0.02"), "borkluce": ("Sendika Sorumlusu", "industrial_capacity_factory = 0.04\ncommunism_drift = 0.02"), "belli": ("Dağa Giden Öğrenci", "communism_drift = 0.03\narmy_attack_factor = 0.02"),
  "turkkan": ("Rakip Bozkurt", "fascism_drift = 0.05\nstability_factor = -0.03"), "esref": ("Sebilürreşad", "democratic_drift = 0.02\nstability_factor = 0.03"), "yalman": ("Vatan Gazetesi", "democratic_drift = 0.04"),
  "azra": ("Homeros'un Dili", "research_speed_factor = 0.03"),
+ "killigil": ("Sütlüce'nin Sahibi", "industrial_capacity_factory = 0.06\nexperience_gain_army_factor = 0.04"), "alienver": ("Adın Ağırlığı", "war_support_factor = 0.05\nexperience_gain_air_factor = 0.04"),
+ "osmanfuad": ("Asker Şehzade", "army_org_factor = 0.03\ntrade_opinion_factor = 0.03"), "durrusehvar": ("Haydarabad'ın Gelini", "trade_opinion_factor = 0.15"), "tokin": ("Kadro'nun Hesap Adamı", "production_speed_buildings_factor = 0.05"),
  "erim": ("Partinin Genç Hukukçusu", "political_power_factor = 0.06\ndrift_defence_factor = 0.05"), "gulek": ("Jeepli Genel Sekreter", "political_power_factor = 0.05\ndrift_defence_factor = 0.1"),
  "kurtbek": ("Hücum Ordusu", "experience_gain_army_factor = 0.06\nstability_factor = -0.03"),
 }
 F = lambda f: f"has_country_flag = {f}"
 EK_KISI = [
+ ("killigil", "Nuri Killigil", "GFX_idea_tur_nuri_killigil", 110, F("t45_yol_enver") + "\ndate < 1949.3.2", "Silah fabrikatörü, 1918'in komutanı. 1942'de Nazi yönetimiyle lejyon pazarlığı yaptı; sonuç çıkmadı, dosyası kaldı."),
+ ("alienver", "Ali Enver", B + "5", 80, F("t45_yol_enver"), "Enver Paşa'nın tek oğlu. Özel bir yasayla 1939'da döndü, Hava Kuvvetleri'nde subay. Kürsüye çıkmayı sevmiyor."),
+ ("osmanfuad", "Osman Fuad Efendi", B + "6", 80, F("t45_yol_hanedan"), "Savaşta İngilizlerin Almanlara karşı komando komutanlığı teklifini reddeden asker şehzade."),
+ ("durrusehvar", "Dürrüşehvar Sultan", B + "1", 110, F("t45_yol_hanedan") + "\ndate < 1948.9.13", "Son halifenin kızı, Haydarabad Nizamı'nın gelini. Babasının tabutu için kapı kapı dolaştı."),
+ ("tokin", "İsmail Hüsrev Tökin", B + "2", 80, "", "Kadro dergisinin iktisatçısı. Savaş sonrası sanayi planının komisyonunda."),
  ("erim", "Nihat Erim", B + "1", 90, "", "Genç bir hukuk profesörü ve milletvekili. 1946'da hürriyetin üstüne şal örtülmesini, 1947'de Peker'e muhalefeti savundu."),
  ("gulek", "Kasım Gülek", B + "2", 90, "date > 1950.6.29", "1950 yenilgisinden sonra partinin genel sekreteri. Köy köy geziyor, herkesin elini sıkıyor."),
  ("kurtbek", "Seyfi Kurtbek", B + "4", 90, "date > 1950.5.14", "Savaş yıllarında subaylar arasında gizlice örgütlendi. Sonra üniformasını çıkarıp Demokratlardan milletvekili oldu."),

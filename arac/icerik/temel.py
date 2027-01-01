@@ -111,6 +111,7 @@ t45_kelepce = {
 	clamp_variable = { var = t45_west min = 0 max = 100 }
 	clamp_variable = { var = t45_hard min = 0 max = 100 }
 	clamp_variable = { var = t45_subay min = 0 max = 100 }
+	clamp_variable = { var = t45_pasa min = 0 max = 100 }
 	t45_gecim_yansit = yes
 }
 ''')
@@ -282,6 +283,7 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.1", "1945-06-09"),
     ("TUR", "t45.2", "1945-06-12"),
     ("TUR", "t45.3", "1945-06-14"),
+    ("TUR", "t45.228", "1945-06-28"),
     ("TUR", "t45.10", "1945-07-07"),
     ("ENG", "t45.200", "1945-07-26"),
     ("TUR", "t45.5", "1945-08-02"),
@@ -296,6 +298,7 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.11", "1945-12-20"),
     ("TUR", "t45.40", "1945-12-22"),
     ("TUR", "t45.12", "1946-01-07"),
+    ("TUR", "t45.232", "1946-01-14"),
     ("TUR", "t45.51", "1946-01-22"),
     ("TUR", "t45.46", "1946-03-18"),
     ("TUR", "t45.157", "1946-03-02"),
@@ -316,6 +319,7 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.52", "1946-12-12"),
     ("TUR", "t45.19", "1946-12-16"),
     ("TUR", "t45.161", "1946-12-18"),
+    ("TUR", "t45.230", "1947-01-20"),
     ("TUR", "t45.20", "1947-03-12"),
     ("TUR", "t45.21", "1947-04-10"),
     ("TUR", "t45.163", "1947-06-10"),
@@ -331,8 +335,11 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.24", "1948-07-04"),
     ("TUR", "t45.25", "1948-07-20"),
     ("TUR", "t45.26", "1948-08-02"),
+    ("TUR", "t45.221", "1948-09-18"),
     ("TUR", "t45.205", "1948-11-03"),
+    ("TUR", "t45.229", "1948-11-14"),
     ("TUR", "t45.173", "1949-02-01"),
+    ("TUR", "t45.213", "1949-03-02"),
     ("TUR", "t45.27", "1949-04-04"),
     ("TUR", "t45.206", "1949-04-05"),
     ("TUR", "t45.207", "1949-10-01"),
@@ -342,6 +349,7 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.34", "1950-04-08"),
     ("TUR", "t45.28", "1950-04-11"),
     ("TUR", "t45.29", "1950-05-14"),
+    ("TUR", "t45.231", "1950-05-19"),
     ("TUR", "t45.169", "1950-05-24"),
     ("TUR", "t45.166", "1950-06-05"),
     ("TUR", "t45.30", "1950-06-16"),
@@ -354,6 +362,7 @@ TAKVIM = [(u, o, _g1(t)) for u, o, t in [  # (ülke, olay, tarih)
     ("TUR", "t45.184", "1951-09-20"),
     ("TUR", "t45.175", "1951-10-26"),
     ("TUR", "t45.32", "1952-02-18"),
+    ("TUR", "t45.222", "1952-06-16"),
     ("TUR", "t45.183", "1952-07-31"),
     ("TUR", "t45.176", "1952-11-23"),
     ("TUR", "t45.44", "1953-05-30"),
@@ -374,6 +383,7 @@ SART = {
     44: _BAR, 45: _GER, 46: _GER, 48: _TEK,
     153: _TEK, 157: _b("t45_dp_kuruldu") + _nb("t45_ad_dogangunes") + _nb("t45_dp_yasak"), 158: _DP, 159: "has_idea = t45_hileli_sandik\n" + _TEK, 160: "has_idea = t45_hileli_sandik\n" + _DP, 161: _DP, 162: _TEK + _b("t45_hakem"), 163: _DP,
     164: _NFAS + _NKOM + _nb("t45_sal"), 166: _DEM + _nb("t45_secim_iptal"), 169: _DEM + _b("t45_bayar_secildi"), 173: _TEK, 174: _TEK, 175: _NKOM, 176: _NFAS + _NKOM, 177: _b("t45_nazim_kacacak"), 178: _DEM, 179: _DEM,
+    221: _b("t45_yol_hanedan") + "NOT = { has_country_flag = t45_utopya }\n", 222: _DEM + "NOT = { has_idea = t45_utopya_sessiz }\nNOT = { has_idea = t45_utopya_tacli }\n", 229: _TEK + _nb("t45_cunta"), 230: _DP, 231: _DEM + _b("t45_bayar_secildi"), 232: _DP,
     183: _NFAS + _NKOM, 184: _GER + _NKOM + _nb("t45_natoda") + "NOT = { has_global_flag = t45_wallace }\n",
 }
 def _takvim_no(o):
@@ -468,6 +478,7 @@ ay(var_ust("t45_hard", 70), ("t45_subay", 0.7))
 ay("power_balance_value = { id = t45_rejim value < -0.45 }", ("t45_subay", 0.6))
 ay("power_balance_value = { id = t45_rejim value > 0.3 }", ("t45_subay", -1))
 ay("has_idea = t45_truman_yardimi", ("t45_subay", -0.4))
+ay("has_country_flag = t45_yol_enver\nhas_idea = t45_sansur", ("t45_pasa", 1))
 # Komşular
 ay("has_global_flag = t45_iran_bunalimi", ("sov", 0.8))
 ay("date > 1946.4.15\nany_country = { original_tag = GRE has_civil_war = yes }", ("sov", 0.4), ("gecim", 0.2))

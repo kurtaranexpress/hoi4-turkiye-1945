@@ -202,6 +202,57 @@ t45_lider_demirag_l = {
 		else = { promote_character = { character = T45_demirag_l ideology = liberalism } }
 	}
 }
+t45_lider_killigil_l = {
+	if = {
+		limit = { NOT = { has_country_flag = t45_rol_killigil_l } }
+		set_country_flag = t45_rol_killigil_l
+		add_country_leader_role = {
+			character = T45_killigil_l
+			promote_leader = yes
+			country_leader = {
+				ideology = despotism
+				expire = "1975.1.1.1"
+				desc = T45_killigil_l_hayat
+				traits = { t45_oz_l_killigil }
+			}
+		}
+		else = { promote_character = { character = T45_killigil_l ideology = despotism } }
+	}
+}
+t45_lider_nihad_l = {
+	if = {
+		limit = { NOT = { has_country_flag = t45_rol_nihad_l } }
+		set_country_flag = t45_rol_nihad_l
+		add_country_leader_role = {
+			character = T45_nihad_l
+			promote_leader = yes
+			country_leader = {
+				ideology = moderatism
+				expire = "1975.1.1.1"
+				desc = T45_nihad_l_hayat
+				traits = { t45_oz_l_nihad }
+			}
+		}
+		else = { promote_character = { character = T45_nihad_l ideology = moderatism } }
+	}
+}
+t45_lider_omerfaruk_l = {
+	if = {
+		limit = { NOT = { has_country_flag = t45_rol_omerfaruk_l } }
+		set_country_flag = t45_rol_omerfaruk_l
+		add_country_leader_role = {
+			character = T45_omerfaruk_l
+			promote_leader = yes
+			country_leader = {
+				ideology = moderatism
+				expire = "1975.1.1.1"
+				desc = T45_omerfaruk_l_hayat
+				traits = { t45_oz_l_omerfaruk }
+			}
+		}
+		else = { promote_character = { character = T45_omerfaruk_l ideology = moderatism } }
+	}
+}
 t45_lider_belen_l = {
 	if = {
 		limit = { NOT = { has_country_flag = t45_rol_belen_l } }

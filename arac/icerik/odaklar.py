@@ -8,7 +8,7 @@ def iktidar(ideo, lider, secim):
     return (f"set_politics = {{\n\truling_party = {ideo}\n\telections_allowed = {'yes' if secim else 'no'}\n}}\n"
             f"hidden_effect = {{ t45_lider_{lider} = yes }}\n")
 def parti(ideo, k): return f"set_party_name = {{ ideology = {ideo} long_name = T45_{k}_uzun name = T45_{k} }}\n"
-def yol(k): return bayrak("t45_yol_" + k) + fikir_ekle("t45_yol_" + k) + "set_variable = { t45_ulku = 10 }\n" + olay("t45.%d" % (80 + "aydinlanma demokrat mukaddes turan sosyalist devlet demirag".split().index(k)))
+def yol(k): return bayrak("t45_yol_" + k) + fikir_ekle("t45_yol_" + k) + "set_variable = { t45_ulku = 10 }\n" + olay("t45.%d" % (80 + "aydinlanma demokrat mukaddes turan sosyalist devlet demirag enver hanedan".split().index(k)))
 SON = "aydinlanma demokrat mukaddes turan sosyalist devlet demirag basyucelik kultur halkcum".split()
 def utopya(k, kok=None): return fikir_sil("t45_yol_" + (kok or k)) + fikir_ekle("t45_utopya_" + k) + bayrak("t45_utopya") + olay("t45.%d" % (90 + SON.index(k)))
 

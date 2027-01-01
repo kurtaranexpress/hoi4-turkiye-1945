@@ -1,10 +1,12 @@
 """Karar kategorileri ve kararlar."""
+import dsl
 from dsl import *
 from icerik.odaklar import parti
 S = "has_global_flag = t45_active"
 kategori("t45_durum", "Memleketin Hâli", "Sovyet Baskısı: §Y[?TUR.t45_soviet|0]§! / 100\\nBatı'nın Güveni: §Y[?TUR.t45_west|0]§! / 100\\nGeçim Sıkıntısı: §Y[?TUR.t45_hard|0]§! / 100\\nÜlküye Yürüyüş: §Y[?TUR.t45_ulku|0]§! / 100\\n\\nBaskı 45'te sınır olayı, 65'te yığınak, 85'te ültimatom getirir. Batı'nın güveni 50'yi aşınca Moskova temkinli davranır, 75'i aşınca iyice. Geçim 70'i geçerse çarşı, 85'i geçerse fabrika karışır.", oncelik=200)
 kategori("t45_anlatici", "Anlatıcı", "Olaylar aynı kalır, altındaki not değişir. Seçim oyunun gidişini etkilemez.", oncelik=40)
-kategori("t45_ulku_kat", "Ülkü ve Mücadele", "Her görüşün kendi ülküsü, her ülkünün kendi engeli var. Buradaki kararlar yürüyüşü hızlandırır ama bedelsiz değildir.", oncelik=180, gorunur="OR = { " + " ".join(f"has_country_flag = t45_yol_{y}" for y in "aydinlanma demokrat mukaddes turan sosyalist devlet demirag".split()) + " }")
+kategori("t45_ulku_kat", "Ülkü ve Mücadele", "Her görüşün kendi ülküsü, her ülkünün kendi engeli var. Buradaki kararlar yürüyüşü hızlandırır ama bedelsiz değildir.", oncelik=180, gorunur="OR = { " + " ".join(f"has_country_flag = t45_yol_{y}" for y in "aydinlanma demokrat mukaddes turan sosyalist devlet demirag enver hanedan".split()) + " }")
+kategori("t45_enver_kat", "Enver Bey mi, Enver Paşa mı?", "Enver Paşa'ya Kayış: §Y[?TUR.t45_pasa|0]§! / 100\\n\\n50'nin altında örgüt sağlam, haber doğru, masa açık. 50'nin üstünde yalnız dağ yolu kalır. Sansür her ay biraz daha iter.", oncelik=170, gorunur="has_country_flag = t45_yol_enver NOT = { has_country_flag = t45_utopya }")
 kategori("t45_komsular", "Komşular", "Her komşunun her ay göstergelerine etkisi var.\\n\\n§YSovyetler:§! baskının kaynağı. §YYunanistan:§! iç savaş sürerse ya da komünistler kazanırsa baskı artar. §Yİran:§! Azerbaycan bunalımı sürdükçe baskı artar. §YBulgaristan:§! göç ve sınır. §YSuriye:§! Hatay gerginliği ticareti ve itibarı kemirir. §YIrak:§! antlaşma geçimi rahatlatır. §YKıbrıs ve İngiltere:§! ada gerginleşirse Batı'nın güveni düşer.", oncelik=150)
 kategori("t45_ic", "Ankara", "Hükümetin günlük işleri.", oncelik=120)
 kategori("t45_kultur", "Kültür ve Cemiyet", "Kitap, sahne, minder, türkü.", oncelik=100)
@@ -17,7 +19,12 @@ for t, a, d in [("kemalist", "Atatürkçü anlatsın", "Yarım kalan devrimin se
     karar("t45_anlatici", "t45_a_" + t, a, d, 0, sil + bayrak("t45_anlati_" + t), f"NOT = {{ has_country_flag = t45_anlati_{t} }}", ai=0)
 
 # --- Ülküler: her yola üç karar
+PASA = lambda n: dsl._g("pasa", n)
+karar("t45_enver_kat", "t45_env_rapor", "Kötü Haberi Getirene Kahve", "Depo memurunu dinle. Çorap eksik, katır eksik, haritada yol yanlış.", 30, PASA(-12) + ulku(2), tekrar=120, ai=5)
+karar("t45_enver_kat", "t45_env_nutuk", "Balkondan Nutuk", "Meydan dolu. Haritadaki her şehrin adında alkış kopuyor, mesafelerde kopmuyor.", 20, PASA(14) + ulku(8) + sd(0.03) + subay(6), tekrar=120, ai=2)
 U = {
+ "enver": [("adas_mektubu", "Adaşlara Mektup", "Zarfın üstünde yalnız “Enver Bey'e” yazıyor. Posta müdürü kırk iki kopya istiyor.", 35, ulku(6) + subay(4), ""), ("mulakat", "Kafkasyalı Göçmenler Evi", "Semaver, dört dil, bir satranç takımı. Harita yok, özellikle yok.", 50, ulku(9) + gecim(1), ""), ("tezgah", "Sütlüce'de Ek Vardiya", "Gece vardiyası havan borusu yapıyor. Komşular gürültüden şikâyetçi.", 50, ulku(7) + "add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 800 producer = TUR }\n" + sov(1), "")],
+ "hanedan": [("mevlit", "Kapalı Bir Mevlit", "Aksaray'da bir ev. Gelen çok, konuşan yok. Kapıda bir polis, o da ayakkabılarını çıkardı.", 35, ulku(7), ""), ("kahire", "Kahire'den Davet", "Sarayda bir akşam yemeği. Ev sahibi kendi tahtını da düşünüyor.", 50, ulku(8) + bati(1) + varsa("EGY", opinyon("EGY", "t45_dostluk")), "country_exists = EGY"), ("hatira", "Yaşayanların Defteri", "Rumca, Ermenice, Arapça, Kürtçe, Türkçe. Herkes eski mahallesini kendi diliyle yazıyor. Aynı sokak her dilde başka.", 60, ulku(11) + ist(0.02) + subay(3), "")],
  "aydinlanma": [("gezici_kitaplik", "Eşekli Kütüphane", "Ürgüp'te Mustafa Güzelgöz kitapları eşeğe yükledi. Bir eşek daha gerek.", 35, ulku(6) + ist(0.01), ""), ("egitmen", "Askerden Dönen Eğitmen", "Çavuşluk yapmış köylüyü altı ayda öğretmen yardımcısı yap.", 50, ulku(8) + gecim(1), ""), ("butce", "Bütçeden Enstitüye", "Her kuruşu askerlikten kesiyorsun.", 25, ulku(10) + gecim(3) + sov(2), "")],
  "demokrat": [("miting", "Meydan Mitingi", "Kürsü bir kamyon kasası, mikrofon Almanya'dan.", 35, ulku(6) + pop("democratic", 0.02), ""), ("sandik_gonullusu", "Sandık Gönüllüsü", "Her sandığın başına okuma yazma bilen iki kişi.", 50, ulku(8) + rejim(0.03), ""), ("muhalefete_soz", "Muhalefete Radyo", "Radyoda karşı tarafa da yarım saat ver. Dinlemek zor olacak.", 60, ulku(11) + rejim(0.06) + bati(2), "has_government = democratic")],
  "mukaddes": [("sohbet", "Mecmua Sohbeti", "Fatih'te bir kitapçının arka odası. Çay, tartışma, yine çay.", 35, ulku(6) + pop("democratic", 0.02), ""), ("vakif", "Vakfı Dirilt", "Harap bir imareti aşevine çevir.", 50, ulku(8) + gecim(-3), ""), ("hocayla_profesor", "Hocayla Profesör Aynı Masada", "Akseki ile bir fizikçi, aynı salonda, aynı soruya.", 60, ulku(10) + ist(0.02) + rejim(0.03), "")],
