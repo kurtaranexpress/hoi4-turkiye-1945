@@ -172,6 +172,7 @@ ANLATI = {"k": ("kemalist", "Atatürkçü anlatı"), "m": ("muhafazakar", "Muhaf
           "t": ("turkcu", "Türkçü anlatı"), "s": ("sol", "Sol anlatı")}
 
 
+DESC_BASKA = {}   # olay id: (koşul, metin) ; koşul tutuyorsa gövde bu olur
 def olay_tanim(id, baslik, metin, secenek, resim="GFX_report_event_generic_read_write", anlati=None, haber=False, oncelik="", gizli=False):
     """secenek: [(metin, etki, ai)] ya da [(metin, etki, ai, koşul)]"""
     k = id.replace("t45.", "t45_e")
@@ -189,6 +190,10 @@ def olay_tanim(id, baslik, metin, secenek, resim="GFX_report_event_generic_read_
         d.append(f"desc = {{\n\ttext = {k}_d\n\ttrigger = {{ NOT = {{ OR = {{ {yok} }} }} }}\n}}")
     else:
         d.append(f"desc = {k}_d")
+    if id in DESC_BASKA:
+        ko, me = DESC_BASKA[id]; loc(k + "_d_baska", me)
+        d = [x.replace("trigger = {", "trigger = {\n\t\tNOT = {\n\t\t\tAND = {\n" + gir(ko, 4) + "\n\t\t\t}\n\t\t}\n\t\t", 1) if "trigger" in x else f"desc = {{\n\ttext = {k}_d\n\ttrigger = {{\n\t\tNOT = {{\n\t\t\tAND = {{\n{gir(ko, 4)}\n\t\t\t}}\n\t\t}}\n\t}}\n}}" for x in d]
+        d.insert(0, f"desc = {{\n\ttext = {k}_d_baska\n\ttrigger = {{\n{gir(ko, 2)}\n\t}}\n}}")
     s = [f"id = {id}", f"title = {k}_t", *d, f"picture = {resim}", "is_triggered_only = yes"]
     if haber: s.append("major = yes")
     if oncelik: s.append(oncelik)

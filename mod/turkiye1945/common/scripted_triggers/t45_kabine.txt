@@ -130,6 +130,9 @@ t45_atanir_dis_1 = {
 	has_government = neutrality
 	NOT = { has_country_flag = t45_cunta }
 	NOT = {
+		check_variable = { var = t45_kl_bas value = 3 compare = equals }
+	}
+	NOT = {
 		check_variable = { var = t45_kl_dis value = 1 compare = equals }
 	}
 }
@@ -210,6 +213,9 @@ t45_atanir_dis_6 = {
 	has_government = democratic
 	has_country_flag = t45_bayar_secildi
 	has_country_flag = t45_kl_dp
+	NOT = {
+		check_variable = { var = t45_kl_bas value = 6 compare = equals }
+	}
 	NOT = {
 		check_variable = { var = t45_kl_dis value = 6 compare = equals }
 	}

@@ -574,7 +574,9 @@ SEBEP = {
     411: (_KR(55), 545), 412: (_KR(50), 546), 487: (_nb("t45_cozum_kisla") + var_ust("t45_subay", 20), 547), 415: (_nb("t45_erken_secim") + _KR(55), 548), 292: (_nb("t45_varlik_hesabi"), 549),
     12: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\tNOT = { has_country_flag = t45_takrir_kabul }\n\t" + var_ust("t45_dpguc", 45) + "}\n", 530),
     15: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\thas_country_flag = t45_dp_yasak\n}\n", 532), 552: (_nb("t45_bitti_dogu") + _nb("t45_cozum_dogu"), 553)}
-SART[23] += _nb("t45_sabahattin_yasiyor")
+SART[23] += _nb("t45_sabahattin_yasiyor") + "OR = {\n\thas_country_flag = t45_sr_sabahattin\n\tpower_balance_value = { id = t45_rejim value < 0.1 }\n}\n"   # yazarı sıkıştırmayan ülkede kaçış da yoktur
+SART[213] = SART.get(213, "") + _nb("t45_barut_tasindi")
+SART[173] = SART.get(173, "") + "OR = {\n\thas_country_flag = t45_dp_kuruldu\n\thas_completed_focus = T45_ilahiyat_fakultesi\n}\n"
 SART[178] = SART.get(178, "") + _nb("t45_halkevi_vakif")
 for _n in (43, 161, 230): SART[_n] += "check_variable = { var = t45_kl_bas value = 2 compare = equals }\n"
 SART[415] = _DEM + _b("t45_bayar_secildi") + NU_
@@ -585,7 +587,7 @@ for _n in (483, 484, 485, 407): SART[_n] += _nb("t45_bitti_azinlik")
 _ONLEM = "NOT = {\n\tAND = {\n\t\thas_country_flag = t45_hazirlik\n\t\tNOT = { has_country_flag = t45_izin_bekle }\n\t}\n}\n"
 SART[407] += _ONLEM
 SART[486] = SART[483].replace(_nb("t45_bitti_azinlik"), "") + "OR = {\n\thas_country_flag = t45_bitti_azinlik\n\tAND = {\n\t\thas_country_flag = t45_hazirlik\n\t\tNOT = { has_country_flag = t45_izin_bekle }\n\t}\n\tNOT = {\n\t\tOR = {\n\t\t\thas_country_flag = t45_izin_salon\n\t\t\thas_country_flag = t45_izin_meydan\n\t\t\thas_country_flag = t45_izin_bekle\n\t\t}\n\t}\n}\n"
-SART[25] += _b("t45_dp_kuruldu"); SART[153] += _b("t45_dp_kuruldu")
+SART[41] += _b("t45_dp_kuruldu"); SART[25] += _b("t45_dp_kuruldu"); SART[153] += _b("t45_dp_kuruldu")
 # Küçük iç olaylar: her oyunda bir bölümü gelir, üst üste gelmez. Ana olaylar bu sınıra girmez.
 KUCUK = {240, 232, 46, 158, 241, 163, 162, 221, 229, 242, 231, 179, 222, 246, 383, 490, 491, 492, 463, 236, 301, 306, 300, 277, 264, 265, 278, 234, 356, 228, 360, 375, 425, 464, 348, 354, 42, 58, 304, 305, 312, 341, 343, 345, 347, 350, 358, 290, 7, 40, 41, 174, 183, 340, 346, 349, 352, 353, 494}
 # İlk bir buçuk yılda küçük olaylar sıklaşır (oyuncu daha uzun süreli işler başlatmamıştır), sonra seyrelir.
@@ -764,10 +766,18 @@ esik(var_ust("t45_west", 50) + "has_government = neutrality\ndate > 1946.6.1", "
 esik("NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_game_rule = { rule = t45_sscb option = TARIHI } }\nOR = {\n\tdate > 1953.3.5\n\thas_global_flag = t45_moskova_krizi\n\tSOV = { has_war_with = USA }\n\tSOV = { has_war_with = TUR }\n}\n" + var_ust("t45_catlak", 100), "t45_f_dagilma", "t45.250", 9000)
 esik("NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_game_rule = { rule = t45_sscb option = TARIHI } }\ndate > 1946.10.1\ndate < 1953.3.1\n" + var_ust("t45_catlak", 60), "t45_f_madde", "t45.247", 9000)
 # Rastgele kültür ve toplum
-K = [f"1 = {{ modifier = {{ factor = 0 has_country_flag = t45_k{i} }} country_event = {{ id = t45.{i} random_hours = 200 }} set_country_flag = t45_k{i} {ARA.strip()} add_to_variable = {{ var = t45_kultur_say value = 1 }} }}" for i in range(100, 124)]
+# Her kültür olayı kendi yıllarında gelir; penceresi dar olanın payı büyüktür
+KP = {100: (1945.6, 1947.6), 101: (1945.6, 1947.6), 102: (1946.12, 1949.1), 103: (1945.6, 1958.9), 104: (1948.2, 1948.7), 105: (1946.1, 1950.1), 106: (1945.6, 1950.1), 107: (1949.1, 1952.1), 108: (1945.6, 1951.9), 109: (1945.6, 1960.1),
+      110: (1945.6, 1946.3), 111: (1946.1, 1950.1), 112: (1950.1, 1956.1), 113: (1947.9, 1948.4), 114: (1946.1, 1951.1), 115: (1946.3, 1946.6), 116: (1946.1, 1948.1), 117: (1945.9, 1951.1), 118: (1945.9, 1948.1), 119: (1946.6, 1950.3), 120: (1947.6, 1949.2),
+      121: (1947.7, 1949.1), 122: (1946.1, 1948.1), 123: (1949.6, 1953.1)}
+def _ka(x): a, b = f"{x}".split("."); return int(a), int(b)   # ekim yazılamaz (1946.10 = 1946.1)
+def _kp(i):
+    (a, b), (c, e) = map(_ka, KP[i]); ay_ = (c - a) * 12 + e - b
+    return (20 if ay_ <= 8 else 6 if ay_ <= 25 else 3), f"modifier = {{ factor = 0 OR = {{ date < {a}.{b}.1 date > {c}.{e}.1 }} }}"
+K = [f"{_kp(i)[0]} = {{ {_kp(i)[1]} modifier = {{ factor = 0 has_country_flag = t45_k{i} }} country_event = {{ id = t45.{i} random_hours = 200 }} set_country_flag = t45_k{i} {ARA.strip()} add_to_variable = {{ var = t45_kultur_say value = 1 }} }}" for i in range(100, 124)]
 # Kültüre ağırlık veren daha çoğunu görür: 9, itibar 35'te 16, 60'ta hepsi
 _KS = lambda n: "check_variable = { var = t45_kultur_say value = %d compare = less_than }\n" % n
-A.append("if = {\n\tlimit = {\n" + gir(_nb("t45_ara") + "OR = {\n\t" + _KS(9) + "\tAND = {\n\t\t" + _KS(16) + "\t\t" + var_ust("t45_itibar", 35) + "\t}\n\t" + var_ust("t45_itibar", 60) + "}\n", 2) + "\n\t}\n\trandom_list = {\n\t\t24 = { }\n" + gir("\n".join(K), 2) + "\n\t}\n}")
+A.append("if = {\n\tlimit = {\n" + gir(_nb("t45_ara") + "OR = {\n\t" + _KS(9) + "\tAND = {\n\t\t" + _KS(16) + "\t\t" + var_ust("t45_itibar", 35) + "\t}\n\t" + var_ust("t45_itibar", 60) + "}\n", 2) + "\n\t}\n\trandom_list = {\n\t\t36 = { }\n" + gir("\n".join(K), 2) + "\n\t}\n}")
 yaz("common/scripted_effects/t45_aylik.txt", "# Her ay başı: komşuların, ordunun ve rejimin göstergelere etkisi\nt45_aylik = {\n" + gir("\n".join(A)) + "\n}\n")
 
 # --- Öteki ülkeler için sade ağaç ----------------------------------------------------------------

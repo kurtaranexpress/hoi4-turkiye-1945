@@ -61,7 +61,7 @@ aday("bas", 6, "Fuad Köprülü", "Dipnotsuz cümle kurmayan bir başbakan. Meyd
   ("Boş Meydan", "Meydanda on bir kişi. Üçü polis, ikisi dipnot için gelmiş. İl başkanı bir başkasına telefon etti, o daha yüksek sesle konuşuyormuş.", [("Ders salonuna taşı.", ist(-0.02) + pop("democratic", -0.04) + pp(-40))], GOST)), 5)
 aday("bas", 7, "Suat Hayri Ürgüplü", "Yargıç, aklanmış eski bakan. Her partide bir tanıdığı, hiçbirinde borcu yok.", "Kavgalı tarafları aynı masaya oturtur.", "Arkasında parti yok; ilk rüzgârda yalnız kalır.", [("kurum", 0.3), ("ist_", 0.05), ("pp", -9)], _b("t45_iz_urguplu_iyi") + "OR = {\n\thas_government = neutrality\n\thas_government = democratic\n}\n")
 # ================================================================ Dışişleri
-aday("dis", 1, "Hasan Saka", "", "San Francisco'yu gördü, kimseyi kızdırmaz.", "Kimseyi heyecanlandırmaz da.", [("bati", 0.1)])
+aday("dis", 1, "Hasan Saka", "", "San Francisco'yu gördü, kimseyi kızdırmaz.", "Kimseyi heyecanlandırmaz da.", [("bati", 0.1)], CHP + "NOT = {\n\t" + E("bas", 3) + "}\n")
 aday("dis", 2, "Necmettin Sadak", "Akşam gazetesinin başyazarı. Notayı da başyazı gibi kısa yazar.", "Batı basınının dilini bilir.", "Kapının yalnız Batı'ya açılanını görür.", [("bati", 0.3), ("sov", 0.15)])
 aday("dis", 3, "Tevfik Rüştü Aras", "Atatürk'ün on üç yıllık bakanı. Litvinov'la balık yemiş, kılçığını hatırlıyor.", "Moskova'nın kapısını hâlâ çalabilir.", "Washington her çalışında adını not eder.", [("sov", -0.6), ("bati", -0.5), ("subay", 0.15)], CHP, (
   [(vu("t45_west", 45), 1), (va("t45_soviet", 60), 1)], [
@@ -81,7 +81,7 @@ aday("dis", 5, "Cevat Açıkalın", "Hariciyenin az görünen adamı. Fotoğrafl
   ("Atlantik'in Haritası", "Washington'da harita asılı: Atlantik ittifakı için aday ülkeler. Harita İtalya'da bitiyor. Açıkalın raptiyeyi istedi, haritayı iki santim sola astı. Anadolu göründü.", [("Asker sayısını değil, limanları anlat.", bati(5) + pp(-30), 3, 5), ("Tugay öner.", bati(7) + gecim(2) + sd(0.02), 1, 5), ("Raptiyeyi geri ver.", bati(-1), -2, 4)], GOST)],
   ("İki Santim", "Yeni haritada Anadolu çerçevenin içinde. Kimin astığı sorulmadı. Açıkalın Londra'daki dairesinde raptiyeyi saklıyor, misafirler düğme sanıyor.", [("Raptiye kalsın.", bati(12) + sov(-8)), ("Haritayı biz basalım.", bati(8) + itibar(6))], OL),
   ("Çerçevenin Dışı", "Harita eski yerinde, İtalya'da bitiyor. Açıkalın'ın adını toplantı tutanağında yanlış yazdılar. Düzeltmedi, doğru yazılan bir şey de yoktu.", [("Gelecek yıl yine deneyelim.", bati(-6) + sov(4))], GOST)), 2)
-aday("dis", 6, "Fuad Köprülü", "", "Kürsüden gelen ağırlık; Balkan ve Atlantik dosyaları.", "Arap başkentlerinde eski efendi gibi duyulur.", [("bati", 0.2), ("itibar", 0.1), ("sov", 0.1)], DPA)
+aday("dis", 6, "Fuad Köprülü", "", "Kürsüden gelen ağırlık; Balkan ve Atlantik dosyaları.", "Arap başkentlerinde eski efendi gibi duyulur.", [("bati", 0.2), ("itibar", 0.1), ("sov", 0.1)], DPA + "NOT = {\n\t" + E("bas", 6) + "}\n")
 aday("dis", 7, "Fatin Rüştü Zorlu", "Toplantıya en son gelir, en önce biter. Arada iki ülke darılır.", "Masadan elinde bir şeyle kalkar.", "Kalktığı masaya ikinci kez oturması güçtür.", [("bati", 0.3), ("itibar", -0.3), ("borc", 0.15)], DPA + "date > 1955.3.1\n", (
   [(vu("t45_itibar", 35), 1), (_b("t45_kibris_formul"), 1)], [
   ("Bandung Ruhu", "Yeni bağımsız ülkeler bir araya geliyor, buna Bandung ruhu diyorlar. Zorlu elinde Batı'nın tezi ile salona girdi. Yanında oturan delege kibarca sordu: “Siz hangi kıtadansınız?” Zorlu haritayı gösterdi. Delege ikisini de gördü, ikisini de not etti.", [("Cezayir'i, Kıbrıs'ı, sömürgeyi açıkça konuş.", itibar(7) + bati(-4), 3, 4), ("Batı'yı savun, bizi dinlemeseler de.", bati(6) + itibar(-7), -2, 7), ("Az konuş, çok çay iç.", itibar(2), 1, 5)], P + "inonu_diplomacy"),
@@ -150,7 +150,7 @@ aday("tarim", 4, "Nedim Ökmen", "", "Traktörü ve krediyi köye ulaştırır."
 # ================================================================ Genelkurmay
 aday("tarim", 6, "Faik Kurdoğlu", "", "Hesap bilir, tarlaya da hesapla bakar.", "Tarla hesaba uymazsa tarlayı düzeltmek ister.", [("borc", -0.15), ("gecim", 0.05)])
 aday("tarim", 7, "Tahsin Coşkan", "", "Ziraatçıdır, toprağa eliyle dokunur.", "Meclis'te sesi toprağınki kadar çıkar.", [("gecim", -0.1), ("pp", -3)])
-aday("kurmay", 1, "Kâzım Orbay", "", "Karargâhı Mareşal'den sonra ayakta tuttu.", "Ankara cinayetinin gölgesi kapısında.", [("subay", 0.1)])
+aday("kurmay", 1, "Kâzım Orbay", "", "Karargâhı Mareşal'den sonra ayakta tuttu.", "Mareşal'in gölgesi hâlâ kapısında.", [("subay", 0.1)])
 aday("kurmay", 2, "Salih Omurtak", "Amerikan kamyonunun altına yattı, kalktığında üniforması yağlıydı, erler sessizce selam verdi.", "Orduyu yeniler, siyasetten uzak tutar.", "Yenilik pahalı, paşalar kırgın.", [("subay", -0.3), ("borc", 0.2), ("bati", 0.1)], CHP + "date > 1945.12.1\n", (
   [(va("t45_subay", 40), 1), (_b("t45_d_hakim"), 1)], [
   ("Atların Emekliliği", "Topçu atları emekliye ayrılıyor. Çavuş kendi atını satın almak istedi, maaşı yetmedi. Omurtak liste istedi: kaç at, kaç çavuş, kaç kamyon. Üç sayı da birbirini tutmuyor.", [("Çavuşu şoför kursuna yolla, atı hediye et.", borc(2) + subay(-5), 3, 5), ("Atları kesimhaneye.", borc(-2) + subay(4), -3, 5), ("Süvariyi bir yıl daha tut.", gecim(2), 0, 5)], "GFX_report_event_generic_read_write"),
@@ -181,6 +181,10 @@ for t, n in (("1946.8.7", 2), ("1948.6.10", 3)): sira("egitim", t, n, CHP + _YG)
 S_M.append(f"if = {{\n\tlimit = {{\n{gir(E('egitim', 1) + _b('t45_yucel_gitti'), 2)}\n\t}}\n\tset_variable = {{ t45_kl_egitim = 2 }}\n}}")
 sira("dis", "1957.11.25", 7, DP); sira("ic", "1954.5.17", 5, DP)
 S_M.append("if = {\n\tlimit = {\n\t\thas_completed_focus = T45_peker_basbakan\n\t\t" + _nb("t45_kl_sec_bas").strip() + "\n\t}\n\tset_country_flag = t45_kl_sec_bas\n\tset_variable = { t45_kl_bas = 2 }\n}")
+# Saka ile Köprülü iki koltuğa birden oturamaz: başbakan olan Dışişleri'ni bırakır
+IKIZ = {3: (1, 2), 6: (6, 7)}   # başbakan no: (bıraktığı Dışişleri no, yerine gelen)
+def ikiz(b): return f"if = {{\n\tlimit = {{\n{gir(E('bas', b) + E('dis', IKIZ[b][0]), 2)}\n\t}}\n{gir(otur('dis', IKIZ[b][1]))}\n}}\n"
+for _b_ in IKIZ: S_M.append(ikiz(_b_).rstrip())
 S_M.append("if = {\n\tlimit = { NOT = { has_country_flag = t45_kl_acik } }\n\tset_country_flag = t45_kl_acik\n}")
 GV = {"subay": "t45_subay", "ist_": None, "dpguc_": "t45_dpguc", "pp": None}
 def aylik_kod(a):
@@ -197,7 +201,7 @@ kategori("t45_koltuk", "Kabine: Kilit Koltuklar", "Altı makam, altı imza. Kimi
 for s, (kad, bedel) in KOLTUK.items():
     for n, ad, guc, zaaf, aylik, kim, tanit, z in ADAY[s]:
         S_M.append(f"if = {{\n\tlimit = {{\n{gir(ACIK + E(s, n), 2)}\n\t}}\n{gir(aylik_kod(aylik))}\n}}")
-        e = bayrak(f"t45_kl_sec_{s}") + f"set_country_flag = {{ flag = t45_kl_bekle_{s} days = 300 }}\n" + otur(s, n)
+        e = bayrak(f"t45_kl_sec_{s}") + f"set_country_flag = {{ flag = t45_kl_bekle_{s} days = 300 }}\n" + otur(s, n) + (ikiz(n) if s == "bas" and n in IKIZ else "")
         if z: e += f"if = {{\n\tlimit = {{ NOT = {{ has_country_flag = t45_kls_{z} }} }}\n\tset_country_flag = t45_kls_{z}\n\thidden_effect = {{\n\t\tset_variable = {{ t45_p_kl{z} = 0 }}\n\t\tcountry_event = {{ id = t45.{z + 1000} days = 60 random_days = 30 }}\n\t}}\n}}\n"
         karar("t45_koltuk", f"t45_kl_{s}_{n}", f"{kad}: {ad}", (tanit + "\\n\\n" if tanit else "") + f"§GGücü:§! {guc}\\n§RZaafı:§! {zaaf}", bedel, e, ACIK + kim + f"NOT = {{\n\t{E(s, n).strip()}\n}}\n", _nb(f"t45_kl_bekle_{s}"), ai=0)
         if z: dsl.OLAY.append((f"t45.{z + 1000}", f"country_event = {{\n\tid = t45.{z + 1000}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(E(s, n) + ACIK, 4)}\n\t\t\t}}\n\t\t\tcountry_event = {{ id = t45.{z} }}\n\t\t}}\n\t}}\n}}\n"))

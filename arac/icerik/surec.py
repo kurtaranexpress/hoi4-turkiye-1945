@@ -33,18 +33,21 @@ def iz(key, n): return f"custom_effect_tooltip = {IZ}\nhidden_effect = {{ add_to
 DOSYA = []
 kategori("t45_dosya", "Masadaki Dosyalar", "Kimsenin aceleyle istemediği, açılırsa iş çıkaracak dosyalar. Açmazsan kimse sormaz. Açarsan peşini bırakamazsın; aynı anda en çok iki üç iş yürür.", oncelik=165)
 AC = lambda n: f"add_to_variable = {{ var = t45_acik value = {n} }}\n"
-def basla(key, kosul_, ilk, gun=6, sinir=2, dosya=None):
-    """sinir: aynı anda açık süreç sayısı bu kadarsa bekler (0: beklemez)."""
+def basla(key, kosul_, ilk, gun=6, sinir=2, dosya=None, tetik=None):
+    """sinir: aynı anda açık süreç sayısı bu kadarsa bekler (0: beklemez).
+    dosya: oyuncu masadaki dosyayı açarsa başlar. tetik: dosya açılmasa da bu koşul (bir odak, bir tercih, bir gösterge) doğarsa kendiliğinden başlar."""
     if dosya:   # kendiliğinden gelmez: oyuncu masadaki dosyayı açarsa başlar
         karar("t45_dosya", f"t45_ds_{key}", dosya[0], dosya[1], dosya[2] if len(dosya) > 2 else 30, f"set_country_flag = t45_sr_{key}\nhidden_effect = {{\n\t{AC(1).strip() if sinir else '# sayılmaz'}\n\tset_variable = {{ t45_p_{key} = 0 }}\n\tcountry_event = {{ id = t45.{ilk} days = {gun} random_days = 12 }}\n}}\n", kosul_ + _nb('t45_sr_' + key), va('t45_acik', sinir) if sinir else "", bir_kez=True, ai=0)
-        DOSYA.append("t45_ds_" + key); return
+        DOSYA.append("t45_ds_" + key)
+        if tetik is None: return
+        kosul_ += tetik
     kosul_ += va('t45_acik', sinir) if sinir else ''
     S_M.append(f"if = {{\n\tlimit = {{\n{gir(kosul_ + _nb('t45_sr_' + key), 2)}\n\t}}\n\tset_country_flag = t45_sr_{key}\n\t{AC(1).strip() if sinir else '# sayılmaz'}\n\tset_variable = {{ t45_p_{key} = 0 }}\n\tcountry_event = {{ id = t45.{ilk} days = {gun} random_days = 12 }}\n}}")
-def surec(key, no, kosul_, perdeler, sonlar, hal=(), esikler=(3, 0), dur="", sinir=2, dosya=None):
+def surec(key, no, kosul_, perdeler, sonlar, hal=(), esikler=(3, 0), dur="", sinir=2, dosya=None, tetik=None):
     # dur: bu koşul bozulursa süreç yarıda kapanır
     """perdeler: [(başlık, metin, [(seçenek, etki, puan, ai[, koşul])], resim, notlar, sonrakine gün)]; sonlar: iyi, orta, kötü -> (başlık, metin, [(seçenek, etki)], resim, not).
     hal: son gün ülkenin hâlinden gelen puan [(koşul, puan)]."""
-    basla(key, kosul_, no, sinir=sinir, dosya=dosya)
+    basla(key, kosul_, no, sinir=sinir, dosya=dosya, tetik=tetik)
     n = len(perdeler)
     for i, (bas, met, sec, resim, nt, gun) in enumerate(perdeler):
         sira = (no + i + 1 + (1000 if dur else 0)) if i < n - 1 else no + 9 + 1000
@@ -121,9 +124,9 @@ surec("enstitu", 630, _TEK + "date > 1946.8.20\n", [
  ("Dolapta Gorki", "Enstitüde teftiş. Müfettiş dolabı açtı: Gorki, Steinbeck, bir de tavuk hastalıkları kitabı. Gorki'yi ayırdı. Köyden gelen on dört yaşındaki Fadime ayağa kalktı: “O kitap iade tarihini geçirdi, cezasını ben öderim.” Müfettiş ömründe ilk kez suç unsurunun cezasının beş kuruş olduğunu gördü.", [
    ("Raporu yaz: kitaplar kalsın, kütüphane büyüsün.", ist(-0.01) + itibar(3) + pp(-30), 2, 4), ("Gorki'yi kaldır, tavuklar kalsın." + T, pp(30) + itibar(-2), -2, 10), ("Veliler gelsin, kitabı birlikte okusunlar.", pp(-45) + ist(0.02), 3, 3)], YAZ, {
    "n": "Enstitüyü savunan da suçlayan da kitap listesine baktı. Duvarı ören çocuğun elindeki nasır listede yoktu.", "m": "Köylü çocuğunun namazını kim öğretiyor, diye sorduk. Cevap yerine bir mandolin çaldılar."}, 170),
- ("17 Nisan'da Bir Duruşma", "Hasan Âli Yücel mahkemede. Kenan Öner'e hakaret davası açtı; salonda yargılanan ise yıllarca yönettiği bakanlığın kendisi: kimi korudu, hangi kitabı bastı. Tarih bir tesadüf: enstitü kanununun yedinci yılı. Partiden kimse gelmedi. Yücel boş sandalyeleri saydı, sonra tercüme ettirdiği kitapları. İkincisi daha çoktu. (Sandalye sahnesi kurgudur.)", [
+ ("Boş Sandalyeleri Saymak", "Hasan Âli Yücel mahkemede. Kenan Öner'e hakaret davası açtı; salonda yargılanan ise yıllarca yönettiği bakanlığın kendisi: kimi korudu, hangi kitabı bastı. Partiden kimse gelmedi. Yücel boş sandalyeleri saydı, sonra tercüme ettirdiği kitapları. İkincisi daha çoktu. (Sandalye sahnesi kurgudur.)", [
    ("Salona git. En ön sıraya otur.", pp(-70) + itibar(4) + bayrak("t45_yucele_sahip"), 3, 3), ("Parti bu davaya taraf değildir." + T, pp(20) + itibar(-3), -2, 10), ("Sesini çıkarma, arşivini koru.", pp(-15) + kr("dil", 4), 1, 6)], "GFX_report_event_gre_trial", {
-   "n": "Dava yedi ay sürdü, Öner beraat etti. Yücel bir davayı kaybetti; partisi ise ne savunduğunu unuttuğunu o gün fark etmedi.", "t": "Öner'in sorduğu soru bizim 1944'te sorduğumuzdu. Cevabı alınca sevinmedik de diyemeyiz."}, 190),
+   "n": "Dava gerçekte 17 Nisan 1947'de, enstitü kanununun yedinci yıl dönümünde başladı; yedi ay sürdü, Öner beraat etti. Yücel bir davayı kaybetti; partisi ise ne savunduğunu unuttuğunu o gün fark etmedi.", "t": "Öner'in sorduğu soru bizim 1944'te sorduğumuzdu. Cevabı alınca sevinmedik de diyemeyiz."}, 190),
  ("Yedi Dönüm, Bir Mandolin", "Fadime mezun oldu. Köye bir okul, yedi dönüm toprak, bir mandolin ve yirmi yıllık mecburi hizmetle döndü. Muhtar maaşını sordu, ağa kime oy vereceğini, annesi ne zaman evleneceğini. Okulu köylü angaryayla yapmış, kırgın. Fadime önce özür diledi, sonra duvarı gösterdi: “Eğri olmuş. Birlikte düzeltelim.”", [
    ("Zorla çalıştırma bitsin, ustanın parasını devlet ödesin.", borc(4) + ist(0.03), 3, 5), ("Liseye ve üniversiteye kapı aç: isteyen gitsin.", pp(-30) + itibar(3), 2, 5), ("Kanun böyle, yirmi yıl." + T, gecim(1), -2, 9)], "GFX_report_event_bul_making_bricks_for_school", {
    "n": "Enstitünün en ciddi eleştirmeni gericilik değil, okulu bedava yapan köylüydü. Onu dinleyen proje kurtulabilirdi.", "s": "Köylü çocuğuna köyü verdiler. İstanbul'daki çocuğa kimse İstanbul'u vermek zorunda kalmadı."}, 200),
@@ -132,7 +135,7 @@ surec("enstitu", 630, _TEK + "date > 1946.8.20\n", [
  [("Fadime'nin Müfettişi", "Yeni müfettiş enstitü mezunu. Dolabı açtı, Gorki'yi buldu, iade tarihine baktı, kendi adını gördü: altı yıl önce o da geciktirmiş. Fadime beş kuruşu istedi. Müfettiş ödedi, makbuz aldı.", [("Makbuzu çerçevelet.", fikir_sil("t45_koy_enstituleri") + fikir_ekle("t45_koy_enstituleri_2") + itibar(7) + miras("enstitu_iyi", "Müfettiş de Fadime'nin sınıfından", arge=0.05, yapi=0.03, ist=0.02))], "GFX_report_event_bul_making_bricks_for_school", "Gerçekte böyle bir müfettiş kuşağı az yetişti. Bir okulun başarısı, kendi müfettişini yetiştirip yetiştirmediğidir."),
   ("Adı Kaldı", "Enstitü duruyor, bahçesi küçüldü. Mandolin duvarda. Fadime matematik dersinde yine duvar örnek veriyor, ama duvar ördürmesi yasak. Çocuklar açıyı kâğıtta ölçtü, doğru çıktı, sıkıldılar.", [("Bahçeyi geri ver.", pp(-60) + miras("enstitu_orta", "Mandolin duvarda", arge=0.02)), ("Kâğıt yeter.", itibar(-3) + pp(40))], YAZ, "Kurumlar genellikle kapatılmaz, tabelasının arkasında küçültülür."),
   ("Mühendis Aranıyor", "Gazetede bir ilan: Karabük'e elli teknisyen, okuması iyi, eli çekiç tutan. Üç başvuru geldi. Yaşlı Tonguç ilanı kesti, çekmecede aynı tarifin bulunduğu eski bir mektubun yanına koydu. Kapanan okulun müfredatıydı.", [("Hiç olmazsa çekmeceyi aç.", fikir_sil("t45_koy_enstituleri") + borc(4) + pp(-70) + miras("enstitu_orta", "Mandolin duvarda", arge=0.01)), ("İlanı yabancı gazeteye ver.", fikir_sil("t45_koy_enstituleri") + borc(6) + itibar(-6) + miras("enstitu_kotu", "Çekiç tutan el bulunamıyor", arge=-0.05, sanayi=-0.03))], GOST, "Eğitimin faturası on yıl vadelidir. İmzalayan bakan o gün emekli olur, ödeyen müdür imzayı tanımaz.")],
- hal=[(_b("t45_toprak_tuttu"), 2), (_b("t45_yucele_sahip"), 1), ("num_of_factories > 33\n", 1), (_b("t45_cozum_ekmek"), 1)], esikler=(7, 1))
+ hal=[(_b("t45_toprak_tuttu"), 2), (_b("t45_yucele_sahip"), 1), ("num_of_factories > 33\n", 1), (_b("t45_cozum_ekmek"), 1)], esikler=(7, 1), dosya=("Köyden Gelen Kütüphane Defteri", "Bir enstitünün ödünç kitap defteri, yanında müfettişin iki satırı. Defter satırlardan uzun."), tetik="OR = {\n\thas_completed_focus = T45_tonguc_baba\n\thas_completed_focus = T45_imece_kooperatifi\n\thas_completed_focus = T45_bizim_koy\n\thas_completed_focus = T45_agaya_ragmen\n\thas_completed_focus = T45_yol_aydinlanma\n\thas_country_flag = t45_kl_sec_egitim\n}\n")
 
 # ================================================================ 5. Türk Ocağı: 1931'de kapandı, malı partiye geçti, 10 Mayıs 1949'da açıldı (TDV İslâm Ansiklopedisi)
 surec("ocak", 650, DUZ + "date > 1949.5.15\n", [
@@ -164,7 +167,7 @@ surec("saglik", 660, "date > 1946.2.21\n", [
  hal=[(K("hifzi", 60), 1), (va("t45_hard", 45), 1), (_b("t45_dogu_hastane"), 1)], esikler=(6, 2), dosya=("Çukurova'dan Acı Bir Hap", "Zarfta bir hap, yanında tek satır: “Çarşıda bundan pahalısı var.”"))
 
 # ================================================================ 7. Kuyunun ağzı: Zonguldak iş mükellefiyeti 1940-47
-surec("kuyu", 670, "date > 1945.9.20\ndate < 1946.9.1\n" + _NKOM, [
+surec("kuyu", 670, "date > 1945.9.20\ndate < 1947.5.1\n" + _NKOM, [
  ("Kuyunun Ağzı", "Zonguldak. Savaş bitti, iş mükellefiyeti sürüyor: köyler nöbetle madene iniyor, kaçanı jandarma getiriyor. Satılmış'ın babası da inmişti, sırtında kömür lekesi doğum lekesi gibi kaldı. Kuyunun ağzında yoklama: “Burada.” Aşağıda bir daha yoklama: aynı ses, daha kalın.", [
    ("Mükellefiyeti bugün kaldır, ücreti yükselt.", gecim(3) + borc(3) + kr("eti", 5) + ist(0.03), 3, 4), ("Kömür lazım, bir yıl daha." + T, gecim(-2) + ist(-0.02), -2, 10), ("Gönüllüye ev, mükellefe tarih ver.", borc(4) + kr("eti", 3), 2, 5)], E_ + "worker_protests", {
    "n": "Savaş, bazı köylerde cephede değil yeraltında yaşandı. Zorunlu çalışma 1947'de kalktı.", "s": "Vatan hizmetiydi adı. Kömür ise satılıyordu."}, 220),
@@ -175,7 +178,7 @@ surec("kuyu", 670, "date > 1945.9.20\ndate < 1946.9.1\n" + _NKOM, [
  [("Aynı Yoklama", "Satılmış'ın oğlu maden mühendisi. Kuyunun ağzında yoklama aldı, aşağıda bir daha: eksik yok. Ses yine kalınlaştı, ama bu kez aşağıda ışık var. Babasının sırtındaki leke duruyor, o sökülmüyormuş.", [("Kömüre, çeliğe, eve.", gecim(-4) + kr("eti", 10) + miras("kuyu_iyi", "Yoklamada eksik yok", sanayi=0.06, ist=0.02))], "GFX_report_event_tur_industry", "Sanayileşmenin en zor makinesi işçidir. Yağı adalettir, biterse ses çıkarır."),
   ("Vardiya Arası", "Ev yapıldı, yarısı. Alet geldi, yarısı. Satılmış'ın vardiyası sekiz saat, yazıda. Saati yavaş.", [("Saati ayarla.", borc(3) + miras("kuyu_orta", "Saati yavaş", sanayi=0.02)), ("Üretim iyi.", gecim(2))], YAZ, "İşçi hakkı kâğıtta tam sayıdır, kuyuda kesirli."),
   ("Siren", "Siren öğlen çaldı, öğlen vardiyası değildi. Kadınlar terlikle geldi, kuyunun ağzında sıraya durdular, yoklamayı bu kez onlar aldı. Yukarıdan seslendiler, aşağıdan cevap az geldi.", [("Sorumlular yargılansın, maden baştan kurulsun.", borc(7) + gecim(5) + kurum(4)), ("Kaderle açıkla.", ist(-0.06) + pop("communism", 0.03) + miras("kuyu_kotu", "Siren öğlen çaldı", sanayi=-0.05, ist=-0.02))], E_ + "generic_funeral", "Böyle günlerde “kaza” denir. Kaza, beklenmeyen şeydir; bu, üç kez raporda yazmıştı.")],
- hal=[(K("eti", 55), 1), (vu("t45_kurum", 35), 1), (va("t45_hard", 50), 1)], esikler=(6, 1), sinir=3)
+ hal=[(K("eti", 55), 1), (vu("t45_kurum", 35), 1), (va("t45_hard", 50), 1)], esikler=(6, 1), sinir=3, dosya=("Zonguldak'tan Yoklama Cetveli", "Cetvelde iki sütun: inenler, çıkanlar. Sayılar her gün tutmuyor."), tetik="OR = {\n\thas_completed_focus = T45_zonguldak_iscisi\n\thas_completed_focus = T45_karabuk_eregli\n\tcheck_variable = { var = t45_hard value = 62 compare = greater_than_or_equals }\n}\n")
 
 # ================================================================ 8. Gelir vergisi: 1949'da kabul, 1950'de yürürlük; tarım geliri dışarıda kaldı
 surec("vergi", 690, DUZ + "date > 1945.10.15\n", [
@@ -189,12 +192,13 @@ surec("vergi", 690, DUZ + "date > 1945.10.15\n", [
  [("Aynı Makbuz", "Hacıağa vergi dairesinde sıra bekliyor. Önünde memur, arkasında avukat. Üçü de makbuzunu aldı, rakamlar farklı, kâğıt aynı. Hacıağa makbuzu duvara astı, gelen misafire gösterdi: “Şu kadarını ben yaptım,” dedi, pencereden hastaneyi gösterdi.", [("Hastaneye bir kat daha.", borc(-10) + kurum(4) + miras("vergi_iyi", "Aynı makbuz, farklı rakam", tuketim=-0.03, pp=0.05, ist=0.02))], P + "upheaval_celebration", "Vergi ödeyen insan hesap sorar. Hükümetlerin bir kısmı vergiyi bu yüzden az, borcu çok sever."),
   ("Delik Kevgir", "Kanun var, defter var, üç ayrı defter var: biri maliyeye, biri ortağa, biri doğrusu. Müfettiş ikincisini buldu, ortak da oradaymış, o da ilk kez gördü.", [("Üçüncü defteri de bulun.", kurum(3) + borc(-4) + pp(-50) + miras("vergi_orta", "Üç ayrı defter", pp=0.02)), ("Birincisi güzel yazılmış.", borc(3))], GOST, "Muhasebe, kurgu edebiyatının en az incelenen türüdür."),
   ("Maaştan Kesildi", "Memur zarfını açtı: bu ay da kesinti. Yan kapıda Hacıağa'nın oğlu yeni araba alıyor, arabanın vergisi yok, teşvik var. Memur zarfı katladı, eve otobüsle gitti. Otobüsün bileti zamlanmış: bütçede açık varmış.", [("Tahtayı geri getirin.", pp(-90) + ist(-0.02) + borc(-3)), ("Zam geçicidir.", borc(6) + gecim(4) + miras("vergi_kotu", "Hep maaştan kesiliyor", tuketim=0.03, pp=-0.05))], PROT, "Adaletsiz vergi isyan çıkarmaz her zaman. Çoğu kez yalnızca kimsenin devlete inanmamasına yol açar; bu daha pahalıdır.")],
- hal=[(vu("t45_kurum", 40), 1), (_b("t45_varlik_hesabi"), 1), (K("merkez", 55), 1)], esikler=(7, 2), sinir=3)
+ hal=[(vu("t45_kurum", 40), 1), (_b("t45_varlik_hesabi"), 1), (K("merkez", 55), 1)], esikler=(7, 2), sinir=3, dosya=("Pavyondan Bir Hesap Pusulası", "Maliye müfettişi bir hesap pusulası bıraktı. Altında bir soru var, cevabı yok."), tetik="OR = {\n\thas_completed_focus = T45_yedi_eylul\n\thas_completed_focus = T45_liberal_donus\n\tcheck_variable = { var = t45_borc value = 35 compare = greater_than_or_equals }\n}\n")
 
 # ================================================================ 9. Sol: dört tavır. Puan yok, tutarlılık var.
 TAVIR = {"b": "bastir", "m": "musamaha", "e": "erit", "s": "solcu"}
 def tv(t, n=2): return f"custom_effect_tooltip = {IZ}\nhidden_effect = {{ add_to_variable = {{ var = t45_p_sol{t} value = {n} }} }}\n"
-basla("sol", DUZ + "date > 1946.8.25\n", 640, sinir=0)
+basla("sol", DUZ + "date > 1946.8.25\n", 640, sinir=0, dosya=("Aynı Renkte Dört Klasör", "Emniyetten dört klasör geldi, kapakları aynı renk. Getiren memur içindekilerin de aynı olduğunu söylüyor, açmamış."),
+      tetik="OR = {\n\t" + _b("t45_sol_fisli") + "\tpower_balance_value = { id = t45_rejim value < -0.4 }\n\thas_completed_focus = T45_tspnin_odasi\n\thas_completed_focus = T45_zonguldak_iscisi\n}\n")
 SOLP = [
  ("Dört Dosya", "Emniyette dört dosya, dördünün kapağında aynı kelime: sol. Birincisi Moskova'ya rapor yazan bir adam. İkincisi köyde okul isteyen bir öğretmen. Üçüncüsü aşk şiiri yazan bir memur. Dördüncüsü boş, adı yazılmış, içi sonra doldurulacak. Müdür sordu: “Hepsini aynı rafa mı koyalım?”", [
    ("Aynı raf. Tehlike bölünmez." + T, rejim(-0.06) + pp(40) + sov(1), "b", 10), ("Yalnız birincisine bak, ötekiler suç işlemedi.", rejim(0.05) + pp(-25), "m", 5), ("Öğretmeni partiye, memuru bakanlığa çağır.", pp(-40) + ist(0.01), "e", 4), ("Dördüncü dosyayı ver, ben doldurayım: haklı oldukları yerler.", pop("communism", 0.03) + bati(-3) + pp(-20), "s", 2)], GOST, {

@@ -21,6 +21,13 @@ t45_ata_bas_3 = {
 	set_country_flag = { flag = t45_kl_bekle_bas days = 300 }
 	hidden_effect = { set_variable = { t45_kl_bas = 3 } }
 	if = {
+		limit = {
+			check_variable = { var = t45_kl_bas value = 3 compare = equals }
+			check_variable = { var = t45_kl_dis value = 1 compare = equals }
+		}
+		hidden_effect = { set_variable = { t45_kl_dis = 2 } }
+	}
+	if = {
 		limit = { NOT = { has_country_flag = t45_kls_805 } }
 		set_country_flag = t45_kls_805
 		hidden_effect = {
@@ -51,6 +58,13 @@ t45_ata_bas_6 = {
 	set_country_flag = t45_kl_sec_bas
 	set_country_flag = { flag = t45_kl_bekle_bas days = 300 }
 	hidden_effect = { set_variable = { t45_kl_bas = 6 } }
+	if = {
+		limit = {
+			check_variable = { var = t45_kl_bas value = 6 compare = equals }
+			check_variable = { var = t45_kl_dis value = 6 compare = equals }
+		}
+		hidden_effect = { set_variable = { t45_kl_dis = 7 } }
+	}
 	if = {
 		limit = { NOT = { has_country_flag = t45_kls_815 } }
 		set_country_flag = t45_kls_815

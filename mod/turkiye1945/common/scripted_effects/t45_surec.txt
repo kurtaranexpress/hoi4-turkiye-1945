@@ -15,6 +15,14 @@ t45_surec_ay = {
 		limit = {
 			has_government = neutrality
 			date > 1946.8.20
+			OR = {
+				has_completed_focus = T45_tonguc_baba
+				has_completed_focus = T45_imece_kooperatifi
+				has_completed_focus = T45_bizim_koy
+				has_completed_focus = T45_agaya_ragmen
+				has_completed_focus = T45_yol_aydinlanma
+				has_country_flag = t45_kl_sec_egitim
+			}
 			check_variable = { var = t45_acik value = 2 compare = less_than }
 			NOT = { has_country_flag = t45_sr_enstitu }
 		}
@@ -26,8 +34,13 @@ t45_surec_ay = {
 	if = {
 		limit = {
 			date > 1945.9.20
-			date < 1946.9.1
+			date < 1947.5.1
 			NOT = { has_government = communism }
+			OR = {
+				has_completed_focus = T45_zonguldak_iscisi
+				has_completed_focus = T45_karabuk_eregli
+				check_variable = { var = t45_hard value = 62 compare = greater_than_or_equals }
+			}
 			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_kuyu }
 		}
@@ -41,6 +54,11 @@ t45_surec_ay = {
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1945.10.15
+			OR = {
+				has_completed_focus = T45_yedi_eylul
+				has_completed_focus = T45_liberal_donus
+				check_variable = { var = t45_borc value = 35 compare = greater_than_or_equals }
+			}
 			check_variable = { var = t45_acik value = 3 compare = less_than }
 			NOT = { has_country_flag = t45_sr_vergi }
 		}
@@ -54,6 +72,12 @@ t45_surec_ay = {
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1946.8.25
+			OR = {
+				has_country_flag = t45_sol_fisli
+				power_balance_value = { id = t45_rejim value < -0.4 }
+				has_completed_focus = T45_tspnin_odasi
+				has_completed_focus = T45_zonguldak_iscisi
+			}
 			NOT = { has_country_flag = t45_sr_sol }
 		}
 		set_country_flag = t45_sr_sol
@@ -67,6 +91,12 @@ t45_surec_ay = {
 			NOT = { has_government = fascism }
 			date > 1946.2.1
 			NOT = { has_country_flag = t45_nazim_ozgur }
+			OR = {
+				has_completed_focus = T45_tercume_burosu
+				has_completed_focus = T45_devlet_konservatuvari
+				has_completed_focus = T45_garip_siiri
+				has_completed_focus = T45_insan_manzaralari
+			}
 			NOT = { has_country_flag = t45_sr_nazim }
 		}
 		set_country_flag = t45_sr_nazim
@@ -81,6 +111,9 @@ t45_surec_ay = {
 			date > 1946.12.10
 			date < 1947.3.1
 			NOT = { has_country_flag = t45_sabahattin_oldu }
+			OR = {
+				power_balance_value = { id = t45_rejim value < -0.2 }
+			}
 			NOT = { has_country_flag = t45_sr_sabahattin }
 		}
 		set_country_flag = t45_sr_sabahattin
@@ -288,6 +321,20 @@ t45_surec_ay = {
 		}
 		set_country_flag = t45_kl_sec_bas
 		set_variable = { t45_kl_bas = 2 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_kl_bas value = 3 compare = equals }
+			check_variable = { var = t45_kl_dis value = 1 compare = equals }
+		}
+		hidden_effect = { set_variable = { t45_kl_dis = 2 } }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_kl_bas value = 6 compare = equals }
+			check_variable = { var = t45_kl_dis value = 6 compare = equals }
+		}
+		hidden_effect = { set_variable = { t45_kl_dis = 7 } }
 	}
 	if = {
 		limit = { NOT = { has_country_flag = t45_kl_acik } }
@@ -917,6 +964,7 @@ t45_surec_ay = {
 			has_government = neutrality
 			date > 1945.11.20
 			date < 1946.3.1
+			has_country_flag = t45_ortbas
 			check_variable = { var = t45_kl_kurmay value = 1 compare = equals }
 			NOT = { has_country_flag = t45_sr_orbay }
 		}
@@ -982,6 +1030,11 @@ t45_surec_ay = {
 			has_government = neutrality
 			date > 1946.3.25
 			date < 1946.8.1
+			OR = {
+				has_completed_focus = T45_hakim_teminati
+				has_completed_focus = T45_dortler_parti_kuruyor
+				power_balance_value = { id = t45_rejim value < -0.45 }
+			}
 			NOT = { has_country_flag = t45_sr_urguplu }
 		}
 		set_country_flag = t45_sr_urguplu
@@ -1116,13 +1169,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2130 }
 		}
-		set_country_flag = t45_kr_2130
+		set_country_flag = t45_kr_2130   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2130 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1134,13 +1190,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2131 }
 		}
-		set_country_flag = t45_kr_2131
+		set_country_flag = t45_kr_2131   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2131 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1153,13 +1212,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2132 }
 		}
-		set_country_flag = t45_kr_2132
+		set_country_flag = t45_kr_2132   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2132 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1170,13 +1232,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2133 }
 		}
-		set_country_flag = t45_kr_2133
+		set_country_flag = t45_kr_2133   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2133 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1187,13 +1252,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2134 }
 		}
-		set_country_flag = t45_kr_2134
+		set_country_flag = t45_kr_2134   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2134 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1209,13 +1277,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2135 }
 		}
-		set_country_flag = t45_kr_2135
+		set_country_flag = t45_kr_2135   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2135 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1229,13 +1300,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2136 }
 		}
-		set_country_flag = t45_kr_2136
+		set_country_flag = t45_kr_2136   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2136 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1246,13 +1320,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2137 }
 		}
-		set_country_flag = t45_kr_2137
+		set_country_flag = t45_kr_2137   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2137 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1263,13 +1340,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2138 }
 		}
-		set_country_flag = t45_kr_2138
+		set_country_flag = t45_kr_2138   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2138 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1284,13 +1364,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2139 }
 		}
-		set_country_flag = t45_kr_2139
+		set_country_flag = t45_kr_2139   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2139 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1303,13 +1386,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2140 }
 		}
-		set_country_flag = t45_kr_2140
+		set_country_flag = t45_kr_2140   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2140 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1320,13 +1406,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2141 }
 		}
-		set_country_flag = t45_kr_2141
+		set_country_flag = t45_kr_2141   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2141 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1338,13 +1427,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2142 }
 		}
-		set_country_flag = t45_kr_2142
+		set_country_flag = t45_kr_2142   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2142 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1355,13 +1447,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2143 }
 		}
-		set_country_flag = t45_kr_2143
+		set_country_flag = t45_kr_2143   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2143 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1374,13 +1469,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2150 }
 		}
-		set_country_flag = t45_kr_2150
+		set_country_flag = t45_kr_2150   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2150 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1393,13 +1491,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2151 }
 		}
-		set_country_flag = t45_kr_2151
+		set_country_flag = t45_kr_2151   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2151 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1413,13 +1514,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2152 }
 		}
-		set_country_flag = t45_kr_2152
+		set_country_flag = t45_kr_2152   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2152 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1433,13 +1537,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2153 }
 		}
-		set_country_flag = t45_kr_2153
+		set_country_flag = t45_kr_2153   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2153 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1452,13 +1559,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2155 }
 		}
-		set_country_flag = t45_kr_2155
+		set_country_flag = t45_kr_2155   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2155 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1470,13 +1580,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2156 }
 		}
-		set_country_flag = t45_kr_2156
+		set_country_flag = t45_kr_2156   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2156 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1491,13 +1604,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2157 }
 		}
-		set_country_flag = t45_kr_2157
+		set_country_flag = t45_kr_2157   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2157 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1509,13 +1625,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2160 }
 		}
-		set_country_flag = t45_kr_2160
+		set_country_flag = t45_kr_2160   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2160 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1528,13 +1647,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2158 }
 		}
-		set_country_flag = t45_kr_2158
+		set_country_flag = t45_kr_2158   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2158 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1547,13 +1669,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2159 }
 		}
-		set_country_flag = t45_kr_2159
+		set_country_flag = t45_kr_2159   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2159 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1566,13 +1691,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2161 }
 		}
-		set_country_flag = t45_kr_2161
+		set_country_flag = t45_kr_2161   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2161 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -1585,13 +1713,16 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2162 }
 		}
-		set_country_flag = t45_kr_2162
+		set_country_flag = t45_kr_2162   # tek çekiliş: her oyunda üç sahneden ikisi gelir
+		random = {
+		chance = 65
 		if = {
 		limit = { date < 1947.1.1 }
 		set_country_flag = { flag = t45_ara days = 16 value = 1 }
 		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 	}
 		country_event = { id = t45.2162 days = 3 random_days = 12 }
+		}
 	}
 	if = {
 		limit = {
@@ -2481,6 +2612,180 @@ t45_surec_ay = {
 			12 = { modifier = { factor = 0 has_country_flag = t45_rf_o994 } country_event = { id = t45.994 days = 5 random_days = 15 } set_country_flag = t45_rf_o994 set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 			12 = { modifier = { factor = 0 has_country_flag = t45_rf_o995 } country_event = { id = t45.995 days = 5 random_days = 15 } set_country_flag = t45_rf_o995 set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 			12 = { modifier = { factor = 0 has_country_flag = t45_rf_o996 } country_event = { id = t45.996 days = 5 random_days = 15 } set_country_flag = t45_rf_o996 set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1956.10.1
+			date < 1957.9.1
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2163 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2163
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2163 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1957.3.1
+			date < 1958.5.1
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2165 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2165
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2165 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1958.2.1
+			date < 1959.3.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2164 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2164
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2164 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1958.9.1
+			date < 1959.12.1
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2166 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2166
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2166 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1959.7.1
+			date < 1960.4.1
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2167 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2167
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2167 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1959.5.1
+			date < 1960.11.1
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2168 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2168
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2168 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1960.1.1
+			date < 1961.3.1
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2169 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2169
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2169 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1960.11.1
+			date < 1961.11.1
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2170 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2170
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2170 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1956.6.1
+			date < 1958.1.1
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2171 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2171
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2171 days = 4 random_days = 14 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_refah_acik
+			check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_cunta }
+			date > 1957.9.1
+			date < 1959.6.1
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_kr_2172 }
+		}
+		random = {
+			chance = 50
+			set_country_flag = t45_kr_2172
+			set_country_flag = { flag = t45_ara days = 45 value = 1 }
+			country_event = { id = t45.2172 days = 4 random_days = 14 }
 		}
 	}
 	if = {

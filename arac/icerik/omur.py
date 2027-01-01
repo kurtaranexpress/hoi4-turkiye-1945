@@ -12,7 +12,7 @@ K_ = " (Sahne kurgudur.)"
 def yerine(s, eski, yeni): return f"if = {{\n\tlimit = {{\n\t\t{E(s, eski).strip()}\n\t}}\n\t{otur(s, yeni).strip()}\n}}\n"
 
 # ================================================================ Kâzım Orbay: 16 Ekim 1945 Ankara cinayeti davası (Serbestiyet, Sözcü)
-surec("orbay", 910, CHP + _TEK + "date > 1945.11.20\ndate < 1946.3.1\n" + E("kurmay", 1), [
+surec("orbay", 910, CHP + _TEK + "date > 1945.11.20\ndate < 1946.3.1\n" + _b("t45_ortbas") + E("kurmay", 1), [
  ("Çok Çabuk Çözülen Dosya", "Doktor cinayetinin faili ertesi gün kendi ayağıyla gelmişti. Dosya kısa, temiz, zımbası bile düzgün. Komiser bir şeyi anlamıyor: katil olduğunu söyleyen genç veremli, iki basamakta soluklanıyor, ama o günkü merdiveni hiç durmadan anlatıyor." + K_, [
    ("Komisere bir soru hakkı daha ver.", kurum(3) + pp(-30), 3, 4), ("Zımba iyi durmuş, kapansın.", pp(35) + kurum(-3) + subay(2), -3, 7), ("Savcıyı değiştir, acele etmesin.", kurum(1), 1, 5)], YAZ, {
    "n": "Bir dosyanın çabuk kapanması başarı da olabilir, telaş da. İkisinin rengi aynıdır, kokusu değil."}, 110),
@@ -89,14 +89,14 @@ surec("urguplu", 950, CHP + _TEK + "date > 1946.3.25\ndate < 1946.8.1\n", [
    "n": "Kendi hakkındaki soruşturma rahat yürüsün diye çekilen bakan o kadar az görülmüştü ki, bunu da suçluluğuna yordular."}, 290),
  ("Gazetenin Kararı", "Yüce Divan'da tanık dinleniyor, tanık nezle. Gazeteler nezleyi beklemedi: biri “mahkûm”, öteki “mağdur” yazdı. Ürgüplü iki gazeteyi de aldı, bulmacalarını çözdü. Aynı bulmacaydı." + K_, [
    ("Tanık iyileşsin. Kimse konuşmasın.", kurum(3) + pp(-20), 3, 5), ("Partiden bir demeç: “Bizden değildir.”", pop("neutrality", 0.01) + itibar(-3), -4, 6), ("Duruşma zabıtları her gün basılsın.", kurum(2) + rejim(0.03), 3, 4)], E_ + "journalists_speech", {
-   "n": "Gazete hükmü bir günde verir, mahkeme iki yılda. Okur, birincisini hatırlar."}, 300),
- ("Karar Günü", "5 Ekim 1948. Mahkeme heyeti içeride, çay istemiş, kahve değil. Koridorda Ürgüplü paltosunu çıkarmadı, kolunda tuttu: her iki ihtimalde de lazım olacakmış. Beraat. Salonda bir alkış başladı, sahibi yanlış davada olduğunu fark etti." + K_, [
+   "n": "Gazete hükmü bir günde verir, mahkeme iki yılda. Okur, birincisini hatırlar."}, 560),
+ ("Karar Günü", "Mahkeme heyeti içeride, çay istemiş, kahve değil. Koridorda Ürgüplü paltosunu çıkarmadı, kolunda tuttu: her iki ihtimalde de lazım olacakmış. Beraat. Salonda bir alkış başladı, sahibi yanlış davada olduğunu fark etti." + K_, [
    ("Resmî Gazete'ye büyük harfle.", kurum(4) + itibar(2), 4, 4), ("Küçük bir haber yeter.", pp(15), -3, 8), ("Telefon et, sesi nasılmış bak.", pp(-10), 2, 5)], MEC, {
    "n": "Beraat etmenin en zor yanı, kimin özür dileyeceğinin kanunda yazmamasıdır."}, 40)],
  [("Hatırı Sayılan Kahve", "Ürgüplü'ye bir kahve gönderildi, devletten. Yanında bir not: “Lazım olursanız ararız.” Kahveyi içti, fincanı geri yolladı, yıkanmış. Ankara'da herkesle konuşabilen adam sayısı o gün bire çıktı. Başbakanlık için bir isim artık yedekte duruyor.", [("Telefonu kayda geç.", kurum(5) + itibar(3) + miras("urguplu_iyi", "Yıkanıp dönen fincan", pp=0.04, ist=0.01))], GOST, "Gerçekte 1965'te partiler üstü bir hükûmetin başbakanı oldu. Aklanmış adam, hiç suçlanmamış adamdan daha çok işe yarar."),
   ("Karşı Masadaki Ürgüplü", "Ürgüplü bir sonraki seçimde karşı listede göründü. Afişte kahve yok, hukuk var. Eski arkadaşlarından biri elini sıktı: “Bizden niye ayrıldın?” “Siz benden,” dedi, “üç yıl önce.”", [("Haklı.", pop("democratic", 0.02) + kurum(2)), ("Kahve hikâyesini tekrar anlatın.", itibar(-4) + pop("democratic", 0.03))], GOST, "1950'de gerçekten DP'den milletvekili seçildi. Partiler adam kaybetmez, adam iade eder."),
   ("İmzasız Kâğıtlar", "Küçük harfle bir satır: beraat etti. Bakanlıkta memurlar bir şey öğrendi. O hafta masalarda imza bekleyen kâğıt dört yüzdü, ertesi ay bin iki yüz. Kimse yanlış yapmıyor; kimse bir şey yapmıyor.", [("Çay söyleyin.", pp(-60) + kurum(-3) + miras("urguplu_kotu", "İmza bekleyen bin iki yüz kâğıt", pp=-0.05)), ("İmzalayana dokunulmayacak diye genelge.", kurum(2) + pp(-90))], YAZ, "Suçsuz adamı yalnız bırakmanın bedelini suçsuz adam ödemez. Ondan sonra imza atmayan memurlar öder.")],
- hal=[(vu("t45_kurum", 40), 1)], esikler=(8, 2), sinir=0)
+ hal=[(vu("t45_kurum", 40), 1)], esikler=(8, 2), sinir=0, dosya=("İki Yüz Sayfada On Bir Kahve", "Eski bir bakan için hazırlanmış kalın bir dosya. Gitsin mi, kalsın mı, soran yok."), tetik="OR = {\n\thas_completed_focus = T45_hakim_teminati\n\thas_completed_focus = T45_dortler_parti_kuruyor\n\tpower_balance_value = { id = t45_rejim value < -0.45 }\n}\n")
 
 # ================================================================ Mareşal Çakmak: emeklilik 12 Ocak 1944, 5 Ağustos 1946'da 59 oy, 10 Nisan 1950 (dergipark 881422, 1552151)
 surec("cakmak", 960, CHP + _TEK + "date > 1945.10.10\ndate < 1946.5.1\nNOT = {\n\t" + E("kurmay", 3) + "}\n", [

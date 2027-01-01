@@ -2986,6 +2986,29 @@ t45_dosya = {
 		ai_will_do = { factor = 0 }
 	}
 
+	t45_ds_enstitu = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_government = neutrality
+			date > 1946.8.20
+			NOT = { has_country_flag = t45_sr_enstitu }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 2 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_enstitu
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_enstitu = 0 }
+				country_event = { id = t45.630 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	t45_ds_ocak = {
 		icon = generic_decision
 		cost = 30
@@ -3027,6 +3050,120 @@ t45_dosya = {
 				add_to_variable = { var = t45_acik value = 1 }
 				set_variable = { t45_p_saglik = 0 }
 				country_event = { id = t45.660 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_kuyu = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			date > 1945.9.20
+			date < 1947.5.1
+			NOT = { has_government = communism }
+			NOT = { has_country_flag = t45_sr_kuyu }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_kuyu
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_kuyu = 0 }
+				country_event = { id = t45.670 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_vergi = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1945.10.15
+			NOT = { has_country_flag = t45_sr_vergi }
+		}
+		available = {
+			check_variable = { var = t45_acik value = 3 compare = less_than }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_vergi
+			hidden_effect = {
+				add_to_variable = { var = t45_acik value = 1 }
+				set_variable = { t45_p_vergi = 0 }
+				country_event = { id = t45.690 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_sol = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1946.8.25
+			NOT = { has_country_flag = t45_sr_sol }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_sol
+			hidden_effect = {
+				# sayılmaz
+				set_variable = { t45_p_sol = 0 }
+				country_event = { id = t45.640 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_nazim = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1946.2.1
+			NOT = { has_country_flag = t45_nazim_ozgur }
+			NOT = { has_country_flag = t45_sr_nazim }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_nazim
+			hidden_effect = {
+				# sayılmaz
+				set_variable = { t45_p_nazim = 0 }
+				country_event = { id = t45.710 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_sabahattin = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1946.12.10
+			date < 1947.3.1
+			NOT = { has_country_flag = t45_sabahattin_oldu }
+			NOT = { has_country_flag = t45_sr_sabahattin }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_sabahattin
+			hidden_effect = {
+				# sayılmaz
+				set_variable = { t45_p_sabahattin = 0 }
+				country_event = { id = t45.720 days = 6 random_days = 12 }
 			}
 		}
 		ai_will_do = { factor = 0 }
@@ -3169,6 +3306,29 @@ t45_dosya = {
 				add_to_variable = { var = t45_acik value = 1 }
 				set_variable = { t45_p_teknik = 0 }
 				country_event = { id = t45.680 days = 6 random_days = 12 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_ds_urguplu = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			has_government = neutrality
+			date > 1946.3.25
+			date < 1946.8.1
+			NOT = { has_country_flag = t45_sr_urguplu }
+		}
+		complete_effect = {
+			set_country_flag = t45_sr_urguplu
+			hidden_effect = {
+				# sayılmaz
+				set_variable = { t45_p_urguplu = 0 }
+				country_event = { id = t45.950 days = 6 random_days = 12 }
 			}
 		}
 		ai_will_do = { factor = 0 }
@@ -3354,6 +3514,13 @@ t45_koltuk = {
 			set_country_flag = { flag = t45_kl_bekle_bas days = 300 }
 			hidden_effect = { set_variable = { t45_kl_bas = 3 } }
 			if = {
+				limit = {
+					check_variable = { var = t45_kl_bas value = 3 compare = equals }
+					check_variable = { var = t45_kl_dis value = 1 compare = equals }
+				}
+				hidden_effect = { set_variable = { t45_kl_dis = 2 } }
+			}
+			if = {
 				limit = { NOT = { has_country_flag = t45_kls_805 } }
 				set_country_flag = t45_kls_805
 				hidden_effect = {
@@ -3466,6 +3633,13 @@ t45_koltuk = {
 			set_country_flag = { flag = t45_kl_bekle_bas days = 300 }
 			hidden_effect = { set_variable = { t45_kl_bas = 6 } }
 			if = {
+				limit = {
+					check_variable = { var = t45_kl_bas value = 6 compare = equals }
+					check_variable = { var = t45_kl_dis value = 6 compare = equals }
+				}
+				hidden_effect = { set_variable = { t45_kl_dis = 7 } }
+			}
+			if = {
 				limit = { NOT = { has_country_flag = t45_kls_815 } }
 				set_country_flag = t45_kls_815
 				hidden_effect = {
@@ -3527,6 +3701,9 @@ t45_koltuk = {
 			}
 			has_government = neutrality
 			NOT = { has_country_flag = t45_cunta }
+			NOT = {
+				check_variable = { var = t45_kl_bas value = 3 compare = equals }
+			}
 			NOT = {
 				check_variable = { var = t45_kl_dis value = 1 compare = equals }
 			}
@@ -3707,6 +3884,9 @@ t45_koltuk = {
 			has_government = democratic
 			has_country_flag = t45_bayar_secildi
 			has_country_flag = t45_kl_dp
+			NOT = {
+				check_variable = { var = t45_kl_bas value = 6 compare = equals }
+			}
 			NOT = {
 				check_variable = { var = t45_kl_dis value = 6 compare = equals }
 			}
