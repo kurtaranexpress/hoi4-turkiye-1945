@@ -125,6 +125,7 @@ def tahkimat(eyalet, n, tip="bunker", sinir="limit_to_border = yes"):
 def odak(id, ad, acik, ikon, x, y, odul, on=(), dislar=(), sure=5, kosul_="", ai=1, atla="", filtre="FOCUS_FILTER_POLITICAL"):
     """on: liste; her öğe metin (VE) ya da demet (VEYA)."""
     if id.startswith("yol_"): kosul_ = f"custom_trigger_tooltip = {{\n\ttooltip = {loc('t45_yol_vakti_tt', '1946 yazından sonra açılır. Ülke yönünü, ilk yılda verdiğin kararların ardından seçer.')}\n\tdate > 1946.6.1\n}}\n" + kosul_.replace("date > 1946.6.1", "")   # yol, ilk bir yılın kararlarından sonra adını alır
+    if id == "yol_demirag": kosul_ = f"custom_trigger_tooltip = {{\n\ttooltip = {loc('t45_yol_demirag_tt', 'Millî Kalkınma Partisi kurulduysa 1946 başında, kurulmadıysa 1946 yazından sonra açılır.')}\n\tOR = {{\n\t\tdate > 1946.6.1\n\t\tAND = {{\n\t\t\tdate > 1946.1.1\n\t\t\thas_country_flag = t45_pt_mkp\n\t\t}}\n\t}}\n}}\n"   # partiyi kurduran oyuncu yolu bulamıyordu (Cüneyt, 2 Ocak)
     id = "T45_" + id
     loc(id, ad); loc(id + "_desc", acik)
     FOCUS.append(dict(id=id, ikon=ikon, x=x, y=y, odul=odul, on=[(o,) if isinstance(o, str) else tuple(o) for o in on],
@@ -132,7 +133,7 @@ def odak(id, ad, acik, ikon, x, y, odul, on=(), dislar=(), sure=5, kosul_="", ai
 
 
 # Ekranın üstündeki kestirmeler: (ad, hedef odak). Ağaç geniştir; başlıklar olmadan sağdaki dallar fark edilmiyor.
-KESTIRME = [("Dışişleri", "molotovun_talepleri"), ("Kültür", "tercume_burosu"), ("Toprak ve Sanayi", "ciftciyi_topraklandirma"), ("Ordu", "orbayin_karargahi"), ("Meclis", "dortlu_takrir"), ("Ülküler: 1946 yazından sonra", "yol_demokrat")]
+KESTIRME = [("Dışişleri", "molotovun_talepleri"), ("Kültür", "tercume_burosu"), ("Toprak ve Sanayi", "ciftciyi_topraklandirma"), ("Ordu", "orbayin_karargahi"), ("Meclis", "dortlu_takrir"), ("Ülküler: 1946 yazından sonra", "yol_demokrat"), ("Kuzu Partisi'nin Yolu", "yol_demirag", "has_country_flag = t45_pt_mkp\n")]
 
 
 def _kok(i, idx):

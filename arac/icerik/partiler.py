@@ -57,5 +57,8 @@ CHP = metin("Ptchp", (_C + _b("t45_cunta"), _B + "Yönetim askerde. " + destek("
 CKMP = metin("Ptckmp", (_b("t45_pt_koylu") + _b("t45_pt_cmp") + ACIK_REJIM + "date > 1958.10.16\n", "\\n\\n§YCumhuriyetçi Köylü Millet Partisi§! (1958)\\nCumhuriyetçi Millet Partisi ile Türkiye Köylü Partisi birleşti.\\nMuhalefette. Gücü: §Yküçük§!"))
 kategori("t45_partiler", "Partiler", "Memlekette bugün açık olan partiler." + CHP + "".join(satir(k, *v) for k, v in PARTI.items()) + CKMP, ikon="t45_sandik", oncelik=187, gorunur=_nb("t45_birlikte").strip())
 
+from icerik.mkp import yola_karari
+yola_karari()
+
 # 1961 şubatında kurulanlar. Demokrat Parti'nin yerini, seçmeni de alarak, Adalet Partisi tutar.
 S_M.append("if = {\n\tlimit = {\n" + gir(_b("t45_darbe60") + _nb("t45_pt_ap") + "date > 1961.2.13\n", 2) + "\n\t}\n" + gir(parti("democratic", "ap") + "set_country_flag = t45_pt_ytp\nset_variable = { t45_py_ytp = 1961 }\n") + "\n}")

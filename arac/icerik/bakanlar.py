@@ -46,7 +46,7 @@ def etki(t, yarim=False):
     for a, b, n in _parca(t):
         if yarim and _iyi(a, n):
             if a in ("fab", "yol"): continue
-            n = (1 if n > 0 else -1) * (abs(n) // 2)
+            n = (1 if n > 0 else -1) * (abs(n) // 2 if a == "gecim" else max(1, abs(n) // 2))
             if not n: continue
         r += (dsl._g(a, n) if a in dsl.GOSTERGE else pp(n) if a == "pp" else ist(n / 100) if a == "ist" else sd(n / 100) if a == "sd" else subay(n) if a == "subay" else bk(b, n) if a == "bk" else kr(b, n) if a == "kr"
               else f"army_experience = {n}\n" if a == "xp" else bina(int(b), "industrial_complex", n) if a == "fab" else bina(int(b), "infrastructure", n))
