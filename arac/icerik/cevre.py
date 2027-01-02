@@ -15,11 +15,16 @@ from icerik.komsu import bk, eger, art, od, BK, K_
 R = lambda a: "GFX_t45_olay_" + a
 
 # Bakanın huyu. Bakanlar Kurulu işi t45_huy_* koşullarını üretince onlar kullanılır, o güne kadar koltuk numarasına bakılır.
-_HUY = {"moskova": [("dis", 3)], "bati": [("dis", 2), ("dis", 6), ("dis", 7)], "komsu": [("dis", 1), ("dis", 4), ("dis", 5)], "sinir": [("kurmay", 1), ("kurmay", 3)], "yeni_ordu": [("kurmay", 2), ("kurmay", 5)], "kisla": [("kurmay", 4)]}
+_HUY = {"moskova": [("dis", 3)], "bati": [("dis", 2), ("dis", 6), ("dis", 7)], "komsu": [("dis", 1), ("dis", 4), ("dis", 5)], "sinir": [("kurmay", 1), ("kurmay", 3)], "yeni_ordu": [("kurmay", 2), ("kurmay", 5)], "kisla": [("kurmay", 4)],
+        "sert": [("ic", 2), ("ic", 5)], "kanun": [("ic", 3), ("ic", 4), ("ic", 6)], "toprak": [("tarim", 1), ("tarim", 7)], "pamuk": [("tarim", 2), ("tarim", 4)], "plan": [("tarim", 3), ("tarim", 6)]}
 _VAR = os.path.exists(os.path.join(os.path.dirname(__file__), "bakanlar.py"))
 def huy(a):
     if _VAR: return f"t45_huy_{a} = yes\n"
     return "OR = {\n" + gir("".join(E(*x) for x in _HUY[a])) + "\n}\n"
+_BRS = os.path.exists(os.path.join(os.path.dirname(__file__), "baris.py"))
+def terhis(yedek_):
+    """Ordu bir basamak iner. Yükün hesabı baris.py'de (Savaştan barışa geçiş); o dosya gelene kadar göstergeler doğrudan oynar."""
+    return "t45_terhis_kademe = yes\n" if _BRS else yedek_
 def degil(k): return "NOT = {\n\tAND = {\n" + gir(k, 2) + "\n\t}\n}\n"
 ger = lambda m: {"n": "Gerçek olan: " + m}
 
@@ -123,12 +128,21 @@ O("t45.7414", "Montrö'nün On Dokuzuncu Maddesi", "Masadaki kâğıt artık tek
 kapi(7414, SUR)
 
 O("t45.7415", "Genelkurmay'dan Kapalı Zarf", "Zarfta tek sayfa. Karargâh, kuzeydeki birliklerin kış düzenini bozmadığını, masadan ise habersiz bırakıldığını yazıyor. Aynı gün grupta bir vekil sordu: Moskova'yla ne konuşuluyor? Kimse cevap vermedi, bu da cevap sayıldı. Masayı içeriden kim koruyacak?" + K_, [
-    ("Metni paşalara da gruba da göster.", mp(0) + subay(-3) + pp(-25) + kurum(2) + git(7416, 25), 8),
-    ("Bitmeden açıklanmaz.", mp(1) + subay(5) + kurum(-1) + git(7416, 20), 6),
+    ("Metni paşalara da gruba da göster.", mp(0) + subay(-3) + pp(-25) + kurum(2) + git(7430, 25), 8),
+    ("Bitmeden açıklanmaz.", mp(1) + subay(5) + kurum(-1) + git(7430, 20), 6),
     ("Masadan kalk. Bu kadar yeter.", KES + sov(4) + bati(3) + subay(-2), 4),
-    ("Genelkurmay Başkanı heyete bir kurmay versin.", mp(1) + subay(-4) + sov(-1) + git(7416, 22), 8, huy("kisla"))], R("yamut52"),
+    ("Genelkurmay Başkanı heyete bir kurmay versin.", mp(1) + subay(-4) + sov(-1) + git(7430, 22), 8, huy("kisla"))], R("yamut52"),
     {"n": "Bu sahne olmamış bir müzakerenin içinden geçiyor. Gerçek olan: 1945'te ülke hâlâ büyük bir orduyu silah altında tutuyordu ve hudut kararları Genelkurmay'sız verilmiyordu."})
 kapi(7415, SUR)
+
+ORDU = "OR = {\n\thas_idea = t45_silah_altinda\n\thas_idea = t45_yarim_terhis\n}\n"
+O("t45.7430", "Karşılıklı Adım", "Muhatap ilk kez bir şey teklif etti. Batum'un güneyindeki iki tümen kışlaya dönebilir; aynı hafta Ankara da hududa yakın bir sınıfı evine yollarsa. Kimse ötekinin sözüne güvenmiyor, bunun için gün verildi: ayın on beşi, öğle vakti, iki tarafın dürbünü açık.\\n\\nİlk adımı kim atacak?" + K_, [
+    ("Aynı gün, aynı saatte, iki taraf birden.", mp(2) + sov(-5) + terhis(gecim(-3)) + subay(3) + bayrak("t45_gz_zayif") + git(7416, 22), 7, ORDU),
+    ("Önce onlar çekilsin, dürbünle bakarız.", mp(0) + sov(-1) + pp(-10) + git(7416, 30), 7),
+    ("Köylere iner, hududu birlikte ölçeriz.", mp(1) + sov(-2) + pp(-20) + dogu(-2) + git(7416, 26), 6),
+    ("Hududun askeri pazarlık konusu değildir.", mp(-2) + sd(0.03) + sov(2) + subay(-2) + git(7416, 18), 5)], R("leninakan"),
+    ger("Türkiye 1947'de bir sınıfı terhis ederken, Ankara'daki Amerikan maslahatgüzarı Moskova'nın bundan haberdar olunca yeni bir sinir harbi açacağının beklendiğini yazdı. Karşılıklı çekilme teklifi kurgudur."))
+kapi(7430, SUR)
 
 # Masanın sonu: bırakılan izler ve ülkenin o günkü hâli birlikte karar verir. Oyuncu sayıyı görmez.
 _HAL = [(vu("t45_west", 60), -2), (_b("t45_iran_destek") + BUN, -1), (_b("t45_hat_duyuldu"), -1), ("has_idea = t45_yarim_terhis\n", 1), (_b("t45_tan_basildi"), -1), (od("bahar_ticareti"), 2), (od("yeni_bir_1925"), 2),
@@ -153,6 +167,12 @@ O("t45.7419", "Açılmayan Telefon", "Heyet iki gündür otelde bekliyor. Randev
     ("Ordunun kış düzeni sürsün.", KES + sov(1) + gecim(2) + sd(0.04), 6),
     ("Konuşulanları sakla, bir gün lazım olur.", KES + sov(2) + kurum(1), 6)], R("talep"),
     {"n": "Reddedilen teklif kaybolmaz, arşive girer. Gerçek olan: Moskova 1946'da iki nota verdi, Ankara ikisini de reddetti, sonra kimse ötekini masaya çağırmadı."})
+O("t45.7431", "Sözün Hesabı", "Moskova elçimize çay yine ikram edildi, ama bu kez fincanın yanında bir liste vardı. Amerikalı uzmanlar Ankara'da ne yapıyor? Gazetelerde hangi başyazı kimin? Liste yazılmadı, okundu. Bizim de listemiz var: geçen ay radyoda iki kez Kars denmiş.\\n\\nYazısız söz yazısız bozulur. Nasıl ayakta tutulsun?" + K_, [
+    ("Uzmanlar kalır, sayıları açıkça bildirilir.", sov(1) + bati(-2) + pp(-15), 8),
+    ("Her üç ayda bir karşılıklı liste okunsun.", sov(-3) + kurum(1) + pp(-25) + bati(-1), 7),
+    ("Söz bitmiştir. Batı'ya dön.", "clr_country_flag = t45_mm_sukunet\n" + eger(_nb(B("moskova")), "clr_country_flag = t45_cozum_moskova\nclr_country_flag = t45_cb_moskova\n") + sov(14) + bati(10) + sd(0.03), 4)], R("yukgari"),
+    {"n": "Bir anlayışı kurmak bir akşam sürer, onu her mevsim yeniden kurmak gerekir. Gerçek olan: savaştan sonra Ankara güvenliğini Washington'da aradı, Moskova da bunu her notada sebep gösterdi."})
+basla(7431, ACIK + _b("t45_mm_sukunet") + vu("t45_west", 50) + "date > 1946.9.1\n", 20, 40)
 # Sükûnet her ay biraz daha kök salar; antlaşma kadar değil
 S_M.append(eger(_b("t45_mm_sukunet") + _nb("t45_talep_kapandi") + _nb("t45_natoda"), art("t45_soviet", -1.6)).strip())
 
@@ -186,10 +206,10 @@ O("t45.7423", "Kars'ta Satılık Evler", "Kars belediyesinin ilan tahtasında bu
     ("Satana engel olma.", ist(-0.04) + dogu(4) + sd(-0.03), 3)], R("leninakan"), ger("Sovyet talebi Kars ile Ardahan'ı içine alıyordu; 1945 Aralık'ında iki Gürcü bilim adamının mektubu isteği Giresun'a kadar uzattı. İlan tahtası kurgudur."))
 baski(7423, 50)
 O("t45.7424", "Terhis Listesi", "Genelkurmay'ın çizelgesi:\\n\\nSüresi dolan sınıf bırakılırsa kuzeyde her kilometreye düşen er üçte bir azalır. Bırakılmazsa bu kuşak bir hasadı daha kaçırır. Çizelgenin altında hangisini tavsiye ettiği yazmıyor. Terhis bekleyen erler saç uzatmaya başlamış, bölük komutanları görmezden geliyor.\\n\\nSınıf bırakılsın mı?" + K_, [
-    ("Bir kış daha kalsınlar.", gecim(5) + sov(-5) + ist(-0.03) + subay(2) + bayrak("t45_gz_hazir"), 7),
-    ("Bırak. Tarla da hudut kadar bizim.", gecim(-5) + sov(3) + ist(0.03) + bayrak("t45_gz_zayif"), 7),
-    ("Yarısı gitsin, yerine kamyon ve telsiz gelsin.", borc(4) + gecim(-2) + "army_experience = 10\n" + bayrak("t45_gz_hazir"), 9, huy("yeni_ordu")),
-    ("Gitsinler; hudut köyleri nöbete yazılsın.", gecim(-3) + dogu(3) + sd(0.03) + bayrak("t45_gz_hazir"), 8, huy("sinir"))], P + "turkish_soldiers", ger("savaş bitti, ordu hemen terhis edilemedi; kuzeydeki tehdit yüzünden yüz binlerce genç silah altında kaldı ve bütçenin büyük bölümünü bu ordu yedi."))
+    ("Bir kış daha kalsınlar.", ("" if _BRS else gecim(5)) + sov(-5) + ist(-0.03) + subay(2) + bayrak("t45_gz_hazir"), 7),
+    ("Bırak. Tarla da hudut kadar bizim.", terhis(gecim(-5)) + sov(3) + ist(0.03) + bayrak("t45_gz_zayif"), 7),
+    ("Yarısı gitsin, yerine kamyon ve telsiz gelsin.", borc(4) + terhis(gecim(-2)) + "army_experience = 10\n" + bayrak("t45_gz_hazir"), 9, huy("yeni_ordu")),
+    ("Gitsinler; hudut köyleri nöbete yazılsın.", terhis(gecim(-3)) + dogu(3) + sd(0.03) + bayrak("t45_gz_hazir"), 8, huy("sinir"))], P + "turkish_soldiers", ger("1947 yazında Türkiye hâlâ yaklaşık 600 bin kişiyi silah altında tutuyordu. Amerikan elçiliği bunun kamu hizmetlerini kıstığını, üretimi düşürdüğünü yazdı. Hariciye Vekili 29 Eylül 1947'de bir sınıfın bütçe yüzünden bırakılacağını bildirdi."))
 baski(7424, 52, "OR = {\n\thas_idea = t45_silah_altinda\n\thas_idea = t45_yarim_terhis\n}\n")
 O("t45.7425", "Çanakkale Önünde Bekleyen Şilep", "Sovyet bayraklı şilep dört gündür Boğaz'ın ağzında demirli. Kaptan evrakını eksik veriyor, sorulunca yavaş veriyor. Hamulesinde boru yazıyor; boruların boyu ambardan uzun. Montrö ticaret gemisine serbest geçiş tanır. Arama için sebep lazım, sebep için arama. Şilebe ne yapılsın?" + K_, [
     ("Geçsin, kıyıdan fotoğrafı çekilsin.", sov(-1) + bati(1) + kurum(1), 8),
