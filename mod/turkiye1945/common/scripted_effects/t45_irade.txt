@@ -1028,6 +1028,7 @@ t45_ir_sira_gel = {
 					AND = {
 						check_variable = { var = t45_ir_s_muh value = 0 compare = less_than }
 						date > 1945.6.13
+						NOT = { has_country_flag = t45_dp_kuruldu }
 						NOT = { has_country_flag = t45_ir_o7027 }
 					}
 				}
