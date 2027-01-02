@@ -3078,7 +3078,7 @@ focus_tree = {
 	focus = {
 		id = T45_buyuk_ciftlik
 		icon = GFX_t45_odak_buyuk_ciftlik
-		x = 38
+		x = 36
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_ciftciyi_topraklandirma }
@@ -3122,7 +3122,7 @@ focus_tree = {
 	focus = {
 		id = T45_terhis
 		icon = GFX_t45_odak_terhis
-		x = 36
+		x = 38
 		y = 1
 		cost = 5
 		prerequisite = { focus = T45_ciftciyi_topraklandirma }
@@ -3196,10 +3196,12 @@ focus_tree = {
 		y = 3
 		cost = 7
 		prerequisite = { focus = T45_yedi_eylul }
-		mutually_exclusive = { focus = T45_yeni_plan focus = T45_bacali_anadolu focus = T45_uzmanlar_cumhuriyeti }
+		mutually_exclusive = { focus = T45_yeni_plan }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available = {
 			date > 1947.6.1
+			NOT = { has_completed_focus = T45_bacali_anadolu }
+			NOT = { has_completed_focus = T45_uzmanlar_cumhuriyeti }
 		}
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -4913,10 +4915,11 @@ focus_tree = {
 		cost = 7
 		prerequisite = { focus = T45_izmir_erzincan }
 		prerequisite = { focus = T45_tuncbilek }
-		mutually_exclusive = { focus = T45_uzmanlar_cumhuriyeti focus = T45_liberal_donus }
+		mutually_exclusive = { focus = T45_uzmanlar_cumhuriyeti }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available = {
 			date > 1946.3.8
+			NOT = { has_completed_focus = T45_liberal_donus }
 		}
 		cancel_if_invalid = no
 		continue_if_invalid = yes
@@ -4956,10 +4959,11 @@ focus_tree = {
 		cost = 7
 		prerequisite = { focus = T45_izmir_erzincan }
 		prerequisite = { focus = T45_tuncbilek }
-		mutually_exclusive = { focus = T45_liberal_donus focus = T45_bacali_anadolu }
+		mutually_exclusive = { focus = T45_bacali_anadolu }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available = {
 			date > 1946.3.8
+			NOT = { has_completed_focus = T45_liberal_donus }
 		}
 		cancel_if_invalid = no
 		continue_if_invalid = yes
