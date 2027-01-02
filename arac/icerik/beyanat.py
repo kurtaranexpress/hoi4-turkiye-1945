@@ -1587,4 +1587,9 @@ manset("1945.8.15", "1945.11.1", CHP, "15 Ağustos 1945, Meclis. Tarım Bakanı 
 manset("1946.12.16", "1947.2.15", CHP, "16 Aralık 1946, Meclis. Üniversite bütçesinde Rize mebusu Dr. Dilemre, İstanbul'a dağılmış fakülte ve hastaneleri anlatırken şehrin ortasını tarif etti: “Bunun topoğrafik merkezi Kızkulesidir, doğrusu budur.”")
 manset("1946.12.23", "1947.2.20", CHP, "23 Aralık 1946, Meclis. Millî Eğitim bütçesinde Çanakkale mebusu Nurettin Ünen, ipek böceği yetiştirmek için kurs açıldığını hatırlattı; çocuk yetiştirmek için de kurs açılmasını istedi.")
 
+# Tutanak, ikinci parti (T48-04, T48-02, T48-11)
+manset("1948.2.16", "1948.4.15", CHP, "16 Şubat 1948, Meclis. Atatürk'ün kız kardeşi Makbule Atadan'a hayatı boyunca bin lira aylık bağlandı; üç yüz lira önerisi kabul edilmedi. Giresun mebusu Ahmed Ulus bir kayıt istedi: “Bayan Makbule Atadan evlendiği takdirde bu para kesilir.” Öneri gülüşmelerle karşılandı, oya konmadı.")
+manset("1948.1.12", "1948.3.10", CHP, "12 Ocak 1948, Meclis. Bingöl mebusu Düşünsel, at yarışlarında müşterek bahiste parasını kaybedip sefalete düşenleri sordu. İçişleri Bakanı, at neslinin ıslahı için bahisli yarışın gerekli olduğunu, denetim getiren bir kanunun hazırlandığını bildirdi.")
+manset("1948.6.18", "1948.8.15", CHP, "18 Haziran 1948, Meclis. Güvenoyu görüşmesinde Siirt mebusu Ali Rıza Esen genç bakanların tahsilini ve yaşlarını tek tek saydı; salon “sadede” diye bağırdı. Cevabı: “Burada Sinan Tekelioğlu'nun safsatasını dinlersiniz de beni dinlemezsiniz...”")
+
 bitir()
