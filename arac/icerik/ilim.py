@@ -31,7 +31,7 @@ AGAC = {KAL: [
     ("Toprak", [
         ("saban", 0, "Karasaban", "Ucunda demir, arkasında öküz, önünde iklim. Toprağı karıştırır, devirmez. Köyün çoğu hâlâ bununla sürüyor.", "", "", 1),
         ("pulluk", 1, "Pulluk ve Mibzer", "Toprağı deviren pulluk, tohumu sıraya dizen mibzer. Öküz aynı öküz, ekmek biraz daha fazla.", f"{HALK} = 0.02", gecim(-2), 1.5),
-        ("traktor", 2, "Traktör", "Bir günde bir köyün bir haftası. Yedek parçası, mazotu ve açıkta kalan yarıcısı hesaba ayrıca yazılır.\\n\\nGerçekte 1948'de 1.759 traktör vardı, 1954'te 37.743.", f"{TUK} = -0.01", gecim(-2) + borc(2) + sehirse(2), 2),
+        ("traktor", 2, "Traktör", "Bir günde bir köyün bir haftası. Yedek parçası, mazotu ve açıkta kalan yarıcısı hesaba ayrıca yazılır.\\n\\nGerçekte 1948'de 1.756 traktör vardı, 1955'te 40.282.", f"{TUK} = -0.01", gecim(-2) + borc(2) + sehirse(2), 2),
         ("tohum", 3, "Islah Edilmiş Tohum", "Makine toprağı büyütür, tohum başağı. İstasyonun çuvalı köye varana kadar üç imza ister.", f"{HALK} = 0.03", gecim(-2), 1.5),
         ("gubre", 4, "Suni Gübre", "Yeni tarla açmadan daha çok ürün. Ekilecek boş toprak bittiğinde geriye bu kalıyor.", f"{TUK} = -0.01", gecim(-2) + borc(1), 2),
         ("sulama", 5, "Kanal ve Tava", "Yağmuru beklemeyen tarla. Kanalı devlet açar, içini temiz tutmak köye düşer, kavga da orada çıkar.", f"{HALK} = 0.03", gecim(-2) + g("dogu", -1), 2),
@@ -40,7 +40,7 @@ AGAC = {KAL: [
         ("santral", 0, "Şehir Santrali", "Her şehrin kendi makinesi, kendi voltajı, kendi kesintisi var. Köyde akşam, gaz lambası kadar sürer.", "", "", 1),
         ("rasat", 1, "Suyun Defteri", "Baraj betonla değil ölçüyle başlar. Nehrin yanında bir direk, bir cetvel, her sabah bir rakam yazan bir adam.\\n\\nElektrik İşleri Etüt İdaresi 1935'ten beri ölçüyordu.", f"{R} = 0.02", "", 1),
         ("termik", 2, "Havzanın Santrali", "Kömürü taşımak yerine, kömürün başında yakıp elektriği taşımak.\\n\\nGerçekte Çatalağzı Santrali 1948'de çalışmaya başladı.", f"{UR} = 0.02", borc(1), 2),
-        ("sebeke", 3, "Birleşen Teller", "İki şehrin santrali aynı tele bağlanınca birinin arızası ötekinin karanlığı olmaktan çıkar. Zonguldak'ın kömürü İstanbul'da ampul olur.", f"{UR} = 0.02\n{Y} = 0.03", "", 2),
+        ("sebeke", 3, "Birleşen Teller", "İki şehrin santrali aynı tele bağlanınca birinin arızası ötekinin karanlığı olmaktan çıkar. Zonguldak'ın kömürü İstanbul'da ampul olur.\n\nGerçekte Çatalağzı-İstanbul hattı 1952'de bağlandı.", f"{UR} = 0.02\n{Y} = 0.03", "", 2),
         ("baraj", 4, "Büyük Baraj", "Nehir ilk kez bekletiliyor. Altında kalan köyün hesabı, enerji hesabının dipnotunda durur.\\n\\nGerçekte Sarıyar ve Seyhan barajları 1956'da hizmete girdi.", f"{UR} = 0.03", borc(2) + bina(343, "industrial_complex"), 2.5),
         ("havza", 5, "Havza Planı", "Barajı tek tek değil nehrin tamamıyla düşünmek: taşkın, sulama, elektrik, hepsi aynı kâğıtta.\\n\\nDevlet Su İşleri Umum Müdürlüğü 1954'te bu iş için ayrıldı.", f"{Y} = 0.05", gecim(-1) + itibar(1), 2),
         ("koyelektrik", 6, "Köye Giden Direk", "Direk köye varınca akşam uzadı. İlk takılan ampul camiye, ikincisi kahveye, üçüncüsü hep tartışmalı.", f"{S} = 0.02\n{UR} = 0.02", g("dogu", -2), 2.5)]),
@@ -61,12 +61,12 @@ AGAC = {KAL: [
         ("ilac", 5, "Yerli İlaç", "Şişeyi doldurmak kolay, içindekini yapmak zor. Önce ambalaj, sonra tablet, en sonra kimya.", f"{UR} = 0.01\n{TUK} = -0.01", borc(-1), 2),
         ("ocak", 6, "Sağlık Ocağı", "Hastayı beklemeyen hekim: nüfusu sayılmış köyler, defteri tutulan gebeler, kapısı çalınan evler.\\n\\nGerçekte bunun kanunu 1961'in ocağında, doğudan başlamak üzere çıktı.", f"{HALK} = 0.07\n{S} = 0.02", g("dogu", -3) + kurum(1), 2.5)]),
     ("Mektep ve Üniversite", [
-        ("koymektebi", 0, "Köyde Mektep", "Duvarını talebesinin ördüğü okullar. Yirmi bir enstitü, binlerce köy, bir o kadar da kuşkulu kaymakam.", "", "", 1),
+        ("koymektebi", 0, "Köyde Mektep", "Duvarını talebesinin ördüğü okullar. Yirmi enstitü, binlerce köy, bir o kadar da kuşkulu kaymakam.", "", "", 1),
         ("ozerklik", 1, "Özerk Kürsü", "Rektörünü kendi seçen üniversite. Özgürlük kanunla başlar, ilk sınavını ise kanunu çıkaranlar yapar.\\n\\nÜniversiteler Kanunu haziran 1946'da çıktı.", f"{R} = 0.03", kurum(2), 2),
         ("teknikokul", 2, "Tornanın Başındaki Talebe", "Mühendis çizer, usta yapar; arada çizimi okuyan kimse yoktu. Sanat okulu o arayı doldurur.", f"{R} = 0.02\n{HIZ} = 0.05", "", 1.5),
         ("kutuphane", 3, "Millî Kütüphane", "Basılan her kitaptan bir tane, yasaklananlar dahil. Bir devletin kendine güveni, rafta ne tuttuğundan okunur.\\n\\nKuruluş kanunu 1950'de çıktı.", f"{R} = 0.02", itibar(3) + kurum(1), 1.5),
         ("tasra", 4, "Anadolu'da Üniversite", "İki şehirden taşan kürsü. Kasabanın esnafı önce kiraya bakar, sonra oğluna.\\n\\nGerçekte Ege ve Karadeniz Teknik üniversitelerinin kanunları 1955'te çıktı.", f"{R} = 0.04", g("dogu", -1) + kurum(1), 2),
-        ("teknikuni", 5, "Bozkırda Bir Kampüs", "Ağaçsız bir tepe, yabancı hocalar, İngilizce dersler. On yıl sonra tepe orman, tartışma aynı.\\n\\nGerçekte Orta Doğu Teknik Üniversitesi 1956'da bir barakada açıldı.", f"{R} = 0.04\n{Y} = 0.03", itibar(2), 2),
+        ("teknikuni", 5, "Bozkırda Bir Kampüs", "Ağaçsız bir tepe, yabancı hocalar, İngilizce dersler. On yıl sonra tepe orman, tartışma aynı.\\n\\nGerçekte Orta Doğu Teknik Üniversitesi 1956'da açıldı, kampüsüne 1963'te taşındı.", f"{R} = 0.04\n{Y} = 0.03", itibar(2), 2),
         ("kurumarge", 6, "İlmî Araştırma Kurumu", "Hocanın merakı ile memleketin derdini aynı masaya oturtan bütçe. Sonucu beş yılda alınır, bütçesi her yıl sorulur.", f"{R} = 0.06", kurum(1) + itibar(1), 2.5)]),
     ("Yerli Sanayi", [
         ("karabuk", 0, "Karabük'ün Çeliği", "Ray çıkar, profil çıkar, gurur çıkar. Sac çıkmaz.", "", "", 1),
@@ -78,10 +78,10 @@ AGAC = {KAL: [
         ("yassi", 6, "Yassı Çelik", "Buzdolabı, otobüs, gemi: hepsi aynı ince levhadan başlar. Onu döken ülke kataloğun arkasından önüne geçer.\\n\\nGerçekte Ereğli'nin şirketi 1960'ta kuruldu, fabrikası sonra açıldı.", f"{UR} = 0.05\n{TUK} = -0.01", borc(2) + bina(344, "industrial_complex"), 2.5)]),
     ("Radyo ve Atom", [
         ("radyo", 0, "Ankara Radyosu", "Akşam ajansı, sonra alaturka kavgası. Radyosu olan evin penceresinde, sokak kadar dinleyici.", "", "", 1),
-        ("verici", 1, "İkinci Verici", "Ankara'nın sesi her yere varmıyor. İstanbul da konuşmak istiyor, Anadolu da dinlemek.\\n\\nGerçekte İstanbul Radyosu 1949'da yayına başladı.", f"{PP} = 0.03", itibar(1), 1.5),
-        ("alici", 2, "Yerli Lambalı Radyo", "Alıcı ucuzlayınca haber çoğalır. Çoğalan haberi herkes sevmez, ama kapatma düğmesi artık dinleyicide.", f"{PP} = 0.02\n{S} = 0.01", kurum(1), 1.5),
+        ("alici", 1, "Ucuz Lambalı Radyo", "Alıcı ucuzlayınca haber çoğalır. Çoğalan haberi herkes sevmez, ama kapatma düğmesi artık dinleyicide.", f"{PP} = 0.02\n{S} = 0.01", kurum(1), 1.5),
+        ("verici", 2, "İkinci Verici", "Ankara'nın sesi her yere varmıyor. İstanbul da konuşmak istiyor, Anadolu da dinlemek.\\n\\nGerçekte İstanbul Radyosu 1949'da yayına başladı.", f"{PP} = 0.03", itibar(1), 1.5),
         ("televizyon", 3, "Laboratuvarda Görüntü", "Tek kamera, birkaç alıcı, bir öğrenci şarkısı. Ülkenin televizyonu bir sınıf dolusu insan.\\n\\nGerçekte İstanbul Teknik Üniversitesi 1952'de deneme yayınına başladı.", f"{R} = 0.03", itibar(1), 1.5),
-        ("atom", 4, "Atom Komisyonu", "Hiroşima'nın maddesini hastaneye ve tarlaya koymak. Komisyonda üç fizikçi, yedi müsteşar var.\\n\\nGerçekte 1955'te ABD ile anlaşma imzalandı, 1956'da Atom Enerjisi Komisyonu kuruldu.", f"{R} = 0.04", itibar(2), 2),
+        ("atom", 4, "Atom Komisyonu", "Hiroşima'nın maddesini hastaneye ve tarlaya koymak. Komisyonda fizikçiden çok müsteşar var.\\n\\nGerçekte 1955'te ABD ile anlaşma imzalandı, 1956'da Atom Enerjisi Komisyonu kuruldu.", f"{R} = 0.04", itibar(2), 2),
         ("reaktor", 5, "Göl Kıyısındaki Havuz", "Bir megavat, bir havuz dolusu su, mavi bir ışık. Elektrik üretmez, fizikçi üretir.\\n\\nGerçekte Çekmece'de ilk zincirleme tepkime 6 Ocak 1962'de gerçekleşti.", f"{R} = 0.05", itibar(3) + borc(1), 2.5),
         ("beyin", 6, "Elektronik Beyin", "Bir oda dolusu dolap, yol hesabını bir gecede yapıyor. Memurlar maaşlarını da ona hesaplattı, kimse itiraz edemedi.\\n\\nGerçekte ilk bilgisayarı 1960'ta Karayolları aldı.", f"{R} = 0.06\n{Y} = 0.03", "", 2)]),
 ], SAV: [
@@ -96,7 +96,7 @@ AGAC = {KAL: [
         ("pervane", 0, "Karma Filo", "Aynı hangarda Spitfire ile Focke-Wulf. Yedek parçaları birbirine küs.", "", "", 1),
         ("bakim", 1, "Tek Tip Filo", "Az çeşit uçak, çok parça. Pilotun cesareti, makinistin çekmecesinde yedek conta olmasına bağlı.", "air_accidents_factor = -0.1", ac("fighter2", "CAS2", "improved_transport_plane"), 2),
         ("jetegitim", 2, "Jet Mektebi", "Pervane yok, ses arkadan geliyor. En iyi avcılar ilk hafta acemi, en gençler ikinci hafta usta.", "experience_gain_air_factor = 0.1", ac("fighter3"), 2),
-        ("jet", 3, "Jet Filosu", "Pist uzuyor, betonu kalınlaşıyor, köy taşınıyor. Uçak hediye gelebilir, pist gelmez.\\n\\nGerçekte ilk F-84 filoları 1952'de kuruldu.", "air_superiority_bonus_in_combat = 0.05", ac("jet_fighter1"), 2.5),
+        ("jet", 3, "Jet Filosu", "Pist uzuyor, betonu kalınlaşıyor, köy taşınıyor. Uçak hediye gelebilir, pist gelmez.\\n\\nGerçekte ilk jet filoları 1951-52'de Balıkesir'de kuruldu.", "air_superiority_bonus_in_combat = 0.05", ac("jet_fighter1"), 2.5),
         ("radar", 4, "Radar Zinciri", "Karadeniz'e bakan tepelerde bekleyen gözler. Gördüğünü kime haber verdiği, tepenin kimin sayıldığını gösterir.", "air_intercept_efficiency = 0.1", ac("radio_detection", "cavity_magnatron", "centimetric_radar"), 2),
         ("sesduvari", 5, "Ses Duvarı", "Köylü gök gürledi sandı, hava açıktı. Uçak geçmişti, camlar sonradan kırıldı.", "air_superiority_bonus_in_combat = 0.05", ac("jet_fighter2"), 2.5)]),
     ("Deniz", [
@@ -108,7 +108,7 @@ AGAC = {KAL: [
         ("karakol", 5, "İki Denizin Nöbeti", "Karadeniz'de uzun bekleyiş, Ege'de kısa selamlaşma. Donanmanın işi savaşmaktan çok görünmek.", "navy_org_factor = 0.05", "", 2)]),
     ("Savunma Sanayii", [
         ("kirikkale", 0, "Kırıkkale", "Fişek, tüfek, bir de topun kendisi değil tamiri. Ankara'nın doğusunda, bombardıman menzilinin dışında diye seçilmişti.", "", "", 1),
-        ("ikmal", 1, "Ana Tamir Fabrikası", "Hediye kamyonun da lastiği patlar. Tamir eden ülke yardımı uzatır, edemeyen yardımı ister.", "equipment_conversion_speed = 0.1", borc(-1), 1.5),
+        ("ucak", 1, "Etimesgut'un Motoru", "Kanadı yapan çoktu, motoru yapan yoktu. Şimdi motor da sırada. Bundan sonrası mühendisin değil siparişin meselesi.\\n\\nGerçekte Türk Hava Kurumu'nun motor fabrikası 1948'de çalışmaya başladı, sonra traktör fabrikası oldu.", f"{R} = 0.02\n{HIZ} = 0.05", itibar(1), 2),
         ("mke", 2, "Makina ve Kimya", "Askerî fabrikaların başına muhasebe geldi. Mermi yapan tezgâh barışta dikiş makinesi de yapsın deniyor.\\n\\nGerçekte Makina ve Kimya Endüstrisi Kurumu 1950'de kuruldu.", f"{UR} = 0.03\n{HIZ} = 0.05", "", 2),
         ("barut", 3, "Barutun Kimyası", "Aynı tesis bir vanayla gübre, öbür vanayla patlayıcı verir. Vanayı kimin çevirdiği siyasettir.", f"{UR} = 0.02", "", 2),
         ("lisans", 4, "Lisansla Üretim", "Çizimi başkasının, teri bizim. Üçüncü yılda usta çizime bir ok ekledi; ok doğruydu.", "production_lack_of_resource_penalty_factor = -0.05", borc(1), 2),
@@ -116,6 +116,7 @@ AGAC = {KAL: [
 ]}
 
 # --- Teknolojiler
+TAM = {"atom": 1955, "reaktor": 1958}   # basamağının yılından geç olanlar
 KATG = {KAL: "t45_kalkinma_tech", SAV: "t45_savunma_tech"}
 BASTA = [f"t45_i_{k}" for f in AGAC for _, l in AGAC[f] for k, s, *_ in l if s == 0]
 SUTUN = {KAL: (74, 200), SAV: (110, 345)}   # ilk sütunun yeri, sütun aralığı
@@ -131,7 +132,7 @@ for f, dallar in AGAC.items():
             if i == 0: b.append("allow_branch = {\n" + gir(TR) + "\n}")
             b.append("allow = {\n" + gir(TR) + "\n}")
             if i + 1 < len(l): b.append(f"path = {{\n\tleads_to_tech = t45_i_{l[i + 1][0]}\n\tresearch_cost_coeff = 1\n}}")
-            b += [f"research_cost = {mal}", f"start_year = {YIL[f][sira]}", f"folder = {{\n\tname = {f}\n\tposition = {{ x = 0 y = {2 * sira} }}\n}}",
+            b += [f"research_cost = {mal}", f"start_year = {TAM.get(k, YIL[f][sira])}", f"folder = {{\n\tname = {f}\n\tposition = {{ x = 0 y = {2 * sira} }}\n}}",
                   "ai_will_do = { factor = 5 }", f"categories = {{ {KATG[f]} }}"]
             s.append(f"{kim} = {{\n" + gir("\n".join(b)) + "\n}")
 yaz("common/technologies/t45_ilim.txt", "technologies = {\n" + gir("\n".join(s)) + "\n}")
