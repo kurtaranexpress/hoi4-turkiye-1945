@@ -16,7 +16,7 @@ f = kaynak.K + "/common/countries/colors.txt"
 if os.path.exists(f):
     t = kaynak.oku(f)
     for tag, (h, u) in RENK.items():
-        t, n = re.subn(r"(?m)^(%s\s*=\s*\{)[^}]*\}" % tag, lambda m: f"{m[1]}\n\tcolor = rgb {{ {h[0]} {h[1]} {h[2]} }}\n\tcolor_ui = rgb {{ {u[0]} {u[1]} {u[2]} }}\n}}", t)
+        t, n = re.subn(r"(?ms)^(%s\s*=\s*\{).*?^\}" % tag, lambda m: f"{m[1]}\n\tcolor = rgb {{ {h[0]} {h[1]} {h[2]} }}\n\tcolor_ui = rgb {{ {u[0]} {u[1]} {u[2]} }}\n}}", t)
         assert n == 1, f"colors.txt içinde {tag} bulunamadı"
     yaz("common/countries/colors.txt", t)
     yaz("common/defines/t45_renk.lua", "NDefines_Graphics.NGraphics.COUNTRY_COLOR_BRIGHTNESS_MODIFIER = 0.96\nNDefines_Graphics.NGraphics.COUNTRY_COLOR_SATURATION_MODIFIER = 0.7")
