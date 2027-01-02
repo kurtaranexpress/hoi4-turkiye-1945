@@ -1592,4 +1592,8 @@ manset("1948.2.16", "1948.4.15", CHP, "16 Şubat 1948, Meclis. Atatürk'ün kız
 manset("1948.1.12", "1948.3.10", CHP, "12 Ocak 1948, Meclis. Bingöl mebusu Düşünsel, at yarışlarında müşterek bahiste parasını kaybedip sefalete düşenleri sordu. İçişleri Bakanı, at neslinin ıslahı için bahisli yarışın gerekli olduğunu, denetim getiren bir kanunun hazırlandığını bildirdi.")
 manset("1948.6.18", "1948.8.15", CHP, "18 Haziran 1948, Meclis. Güvenoyu görüşmesinde Siirt mebusu Ali Rıza Esen genç bakanların tahsilini ve yaşlarını tek tek saydı; salon “sadede” diye bağırdı. Cevabı: “Burada Sinan Tekelioğlu'nun safsatasını dinlersiniz de beni dinlemezsiniz...”")
 
+# Tutanak, üçüncü parti (T49-08, T49-15)
+manset("1949.2.2", "1949.4.1", CHP + _nb("t45_mc_iskele"), "2 Şubat 1949, Meclis. Çanakkale mebusu Nurettin Ünen iskeleyi yine sordu: söz veren bakanlar değişti, iskele de “suya düştü”. Keşif bedeli bir buçuk milyon lira. Bütün kıyıların iskele ihtiyacı 45 milyon, yıllık ödenek 300 bin. (Gülüşmeler.)")
+manset("1949.3.14", "1949.5.10", DPM, "14 Mart 1949, Meclis. Mebus ödeneğine bir yıl önce yapılan zammın geri alınması teklif edildi. Denizli mebusu Reşad Aydınlı: “Milletvekilleri ödenekleri çok olursa, ihtiras da o nispette artar” (Gülüşmeler.) Teklif reddedildi.")
+
 bitir()
