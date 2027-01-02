@@ -208,7 +208,7 @@ ADAYLI = dict(x.split("=") for x in """
 2120=p_bolukbasi 2121=p_bolukbasi 2122=meclis2 2126=p_bolukbasi 2127=sayistay 2128=ulusmeclis
 2130=ankkale50 2131=p_nafi_atuf_kansu 2132=baski 2133=p_sukru_kocak 2135=p_tito 2136=p_oral 2137=p_ahmet_hamdi_basar 2138=p_omer_riza_dogrul 2139=p_huseyin_husnu_emir_erkilet 2140=p_hasene_ilgaz 2141=sergievi 2142=ulgen49 2143=dizgi
 2206=mahalle 2207=p_cebesoy 2208=p_sadri_maksudi_arsal 2211=p_tevfik_ileri 2215=p_hilmi_ziya_ulken 2216=ankcadde 2218=p_enis_akaygen 2219=p_hasan_riza_soyak 2220=p_faik_ahmet_barutcu 2221=kayseribayram 2223=p_resulzade/bagdatkale 2226=dizgi 2229=p_peyami_safa/baski 2209=sokak20
-2134=etnografya 2150=p_yakup_kadri_karaosmanoglu 2151=p_fethi_celikbas 2152=cibali 2153=sokak20 2155=dtcf 2156=ilyada 2157=p_nurullah_esat_sumer 2158=p_faik_ahmet_barutcu 2159=p_osman_turan 2160=p_koc/izmirliman 2161=bogaz 2162=ankkale50
+2134=etnografya 2150=p_yakup_kadri_karaosmanoglu 2151=p_fethi_celikbas 2152=cibali 2153=sokak20 2155=dtcf 2156=ilyada 2157=p_nurullah_esat_sumer 2158=p_faik_ahmet_barutcu 2159=p_osman_turan 2160=izmirliman 2161=bogaz 2162=ankkale50
 2230=p_sukru_sokmensuer 2231=p_halil_ozyoruk 2232=p_remzi_oguz_arik
 2240=p_saracoglu 2241=eskimeclis 2242=disisleri 2243=ankkale50 2244=artvin 2245=p_orbay 2246=mulkgar 2247=p_yalman 2248=ziraatb 2249=ankgar 2250=ulusmeclis 2251=p_saka 2252=meclis28 2253=gaziens 2254=ankaraev 2255=bentdere
 2163=meclis2 2164=ankgar 2165=adanairmak 2166=bentdere 2167=disisleri 2168=ballik 2169=eskimeclis 2170=galatakopru 2171=bagdat 2172=sokak20 2173=p_gagarin 2174=berlinduvar
@@ -236,3 +236,6 @@ KARARG = {f"t45_kl_{s}_{n}": ("p_" + k, r) for s, r, *v in map(str.split, _K.spl
 KATEGORI = {"t45_" + a: (k, r) for a, k, r in (x.split("/") for x in """duzen/meclis2/lacivert defter/meclis28/gri kuzey/leninakan/kizil dr_moskova/bogaz/kizil dr_ekmek/ziraatb/yesil dr_doviz/zonguldak/bakir dr_hurriyet/baski/lacivert
  dr_kisla/ulusgece/haki dr_dogu/kurtkoy/toprak dr_azinlik/kibrisbag/gok sandik/ulusmeclis/kirmizi dertler/ankaraev/gri koltuk/eskimeclis/altin kr_toprak/mulkgar/yesil kr_kasa/merkezbank/bakir kr_soz/radyoevi/gok
  hafiza/etnografya/mor durum/kayserimeydan/toprak anlatici/dizgi/gri ulku_kat/angorameclis/altin enver_kat/enver/zumrut komsular/disisleri/gok ic/ankgar/kirmizi kultur/opera52/mor savas/yamut52/haki""".split())}
+
+for _k in ("koc", "nesin"):  # bulunan serbest görsel mezar ve pano fotoğrafı, portre değil
+    DANISMAN.pop(_k, None); LIDER.pop(_k, None); LIDER.pop(_k + "_l", None)
