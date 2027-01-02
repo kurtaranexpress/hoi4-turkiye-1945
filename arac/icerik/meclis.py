@@ -1375,3 +1375,87 @@ meclis(6728, "Lastik", "1957.5.15", "1957.7.10", DPH,
        "Lastik isteyen adam için hükümet ne diyecek?",
        [("Serbest bırakılsın, dinlensin.", kurum(2) + pp(-5), 6), ("Lastik kurayla dağıtılsın.", gecim(-1), 6), ("Jandarma korunur.", kurum(-1) + pp(5), 3)],
        "Dönem 10, cilt 19, 68. birleşim, 15 Mayıs 1957, s. 5-8.")
+
+
+# ---- Son parti: 1961 (T61-01, 02, 04, 05, 08, 09, 10, 13). Darbesiz oyun için adsız ve HERH koşullu: gerçekte bu tartışmalar
+# 1961'de Temsilciler Meclisi'nde geçti; oyunda o meclis olmayabilir, bu yüzden konuşanın ve meclisin adı verilmez, not gerçek yeri söyler.
+# Cunta sürümü yazılmadı: oyundaki cuntanın bir Temsilciler Meclisi topladığı varsayılamaz.
+def meclis61(no, ad, bas, son, kosul_, metin, secenek, kaynak, sozlu=False, sans=75):
+    assert len(secenek) <= 3, no
+    O(f"t45.{no}", ad, metin, secenek, SALON, {"n": "Bu tartışma gerçekte 1961'de Temsilciler Meclisi'nde geçti; " + ("tırnak içindeki söz tutanaktan birebirdir. " if sozlu else "sözler tutanaktan özetlenmiştir. ") + f"Kaynak: Temsilciler Meclisi Tutanak Dergisi, {kaynak}"})
+    k = f"date > {bas}\ndate < {son}\n" + kosul_ + _nb("t45_ara") + _nb(f"t45_mc_{no}")
+    S_M.append(f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n\trandom = {{\n\t\tchance = {sans}\n\t\tset_country_flag = t45_mc_{no}\n\t\t{ARA.strip()}\n\t\tcountry_event = {{ id = t45.{no} days = 1 random_days = 6 }}\n\t}}\n}}")
+
+M61 = "MECLİS, 1961."
+meclis61(6729, "Kahve Bitti", "1961.1.5", "1961.3.1", HERH,
+         M61 + " Soru." + PR +
+         "Olay: geçen kasımda Tekel'in kahvesi tükendi. Yeni ihale dört ay sürecek. İki memur kahve almaya Beyrut'a ve Brezilya'ya gönderildi." + S +
+         "Bir mebus: alınan kahvenin bir kısmının şartnameye uymadığı iddiasını sordu." + S +
+         "Gümrük ve Tekel Bakanı: aylık tüketimin 140 tondan 200 tona çıkmasını tüccarın kahve saklamasına bağladı. Pazarlıkla fiyatın düşürüldüğünü söyledi." + PR +
+         "Kahve için ne yapılacak?",
+         [("Memurlar alımı sürdürsün.", borc(1) + gecim(-1), 6), ("İhale beklensin; nohut içilsin.", gecim(1), 3), ("Saklanan kahve aransın.", kurum(1), 6)],
+         "cilt 7, 101. birleşim, 16 Ağustos 1961, s. 22-24.")
+
+meclis61(6730, "Toprağın Parası", "1961.2.15", "1961.4.10", HERH,
+         M61 + " Kamulaştırma bedeli." + PR +
+         "Görünen: kimse toprak reformuna karşı olduğunu söylemiyor. Kavga paranın nasıl ödeneceğinde. Peşin ödenirse devletin parası yetmez. Taksitle ödenirse toprak sahibi zarar ettiğini söyler." + S +
+         "Bir işçi temsilcisi, reformu savunurken: “atom asrında kağnı devri yaşıyan bir milletiz.”" + S +
+         "Bir başka üye, taksite karşı çıkarken: “Toprak ağası da bu memleketin evlâdıdır.”" + S +
+         "Bir üçüncüsü: belediyelerin kamulaştırıp parasını ödeyemediği arsaları örnek gösterdi." + PR +
+         "Gerçekte, küçük çiftçinin parasının peşin ödenmesini de içeren önerge 83'e 54 oyla kabul edildi. Senin grubun ne diyecek?",
+         [("Hepsi peşin ödensin.", borc(2) + pp(5), 3), ("Küçüğe peşin, büyüğe taksit.", borc(1) + kurum(1), 7), ("Hepsine taksit.", pp(-10) + kurum(1), 4)],
+         "cilt 4, 56. birleşim, 28 Nisan 1961, s. 38-55.", True)
+
+meclis61(6731, "Kırk Bir Lira", "1961.3.20", "1961.5.15", HERH,
+         M61 + " Soru." + PR +
+         "Olay: Artvin'in iki nahiyesinde posta şubesi kapatıldı. Yerine atlı dağıtıcı gelecek." + S +
+         "Ulaştırma Bakanı'nın hesabı: şubelerden biri ayda 391 lira harcıyor, 26 lira kazanıyor. Memleketteki bazı şubelerin aylık geliri bir lira." + S +
+         "Artvin'den bir üye: memurun maaşı zaten ödeneceği için asıl tasarrufun kırk bir lira olduğunu söyledi. Sınırdaki nahiye telefonsuz ve telgrafsız kalıyor. “41 lira için bir şube lâğvedilemez, edilmemelidir de.”" + PR +
+         "Şube ne olacak?",
+         [("Geri açılsın.", borc(1) + kurum(1), 7), ("Atlı dağıtıcı yetsin.", "", 4), ("Yalnız sınırdakiler açılsın.", kurum(1), 6)],
+         "cilt 1, 23. birleşim, 6 Mart 1961, s. 4-5.", True)
+
+meclis61(6732, "Çürük Zemin", "1961.5.1", "1961.6.15", HERH,
+         M61 + " Yazılı soru." + PR +
+         "Geçmiş: Malazgirt'in yeri sağlam görülmeyince 1958'de 550 evlik yeni bir mahalle kararlaştırıldı. İnşaat başladıktan sonra, yeni yerin zemininin de çürük olduğu bir raporla anlaşıldı." + S +
+         "İmar ve İskân Bakanlığı'nın bildirdiği: üç buçuk milyon liraya yakın para harcandı. Yalnız başlanmış kırk evin bitirilmesine karar verildi." + PR +
+         "Malazgirt için ne yapılacak?",
+         [("Kırk ev bitsin, durulsun.", borc(1), 6), ("Başka yer bulunsun, baştan başlansın.", borc(2) + kurum(1), 5), ("Başlandı; tamamlansın.", borc(1) + kurum(-1), 3)],
+         "cilt 3, 47. birleşim, 18 Nisan 1961, s. 88-89.")
+
+meclis61(6733, "Başkenti Sel Bastı", "1961.6.25", "1961.8.20", HERH,
+         M61 + " Soru." + PR +
+         "Olay: 18 Haziran 1961'de ve sonraki günlerde Ankara'yı sel bastı. Dokuz kişi öldü. Yirmi yedi ev yıkıldı; iki yüzden çok ev boşaltıldı." + S +
+         "İmar ve İskân Bakanı: evleri yıkılanlara yirmi yıl vadeli, faizsiz ev yapılacağını bildirdi." + S +
+         "Bir üye: iki yıl önceki afet kanununun istediği yönetmeliğin hâlâ çıkmadığını, selde kimin ne yapacağının bu yüzden bilinmediğini söyledi. Seli önlemek için kurulan komisyonu anlatırken: “bizde bir memleket dâvasının çıkmaza girmesini istiyorsanız, onu bir komisyona havale ediniz..”" + PR +
+         "Ankara için ne yapılacak?",
+         [("Dere yatağı boşaltılsın.", borc(1) + gecim(-1) + pp(-5), 7), ("Bir komisyon kurulsun.", "", 4), ("Yalnız yardım dağıtılsın.", borc(1), 4)],
+         "cilt 6, 90. birleşim, 24 Temmuz 1961, s. 28-30.", True)
+
+meclis61(6734, "Kanal ve Mezarlık", "1961.8.25", "1961.10.10", HERH,
+         M61 + " Yazılı soru." + PR +
+         "Yer: Aksaray. 2.630 hektarı sulayacak kanal, tarihî bir mezarlığın içinden 1.200 metre geçecek." + S +
+         "Yapılan: mezarları sahiplerinin kaldırması belediye hoparlöründen ilan edildi. Bir kısmı taşındı, bir kısmı yerinde kaldı." + S +
+         "Bayındırlık Bakanlığı'nın cevabı: başka yol yok. Taşıma parası ödenecek. Mezarlar kalkmadan kazıya başlanmayacak." + PR +
+         "Su isteyen de, mezarı olan da aynı köylü. Kanal nereden geçecek?",
+         [("Mezarlar taşınsın, kanal açılsın.", gecim(-1) + pp(-5), 6), ("Kanal dolaştırılsın.", borc(1), 5), ("Köylüye danışılsın.", kurum(1), 6)],
+         "cilt 6, 73. birleşim, 24 Mayıs 1961, s. 7.")
+
+meclis61(6735, "Yarım Ton", "1961.10.1", "1961.11.20", HERH,
+         M61 + " Soru." + PR +
+         "Olay: Ankara'nın Altındağ semtinde gecekonduda oturanlara kok kömürü bir ton yerine yarım ton verileceği bildirildi. Kural 1940'lardan kalma: kömür için tapu ya da kira kâğıdı isteniyor. Gecekondunun ikisi de yok." + S +
+         "Sanayi Bakanı: iki karnesi olanlardan tasarruf edip ikinci bir yarım ton dağıtacağını söyledi." + S +
+         "Bir üye: kömürün yağmur başlamadan, Yenişehir'den önce Altındağ'a verilmesini istedi. “Esasen evleri gayrimuntazam, rüzgâr bir taraftan girip, diğer taraftan çıkmaktadır.”" + PR +
+         "Kömür kime, hangi sırayla?",
+         [("Önce Altındağ'a.", gecim(-1), 7), ("Kâğıdı olana.", gecim(1), 3), ("Kömür parayla serbest satılsın.", gecim(1) + borc(-1), 4)],
+         "cilt 6, 90. birleşim, 24 Temmuz 1961, s. 7-9.", True)
+
+meclis61(6736, "Beş Liralık Borç", "1961.11.10", "1961.12.31", HERH,
+         M61 + " Kanun tasarısı." + PR +
+         "Konu: kurak yıllarda dağıtılan tohumluğun borcu on yıla bölünüyor." + S +
+         "Sayılar: bir milyona yakın borçlu. Yarısının borcu yüz liranın altında; çoğunda yıllık taksit dört beş lirayı geçmiyor, tahsildarın masrafını karşılamıyor. Öte yanda yüz yetmiş ton tohumluk alıp “muhtaç çiftçi” sayılanlar var." + S +
+         "Bir üye: küçük borcun silinmesini istedi. Komisyon karşı çıktı: öbür köylü dişinden artırıp ödedi." + S +
+         "Tarım Bakanı “tehlike yoktur” deyince salondan: biz de gördük, durum fenadır." + PR +
+         "Gerçekte taksitin on liradan az olmaması kabul edildi. Tohumluk borcu ne olacak?",
+         [("Küçük borçlar silinsin.", gecim(-1) + borc(1), 6), ("On yıla bölünsün.", "", 5), ("Zengin ayrılsın, hemen toplansın.", borc(-1) + kurum(1) + pp(-5), 5)],
+         "cilt 6, 81. birleşim, 20 Haziran 1961, s. 5-10.")
