@@ -215,6 +215,6 @@ yaz("common/scripted_effects/t45_kadro.txt", "\n".join(le) + "\nt45_kadroyu_kur 
 	set_party_name = { ideology = fascism long_name = T45_turkcu_uzun name = T45_turkcu }
 }
 """)
-for k, a, u in [("chp", "CHP", "Cumhuriyet Halk Partisi"), ("mkp", "MKP", "Milli Kalkınma Partisi"), ("dp", "Demokrat Parti", "Demokrat Parti"), ("sol", "Sol", "Yasadışı TKP ve sosyalist çevreler"), ("turkcu", "Türkçüler", "Türkçü dergiler ve gençlik çevreleri"),
+for k, a, u in [("chp", "CHP", "Cumhuriyet Halk Partisi"), ("mkp", "MKP", "Millî Kalkınma Partisi"), ("dp", "Demokrat Parti", "Demokrat Parti"), ("sol", "Sol", "Yasadışı TKP ve sosyalist çevreler"), ("turkcu", "Türkçüler", "Türkçü dergiler ve gençlik çevreleri"),
                 ("mp", "Millet Partisi", "Millet Partisi"), ("tsp", "TSP", "Türkiye Sosyalist Partisi"), ("tkp", "TKP", "Türkiye Komünist Partisi"), ("dg", "Doğan Güneş", "Doğan Güneş Partisi"), ("sark", "Şark Cephesi", "Şark Cephesi Cemiyeti"), ("hanedan", "Hanedan Dostları", "Taçlı Meclis Cemiyeti"), ("cunta", "Komite", "Genç Subaylar Komitesi"), ("bd", "Büyük Doğu", "Büyük Doğu Cemiyeti"), ("nobet", "Nöbet", "Mareşal'in Nöbeti")]:
     loc("T45_" + k, a); loc("T45_" + k + "_uzun", u)

@@ -1,5 +1,13 @@
 t45_pr_doldur = {
 	clear_array = t45_pr
+	set_variable = { t45_pd_neutrality = party_popularity@neutrality }
+	multiply_variable = { t45_pd_neutrality = 100 }
+	set_variable = { t45_pd_democratic = party_popularity@democratic }
+	multiply_variable = { t45_pd_democratic = 100 }
+	set_variable = { t45_pd_communism = party_popularity@communism }
+	multiply_variable = { t45_pd_communism = 100 }
+	set_variable = { t45_pd_fascism = party_popularity@fascism }
+	multiply_variable = { t45_pd_fascism = 100 }
 	if = {
 		limit = {
 			NOT = { has_country_flag = t45_pa_sark }
