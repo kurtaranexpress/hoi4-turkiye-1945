@@ -198,6 +198,89 @@ S = {
  516: "Dönenlerin evi ne olacak?", 2337: "Dosya rafa kalktı. İlk iş ne olacak?", 521: "Dilini bilmediği mahkemedeki köylü için ne yapılacak?",
  522: "Kapılardaki işarete ne yapılacak?", 530: "Dört imza sahibine nerede yer verilecek?", 531: "Dilekçe kabul edilecek mi?",
  532: "Sandıktan çıkan bu sesle ne yapılacak?", 551: "Teklife cevap ne?", 552: "Kırk dokuz tutuklu için kararın ne?",
+ # duzen
+ 403: "Alacaklılara ne cevap verilecek?", 422: "Kazanılan para neye yatırılacak?", 404: "Gelen dövizle ne yapılacak?", 405: "Bu kış nasıl çıkarılacak?",
+ 407: "Bu gece emri kime vereceksin?", 409: "Ankara hangisine ses çıkaracak?", 410: "Sınırdaki tümenler ne olacak?", 411: "Bu sonuçla ne yapacaksın?",
+ 412: "Bu yayın sürecek mi?", 413: "Bağdat'taki yeni yönetime ne denecek?", 414: "Bir günlük barış uzayacak mı?", 415: "Komisyon çalışacak mı?",
+ 2060: "Hocanın cevabıyla ne yapacaksın?", 416: "Gençlere cevabın ne?", 418: "Mektup okunacak mı?", 431: "Koltuk devredilecek mi?",
+ 432: "İki dilekçe aynı rafa mı konacak?", 433: "Soy kâğıtlarıyla ne yapılacak?", 436: "Zarar eden hat ne olacak?", 437: "Bu oybirliği sana yetiyor mu?",
+ 438: "Hangi imla basılacak?", 439: "Dairede son söz kimde olacak?", 440: "Eksik bayrak için ne yapılacak?", 441: "Geri gelen tüfekler ne olacak?",
+ 442: "Şehzadenin adaylığı kabul edilecek mi?", 443: "Hükümdar beğenmediği kâğıdı imzalayacak mı?", 444: "Çoğunluğun oyuna uyulacak mı?",
+ 446: "Ağlayan çocuk aranacak mı?", 447: "Acele işler için usul değişecek mi?", 449: "Listedeki adlar için dosya açılacak mı?", 450: "Dördüncü sayı çıkacak mı?",
+ 451: "Yazı basılacak mı?", 452: "Kamp ne olacak?", 455: "Kurak yılda ambar açılacak mı?", 457: "Gitmek isteyen gence ne denecek?", 458: "Dosya nereye gidecek?",
+ 459: "Haritada olmayan sokaklar ne olacak?", 460: "Sığınanlar geri verilecek mi?", 461: "Yüzbaşıyla ne yapılacak?", 462: "Düşen fiyatın farkını kim ödeyecek?",
+ # dunya
+ 277: "Duruşma Türkiye'de nasıl duyurulacak?", 288: "Dönmek isteyenlere nasıl davranılacak?", 260: "Konuşma Ankara'da nasıl karşılanacak?",
+ 262: "Sınıra dayananlara ne yapılacak?", 263: "Hekimin yazdığına ne cevap verilecek?", 261: "Bulgar muhaliflere kapı açılacak mı?", 271: "Ankara bu habere nasıl bakacak?",
+ 270: "Bağdat'taki olaylar karşısında Ankara ne yapacak?", 279: "Ankara bu yası nasıl tutacak?", 273: "Bu olaya nasıl karşılık verilecek?",
+ 265: "Berlin kuşatmasında Ankara ne yapacak?", 266: "Komisyonda Türkiye neyi savunacak?", 278: "Beyanname nereye kadar duyurulacak?",
+ 285: "Suikasttan sonra Ankara ne yapacak?", 267: "Şam'daki yeni yönetime nasıl davranılacak?", 269: "Şam'ın isteğine ne karşılık verilecek?",
+ 274: "Ambargoda Türkiye nerede duracak?", 275: "Tahran'daki bu günlerde Ankara ne yapacak?", 286: "Ankara cenazede bulunacak mı?",
+ 276: "Kahire'deki yeni yönetime ne denecek?", 287: "Bu kâğıda imza atılacak mı?", 289: "Yardım resmî yazıyı bekleyecek mi?", 280: "Dönenler nasıl karşılanacak?",
+ # komsu
+ 2300: "Set nasıl yapılacak?", 2301: "Balıkçıların meselesi nasıl çözülecek?", 2302: "Sofya'nın listesine ne denecek?", 2303: "Su meselesinde ne yapılacak?",
+ 2304: "Bayramda tel yine kalkacak mı?", 2305: "Boş dönen vagonlar için ne yapılacak?", 2306: "Bağdat'ın şartına ne cevap verilecek?", 2307: "Bağdat'a ne söylenecek?",
+ 2308: "Tahran hattı için ne yapılacak?", 2309: "Sefirin kırgınlığına ne karşılık verilecek?", 2310: "Bu yakınlık nereye varacak?", 2311: "Belgrad'a nasıl cevap verilecek?",
+ 2312: "Bu yalnızlıktan nasıl çıkılacak?", 2313: "Komşu günü neye dönüşecek?", 2320: "Haritalar için komşulara ne denecek?", 2321: "Dört sefire ne cevap verilecek?",
+ 2322: "Komşuların kaygısına nasıl karşılık verilecek?", 2323: "İncir ne olacak?", 2324: "Talebeler için ne yapılacak?", 2325: "Çuvalla gelen mektuplar ne olacak?",
+ 2327: "Amman'dan ne ile dönülecek?", 2328: "İki zarfa ne cevap verilecek?", 2331: "Hoparlör ne olacak?", 2332: "Komşuların notasına ne cevap verilecek?",
+ 2333: "Bu kısa düdüğe nasıl karşılık verilecek?", 2334: "Salona ne cevap verilecek?", 2336: "Şehir nasıl yönetilecek?",
+ # hayat
+ 348: "Program sürecek mi?", 354: "Mektup yerine gidecek mi?", 352: "Listelerde kadınların yeri ne olacak?", 351: "Arslanköy davası ne olacak?",
+ 341: "Gecekondulara ne yapılacak?", 345: "Bilet vergisi kime indirilecek?", 355: "Film nasıl gösterilecek?", 343: "Şampiyonlara devlet ne verecek?",
+ 344: "Bu karara ne cevap verilecek?", 349: "Dergiyle ne yapılacak?", 353: "Çocukların bu merakına ne denecek?", 347: "Takım Brezilya'ya gidecek mi?",
+ 358: "Bu sese radyoda yer açılacak mı?", 346: "Bağlama ne olacak?",
+ # muhacir
+ 233: "Uçak kalkacak mı?", 248: "Sofya'ya ne denecek?", 237: "Nehri geçenler kabul edilecek mi?", 239: "Oradakiler ve gelenler için ne yapılacak?",
+ 249: "Ankara bu azardan ne çıkaracak?", 235: "Mahkûm edilenlerin adları ne olacak?", 284: "Ankara Kıbrıs için ne diyecek?", 292: "Gidenlere ne denecek?",
+ 234: "İki genç sınırı geçecek mi?", 247: "Bu maddeyle ne yapılacak?", 256: "Kapıdaki temsilciye ne cevap verilecek?", 258: "Bağırov'un telgrafına ne cevap verilecek?",
+ # onyil
+ 483: "Salon verilecek mi?", 492: "Savcı şiirle ne yapsın?", 490: "Yol nereden geçecek?", 487: "Dokuz subay dosyasında kime inanılacak?", 463: "Moskova'ya gidilecek mi?",
+ 466: "Liste imzalanacak mı?", 467: "Jipler hangi adrese gidecek?", 468: "Sandık ne zaman gelecek?", 469: "Radyo sonucu nasıl okuyacak?", 420: "İmza atılacak mı?",
+ 421: "Kışlaya dönenlere ne olacak?", 464: "Bu kamyonlarla ne yapılacak?", 496: "1939 dosyası yeniden açılacak mı?", 494: "Çekmecedeki planla ne yapılacak?",
+ # itiraz
+ 2000: "Kurulun kararı uygulanacak mı?", 2008: "Boş kürsü için ne yapılacak?", 2010: "Öteki partinin kurultayına ne denecek?", 2011: "Çarıklı gezilere nasıl karşılık verilecek?",
+ 2012: "Toplantı kanunu ne olacak?", 2013: "Zarfla ne yapılacak?", 2017: "Not defterleri ne olacak?", 2018: "Bu sessizlik sürsün mü?", 2020: "Bu itiraza nasıl karşılık verilecek?",
+ 2021: "Madde geçecek mi?", 2022: "Büst kıranlara karşı ne yapılacak?", 2030: "Bu seçimden ne çıkarılacak?", 2031: "Boru kavgasına karışacak mısın?",
+ 2032: "Başkanla meclis arasına girilecek mi?", 2040: "Davaya dokunulacak mı?", 2041: "İki gazetecinin peşindeki takip sürecek mi?", 2042: "Pasaportlar verilecek mi?",
+ 2048: "Bu yayına nasıl karşılık verilecek?",
+ # omur
+ 910: "Dosya kapanacak mı?", 911: "İsim yazılacak mı?", 912: "Ankara hâkimi arayacak mı?", 917: "Geçen ayların hesabı tutulacak mı?", 920: "Kâğıdı kim yazacak, kim imzalayacak?",
+ 921: "Şakanın ardından ne yapılacak?", 923: "Kanun çıkacak mı?", 930: "Başbakan ne desin?", 938: "Genelgenin peşine nasıl düşülecek?", 951: "Dava sürerken parti ne yapsın?",
+ 952: "Beraat nasıl duyurulacak?", 958: "İmzadan çekinen memura ne denecek?", 960: "Mareşal'in gönlü nasıl alınacak?", 962: "Salondan çıkanın ardından ne yapacaksın?",
+ 967: "Boş çivi ne olacak?", 971: "Liste açılacak mı?", 972: "Raporlar kimin önüne gidecek?", 981: "Peker bu nottan ne çıkarsın?", 982: "Bildiri onsuz yayımlanacak mı?",
+ 986: "Peker kalsın mı?",
+ # refah
+ 991: "Bu ev için karar ne?", 992: "Bu çocuklara ne verilecek?", 994: "Fazla buğday ne olacak?", 995: "Yayın sürecek mi?", 996: "Emekli kahramanlara ne verilecek?",
+ 999: "Gidenlerin geride bıraktığı köy için ne yapılacak?", 998: "Yetmeyen neyse, nasıl karşılanacak?", 2163: "Derslerin dili ne olacak?", 2165: "Sigorta tarlaya da gidecek mi?",
+ 2166: "Mezarlık ve köy ne olacak?", 2169: "Boşalan teşkilat nasıl dolacak?", 2172: "Apartmana ruhsat nasıl verilecek?", 2174: "Ankara bu duvardan ne çıkaracak?",
+ # tokluk
+ 2070: "Yığılan davalar nasıl eritilecek?", 2071: "Ramazan'ın kazandığı hak ötekilere de verilecek mi?", 2072: "Köylü mahkemede nasıl eşitlenecek?", 2077: "Sıra kısalacak mı?",
+ 2078: "Aracının dükkânı ne olacak?", 2080: "Tezgâhlar bundan sonra ne üretecek?", 2082: "Boşta kalan daire ne olacak?", 2088: "Vardiya sürecek mi?",
+ 2090: "Çarşı için ne yapılacak?", 2091: "Gidenleri ne tutacak?", 2092: "Kadro açılacak mı?", 2180: "Senetlere bir sınır gelecek mi?", 2181: "Taksit borcuna nasıl bakılacak?",
+ 2187: "Faize sınır konacak mı?", 2188: "Hacizler sürecek mi?", 2190: "Duman için ne yapılacak?", 2191: "Planın dışında kalanlar ne olacak?", 2192: "Sabah kalabalığı nasıl çözülecek?",
+ # sehir
+ 2340: "Bu mahalle ne olacak?", 2349: "Kaç kata izin verilecek?", 2342: "Su derdi nasıl çözülecek?", 2343: "Mektup sahibini nasıl bulacak?", 2344: "İşçi fabrikaya nasıl yetişecek?",
+ 2345: "Af kaç evi sayacak?", 2347: "Cadde nereden geçecek?", 2350: "Ekip başına ne diyeceksin?", 2360: "Yola çıkanlar için ne yapılacak?", 2361: "Elif okula yazılacak mı?",
+ # sovyet
+ 240: "Bu iki mektup ne işe yarayacak?", 241: "Açlık haberi karşısında Ankara ne yapacak?", 242: "Ankara bunu dile getirecek mi?", 244: "Suçlama yalanlanacak mı?",
+ 245: "Taziye gidecek mi?", 246: "Ankara bu kargaşada ne yapacak?", 250: "Yeni devletler ne zaman tanınacak?", 251: "Ankara kimin yanında duracak?", 252: "Tiflis'e ne cevap verilecek?",
+ # uydu, birlik
+ 470: "Mektuptaki isteğe ne cevap verilecek?", 471: "Üs isteğine ne cevap verilecek?", 472: "İçişleri verilecek mi?", 473: "İnce satır okunacak mı?", 474: "İki parti birleşecek mi?",
+ 482: "Dava görülecek mi?", 479: "Tren kalkacak mı?", 480: "Kars'ta kurulan hükümete karşı ne yapılacak?", 481: "Barış nasıl yapılacak?",
+ 330: "Şartlar imzalanacak mı?", 332: "Alfabe nasıl değişecek?", 333: "Hayvanlar toplanacak mı?", 334: "Dağdakiler için ne yapılacak?", 335: "Listeye kimi yazacaksın?", 336: "Madde okunacak mı?",
+ # imparatorluk, iki_pasa
+ 210: "İhtiyar anlatmayı sürdürsün mü?", 211: "Belge için ne denecek?", 212: "Bu adamla yola devam mı?", 213: "Patlamanın ardından ne yapılacak?", 214: "Radyo ne söylesin?",
+ 218: "Önerge ne olacak?", 222: "Kapı erkeklere de açılacak mı?", 313: "Kayıtsız otuz çocuk ne olacak?", 312: "Tabutun başında ne diyeceksin?", 316: "Programdaki cümle nasıl yazılacak?",
+ # yasat
+ 5401: "İki teklife ne cevap verilecek?", 5403: "Gelmeyenler için ne yapılacak?", 5404: "Komşuların bu yakınlığına ne karşılık verilecek?", 5405: "Çember nasıl yarılacak?",
+ 5000: "Kaçan sermayeye ne yapılacak?", 5003: "Saklanan buğday nasıl çıkarılacak?", 5006: "Şartlar kabul edilecek mi?", 5009: "Listedekiler ne olacak?", 5030: "Harita kalacak mı?",
+ 5033: "Boşalan çarşı nasıl dolacak?", 5036: "Dağdaki ateş nasıl sönecek?", 5039: "Dünyaya ne cevap verilecek?", 5060: "Boş kürsüler nasıl dolacak?", 5063: "İmzalara ne cevap verilecek?",
+ 5066: "Bankalar neyle açılacak?", 5069: "Kırk subayın izni ne olacak?", 5093: "Para topa mı, sobaya mı?", 5096: "Kuzeye ne cevap verilecek?", 5099: "Kaçaklara ne yapılacak?",
+ 5120: "Salı gazetesi ne olacak?", 5123: "Karne kalacak mı?", 5126: "Kredi için seçim takvimi verilecek mi?", 5129: "Halef nasıl belirlenecek?", 5156: "Dava nasıl görülecek?",
+ 5180: "Madde nasıl geçecek?", 5210: "Belge okunacak mı?", 5213: "Boş kasanın hesabı nasıl verilecek?", 5240: "Dosyaya dokunulacak mı?", 5243: "Uçak nasıl satılacak?",
+ 5270: "Tıkanıklık nasıl açılacak?", 5273: "Adayı kim seçecek?", 5300: "Yurt kimin olacak?", 5303: "Kapıda hangi yönetmelik geçecek?", 5330: "Bütçede önce kim gelecek?",
+ 5333: "Karşıdan gelenler geri verilecek mi?", 5360: "Sözlükteki madde nasıl yazılacak?", 5363: "Tutulan hocalar ne olacak?",
 }
 
 
