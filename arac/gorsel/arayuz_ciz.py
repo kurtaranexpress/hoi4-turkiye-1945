@@ -143,6 +143,15 @@ def boya(im, ton=(1.18, 0.86, 0.62)):
     return Image.fromarray(a.clip(0, 255).astype("uint8"), "RGBA")
 
 
+def deniz(im):
+    """Oyunun su renk haritasını turkuaza çevirir: derin yer koyu petrol, sığ yer açık turkuaz. Saydamlık kanalı aynen kalır."""
+    a = np.array(im.convert("RGBA"), float); L = (a[:, :, :3] * np.array([0.25, 0.45, 0.30])).sum(axis=2) / 255
+    L = ((L - 0.10) / 0.55).clip(0, 1)[:, :, None]
+    koyu, orta, acik = np.array([20, 84, 98.0]), np.array([47, 149, 160.0]), np.array([150, 212, 206.0])
+    a[:, :, :3] = np.where(L < 0.5, koyu + (orta - koyu) * (L * 2), orta + (acik - orta) * (L * 2 - 1))
+    return Image.fromarray(a.clip(0, 255).astype("uint8"), "RGBA")
+
+
 if __name__ == "__main__":
     oyun = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "-" else None
     oniz = Path(sys.argv[2]) if len(sys.argv) > 2 else None
@@ -152,9 +161,15 @@ if __name__ == "__main__":
     for ad, im in cikti.items(): isle.dds(im, G / f"{ad}.dds")
     s = sekmeler(G / "t45")
     if oyun:
-        for ad in ("topbar/armyoverview_buttons_bg", "topbar/topbar_date_overlay"):
+        for ad in ("topbar/armyoverview_buttons_bg", "topbar/topbar_date_overlay", "topbar/armyoverview_button", "topbar/navyoverview_button", "topbar/airoverview_button"):
             p = oyun / "gfx/interface" / f"{ad}.dds"
             if p.exists(): cikti[ad] = boya(Image.open(p)); isle.dds(cikti[ad], G / f"{ad}.dds")
+    if oyun:  # deniz: oyunun üç su haritası, aynı biçimde (DXT5) geri yazılır
+        for i in range(3):
+            p = oyun / f"map/terrain/colormap_water_{i}.dds"
+            if p.exists():
+                su = deniz(Image.open(p)); h = MOD / f"map/terrain/colormap_water_{i}.dds"; h.parent.mkdir(parents=True, exist_ok=True); su.save(h, pixel_format="DXT5")
+                if i == 1: cikti["su"] = su
     if oniz:
         oniz.mkdir(parents=True, exist_ok=True)
         for ad, im in {**cikti, **s}.items(): im.save(oniz / (ad.replace("/", "_") + ".png"))

@@ -76,8 +76,8 @@ yaz("common/scripted_guis/t45_kabine.txt", blok("scripted_gui", blok("t45_kb_dug
 
 # Sade görünüm: krem kâğıt pencere, tepede dar çini bandı, koyu mürekkep yazı. Ölçüler arac/gorsel/kabine_ciz.py ile aynıdır.
 # Koyu yazı için oyunun kendi yazı tipleri başka renkle yeniden tanımlanır; yeni harf dosyası yoktur.
-def yazi(ad, dosyalar, renk): return blok("bitmapfont", f'name = "{ad}"\n' + blok("fontfiles", "\n".join(f'"gfx/fonts/{d}"' for d in dosyalar)) + f"color = 0x{renk}\n" + blok("textcolors", "G = { 35 117 63 }\nR = { 168 42 32 }\nY = { 43 26 15 }\nH = { 43 26 15 }\nT = { 43 26 15 }\nW = { 43 26 15 }\ng = { 138 118 92 }"))
-yaz("interface/t45_yazi.gfx", blok("bitmapfonts", yazi("t45_m16", ("hoi_16mbs", "hoi_16mbs_cryllic"), "ff2b1a0f") + yazi("t45_s16", ("hoi_16mbs", "hoi_16mbs_cryllic"), "ff8a765c")
+def yazi(ad, dosyalar, renk, sari="43 26 15"): return blok("bitmapfont", f'name = "{ad}"\n' + blok("fontfiles", "\n".join(f'"gfx/fonts/{d}"' for d in dosyalar)) + f"color = 0x{renk}\n" + blok("textcolors", "G = { 35 117 63 }\nR = { 168 42 32 }\nY = { " + sari + " }\nH = { 43 26 15 }\nT = { 43 26 15 }\nW = { 43 26 15 }\ng = { 138 118 92 }"))
+yaz("interface/t45_yazi.gfx", blok("bitmapfonts", yazi("t45_m16", ("hoi_16mbs", "hoi_16mbs_cryllic"), "ff2b1a0f") + yazi("t45_s16", ("hoi_16mbs", "hoi_16mbs_cryllic"), "ff8a765c") + yazi("t45_g16", ("hoi_16mbs", "hoi_16mbs_cryllic"), "ff2b1a0f", "166 104 8")
                                    + yazi("t45_m18", ("hoi_18mbs", "hoi_18mbs_cryllic"), "ff2b1a0f") + yazi("t45_m24", ("hoi_26mbs", "hoi_26mbs_cryllic"), "ff2b1a0f")))
 PW, PH, AD = 800, 740, 128
 kartlar = ""
