@@ -49,7 +49,7 @@ for n, y in enumerate(YOLLAR):
     ad, acik, _, etki = y["kolay"]
     karar(kat, f"t45_ix{key}_kolay", "Kolay Yol: " + ad, acik + "\\n\\n§RKalıcı bir sebep bırakır.§!", 10, bayrak(KOLAY) + dsl._g("iktidar", -14) + pp(40) + etki + "add_to_variable = { var = t45_kolay value = 1 }\n", _nb(KOLAY) + _nb(COZ) + vu(V, 40), "", bir_kez=True, ai=0)
     for k, ad, acik, bedel, hemen, sonuc, sart in y["cozumler"]:
-        karar(kat, f"t45_ix{key}_cz_{k}", "Büyük Çözüm: " + ad, acik + "\\n\\n§YBu dert için tek bir büyük çözüm seçilir.§!", bedel, bayrak(CB) + hemen, _nb(CB) + "date > 1953.1.1\n" + f"OR = {{\n" + "".join(f"\thas_country_flag = {f}\n" for f in F) + "}\n", sart, bir_kez=True, sure=540, bitince=bayrak(COZ) + dsl._g("iktidar", -9) + sonuc, ai=1)
+        karar(kat, f"t45_ix{key}_cz_{k}", "Büyük Çözüm: " + ad, acik + "\\n\\n§YBu dert için tek bir büyük çözüm seçilir.§!", bedel, bayrak(CB) + hemen, _nb(CB) + "date > 1953.1.1\n" + f"OR = {{\n" + "".join(f"\thas_country_flag = {f}\n" for f in F) + "}\n", sart, bir_kez=True, sure=540, bitince=bayrak(COZ) + bayrak(f"t45_ix_{key}_{k}") + dsl._g("iktidar", -9) + sonuc, ai=1)
     # Olaylar
     def se(L, ek=""): return [(a, (dsl._g("iktidar", d) if d else "") + e + ek, w) for (a, d, e), w in zip(L, (7, 5, 4))]
     bas, met, sec, resim, nt = y["acilis"]

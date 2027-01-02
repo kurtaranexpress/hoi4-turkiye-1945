@@ -76,7 +76,7 @@ for i, f in F.items():
     for k in (i, i + "_desc"):
         if k not in locs: hata("metin yok", k)
     if i not in ("T45_yeniden_insa", "T45_yeni_sanayi", "T45_soguk_barisa_alismak"):
-        k = (al(f, "x")[0], al(f, "y")[0])
+        k = (al(f, "x")[0], al(f, "y")[0], str(al(f, "allow_branch")))
         if k in yer: hata("aynı yerde iki odak", i, yer[k])
         yer[k] = i
 # olay penceresi: seçenek ızgarası 206 pikselde dört satır alır, seçenek kutusu iki satır yazı

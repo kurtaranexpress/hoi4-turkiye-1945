@@ -50,6 +50,8 @@ GOSTERGE = {
     "azinlik": ("t45_azinlik", "Azınlıkların Güvensizliği", True),
     "sehir": ("t45_sehir", "Şehrin Yükü", True),
     "iktidar": ("t45_iktidar", "İktidarın Derdi", True),
+    "sinav": ("t45_sinav", "Sınavın Baskısı", True),
+    "kusatma": ("t45_kusatma", "Kuşatma", True),
     "pasa": ("t45_pasa", "Enver Paşa'ya Kayış", True),
 }
 
@@ -153,14 +155,17 @@ def odak_yaz():
     s = ["focus_tree = {\n\tid = t45_turkiye\n\tcountry = {\n\t\tfactor = 0\n\t\tmodifier = {\n\t\t\tadd = 1000\n\t\t\toriginal_tag = TUR\n"
          "\t\t}\n\t}\n\tdefault = no\n\tcontinuous_focus_position = { x = 1200 y = 1500 }\n"
          "\tinitial_show_position = { focus = T45_molotovun_talepleri }"]
-    s += [f"\tshortcut = {{\n\t\tname = {loc(f't45_kestirme_{i}', a)}\n\t\ttarget = T45_{h}\n\t}}" for i, (a, h) in enumerate(KESTIRME, 1)]
+    s += [f"\tshortcut = {{\n\t\tname = {loc(f't45_kestirme_{i}', a)}\n\t\ttarget = T45_{h}\n" + (f"\t\ttrigger = {{\n{gir(g[0], 3)}\n\t\t}}\n" if g else "") + "\t}" for i, (a, h, *g) in enumerate(KESTIRME, 1)]
     for f in FOCUS:
         b = [f"id = {f['id']}", f"icon = {f['ikon']}", f"x = {f['x']}", f"y = {f['y']}", f"cost = {f['sure']}"]
         b += ["prerequisite = { " + " ".join(f"focus = {o}" for o in g) + " }" for g in f["on"]]
         if f["dislar"]:
             b.append("mutually_exclusive = { " + " ".join(f"focus = {d}" for d in f["dislar"]) + " }")
         b.append(f"search_filters = {{ {f['filtre']} }}")
-        if f["kosul"]: b.append("available = {\n" + gir(f["kosul"]) + "\n}")
+        if f["kosul"]:
+            b.append("available = {\n" + gir(f["kosul"]) + "\n}")
+            if not f["id"].startswith(("T45_ys_", "T45_yd_")): b.append("cancel_if_invalid = no\ncontinue_if_invalid = yes")   # Ülkü her ay bir azalır; 100 isteyen odak yarıda düşmesin
+        if f.get("dal"): b.append("allow_branch = {\n" + gir(f["dal"]) + "\n}")
         if f["atla"]: b.append("bypass = {\n" + gir(f["atla"]) + "\n}")
         b.append(f"ai_will_do = {{ factor = {f['ai']} }}")
         b.append("completion_reward = {\n" + gir(f["odul"]) + "\n}")
