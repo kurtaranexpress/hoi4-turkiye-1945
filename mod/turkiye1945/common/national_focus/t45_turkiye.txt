@@ -746,7 +746,27 @@ focus_tree = {
 			clr_country_flag = t45_dort_iceride
 			if = {
 				limit = { NOT = { has_country_flag = t45_ad_dogangunes } }
-				set_party_name = { ideology = democratic long_name = T45_dp_uzun name = T45_dp }
+				custom_effect_tooltip = t45_kur_dp_tt
+				hidden_effect = {
+					t45_parti_yili = yes
+					if = {
+						limit = { NOT = { has_country_flag = t45_pt_dp } }
+						set_country_flag = t45_pt_dp
+						set_variable = { t45_py_dp = t45_yil }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = t45_yol_demirag } }
+					set_party_name = { ideology = democratic long_name = T45_dp_uzun name = T45_dp }
+					hidden_effect = {
+						clr_country_flag = t45_pa_mkp
+						clr_country_flag = t45_pa_dg
+						clr_country_flag = t45_pa_mp
+						clr_country_flag = t45_pa_bd
+						clr_country_flag = t45_pa_ap
+						set_country_flag = t45_pa_dp
+					}
+				}
 			}
 			add_power_balance_value = { id = t45_rejim value = 0.15 }
 			add_popularity = { ideology = democratic popularity = 0.1 }
@@ -1317,7 +1337,24 @@ focus_tree = {
 				clamp_variable = { var = t45_ulku min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
+			custom_effect_tooltip = t45_kur_mp_tt
+			hidden_effect = {
+				t45_parti_yili = yes
+				if = {
+					limit = { NOT = { has_country_flag = t45_pt_mp } }
+					set_country_flag = t45_pt_mp
+					set_variable = { t45_py_mp = t45_yil }
+				}
+			}
 			set_party_name = { ideology = democratic long_name = T45_mp_uzun name = T45_mp }
+			hidden_effect = {
+				clr_country_flag = t45_pa_mkp
+				clr_country_flag = t45_pa_dp
+				clr_country_flag = t45_pa_dg
+				clr_country_flag = t45_pa_bd
+				clr_country_flag = t45_pa_ap
+				set_country_flag = t45_pa_mp
+			}
 			hidden_effect = { t45_lider_cakmak_l = yes }
 			add_political_power = 40
 		}
@@ -1402,7 +1439,24 @@ focus_tree = {
 						elections_allowed = yes
 					}
 					hidden_effect = { t45_lider_necipfazil_l = yes }
+					custom_effect_tooltip = t45_kur_bd_tt
+					hidden_effect = {
+						t45_parti_yili = yes
+						if = {
+							limit = { NOT = { has_country_flag = t45_pt_bd } }
+							set_country_flag = t45_pt_bd
+							set_variable = { t45_py_bd = t45_yil }
+						}
+					}
 					set_party_name = { ideology = democratic long_name = T45_bd_uzun name = T45_bd }
+					hidden_effect = {
+						clr_country_flag = t45_pa_mkp
+						clr_country_flag = t45_pa_dp
+						clr_country_flag = t45_pa_dg
+						clr_country_flag = t45_pa_mp
+						clr_country_flag = t45_pa_ap
+						set_country_flag = t45_pa_bd
+					}
 				}
 			}
 		}
@@ -1516,7 +1570,21 @@ focus_tree = {
 				clamp_variable = { var = t45_ulku min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
+			custom_effect_tooltip = t45_kur_tsp_tt
+			hidden_effect = {
+				t45_parti_yili = yes
+				if = {
+					limit = { NOT = { has_country_flag = t45_pt_tsp } }
+					set_country_flag = t45_pt_tsp
+					set_variable = { t45_py_tsp = t45_yil }
+				}
+			}
 			set_party_name = { ideology = communism long_name = T45_tsp_uzun name = T45_tsp }
+			hidden_effect = {
+				clr_country_flag = t45_pa_tsekp
+				clr_country_flag = t45_pa_tkp
+				set_country_flag = t45_pa_tsp
+			}
 			hidden_effect = { t45_lider_esatadil_l = yes }
 			add_popularity = { ideology = communism popularity = 0.06 }
 			custom_effect_tooltip = t45_bati_m2_tt
@@ -1544,7 +1612,21 @@ focus_tree = {
 				clamp_variable = { var = t45_ulku min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			set_party_name = { ideology = communism long_name = T45_tkp_uzun name = T45_tkp }
+			custom_effect_tooltip = t45_kur_tsekp_tt
+			hidden_effect = {
+				t45_parti_yili = yes
+				if = {
+					limit = { NOT = { has_country_flag = t45_pt_tsekp } }
+					set_country_flag = t45_pt_tsekp
+					set_variable = { t45_py_tsekp = t45_yil }
+				}
+			}
+			set_party_name = { ideology = communism long_name = T45_tsekp_uzun name = T45_tsekp }
+			hidden_effect = {
+				clr_country_flag = t45_pa_tsp
+				clr_country_flag = t45_pa_tkp
+				set_country_flag = t45_pa_tsekp
+			}
 			hidden_effect = { t45_lider_husnu_l = yes }
 			add_popularity = { ideology = communism popularity = 0.08 }
 			custom_effect_tooltip = t45_sov_m6_tt
@@ -3062,7 +3144,24 @@ focus_tree = {
 			add_ideas = t45_yol_demirag
 			set_variable = { t45_ulku = 10 }
 			country_event = { id = t45.86 }
+			custom_effect_tooltip = t45_kur_mkp_tt
+			hidden_effect = {
+				t45_parti_yili = yes
+				if = {
+					limit = { NOT = { has_country_flag = t45_pt_mkp } }
+					set_country_flag = t45_pt_mkp
+					set_variable = { t45_py_mkp = t45_yil }
+				}
+			}
 			set_party_name = { ideology = democratic long_name = T45_mkp_uzun name = T45_mkp }
+			hidden_effect = {
+				clr_country_flag = t45_pa_dp
+				clr_country_flag = t45_pa_dg
+				clr_country_flag = t45_pa_mp
+				clr_country_flag = t45_pa_bd
+				clr_country_flag = t45_pa_ap
+				set_country_flag = t45_pa_mkp
+			}
 			hidden_effect = { t45_lider_demirag_l = yes }
 		}
 	}
@@ -3569,7 +3668,23 @@ focus_tree = {
 				elections_allowed = no
 			}
 			hidden_effect = { t45_lider_killigil_l = yes }
+			custom_effect_tooltip = t45_kur_sark_tt
+			hidden_effect = {
+				t45_parti_yili = yes
+				if = {
+					limit = { NOT = { has_country_flag = t45_pt_sark } }
+					set_country_flag = t45_pt_sark
+					set_variable = { t45_py_sark = t45_yil }
+				}
+			}
 			set_party_name = { ideology = neutrality long_name = T45_sark_uzun name = T45_sark }
+			hidden_effect = {
+				clr_country_flag = t45_pa_hanedan
+				clr_country_flag = t45_pa_cunta
+				clr_country_flag = t45_pa_nobet
+				clr_country_flag = t45_pa_chp
+				set_country_flag = t45_pa_sark
+			}
 			set_country_flag = t45_cunta
 			if = { limit = { has_idea = t45_milli_sef } remove_ideas = t45_milli_sef }
 			add_power_balance_value = { id = t45_rejim value = -0.3 }
@@ -3984,7 +4099,23 @@ focus_tree = {
 					else = { t45_lider_nihad_l = yes }
 				}
 			}
+			custom_effect_tooltip = t45_kur_hanedan_tt
+			hidden_effect = {
+				t45_parti_yili = yes
+				if = {
+					limit = { NOT = { has_country_flag = t45_pt_hanedan } }
+					set_country_flag = t45_pt_hanedan
+					set_variable = { t45_py_hanedan = t45_yil }
+				}
+			}
 			set_party_name = { ideology = neutrality long_name = T45_hanedan_uzun name = T45_hanedan }
+			hidden_effect = {
+				clr_country_flag = t45_pa_sark
+				clr_country_flag = t45_pa_cunta
+				clr_country_flag = t45_pa_nobet
+				clr_country_flag = t45_pa_chp
+				set_country_flag = t45_pa_hanedan
+			}
 			set_country_flag = t45_serbest_secim
 			if = { limit = { has_idea = t45_milli_sef } remove_ideas = t45_milli_sef }
 			custom_effect_tooltip = t45_subay_artar_tt
@@ -4603,7 +4734,24 @@ focus_tree = {
 				clamp_variable = { var = t45_ulku min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
+			custom_effect_tooltip = t45_kur_mp_tt
+			hidden_effect = {
+				t45_parti_yili = yes
+				if = {
+					limit = { NOT = { has_country_flag = t45_pt_mp } }
+					set_country_flag = t45_pt_mp
+					set_variable = { t45_py_mp = t45_yil }
+				}
+			}
 			set_party_name = { ideology = democratic long_name = T45_mp_uzun name = T45_mp }
+			hidden_effect = {
+				clr_country_flag = t45_pa_mkp
+				clr_country_flag = t45_pa_dp
+				clr_country_flag = t45_pa_dg
+				clr_country_flag = t45_pa_bd
+				clr_country_flag = t45_pa_ap
+				set_country_flag = t45_pa_mp
+			}
 			add_popularity = { ideology = democratic popularity = 0.05 }
 			add_political_power = 40
 		}
@@ -4704,7 +4852,23 @@ focus_tree = {
 		completion_reward = {
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			hidden_effect = { t45_lider_cakmakn_l = yes }
+			custom_effect_tooltip = t45_kur_nobet_tt
+			hidden_effect = {
+				t45_parti_yili = yes
+				if = {
+					limit = { NOT = { has_country_flag = t45_pt_nobet } }
+					set_country_flag = t45_pt_nobet
+					set_variable = { t45_py_nobet = t45_yil }
+				}
+			}
 			set_party_name = { ideology = neutrality long_name = T45_nobet_uzun name = T45_nobet }
+			hidden_effect = {
+				clr_country_flag = t45_pa_sark
+				clr_country_flag = t45_pa_hanedan
+				clr_country_flag = t45_pa_cunta
+				clr_country_flag = t45_pa_chp
+				set_country_flag = t45_pa_nobet
+			}
 			set_country_flag = t45_cunta
 			if = { limit = { has_idea = t45_milli_sef } remove_ideas = t45_milli_sef }
 			add_power_balance_value = { id = t45_rejim value = -0.3 }

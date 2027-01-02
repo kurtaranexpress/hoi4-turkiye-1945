@@ -2763,6 +2763,587 @@ defined_text = {
 	}
 }
 defined_text = {
+	name = GetT45Ptchp
+	text = {
+		trigger = {
+			NOT = { has_country_flag = t45_pa_sark }
+			NOT = { has_country_flag = t45_pa_hanedan }
+			NOT = { has_country_flag = t45_pa_nobet }
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_cunta
+		}
+		localization_key = t45_sl_Ptchp_0
+	}
+	text = {
+		trigger = {
+			NOT = { has_country_flag = t45_pa_sark }
+			NOT = { has_country_flag = t45_pa_hanedan }
+			NOT = { has_country_flag = t45_pa_nobet }
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_government = neutrality
+		}
+		localization_key = t45_sl_Ptchp_1
+	}
+	text = {
+		trigger = {
+			NOT = { has_country_flag = t45_pa_sark }
+			NOT = { has_country_flag = t45_pa_hanedan }
+			NOT = { has_country_flag = t45_pa_nobet }
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptchp_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptckmp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_koylu
+			has_country_flag = t45_pt_cmp
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1958.10.16
+		}
+		localization_key = t45_sl_Ptckmp_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptmkp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_mkp
+			OR = {
+				date < 1958.6.1
+				has_country_flag = t45_yol_demirag
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_mkp
+			has_government = democratic
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Ptmkp_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_mkp
+			OR = {
+				date < 1958.6.1
+				has_country_flag = t45_yol_demirag
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_mkp
+		}
+		localization_key = t45_sl_Ptmkp_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_mkp
+			OR = {
+				date < 1958.6.1
+				has_country_flag = t45_yol_demirag
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptmkp_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptdp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_dp
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = {
+				AND = {
+					has_country_flag = t45_darbe60
+					date > 1960.9.29
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_dp
+			has_government = democratic
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Ptdp_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_dp
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = {
+				AND = {
+					has_country_flag = t45_darbe60
+					date > 1960.9.29
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_dp
+		}
+		localization_key = t45_sl_Ptdp_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_dp
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = {
+				AND = {
+					has_country_flag = t45_darbe60
+					date > 1960.9.29
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptdp_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptdg
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_dg
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = {
+				AND = {
+					has_country_flag = t45_darbe60
+					date > 1960.9.29
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_dg
+			has_government = democratic
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Ptdg_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_dg
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = {
+				AND = {
+					has_country_flag = t45_darbe60
+					date > 1960.9.29
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_dg
+		}
+		localization_key = t45_sl_Ptdg_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_dg
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = {
+				AND = {
+					has_country_flag = t45_darbe60
+					date > 1960.9.29
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptdg_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Pttsp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tsp
+			has_country_flag = t45_pa_tsp
+			has_government = communism
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Pttsp_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tsp
+			has_country_flag = t45_pa_tsp
+		}
+		localization_key = t45_sl_Pttsp_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tsp
+		}
+		localization_key = t45_sl_Pttsp_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Pttsekp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tsekp
+			has_country_flag = t45_pa_tsekp
+			has_government = communism
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Pttsekp_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tsekp
+			has_country_flag = t45_pa_tsekp
+		}
+		localization_key = t45_sl_Pttsekp_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tsekp
+		}
+		localization_key = t45_sl_Pttsekp_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Pttkp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tkp
+			has_country_flag = t45_pa_tkp
+			has_government = communism
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Pttkp_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tkp
+			has_country_flag = t45_pa_tkp
+		}
+		localization_key = t45_sl_Pttkp_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_tkp
+		}
+		localization_key = t45_sl_Pttkp_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptmp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_mp
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_mp
+			has_government = democratic
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Ptmp_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_mp
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_mp
+		}
+		localization_key = t45_sl_Ptmp_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_mp
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptmp_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptbd
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_bd
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_bd
+			has_government = democratic
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Ptbd_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_bd
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_bd
+		}
+		localization_key = t45_sl_Ptbd_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_bd
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptbd_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptkoylu
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_koylu
+			NOT = {
+				AND = {
+					has_country_flag = t45_pt_cmp
+					date > 1958.10.16
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptkoylu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptcmp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_cmp
+			NOT = {
+				AND = {
+					has_country_flag = t45_pt_koylu
+					date > 1958.10.16
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptcmp_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptvatan
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_vatan
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptvatan_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Pthp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_hp
+			date < 1958.11.24
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Pthp_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptap
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_ap
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_ap
+			has_government = democratic
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Ptap_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_ap
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_ap
+		}
+		localization_key = t45_sl_Ptap_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_ap
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptap_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptytp
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_ytp
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptytp_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptsark
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_sark
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_sark
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Ptsark_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_sark
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_sark
+		}
+		localization_key = t45_sl_Ptsark_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_sark
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptsark_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Pthanedan
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_hanedan
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_hanedan
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Pthanedan_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_hanedan
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_hanedan
+		}
+		localization_key = t45_sl_Pthanedan_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_hanedan
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Pthanedan_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Ptnobet
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_nobet
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_nobet
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+		}
+		localization_key = t45_sl_Ptnobet_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_nobet
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_pa_nobet
+		}
+		localization_key = t45_sl_Ptnobet_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_pt_nobet
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		localization_key = t45_sl_Ptnobet_2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
 	name = GetT45Krtmo
 	text = {
 		trigger = {

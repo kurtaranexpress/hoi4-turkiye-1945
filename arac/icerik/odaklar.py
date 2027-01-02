@@ -7,7 +7,18 @@ BARIS = "NOT = { has_war_with = SOV }"
 def iktidar(ideo, lider, secim):
     return (f"set_politics = {{\n\truling_party = {ideo}\n\telections_allowed = {'yes' if secim else 'no'}\n}}\n"
             f"hidden_effect = {{ t45_lider_{lider} = yes }}\n")
-def parti(ideo, k): return f"set_party_name = {{ ideology = {ideo} long_name = T45_{k}_uzun name = T45_{k} }}\n"
+KUTU = {"neutrality": "sark hanedan cunta nobet chp".split(), "democratic": "mkp dp dg mp bd ap".split(), "communism": "tsp tsekp tkp".split()}   # siyaset ekranında her görüşün tek adı var
+ADSIZ = "chp cunta".split()   # listede ayrıca kuruluşu yazılmayanlar
+def parti_ac(k): return f"t45_parti_yili = yes\nif = {{\n\tlimit = {{ NOT = {{ has_country_flag = t45_pt_{k} }} }}\n\tset_country_flag = t45_pt_{k}\n\tset_variable = {{ t45_py_{k} = t45_yil }}\n}}\n"
+def ack(k): return f"custom_effect_tooltip = t45_kur_{k}_tt\n"
+def kur(k): return ack(k) + "hidden_effect = {\n" + gir(parti_ac(k)) + "\n}\n"
+def parti_adi(ideo, k): return f"set_party_name = {{ ideology = {ideo} long_name = T45_{k}_uzun name = T45_{k} }}\n"
+def parti(ideo, k):
+    """Partiyi açar ve siyaset ekranındaki adı ona verir. Demirağ'ın ülküsünü seçen oyuncunun adı, Demokratlar kurulunca silinmez."""
+    ad = parti_adi(ideo, k) + "hidden_effect = {\n" + "".join(f"\tclr_country_flag = t45_pa_{x}\n" for x in KUTU[ideo] if x != k) + f"\tset_country_flag = t45_pa_{k}\n}}\n"
+    if k == "dg": ad += "clr_country_flag = t45_pt_dp\n"
+    if k in ("dp", "dg"): ad = "if = {\n\tlimit = { NOT = { has_country_flag = t45_yol_demirag } }\n" + gir(ad) + "\n}\n"
+    return ("" if k in ADSIZ else kur(k)) + ad
 def yol(k): return bayrak("t45_yol_" + k) + fikir_ekle("t45_yol_" + k) + "set_variable = { t45_ulku = 10 }\n" + olay("t45.%d" % (80 + "aydinlanma demokrat mukaddes turan sosyalist devlet demirag enver hanedan".split().index(k)))
 SON = "aydinlanma demokrat mukaddes turan sosyalist devlet demirag basyucelik kultur halkcum".split()
 def utopya(k, kok=None): return fikir_sil("t45_yol_" + (kok or k)) + fikir_ekle("t45_utopya_" + k) + bayrak("t45_utopya") + olay("t45.%d" % (90 + SON.index(k)))
@@ -104,7 +115,7 @@ odak("utopya_mukaddes", "Vicdan Hürriyeti", "Fısıldayanların asıl istediği
 # -- Sosyalist
 odak("yol_sosyalist", "Ülkü: Kardeş Orman", "Tophane'de bir bodrum, İzmir'de bir tütün deposu, Bursa'da bir hücre. Üçünde de aynı ülkeyi düşünen insanlar var.\\n\\n§YMücadele:§! polis, hapishane ve sana “yoldaş” derken emir veren Moskova.", F + "workers", 49, 3, yol("sosyalist"), [("sinif_esasi", "degismez_baskan")], ["yol_turan", "yol_devlet"], ai=1)
 odak("tspnin_odasi", "Esat Adil'in Yazıhanesi", "14 Mayıs 1946. Türkiye Sosyalist Partisi bir avukat yazıhanesinde kuruluyor. Programda “bağımsız” kelimesi altı çizili.", F + "self_management", 48, 4, ulku(12) + parti("communism", "tsp") + "hidden_effect = { t45_lider_esatadil_l = yes }\n" + pop("communism", 0.06) + bati(-2), ["yol_sosyalist"], ["eski_tufek"])
-odak("eski_tufek", "Eski Tüfeğin Partisi", "Haziran 1946. Dr. Şefik Hüsnü yirmi beş yılın örgütünü yasal partiye taşıyor. Disiplin daha sıkı, hatlar daha uzun.", F + "join_comintern", 50, 4, ulku(12) + parti("communism", "tkp") + "hidden_effect = { t45_lider_husnu_l = yes }\n" + pop("communism", 0.08) + sov(-6) + bati(-6), ["yol_sosyalist"])
+odak("eski_tufek", "Eski Tüfeğin Partisi", "Haziran 1946. Dr. Şefik Hüsnü yirmi beş yılın örgütünü yasal partiye taşıyor. Disiplin daha sıkı, hatlar daha uzun.", F + "join_comintern", 50, 4, ulku(12) + parti("communism", "tsekp") + "hidden_effect = { t45_lider_husnu_l = yes }\n" + pop("communism", 0.08) + sov(-6) + bati(-6), ["yol_sosyalist"])
 odak("zonguldak_iscisi", "Yerin Yedi Kat Altı", "Zonguldak'ta savaş boyunca zorunlu çalışan köylü madenciler. Mükellefiyet kalktı, grizu kalmadı mı?", F + "workers", 48, 5, ulku(12) + gecim(-5) + bina(356, "industrial_complex"), [("tspnin_odasi", "eski_tufek")])
 odak("nazima_ozgurluk", "Nâzım'a Özgürlük", "Bir kampanya: Paris'te Tzara ve Aragon, İstanbul'da üniversiteliler, Galata Köprüsü'nde imza toplayan bir anne, Celile Hanım.", G + "propaganda", 50, 5, ulku(14) + bayrak("t45_nazim_ozgur") + bati(3) + olay("t45.34"), [("tspnin_odasi", "eski_tufek")])
 odak("genel_grev", "Birinci Genel Grev", "Cibali tütün, Kazlıçeşme deri, Haliç tersane. Aynı sabah, aynı saatte, aynı sessizlik.", F + "workers_and_farmers_rise", 49, 6, ulku(14) + pop("communism", 0.1) + gecim(6) + ist(-0.08), ["zonguldak_iscisi", "nazima_ozgurluk"])

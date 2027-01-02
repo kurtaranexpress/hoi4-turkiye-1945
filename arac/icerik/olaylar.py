@@ -1,7 +1,7 @@
 """Olaylar. Olgular bütün anlatılarda aynıdır; değişen yalnızca yorum paragrafıdır."""
 import dsl
 from dsl import *
-from icerik.odaklar import iktidar, parti
+from icerik.odaklar import iktidar, parti, parti_ac, parti_adi, kur, ack
 P, E_ = "GFX_report_event_tur_", "GFX_report_event_"
 O = olay_tanim
 SOVY, GOST, PROT, MEC, YAZ = P + "soviets", P + "political_rally", E_ + "gathering_protest", E_ + "generic_parliament", E_ + "generic_read_write"
@@ -45,8 +45,10 @@ O("t45.3", "On Yedinci Madde", "Çiftçiyi Topraklandırma Kanunu 11 Haziran'da 
 
 O("t45.5", "Potsdam'dan Gelen Notlar", "Truman, Stalin ve Churchill, ardından Attlee. Boğazlar masaya geldi: Stalin üs istedi, Truman uluslararası su yollarında serbest geçiş önerdi. Karar çıkmadı; her devletin görüşünü Ankara'ya ayrıca bildirmesi kararlaştırıldı.", [
     ("En azından hâlâ konuşuyorlar.", sov(3), 10), ("Montrö'nün değişebileceğini, üssün olamayacağını bildir.", bati(4) + pp(-20), 10)], P + "the_montreux_convention")
+MKP_KUR = ack("mkp") + "hidden_effect = {\n" + gir(parti_ac("mkp") + "if = {\n\tlimit = {\n\t\tNOT = { has_country_flag = t45_yol_demirag }\n\t\tNOT = { has_country_flag = t45_dp_kuruldu }\n\t}\n" + gir(parti_adi("democratic", "muh2")) + "\n}\n") + "\n}\n"
+SOL_KUR = ack("tsp") + ack("tsekp") + "hidden_effect = {\n" + gir(parti_ac("tsp") + parti_ac("tsekp") + "if = {\n\tlimit = { NOT = { has_country_flag = t45_yol_sosyalist } }\n" + gir(parti_adi("communism", "solyasal")) + "\n}\n") + "\n}\n"
 O("t45.10", "Demirağ'ın Dilekçesi", "Demiryolu müteahhidi, uçak fabrikatörü Nuri Demirağ 7 Temmuz'da yeni dönemin ilk muhalefet partisini kurmak için başvurdu: Milli Kalkınma Partisi. Programda devletçiliğin bitmesi, cumhurbaşkanını halkın seçmesi ve doğulu öğrencilere bir üniversite var. Gazeteciler verdiği ziyafetlerdeki kuzulara bakıp partiye “Kuzu Partisi” adını taktı.", [
-    ("Zararsız. Kurulsun.", rejim(0.06) + pop("democratic", 0.02), 15), ("Uçak fabrikasını geri açalım, partisiz olsun.", gecim(1) + "army_experience = 5\nadd_tech_bonus = { name = t45_kanat bonus = 0.5 uses = 1 category = air_equipment }\n", 2)], P + "industry")
+    ("Zararsız. Kurulsun.", MKP_KUR + rejim(0.06) + pop("democratic", 0.02), 15), ("Uçak fabrikasını geri açalım, partisiz olsun.", gecim(1) + "army_experience = 5\nadd_tech_bonus = { name = t45_kanat bonus = 0.5 uses = 1 category = air_equipment }\n", 2)], P + "industry")
 O("t45.6", "Partiden İhraç", "Menderes ile Köprülü, Vatan gazetesindeki yazıları yüzünden 21 Eylül'de partiden çıkarıldı. Koraltan onları savununca sıra ona geldi. Bayar önce milletvekilliğinden, sonra partiden ayrıldı.", [
     ("Disiplin disiplindir.", rejim(-0.05) + pop("democratic", 0.04), 10), ("Kalsınlar, içeride tartışsınlar.", rejim(0.05) + pp(-40), 3)], P + "menderes_opposition")
 O("t45.7", "1 Kasım Konuşması", "İnönü Meclis'i açarken sistemin bir eksiğini söyledi: hükümet partisinin karşısında bir parti bulunmaması. Tek dereceli seçime ve antidemokratik hükümlerin kaldırılmasına yeşil ışık yaktı.", [
@@ -85,8 +87,8 @@ O("t45.13", "Missouri Dolmabahçe'de", "Washington'da 1944'te ölen Büyükelçi
     "t": "Topları Karadeniz'e bakmalıydı; biz ona güldük, çiçek attık.",
     "s": "Karşılama için genelev sokağı bile boyatıldı. Bağımlılık çiçekle başladı."})
 O("t45.14", "Altı Aylık Bahar", "Cemiyetler Kanunu'nun değişmesiyle Esat Adil'in Türkiye Sosyalist Partisi ve Dr. Şefik Hüsnü'nün Türkiye Sosyalist Emekçi ve Köylü Partisi kuruldu. İstanbul, İzmir, Zonguldak ve Adana'da sendikalar birbiri ardına açılıyor.", [
-    ("İzin ver. Demokrasi seçici olmaz.", bayrak("t45_sol_yasal") + rejim(0.12) + pop("communism", 0.06) + bati(-1), 8),
-    ("İzin ver, kayıtlarını tut.", bayrak("t45_sol_yasal") + bayrak("t45_sol_fisli") + rejim(0.05) + pop("communism", 0.04) + pp(40), 12)], E_ + "worker_protests")
+    ("İzin ver. Demokrasi seçici olmaz.", SOL_KUR + bayrak("t45_sol_yasal") + rejim(0.12) + pop("communism", 0.06) + bati(-1), 8),
+    ("İzin ver, kayıtlarını tut.", SOL_KUR + bayrak("t45_sol_yasal") + bayrak("t45_sol_fisli") + rejim(0.05) + pop("communism", 0.04) + pp(40), 12)], E_ + "worker_protests")
 O("t45.15", "21 Temmuz 1946: İlk Tek Dereceli Seçim", "Seçim öne alındı; muhalefet hazırlıksız. Kanuna göre oy açıkta kullanılacak, sayım gizli yapılacak, sandık kurullarında yargıç bulunmayacak. Sayımdan sonra oy pusulaları yakılacak. Bazı illerden tutanakların değiştirildiği haberi geliyor.", [
     ("Sonuç neyse o. (Tarihî: CHP 397, DP 61)", fikir_ekle("t45_hileli_sandik") + rejim(-0.1) + bati(-5) + subay(15) + pp(75), 14, "NOT = { has_country_flag = t45_dp_yasak }"),
     ("Açık sayım, gizli oy. Kaybedersek kaybedelim.", bayrak("t45_serbest_secim") + rejim(0.25) + bati(12) + subay(-15) + durust_secim(), 3, "NOT = { has_country_flag = t45_dp_yasak }"),
@@ -115,7 +117,7 @@ DPYOK = "NOT = { has_country_flag = t45_dp_kuruldu }\n"   # Demokrat Parti'nin h
 dsl.DESC_BASKA["t45.19"] = (DPYOK, "İstanbul'da sıkıyönetim 1940'tan beri kalkmadı; komutanlığın bir tebliği mahkeme kararının yerini tutuyor. Tebliğ bugün çıktı. Esat Adil'in Türkiye Sosyalist Partisi de, Dr. Şefik Hüsnü'nün Türkiye Sosyalist Emekçi ve Köylü Partisi de kapatıldı. Onlarla birlikte altı ayda kurulan sendikalar ve Sendika, Ses, Gün, Yığın. Kırktan fazla kişi tutuklu.\\n\\nHaziranda Cemiyetler Kanunu değişince açılan kapı, aralıkta bir kâğıtla kapandı. Meclis'te itiraz edecek bir parti yok; itiraz eden de çıkmadı.\\n\\n§YTarihçinin notu:§! Gerçekte mecliste Demokrat Parti vardı, o da sesini çıkarmadı.")
 dsl.DESC_BASKA["t45.29"] = (DPYOK, "Pazar sabahı. Gerçekte bugün duvarlarda havaya kalkmış bir el ve “Yeter! Söz milletindir” yazısı olacaktı. Senin Türkiye'nde o partiyi kuracak dört kişi dilekçesini vermedi; sebebini kendin yazdın.\\n\\nBir muhtar yine de okulun sırasını düzeltti, belki sandık gelir diye. Öğleye kadar bekledi.\\n\\nBugün sandık kurulacak mı, kurulursa içinden ne çıkacak, bunu da kurduğun ülke belirliyor.\\n\\n§YTarihçinin notu:§! Rakipsiz kalan iktidar kavgadan kurtulur, haberden de kurtulur. Memlekette ne olup bittiğini ona söyleyecek biri kalmamıştır. (Muhtar kurgudur.)")
 O("t45.19", "16 Aralık: Bahar Bitti", "İstanbul Sıkıyönetim Komutanlığı iki sosyalist partiyi, sendikaları, Sendika, Ses, Gün, Yığın gibi yayınları kapattı. Kırktan fazla kişi tutuklandı.", [
-    ("Kapatma kararını uygula.", "clr_country_flag = t45_sol_yasal\n" + rejim(-0.12) + bati(2) + pop("communism", -0.04) + sov(3) + "if = {\n\tlimit = { has_country_flag = t45_sol_fisli }\n" + gir(pop("communism", -0.03) + pp(40)) + "\n}\n", 12),
+    ("Kapatma kararını uygula.", "if = {\n\tlimit = { NOT = { has_country_flag = t45_yol_sosyalist } }\n\tclr_country_flag = t45_pt_tsp\n\tclr_country_flag = t45_pt_tsekp\n" + gir(parti_adi("communism", "sol")) + "\n}\n" + "clr_country_flag = t45_sol_yasal\n" + rejim(-0.12) + bati(2) + pop("communism", -0.04) + sov(3) + "if = {\n\tlimit = { has_country_flag = t45_sol_fisli }\n" + gir(pop("communism", -0.03) + pp(40)) + "\n}\n", 12),
     ("Mahkemeye bırak, sıkıyönetime değil.", rejim(0.08) + pp(-60) + ist(-0.02) + pop("communism", 0.02), 3),
     ("Açık kalsınlar.", rejim(0.15) + bati(-4) + pop("communism", 0.06) + pp(-90), 1)], E_ + "worker_protests", {
     "n": "Altı ay, bir hareketin olgunlaşması için kısa, listelenmesi için yeterli bir süreydi. Denetimli geçişin sınırı çizilmişti: merkezin sağında rekabet var, solunda yok.",
@@ -153,8 +155,9 @@ O("t45.23", "Istranca'da Bir Ceset", "Sabahattin Ali, yeni bir mahkûmiyetten ka
     "s": "“Başın öne eğilmesin” demişti Sinop'ta. Başına vurdular."})
 O("t45.24", "Marshall Listesi", "4 Temmuz 1948'de Türkiye ile ABD arasındaki iktisadi iş birliği antlaşması imzalandı. Washington'ın uzmanları ağır sanayi değil tarım ve yol öneriyor.", [
     ("Traktör ve yol.", gecim(-7) + bati(6) + bina(346, "industrial_complex"), 14), ("Çelik isteriz.", bati(-2) + pp(-40) + bina(356, "industrial_complex"), 4)], P + "industry")
+MP_KUR = kur("mp")
 O("t45.25", "Millet Partisi Kuruluyor", "DP'den kopanlar, Mareşal Çakmak'ın fahrî başkanlığında 20 Temmuz'da yeni bir parti kurdu. Demokratları CHP ile danışıklı olmakla suçluyorlar; geleneklere ve dine saygı programın ilk sayfasında.", [
-    ("Üçüncü bir ses. İyi olur.", rejim(0.06) + pop("democratic", -0.02), 12), ("Takibe al.", rejim(-0.05) + pp(25) + subay(2), 5)], GOST)
+    ("Üçüncü bir ses. İyi olur.", MP_KUR + rejim(0.06) + pop("democratic", -0.02), 12), ("Takibe al.", MP_KUR + rejim(-0.05) + pp(25) + subay(2), 5)], GOST)
 O("t45.26", "Londra 1948: Altı Altın", "Güreşçiler minderden altı altın madalyayla indi: Nasuh Akar, Gazanfer Bilge, Celal Atik, Yaşar Doğu, Mehmet Oktav, Ahmet Kireççi. Atletizmde Ruhi Sarıalp üç adımda bronz aldı. Yeşilköy'de yüz binler bekliyor.", [
     ("Omuzlarda taşıyın!", fikir_ekle("t45_olimpiyat") + ist(0.05) + "if = { limit = { has_country_flag = t45_olimpiyat_hazirligi } add_political_power = 75 }\n", 10)], P + "upheaval_celebration")
 O("t45.27", "Atlantik Paktı Bizsiz", "4 Nisan 1949'da on iki devlet Washington'da imza attı. Türkiye yok. İtalya'nın alınıp Türkiye'nin dışarıda kalması Ankara'da “terk edildik” duygusu yarattı.", [

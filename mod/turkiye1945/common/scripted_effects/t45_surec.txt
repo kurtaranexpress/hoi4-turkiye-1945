@@ -1520,6 +1520,8 @@ t45_surec_ay = {
 			has_country_flag = t45_bayar_secildi
 			NOT = { has_country_flag = t45_utopya }
 			NOT = { has_country_flag = t45_cunta }
+			has_country_flag = t45_pt_hp
+			has_country_flag = t45_pt_cmp
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2151 }
 		}
@@ -1566,6 +1568,7 @@ t45_surec_ay = {
 			NOT = { has_country_flag = t45_utopya }
 			NOT = { has_country_flag = t45_cunta }
 			NOT = { has_country_flag = t45_sol_yasal }
+			has_country_flag = t45_pt_vatan
 			NOT = { has_country_flag = t45_ara }
 			NOT = { has_country_flag = t45_kr_2153 }
 		}
@@ -4357,6 +4360,33 @@ t45_surec_ay = {
 		}
 		set_country_flag = t45_bo_2336
 		country_event = { id = t45.2336 days = 10 random_days = 10 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_darbe60
+			NOT = { has_country_flag = t45_pt_ap }
+			date > 1961.2.13
+		}
+		custom_effect_tooltip = t45_kur_ap_tt
+		hidden_effect = {
+			t45_parti_yili = yes
+			if = {
+				limit = { NOT = { has_country_flag = t45_pt_ap } }
+				set_country_flag = t45_pt_ap
+				set_variable = { t45_py_ap = t45_yil }
+			}
+		}
+		set_party_name = { ideology = democratic long_name = T45_ap_uzun name = T45_ap }
+		hidden_effect = {
+			clr_country_flag = t45_pa_mkp
+			clr_country_flag = t45_pa_dp
+			clr_country_flag = t45_pa_dg
+			clr_country_flag = t45_pa_mp
+			clr_country_flag = t45_pa_bd
+			set_country_flag = t45_pa_ap
+		}
+		set_country_flag = t45_pt_ytp
+		set_variable = { t45_py_ytp = 1961 }
 	}
 	if = {
 		limit = {
