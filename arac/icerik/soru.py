@@ -50,7 +50,7 @@ S = {
  # olaylar
  1: "Moskova'ya ne cevap verilecek?",
  2: "Dört imzaya iktidarın cevabı ne olacak?",
- 3: "Kanun nasıl uygulanacak?",
+
  5: "Ankara üç devlete ne bildirecek?",
  10: "Dilekçeye ne cevap verilecek?",
  6: "İhraç kararı kesinleşsin mi?",

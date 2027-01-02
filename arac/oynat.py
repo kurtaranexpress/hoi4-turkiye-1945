@@ -23,6 +23,7 @@ def coz(t):
 def oku(y): return coz((M / y).read_text("utf-8-sig"))
 def al(a, k, d=None): return next((v for q, _, v in a if q == k), d)
 ETKI = {k: v for f in (M / "common/scripted_effects").glob("*.txt") for k, _, v in coz(f.read_text("utf-8"))}
+KOSUL = {k: v for f in (M / "common/scripted_triggers").glob("*.txt") for k, _, v in coz(f.read_text("utf-8-sig"))}
 OLAY = {al(v, "id"): v for k, _, v in oku("events/t45_olaylar.txt") if k in ("country_event", "news_event")}
 KARAR = {k: v for _, _, kat in oku("common/decisions/t45_kararlar.txt") for k, _, v in kat}
 KATEGORI = {k: v for k, _, v in oku("common/decisions/categories/t45_kategoriler.txt")}
@@ -66,6 +67,7 @@ class D:
         if k in ("country_exists", "original_tag", "exists"): return True
         if re.fullmatch(r"[A-Z]{3}", k or ""): return s.k(v) if all(q in ("exists", "has_government", "NOT") for q, _, _ in v) and not al(v, "has_government") else False
         if k == "always": return v == "yes"
+        if k in KOSUL and v == "yes": return s.k(KOSUL[k])
         return False
     def e(s, a):
         for k, o, v in a:
@@ -77,6 +79,8 @@ class D:
                 n, x = (al(v, "var"), al(v, "value")) if al(v, "var") else (v[0][0], v[0][2]); x = s.say(x); c = s.v.get(n, 0.)
                 s.v[n] = {"s": x, "a": c + x, "u": c - x, "m": c * x}["u" if k[:2] == "su" else k[0]]
             elif k == "clamp_variable": n = al(v, "var"); s.v[n] = min(float(al(v, "max")), max(float(al(v, "min")), s.v.get(n, 0.)))
+            elif k == "set_variable_to_random": s.v[al(v, "var")] = float(s.r.randrange(int(al(v, "min", 0)), int(al(v, "max", 1))))
+            elif k == "round_variable": s.v[v] = float(round(s.v.get(v, 0.)))
             elif k == "set_country_flag":
                 if isinstance(v, str): s.f[v] = None
                 else: s.f[al(v, "flag")] = s.t + timedelta(int(al(v, "days", 99999)))
@@ -118,8 +122,8 @@ def iyi(s, i, O):
     return max(O, key=puan)
 SIRA_IYI = ("t45_sh_jandarma t45_sh_yolvergisi t45_sh_ezan t45_dz_hakim t45_dz_seker t45_dz_memur t45_sb_mufettis t45_sb_surgun t45_sb_varlik t45_cz_kooperatif t45_dz_yol t45_sb_hastane t45_dz_universite t45_sb_ihracat t45_sb_vakif "
             "t45_cz_atlantik t45_dz_plan t45_cz_esit t45_cz_yurttas t45_dz_sendika t45_cz_maas t45_sb_kibris t45_sb_atolye t45_cz_pazar t45_cz_kanun t45_dz_yuksek t45_sb_silo t45_dz_borc_ode").split()
-def oyna(tohum, sec, kararlar):
-    s = D(tohum); son = date(1962, 2, 1); bek = []; iz = {}
+def oyna(tohum, sec, kararlar, son=date(1962, 2, 1), her_gun=None):
+    s = D(tohum); bek = []; iz = {}
     while s.t < son:
         s.f = {k: v for k, v in s.f.items() if v is None or v > s.t}; s.i = {k: v for k, v in s.i.items() if v is None or v > s.t}
         for b in [b for b in bek if b[0] <= s.t]: bek.remove(b); s.e(b[1])
@@ -131,7 +135,8 @@ def oyna(tohum, sec, kararlar):
             if s.t == date(1946, 2, 1): s.i.pop("t45_silah_altinda", 0); s.i["t45_yarim_terhis"] = s.t + timedelta(500); s.v["t45_hard"] -= 6
             if s.t == date(1947, 1, 1): s.i.pop("t45_karneli_yillar", 0)
             if s.t.month == 1: iz[s.t.year] = {k[4:]: round(s.v.get(k, 0)) for k in "t45_soviet t45_west t45_hard t45_borc t45_kurum t45_subay t45_dogu t45_azinlik t45_dpguc".split()} | dict(dem=round(s.pop["democratic"], 2), gov=s.gov[:3], rej=round(s.bop, 2), pp=round(s.pp), fab=round(s.fab))
-        if s.t > BAS: s.e(ETKI.get("t45_gunluk", []))
+        if s.t > BAS: s.e(ETKI.get("t45_gunluk", [])); s.e(ETKI.get("t45_ir_gunluk", []))
+        if her_gun: her_gun(s)
         for k in kararlar:
             b = KARAR[k]
             if k in s.yapilan and (al(b, "fire_only_once") == "yes" or (s.t - s.yapilan[k]).days < int(al(b, "days_re_enable", 0))): continue
