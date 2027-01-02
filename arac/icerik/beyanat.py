@@ -1220,4 +1220,209 @@ manset("1960.4.27", "1960.5.26", KOMISYON, "27 Nisan 1960, Cumhuriyet. Profesör
 manset("1960.4.29", "1960.5.26", KOMISYON, "29 Nisan 1960, Meclis. CHP'li Nüvit Yetkin: “Anayasanın cari olmadığı bir memlekette Anayasa dersine talebeler girmemiş, talebe bahçede toplanmış.” Kürsüde uyarıldı.")
 
 
+# ================================================================ Parti 07 (arastirma/beyanat/24-beyanat-07), 1951-61, iktidardan bağımsız sözler
+# Kim yönetirse yönetsin söylenecek sözler: dil, göç, sahne, sinema, sendika, spor, dış dünya. Pencereler bilerek geniş.
+# Atlananlar: B7-11 (Koraltan'lı sahne parti 06'da), B7-16 (Stalin'in ölümü t45.245), B7-33/34 ve 35-37 olay değil manşet (t45.409 var), B7-05 04 ile birleşti.
+HER = _NKOM + _NFAS + CUNTASIZ
+KORE = HER + _b("t45_korede")
+NATO = HER + _b("t45_natoda")
+KIB2 = HER + _b("t45_kibris_formul")
+ARI = "E. Arı, Ataç'ın Sözcükleri ve Dile Müdahale Konusu"
+DIVAN = "Dil tartışmaları ve Türk Dili dergisi, Divan Edebiyatı Araştırmaları Dergisi 28"
+GURUN = "D. Gürün, 1950'ler ve Tiyatro Sanatının Yönelimleri"
+TEZCAN = "S. Tezcan, C. Ağın, H. Zengin Çelik, Göç ve Gecekondu Olgusunun Yazılı Medyada Yer Alma Biçimleri"
+KOCAK = "M. H. Koçak, İstanbul İşçi Sendikaları Birliği Örneği (1948-1962)"
+SEKER = "A. Şeker, İstanbul'un Kentleşme Deneyiminin Edebiyatçı Tanıklığı: Yaşar Kemal"
+SINE = "Şakir Sırmalı ve 1950'ler sineması üzerine makale, sinecine"
+PRESS = "The Press (Christchurch), Papers Past"
+AKSEL = "S. C. Yağcı Aksel, Türk Basınında 1956 Macar İhtilali"
+U2 = "N. Gülmez, B. Tahancı, U-2 Uçak Krizi"
+
+beyanat(2730, "Tek Doğru Yol", "gazete", "1951.1.1", "1952.6.1", HER,
+        "Nurullah Ataç yazılarında her hafta yeni bir kelime deniyor. Okurun yarısı alkışlıyor, yarısı sözlük arıyor. Kendisi yolundan emin:",
+        "büğünkü koşullar içinde, tek doğru yol, usul yol bence öz-türkçedir.",
+        "Türk Dil Kurumu ise dergisinin ilk sayısında daha ölçülü konuştu: “Dil devrimi kökten kazıma bir yol takip etmemektedir. Yüzde yüz tasfiyecilik arkasından koşulmuyor.”",
+        [("Devlet yazışması sade olsun, gerisi yazarın işi.", kurum(1) + pp(-5), 8),
+         ("Kuruma ödenek: sözlük hızlansın.", borc(1) + ist(0.01) + pp(-10), 4),
+         ("Devlet dile karışmaz.", "", 5)], ARI + "; " + DIVAN)
+beyanat(2731, "Çorlulu Ali", "dis", "1951.2.19", "1951.12.1", HER + "has_idea = t45_marshall\n",
+        "19 Şubat 1951, Time dergisi. Muhabir Çorlu'da kırk iki yaşındaki çiftçi Ali Kumyol'la konuştu. Kumyol yeni traktörünü gösterdi; buğdayı ve arpayı ikiye katladığını söyledi. Sonra şunu ekledi:",
+        "Evlendiğimden beri ilk kez karımı tarladan uzak tutabiliyorum.",
+        "Bir cümlesi daha var: “Bunların hepsi Marshall yardımı sayesinde. Allah'a şükür!”",
+        [("Traktör kredisi genişlesin.", borc(2) + gecim(-2) + pp(-15), 7),
+         ("Traktörün boşa çıkardığı ortakçıyı da hesapla.", kurum(2) + pp(-10), 5)], "Time, 19 Şubat 1951", ceviri=True)
+beyanat(2732, "Çekiç, Keser, Testere", "gazete", "1951.9.18", "1952.9.1", HER,
+        "18 Eylül 1951, Cumhuriyet. Haberin başlığı: “Şişlide yapılan gecekondulardan şikayet”. Mahalleli yıkım istemiyor, başka bir şey istiyor:",
+        "Binaların çıktığına alıştık, fakat geceleri çekiç, keser ve testere gürültüsünden uyumak kabil değil…",
+        "Belediyeden istenen, hiç olmazsa gündüz çalıştırılmaları.",
+        [("Gündüz yapsınlar. Gece yapılan zaten yıkılamıyor.", gecim(-1) + kurum(-1), 6),
+         ("Belediye arsa göstersin, plan çizsin.", borc(2) + kurum(2) + pp(-20), 5),
+         ("Yıkım ekibi gönderilsin.", gecim(2) + pp(10), 3)], TEZCAN)
+beyanat(2733, "Londra'dan Bakınca", "dis", "1951.11.2", "1952.11.1", HER,
+        "2 Kasım 1951, The Spectator, Londra. L. P. Kirwan “Bugünkü Türkiye” başlıklı yazısında iki cümleyle iki eksik saydı. Birincisi:",
+        "Büyük şehirlerin dışında sağlık hizmeti yok.",
+        "İkincisi: “Yeterli ulaşım, pek çok bakımdan Türkiye'nin sanayi ve iktisat meselelerinin anahtarıdır.”",
+        [("Önce yol.", borc(2) + gecim(-1) + pp(-15), 6),
+         ("Önce sağlık ocağı ve ebe.", borc(2) + ist(0.01) + pp(-15), 6),
+         ("Yazı dosyaya.", "", 4)], "L. P. Kirwan, Turkey Today, The Spectator, 2 Kasım 1951", ceviri=True)
+beyanat(2734, "Ankara'daki Makas", "gazete", "1952.1.1", "1953.12.1", HER,
+        "Yönetmen Şakir Sırmalı'nın filmi sansürle uğraşmak zorunda kaldı. Sırmalı gazeteye yazdı:",
+        "Ankara film sansürü, farkında olmadan filmlerimiz üstünde yıkıcı tesirler göstermektedir.",
+        "Bir başka yazısında yapımcıların, sansür üyelerinin yazdığı senaryoları satın almaktan başka çare bulamadığını anlatıyor.",
+        [("Nizamname gözden geçirilsin.", rejim(0.02) + kurum(2) + pp(-15), 6),
+         ("Kurul işini bilir.", rejim(-0.01), 6)], SINE)
+beyanat(2735, "Kerpiç", "dis", "1953.10.1", "1954.10.1", HER,
+        "Ekim 1953, Time dergisi. Türkiye üzerine uzun bir yazı çıktı. Övgünün arasında bir sayı var:",
+        "21 milyon insanının yüzde sekseni ücra köylerde kerpiç evlerde yaşıyor; bu köylerin yarısında ilkokul yok.", "",
+        [("Sayı doğru. Köy okulu bütçesi artsın.", borc(2) + ist(0.01) + pp(-15), 7),
+         ("Basın ataşesi bir düzeltme yollasın.", itibar(-1) + pp(5), 4)], "Time, Ekim 1953", ceviri=True)
+beyanat(2736, "Köy Kilisesinde", "dis", "1954.8.8", "1955.3.1", HER + "country_exists = ENG\n" + _nb("t45_kibris_formul") + _nb("t45_kibris_erken"),
+        "8 Ağustos 1954, Kıbrıs. İngiliz idaresi birleşme propagandasını yasaklayan bir kararname çıkarmıştı. Başpiskopos Makarios bir köy kilisesinde vaaz verdi ve vaazı şu sözle bitirdi:",
+        "Yaşasın enosis",
+        "İngiliz idaresinin dava için delil topladığı yazılıyor. Ada'da 12 Ağustos'a genel grev çağrısı var.",
+        [("Londra'ya hatırlat: Ada'da Türkler de yaşıyor.", bati(-1) + sd(0.01) + pp(-10), 7),
+         ("İngiliz'in iç işi. Ankara susar.", bati(1), 5)], PRESS, ceviri=True, gun=8)
+beyanat(2737, "Sanatçının İşi", "gazete", "1954.11.1", "1955.11.1", HER + SANSURSUZ,
+        "1 Kasım 1954, Akşam. Şair Melih Cevdet Anday'ın yazısının başlığı bir soru: “Sanatçının İşine Karışılır mı?” Cevabı beklenenin tersi:",
+        "“Sanatçının işine karışılmaz” diyenlere aldırmayın; onlar gerçekte sanatçıyı sade kendi buyruklarında tutmak isteyenlerdir.".replace("“", "‘").replace("”", "’"),
+        "Aynı gün Türk Dili'nde Orhan Hançerlioğlu tiyatroyu bir ulusun kalkınma gücünün “en belirli ölçü”sü sayıyor.",
+        [("Devlet Tiyatrosu'na yerli oyun ödeneği.", borc(1) + ist(0.01) + pp(-10), 6),
+         ("Tartışma güzel. Devlet seyirci kalsın.", "", 6)], GURUN)
+beyanat(2738, "Ceryansız Ampul", "kongre", "1956.1.1", "1957.1.1", HER + _nb("t45_grev_erken"),
+        "İstanbul İşçi Sendikaları Birliği iki yıllık çalışma raporunu yayımladı. Birlik siyasi grev istemediğini yazıyor. Ama raporda şu da belirtiliyor:",
+        "Grevsiz sendikaların ceryansız ampülden farksız olduğu",
+        "",
+        [("Grev hakkı tasarısı hazırlansın.", gecim(-2) + kurum(3) + pp(-40), 4),
+         ("Hakem kurulları yeter.", gecim(1) + kurum(-1), 7)], KOCAK)
+beyanat(2739, "Üç Bir", "gazete", "1956.2.19", "1956.4.15", HER,
+        "19 Şubat 1956. Millî takım, dünyanın en iyisi sayılan Macaristan'ı 3-1 yendi. İlk gol altıncı dakikada Lefter'den geldi. Seyirci maç bitince futbolcuları omuzlara aldı. Ertesi gün Pertev Tunaseli ilk golü şöyle yazdı:",
+        "Çaktı çalımı İsfendiyar, rüzgar gibi gidiyor sağ açıktan.",
+        "Doğan Koloğlu'nun cümlesi daha soğukkanlı: “Rakiplerimizin pasları her zaman istedikleri yere gidemeden kesildi.”",
+        [("Takıma tebrik telgrafı.", sd(0.01), 7),
+         ("Telgraf yetmez: çim saha ve antrenör ödeneği.", borc(1) + sd(0.01) + pp(-10), 5)], "19 Şubat 1956: Millî Takımın Macar maçı, GZT, 2017", gun=20)
+beyanat(2740, "Yirmi Beş Milyon Lira", "kongre", "1957.5.1", "1958.5.1", HER + var_ust("t45_borc", 30),
+        "Mayıs 1957. Döviz kıt, eczanelerde ithal ilaç bulunmuyor. Sanayici Nejat Eczacıbaşı bir toplantıda hesabını söyledi:",
+        "Yılda 25 milyon liralık döviz verilse, Türkiye'nin ilaç ihtiyacı ülke içinden sağlanabilir", "",
+        [("Döviz ham maddeye ayrılsın.", borc(1) + gecim(-2) + pp(-15), 7),
+         ("İlaç devlet fabrikasında yapılsın.", borc(3) + gecim(-1) + pp(-20), 3),
+         ("Döviz yok. Kimseye yok.", gecim(1), 4)], "O. Çakmak, Eczacıbaşı Firması ve Nejat F. Eczacıbaşı Dönemi, Vakanüvis 9")
+beyanat(2741, "Dürbünle Görülen Şey", "dis", "1957.10.5", "1958.2.1", HER + "country_exists = SOV\n",
+        "5 Ekim 1957, Pravda. Moskova dün gece gökyüzüne bir şey gönderdi. Sabah ve akşam alacasında dürbünle görülebileceği bildiriliyor. Resmî duyuru:",
+        "Bilimsel araştırma enstitüleri ile tasarım bürolarının çok yoğun çalışması sonucunda dünyanın ilk yapay uydusu meydana getirilmiştir.", "",
+        [("Fen fakültelerine ödenek, liselere laboratuvar.", borc(2) + ist(0.01) + pp(-20), 7),
+         ("Uydu uydudur. Sınırdaki tümenler aynı yerde.", sov(1), 5)], "Pravda, 5 Ekim 1957; Wilson Center çevirisi", ceviri=True, gun=6)
+beyanat(2742, "Dokunulmaz Sığınak", "basin", "1957.10.16", "1958.1.15", NATO + "country_exists = USA\ncountry_exists = SYR\n",
+        "16 Ekim 1957, Washington. Suriye sınırında gerginlik var; Moskova Türkiye'yi uyarıyor. Amerikan Dışişleri Bakanı Dulles'a basın toplantısında soruldu: Sovyetler Türkiye'ye saldırırsa? Dulles cevap verdi:",
+        "Bu, ABD'nin salt savunma harekâtı yapacağı, Sovyetler Birliği'nin de Türkiye'ye saldırmak için dokunulmaz bir sığınak olacağı anlamına gelmez.", "",
+        [("Washington'a teşekkür mektubu. (Tarihî)", bati(3) + sov(2), 8),
+         ("Teşekkür et, sınırdaki birlikleri de geri çek.", bati(1) + sov(-3) + subay(2), 5)], "FRUS 1955-57, XXIV, belge 369", ceviri=True, gun=17)
+beyanat(2743, "11553 Sayılı Cevap", "beyanname", "1958.5.29", "1959.5.1", HER,
+        "29 Mayıs 1958, Ankara. Diyanet İşleri Başkanlığı'na bir soru gelmişti: tercümeye Kur'an denir mi? Başkanlığın cevabı kısa:",
+        "Türkçe Kur’an olmaz ve Türkçe Kur’an diye de okunmaz.",
+        "",
+        [("Diyanet'in işi, Diyanet'in cevabı.", pp(5), 8),
+         ("Meal basımı yine de desteklensin.", ist(0.01) + pp(-10), 5)], "Y. Pişgin, Kur'an'ın Tercümesi Meselesine Eyüp Sabri Hayırlıoğlu'nun Bakışı")
+beyanat(2744, "Atina'nın Notası", "dis", "1958.6.21", "1958.12.1", HER + KIBRIS + "country_exists = GRE\ncountry_exists = ENG\n",
+        "21 Haziran 1958, Atina. Londra Kıbrıs için yeni bir plan açıkladı; İngiliz askerleri Ada'da kapı kapı bildiri dağıtıyor. Yunan hükümeti İngiliz büyükelçisine nota verdi:",
+        "Bu planın ana hükümleri Kıbrıs halkının birliğini yıkmakta, ikiye bölünmesini anayasa eliyle onaylamaktadır.",
+        "Lefkoşa'daki Rum çevreleri ise tek cümleyle yetindi: “Başpiskopos Makarios bir açıklama yapmadan bir şey söyleyemeyiz.”",
+        [("Planı eksik bul ama masada kal.", bati(2) + sd(-0.01), 7),
+         ("Atina'nın reddettiğini Ankara da reddetsin: ya taksim ya hiç.", bati(-2) + sd(0.02) + pp(10), 5)], PRESS, ceviri=True, gun=23)
+beyanat(2745, "İkiye Bölünen", "gazete", "1958.8.9", "1959.8.1", HER + SANSURSUZ,
+        "9 Ağustos 1958, Pazar Postası. Aziz Nesin bir yazarın kimin için yazdığını soruyor: kendi seyircisi için mi, Batı'nın ölçüsü için mi? Vardığı yer:",
+        "bu ilerilikle gerilik arasında sıkışan aydın, ister istemez ikiye bölünmüştür", "",
+        [("Yazar yazsın. Cevabı okur verir.", rejim(0.01), 7),
+         ("Halkevleri yok; köye tiyatro götürecek bir kurum gerek.", borc(1) + ist(0.01) + pp(-15), 4)], GURUN)
+beyanat(2746, "Başka Semtte Gene", "gazete", "1959.1.1", "1960.1.1", HER,
+        "Yaşar Kemal İstanbul'un kıyılarını dolaşıp “Anadoludan Gelenler”i yazıyor. Gecekondular için gördüğü şu:",
+        "Yıkılıyorlar, perişan ediliyorlar, başka yerde, başka semtte gene binlercesi çıkıyor.", "",
+        [("Yıkım dursun. Tapu ve su verilsin.", borc(2) + gecim(-2) + kurum(-1) + pp(-20), 5),
+         ("Şehrin dışında ucuz konut bölgesi.", borc(3) + kurum(2) + pp(-25), 5),
+         ("Kanun kanundur.", gecim(2), 4)], SEKER)
+beyanat(2747, "Atatürk Dönemindeki Dostluk", "dis", "1959.1.1", "1960.1.1", NATO + "country_exists = SOV\n",
+        "1959, Moskova. Nikita Hruşçov Yüksek Şûra'da Türkiye'den söz etti. Ankara'nın yardım karşılığında üs verdiğini söyledi, sonra elini uzattı:",
+        "Rusya, Atatürk döneminde kurulan dostluğu canlandırmak istemektedir.", "",
+        [("Duyduk. Bir ticaret heyeti gitsin, o kadar.", sov(-3) + bati(-1), 7),
+         ("Cevap yok. Üsler yerinde.", bati(2) + sov(2), 6)], U2 + ". Türkçesi makale yazarlarınındır")
+beyanat(2748, "İki Ülke", "dis", "1959.2.19", "1959.6.1", KIB2 + "country_exists = ENG\ncountry_exists = GRE\n",
+        "19 Şubat 1959, Londra. Kıbrıs anlaşmaları imzalandı. Başbakan Macmillan Avam Kamarası'nda Türkiye ile Yunanistan için şunu söyledi:",
+        "Bu anlaşmalar, iki ülke arasında hepimizin güvenliği için bu kadar gerekli olan dostluk ve ittifakı yeniden kuruyor.", "",
+        [("Öyle olsun. Atina'ya ilk ziyareti biz yapalım.", bati(2) + itibar(2) + pp(-10), 7),
+         ("Kâğıt güzel. Ada'daki alayı unutma.", sd(0.01) + subay(-1), 5)], "Hansard, Avam Kamarası, 19 Şubat 1959", ceviri=True, gun=20)
+beyanat(2749, "Bu Çeşit Kahramanlar", "dis", "1959.8.15", "1959.12.15", KIB2,
+        "15 Ağustos 1959, Kıbrıs. Anlaşmaya karşı bildiri dağıtan yeni bir gizli örgüt ortaya çıktı. Başpiskopos Makarios Kykko Manastırı'nda onlara seslendi:",
+        "Kıbrıslılar bu çeşit kahramanlara tahammül etmeyecektir.",
+        "Aynı gün Lefkoşa'da Rauf Denktaş, Grivas için basına şunu söyledi: “Başpiskopos Makarios ona bu işlerden uzak durmasını ne kadar erken söylerse hepimiz için o kadar iyi olur.”",
+        [("Makarios'a güven, anlaşmayı yürüt.", bati(1) + itibar(1), 6),
+         ("Güvenme. Ada'daki Türklere sessizce destek.", sd(0.01) + bati(-1) + pp(-10), 6)], PRESS, ceviri=True, gun=17)
+beyanat(2750, "Bir Kuşak Önce", "radyo", "1959.12.6", "1960.2.1", NATO + "country_exists = USA\n",
+        "6 Aralık 1959, Ankara. Amerikan Başkanı Eisenhower şehirde; yollar kalabalık. Akşam yemeğinde kadehini kaldırırken şunu söyledi:",
+        "Siz Türkler, bir kuşak önce kendi çabanızla ve bilerek verdiğiniz kararla çağdaş bir millet kurmaya azmettiniz.",
+        "Ertesi gün ayrılırken bir cümle daha bıraktı: “Bu ülke kalbimi fethediyor.”",
+        [("Güzel söz. Kredi dosyası da çantasına konsun.", bati(2) + borc(-1) + itibar(-1), 7),
+         ("Güzel söz. Yalnız söz olarak kalsın.", bati(1) + itibar(1), 5)], "Eisenhower'ın Ankara konuşmaları, 6-7 Aralık 1959, The American Presidency Project", ceviri=True, gun=7)
+beyanat(2751, "Ver Elini Gurbet", "gazete", "1960.1.1", "1961.1.1", HER,
+        "Yaşar Kemal'in yeni röportajının adı bir soru: “Neden Geliyorlar?” Kuraklığı da sayıyor, traktörü de. En kısa cevabı şu:",
+        "Köyden ayrılışların türlü sebepleri var. Nüfus artıyor, tarla bütün aileye yetmiyor, ver elini gurbet.", "",
+        [("Köyde iş: sulama ve küçük sanayi kredisi.", borc(3) + gecim(-2) + pp(-20), 6),
+         ("Şehirde iş: gelen geldi, fabrika açılsın.", borc(3) + gecim(-1) + pp(-20), 6),
+         ("Göç kendi yolunu bulur.", gecim(1), 3)], SEKER)
+beyanat(2752, "Siz Yakınsınız", "dis", "1960.5.8", "1960.8.1", _NKOM + _b("t45_natoda") + "country_exists = SOV\ncountry_exists = USA\n",
+        "8 Mayıs 1960, Moskova. Sovyetler bir Amerikan keşif uçağını düşürdü. Hruşçov, Çekoslovakya büyükelçiliğindeki davette Norveç, Pakistan ve Türkiye elçilerine döndü:",
+        "Bir daha kendi üslerinizden Sovyet topraklarına uçuş izni verirseniz, sizi vuracağız, unutmayın ki onlar (ABD) bizden uzak ama siz yakınsınız.", "",
+        [("Uçuşlar için Washington'dan yazılı bilgi istenecek.", bati(-2) + sov(-3) + itibar(2), 6),
+         ("Tehdide cevap verilmez. Üsler yerinde.", bati(2) + sov(3), 6)], U2 + ". Türkçesi makale yazarlarınındır", gun=10)
+beyanat(2753, "Tabak", "kulis", "1960.10.2", "1961.2.1", _NKOM + _b("t45_natoda") + "country_exists = SOV\n",
+        "2 Ekim 1960, New York. Birleşmiş Milletler toplantısının kenarında Hruşçov, Türkiye'nin Dışişleri Bakanı'yla görüştü. Sovyet tutanağına göre savaşta neyin yıkılacağını anlatırken şunu söyledi, tehdit için söylemediğini de ekledi:",
+        "Ama üsleri yok etmek tabak kırmaya benzemez.",
+        "Aynı görüşmede Stalin'in geçmişte hatalar yaptığını kabul etti. Bir cümlesi de şu: “İki ülke arasındaki ilişkiler Lenin ile Atatürk'ün özlediği gibi olsa ne güzel olurdu.”",
+        [("Kapı aralık kalsın: ziyaret alışverişi konuşulur.", sov(-4) + bati(-2), 6),
+         ("Tutanak Washington'la paylaşılsın.", bati(3) + sov(1), 5)], "Hruşçov'un 2 Ekim 1960 görüşmesinin Sovyet tutanağı, İngilizce çevirisi", ceviri=True, gun=4)
+beyanat(2754, "Darbeci Bir Ordu", "kulis", "1960.8.11", "1960.12.1", M27 + "country_exists = USA\n",
+        "11 Ağustos 1960, Ankara. Generallerin yüzde doksanı emekli edildi. Amerikan Büyükelçisi Fletcher Warren'ın Washington'a yazdığı gizli rapordan bir cümle elimize geçti:",
+        "Türkiye'nin artık darbeci bir ordusu var.", "",
+        [("Büyükelçi yemeğe çağrılsın: takvim anlatılacak.", bati(2) + pp(-10), 7),
+         ("Rapor onun, ordu bizim.", bati(-1) + subay(-1), 5)], "FRUS 1958-60, X/2, belge 376", ceviri=True, gun=14)
+beyanat(2755, "Saraçhane", "meydan", "1961.12.31", "1962.4.1", _NKOM + _NFAS + _nb("t45_grev_erken"),
+        "31 Aralık 1961, İstanbul. İşçiler Saraçhane'de açık havada toplandı; istedikleri grev hakkı. İstanbul İşçi Sendikaları Birliği son çalışma raporunda o günü şöyle andı:",
+        "15 Mart 1953'te yarım kalan açık havada toplanma hasretini gidermenin zevki", "",
+        [("Grev ve toplu sözleşme kanunu çıkarılsın.", gecim(-2) + kurum(4) + pp(-40), 7),
+         ("Miting yapıldı, hasret giderildi.", gecim(1) + kurum(-2), 4)], KOCAK, gun=3)
+
+manset("1951.1.6", "1951.5.1", HER + "OR = {\n\thas_country_flag = t45_gocmen_kabul\n\thas_idea = t45_gocmenler\n}\n", "6 Ocak 1951, Muğla, Halk gazetesi. 116 kişilik göçmen kafilesi otobüslerle geldi: “Eşyaları gasp edilen, paraları alınan kardeşlerimiz canlarını kurtarıp Anavatana kavuşmanın sevinci içindedirler.” Üç Muğlalı otuz dört göçmeni yanına aldı.")
+manset("1951.2.1", "1951.6.1", KORE, "Ocak 1951, Kore. Amerikan piyade subayı Yarbay Blair, Kumyangjangni için: “Türklerin bu taarruzu, gördüğüm muharebelerin en kanlısıydı.”")
+manset("1951.3.1", "1951.7.1", KORE, "1 Mart 1951, Kaynak dergisi: “Bu sayıda Kore’ye ayrılan sayfalar, hür dünya için şehit ve gazi olan ve hâlâ kahramanca savaşanlara armağandır.”")
+manset("1952.1.1", "1952.8.1", HER, "Ocak 1952, Türk Dili. Halil Nimetullah Öztürk: “Osmanlıca denilen bu yabancı ve yapma dil, yüzyıllar boyunca Türk toplumunun kültür dili olmuş, bunun sonucu olarak toplum öz varlığından uzaklaşmış, ulus birliğini yitirmiş, sanki iki ayrı toplum olmuştur.”")
+manset("1953.1.1", "1953.7.1", KORE, "Ocak 1953, Kore. 25. Amerikan Tümeni'nin gazetesinde Türk askerlerinin köşesinden bir fıkra: Kremlin'i bit basar, Stalin çareyi ihtiyar bir köylüye sorar. Köylü: “Bitleri kolektif hale getirin, çoğu ölecek, geri kalanları da kaçacaktır”")
+manset("1953.3.23", "1953.6.1", HER, "23 Mart 1953, Cenevre. Batı Anadolu'daki depremden sonra Kızılhaç Dernekleri Birliği dünyadan çadır ve ilaç istedi. Çağrıya göre on beş bin kişi kar ve yağmurda açık araziye kaçtı.")
+manset("1953.6.1", "1954.6.1", HER, "1953. Yönetmen Şakir Sırmalı, “Bizim Sansür Sistemi” yazısında: “himayesiz filmciliğimiz, tepesinde başıboş bırakılmış bu sansürden tirtir titremeğe başladı.”")
+manset("1953.10.12", "1954.3.1", KORE, "12 Ekim 1953, Time: Kore'ye giden ilk Türk birliğinde her yer için altı gönüllü başvurdu.")
+manset("1953.10.12", "1954.3.1", NATO + _nb("t45_sovyet_anlasma"), "12 Ekim 1953, Time. Dergi Türklerin ağzından bir söz aktarıyor: Moskofun İstanbul'a gelebilmesinin tek yolu Şark Ekspresi'ne bilet almaktır.")
+manset("1955.1.1", "1956.1.1", HER, "1955. Nurullah Ataç, kendisine “gıyabî” sözüyle ithaflı kitap yollayan bir okura: “Size şunu da söyleyeyim: Ben bağnazım (mutaassıbım). Dil alanında bağnazım.”")
+manset("1955.2.1", "1955.9.1", HER, "Şubat 1955, Türk Dili. Agâh Sırrı Levend, dile gereksiz yere sokulan yabancı kelimeler için: “Bu gibi kelimeler günün birinde bir devrim hamlesiyle dilden atılır.”")
+manset("1955.4.1", "1956.4.1", HER, "1955, Hisar dergisinin Edebiyat Günü. Şair Mehmet Çınarlı: “Hisar gibi bir dergi insana ne şöhret getirir ne de para.” Dergiyi karda kışta bayi bayi kendileri dağıtıyor.")
+manset("1955.6.1", "1956.6.1", HER, "1955. Yaşar Kemal'in Cumhuriyet'te çıkan orman röportajları “Yanan Ormanlarda 50 Gün” adıyla kitap oldu. Türkiye Ormancılar Cemiyeti'nin önsözünden: “Asıl mühimi yazarın orman dertlerini kendine dert edinmiş olmasıdır.”")
+manset("1955.10.18", "1956.3.1", HER + SANSURSUZ, "18 Ekim 1955, Tan. Selami İzzet Sedes: “Benim için gerçek tiyatro hayattır! Alelumum hayat. Hudut, ırk, mezhep, din tefrik edilmeksizin hayat.”")
+manset("1956.9.1", "1957.3.1", HER, "Eylül 1956, Türk Yurdu. Profesör Mehmet Kaplan dil tartışmasında: “Ben o yazımda… dilin normal değişmesine değil bu ‘sistemci hareketin’ aleyhinde bulundum…”")
+manset("1956.9.15", "1956.10.28", HER + "country_exists = EGY\n", "15 Eylül 1956, Mısır. Cemal Abdünnâsır: İngiltere ile Fransa, Süveyş Kanalı sanki Fransa'nın ya da İngiltere'nin bir parçasıymış gibi Mısır onu gasbetti dediler.")
+manset("1956.10.26", "1956.11.5", HER + _nb("t45_sovyet_anlasma"), "26 Ekim 1956, Hürriyet'in manşeti: “Macaristan’da Hürriyet Kanla Boğuldu”. Ertesi gün Cumhuriyet: “Macar İhtilali Kan ve Ateş İçinde Yayılıyor”")
+manset("1956.11.6", "1957.1.1", HER + _nb("t45_sovyet_anlasma"), "6 Kasım 1956, Cumhuriyet'in manşeti: “Demirperde Kan ve Ateş İçindeki Macaristan’ın Üstüne Tekrar Kapandı”")
+manset("1956.11.19", "1957.2.1", HER, "19 Kasım 1956, Sports Illustrated, Melbourne Olimpiyatı öncesi: bugün dünyanın en iyi ağır siklet güreşçisi, soyadı kaplan demek olan genç Türk Hamit Kaplan'dır.")
+manset("1957.1.16", "1957.8.1", HER + SANSURSUZ, "Ocak 1957. Eleştirmen Yılmaz Gruda, Kamelyalı Kadın filmi üzerine: “Tek kelime ile: yıkılıyoruz”")
+manset("1957.1.1", "1957.6.1", HER, "Ocak 1957. İstanbul İşçi Sendikaları Birliği'nin açıklamasında komünizm: “bir içtimai müsavat (sosyal eşitlik) ideolojisi değil emperyazlizmin ta kendisi”")
+manset("1957.4.11", "1957.8.1", HER + KIBRIS + "country_exists = ENG\n", "11 Nisan 1957, Londra. İngiltere Adalet Bakanı Lord Kilmuir: hükümet, Başpiskopos Makarios'u Kıbrıs halkının görüşünün tek temsilcisi olarak kabul etmeye hazır değildir.")
+manset("1957.4.22", "1957.9.1", HER + KIBRIS, "22 Nisan 1957, The Press. Keith Renshaw'ın Makarios portresinden: İngilizlerin siyasetle dini ayrı tutma fikrinin Kıbrıs'ta bir anlamı yoktur.")
+manset("1957.5.17", "1958.1.1", HER, "1957. Nurullah Ataç 17 Mayıs'ta öldü. Hasan Âli Yücel ardından yazdı: “hangi sürede neyi ileri sürmüşse inandığı odur.”")
+manset("1957.9.1", "1958.2.1", HER + SANSURSUZ, "1 Eylül 1957, Pazar Postası. Özdemir Nutku: “…bıkmadan usanmadan bu formüle sarılıp karagöz motifleriyle bütün yeni oyunları sahneye koymak bizi yeknesaklığa götürmeyecek midir?”")
+manset("1958.1.1", "1959.1.1", HER, "1958. Dilci Talat Tekin, Türk Dili üzerine: “çimmek ve tüm de boş yere yazı diline sokulmak istenmiştir.” Yüzmek ve bütün zaten Türkçe, diyor.")
+manset("1958.3.1", "1959.3.1", HER, "1958. Peyami Safa dil yazılarında: “Milletler arasında zaruri kültür mübadeleleri neticesinde her dil yabancı dillerden kelime almıştır. Her dil mürekkeptir.”")
+manset("1958.2.21", "1958.6.1", _DEM + CUNTASIZ + "country_exists = SOV\n", "21 Şubat 1958, Meclis. Hikmet Bayur: “Sputniklerin fırlatılışı Rusların da hiç olmazsa bâzı sahalarda çok ileri olduğunu göstermiş bulunmaktadır.”")
+manset("1958.4.29", "1958.9.1", HER, "29 Nisan 1958, gazeteler: “İstanbul'a işsiz akınının önlenmesine çalışılıyor”")
+manset("1958.6.20", "1958.10.1", HER + KIBRIS + "country_exists = GRE\n", "Haziran 1958, Atina. Kral Pavlos parlamentoyu açarken: Yunanistan, Kıbrıslılar için kendi kaderini tayin hakkını istemekten vazgeçmeyecektir.")
+manset("1958.9.1", "1959.3.1", HER, "Eylül 1958, Türk Dili. Agâh Sırrı Levend: “Arap harflerini liselerde öğretmek, Osmanlıcayı ders olarak programlara almak da -zararı bir yana- faydasızdır”")
+manset("1959.3.5", "1959.12.1", HER, "Hürriyet'in başlığı: “Taşradan İstanbul'a her yıl yirmi bin hizmetçi geliyor”")
+manset("1960.3.1", "1961.3.1", HER, "1960. Ömer Asım Aksoy, Ataç üzerine: “Ataç, en geniş anlamiyle arıtıcı idi.”")
+manset("1960.11.19", "1961.4.1", _NKOM + _NFAS, "19 Kasım 1960, The Press. Gezgin Imogen Tallents iki ciple, kızıl toz içinde Ankara'dan Hitit başkentine gitti: yollar o kadar kötü ki otomobil işe yaramıyor. Bir cümlesi daha: Türkiye bir tezatlar ülkesidir.")
+
+
 bitir()
