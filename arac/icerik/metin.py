@@ -196,3 +196,6 @@ def uygula():
 
 uygula()
 duzelt()
+
+from icerik import soru  # seçimli olayların sonuna karar sorusu
+soru.uygula()
