@@ -137,3 +137,43 @@ sonuc("t45_i_altin", 2885, 21, [
   [("Kişi başına sınır konsun.", kurum(1), 6), ("Alan alsın. Fiyat düştü, yeter.", "", 5), ("Satış bu kadarla kalsın.", gecim(1), 3)], YAZI,
   "Gerçek olan: Merkez Bankası'nın altın stoku savaş sonunda iki yüz tonu aşmıştı; 1946 devalüasyonundan sonra piyasaya altın satıldı. Vezne sahnesi kurgudur.", True),
 ], bos=30)
+
+# ---------------------------------------------------------------- Derleme Gezisi (t45_c_plak). Türkü sözü yazılmaz; künyeler arastirma/26.
+FIS = "Kaynak: Ankara Devlet Konservatuvarı Folklor Arşivi derleme fişleri (Sahne ve Müzik dergisi); C. V. Kaya, İTÜ tezi, 2014."
+ELCI = "Kaynak: A. Coşkun Elçi'nin Sarısözen kitabından aktarma; C. V. Kaya, İTÜ tezi, 2014."
+HEYET = "Heyet üç kişi: Muzaffer Sarısözen, Halil Bedii Yönetken ve teknisyen Rıza Yetişen. "
+def _yil(y): return tarih(f"{y}.7.1", f"{y + 1}.7.1")
+_T = [("Plaklar arşive, türkü radyoya.", "", 5)]
+sonuc("t45_c_plak", 2840, 40, [
+ (2841, 40, "date < 1946.7.1\n", "Akü",
+  HEYET + "Yanlarında Almanya'dan getirtilmiş kayıt makinesi var; elektrikle, elektrik olmayan yerde aküyle çalışıyor. Bu yaz Ankara'nın ilçeleri, Çankırı, Kırşehir, Hacıbektaş, Yozgat ve Akdağmadeni dolaşıldı. Kayıt plağa yapılıyor; bir yüze üç dört parça sığıyor.",
+  [("Plaklar arşive, türkü radyoya.", "", 5), ("Heyete bir akü daha alınsın.", pp(-5), 5)], YAZI, "1945 gezisi 3 Temmuz-25 Ağustos arasında yapıldı. " + FIS, False),
+ (2842, 40, _yil(1946), "Yayla Yolu",
+  "Heyet bu yaz güneyde: Hatay, Mersin'in yaylaları Fındıkpınarı ile Gökbelen, sonra Antalya ve Manavgat. Yönetken'in anlattığına göre radyo Sarısözen'i tanıttığı için, geldiği duyulunca herkes onu görmek istiyor; iş de böyle kolaylaşıyor.",
+  _T, YAZI, "1946 gezisi 26 Temmuz-25 Ağustos arasında yapıldı. " + ELCI, False),
+ (2843, 40, _yil(1947), "Ufak Memet",
+  "Çanakkale, Yenice. Bağlı köyünde yirmi sekiz yaşındaki marangoz Mustafa Başol'dan “Eminem” alındı. Akçakoyun'da altmış dört yaşındaki İbrahim Nenici “Dömeke”yi söyledi. Davulun başında bir çocuk vardı; fişe “çalan ufak Memet” diye yazıldı. Yedi yaşında başlamış.",
+  [("Plaklar arşive, türkü radyoya.", "", 5), ("Ufak Memet'e bir davul gönderilsin.", pp(-5) + ist(0.01), 6)], SENLIK, "Kayıt günü 28 Temmuz 1947. " + FIS, False),
+ (2844, 40, _yil(1948), "Karadeniz Yakası",
+  "Heyet bu yaz Kastamonu, Sinop, Safranbolu, Bartın ve Bolu'yu dolaştı; Gölköy Köy Enstitüsü'nde de kayıt yaptı. Dönüşte sandıklarda plaklar, defterlerde nota ve künye var: kim söyledi, kaç yaşında, ne iş yapar, kimden öğrendi.",
+  _T, YAZI, "1948 gezisi 4 Temmuz-3 Ağustos arasında yapıldı. " + FIS, False),
+ (2845, 40, _yil(1949), "Dağların Beli",
+  "Eskişehir. Heyet 4 Temmuz günü Mehmet Halka'dan bir türkü aldı: “Aşamadım Şu Dağların Belinden”. Sonra Çifteler Köy Enstitüsü, Bilecik ve Söğüt. Üç hafta sürdü.",
+  _T, YAZI, "1949 gezisi 3-23 Temmuz arasında yapıldı. Kaynak: TRT repertuar künyesi; C. V. Kaya, İTÜ tezi, 2014.", False),
+ (2846, 25, "", "Horom",
+  "Artvin. Murad Coşkun ile müzik öğretmeni Hasan Çıtak tulum eşliğinde oyun havalarını verdi: Atabarı, Delihoron, Düz Horon, Sarıçiçek. Şavşat'ta sazcı Cevri Altıntaş meyiyle “Derbeder”i çaldı; Ahıskalı Derviş'ten öğrenmiş. Fişin kenarına bir not düşüldü: horom, bükülmüş ot demetidir, on kiloya yakın gelir.",
+  _T, SENLIK, "Heyet Artvin'e gerçekte 27-28 Temmuz 1950'de gitti; o yıl ilin adı Çoruh'tu. Aynı gezide Van, Ağrı, Iğdır, Kars, Ardahan, Hopa ve Fındıklı da dolaşıldı. " + FIS, False),
+ (2847, 40, _yil(1951), "Klarnetçi",
+  "Bu yaz heyet uzağa gitmedi: Adapazarı, Kandıra, Üsküdar, Şile, Yalova, Sulukule. Şile'de kunduracı Adil Gündöndü düğünlerden öğrendiği bir gelin türküsünü söyledi. Fişteki not: “Önce klarnetçi heyecanlandı sonraları normalleşti”. Sulukule'de elli yaşındaki Ümmügül Özbingül'den “Bozacı” alındı. Bu yıl ilk kez tele de kayıt yapıldı.",
+  _T, SENLIK, "Kayıt günleri 16 ve 24 Temmuz 1951. " + FIS, False),
+ (2848, 40, _yil(1952), "Gölgede Elli Derece",
+  "Heyet güneydoğuda: Siirt, Bitlis, Hakkâri, Van, Mardin, Cizre. Yönetken'in anlattığına göre Sarısözen Cizre'de gölgede elli derecede yakınmadan çalıştı; Zigana'da da herkes titrerken tek ceketle durmuştu.",
+  _T, YAZI, "1952 gezisi 6-31 Temmuz arasında yapıldı. " + ELCI, False),
+ (2849, 15, "", "Alçak Pencere",
+  "Sarısözen'in anlattığı bir Elazığ hatırası dosyaya girdi. İş mevsimiydi. Türkü bilen bir köylü, köyünden jandarmayla getirilmiş. Kahve molasında Halkevi'nin alçak penceresinden atlamış, kaçmış. Sarısözen adama hak veriyor.",
+  [("Kaynak kişi jandarmayla getirilmez. Heyet köye gider.", kurum(1) + pp(-5), 7), ("Derleme harmandan sonraya kalsın.", "", 5)], YAZI,
+  "Olayın yılı kaynakta yazmıyor. " + ELCI, False),
+ (2850, 15, "", "Yarım Saat",
+  "Sarısözen'in Pertek'ten anlattığı: iki sesli söylemeleriyle bilinen ustalar makinenin başında hep tek sesli çaldı. Heyet karışmadı, yarım saat bekledi. Ustalar coşunca ikinci ses kendiliğinden geldi. Plağa o girdi.",
+  _T, YAZI, "Pertek gezisi 1944 yazındadır; Sarısözen bunu Ülkü dergisinde yazdı. " + ELCI, False),
+])
