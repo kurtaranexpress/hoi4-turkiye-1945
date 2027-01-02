@@ -1267,3 +1267,111 @@ meclis(6716, "İtfaiyesi Olmayan Kasabalar", "1959.11.11", "1960.1.10", HERH,
        "İtfaiyeyi kim kuracak?",
        [("İller Bankası kredi versin.", borc(1) + kurum(1), 7), ("Büyük şehirden başlansın.", "", 5), ("Belediyeye bırakılsın.", "", 3)],
        "Dönem 11, cilt 10, 3. birleşim, 11 Kasım 1959, s. 14-15.", False)
+
+
+# ---- Dokuzuncu parti: Şubat 1956 - Mayıs 1957 (T56-06..13, T57-03..09'dan seçme). T57-03 gazete iddiası; T57-09'da adamın adı ve sabıkası yok; T56-07'de kuzu sayısı mebusun hesabı.
+meclis(6717, "Eski Dostlar", "1956.2.1", "1956.4.1", HERH,
+       zabit(10, 10, 31, "1 Şubat 1956") + " Soru." + PR +
+       "Olay: Aralık 1955 ortalarında Dicle iki metre yükseldi. Bismil'in kıyı mahallelerinde oturanlar evlerini bıraktı." + S +
+       "Bayındırlık Bakanı: nehri tutmanın hem pahalı hem etkisiz olacağını söyledi. Tek çare dört mahalleyi yukarıya taşımak. Önceki taşkından sonra 158 ev yapıldı; 250 hane daha taşınmalı. Gereken: yeni bir kanun ve üç milyon liraya yakın para." + S +
+       "Halil Turgut (Diyarbakır), nehir kıyısına ve dağ yamacına kurulmuş kasabalar için: “tabiatla anlaşamamak yüzünden bu eski dostlar zaman zaman birer felâket unsuru haline geliyorlar.” Felakette hangi dairenin sorumlu olduğunun bilinmediğinden yakındı." + PR +
+       "Bismil için ne yapılacak?",
+       [("Mahalleler yukarı taşınsın.", borc(2) + gecim(-1), 7), ("Nehre set yapılsın.", borc(2), 3), ("Şimdilik çadır ve yiyecek.", "", 4)],
+       "Dönem 10, cilt 10, 31. birleşim, 1 Şubat 1956, s. 7-9.")
+
+meclis(6718, "Ayakkabı", "1956.3.28", "1956.5.28", HERH,
+       zabit(10, 10, 50, "28 Mart 1956") + " Soru." + PR +
+       "Hidayet Aydıner (Konya): fidan yetiştiren cezaevleri kurulmasını istedi." + S +
+       "Adalet Bakanı: Dalaman, İmralı ve Edirne'de çiftlik esaslı üç cezaevi bulunduğunu, amacın fidan değil, mahkûmun ıslahı olduğunu söyledi." + S +
+       "Aydıner: Dalaman'daki mahkûmun sıcak yemek yediğini, civardaki köylünün yiyemediğini anlattı. Köylüler için: “onların ayakkabısı yoktur, bu mahbusların ayakkabısı vardır.”" + PR +
+       "Cezaevleri için ne yapılacak?",
+       [("Çiftlik cezaevleri çoğalsın.", kurum(1) + borc(1), 6), ("Cezaevi sıkılaşsın.", kurum(-1), 3), ("Mahkûm köye yol yapsın.", gecim(-1), 6)],
+       "Dönem 10, cilt 10, 50. birleşim, 28 Mart 1956, s. 25-26.")
+
+meclis(6719, "Aşı", "1956.4.25", "1956.6.25", HERH,
+       zabit(10, 11, 57, "25 Nisan 1956") + " Soru." + PR +
+       "Sayı: 1954-55 kışında Konya'da çiçeğe karşı 717.499 koyun aşılandı. Aşı yüzünden 1.040 koyun öldü; sahiplerine 64.494 lira ödendi. Yavru atan koyunlar için ödeme yapılmadı." + S +
+       "Tarım Bakanı: yavru atmanın sebebinin kesin bilinemeyeceğini söyledi." + S +
+       "M. Rüştü Özal (Konya): kendi hesabıyla 35-40 bin kuzunun gittiğini, paranın çok geç verildiğini anlattı. Asıl kaybın, köylünün devlete güveni olduğunu söyledi." + PR +
+       "Aşı için ne yapılacak?",
+       [("Kuzular da ödensin.", borc(1) + gecim(-1), 6), ("Aşı dursun, araştırılsın.", kurum(1), 4), ("Aşı sürsün, köy ikna edilsin.", "", 6)],
+       "Dönem 10, cilt 11, 57. birleşim, 25 Nisan 1956, s. 6-8.", False)
+
+meclis(6720, "Tapulu Tarla", "1956.5.4", "1956.7.5", HERH + "OR = {\n\thas_country_flag = t45_ir_tapu\n\thas_country_flag = t45_toprak_tuttu\n}\n",
+       zabit(10, 11, 61, "4 Mayıs 1956") + " Soru." + PR +
+       "Tahir Taşer (Kırşehir): Avanos'un bir köyünde dört yüz kişinin toprağının elinden alındığının yazıldığını sordu." + S +
+       "Devlet Bakanı: dağıtılan 16.234 dönümün devletin olduğunu, köylünün işgal ettiğini söyledi. İtiraz üzerine altı bin dönüm dağıtım dışı bırakıldı." + S +
+       "Dört kişinin durumu: tapularını süresinde göstermediler. Tapulu tarlaları başkasına verildi. Düzeltmek için mahkemede tapu iptali gerekiyor." + PR +
+       "Dört tarla için ne yapılacak?",
+       [("Tapu iptali için dava açılsın.", kurum(1), 5), ("Eski sahibe başka tarla verilsin.", borc(1), 6), ("Askı süresi uzatılsın.", kurum(1), 6)],
+       "Dönem 10, cilt 11, 61. birleşim, 4 Mayıs 1956, s. 12-13.", False)
+
+meclis(6721, "Harbiye", "1956.5.7", "1956.7.10", HERH,
+       zabit(10, 11, 61, "4 Mayıs 1956") + " Soru." + PR +
+       "Söylenti: İstanbul'daki eski Harbiye Mektebi satılacak ya da belediyeye verilecek." + S +
+       "Millî Savunma Bakanlığı adına verilen cevap: böyle bir karar yok. Binada ordu karargâhı, Orduevi ve Askerî Müze bulunuyor." + S +
+       "Sami Orberk (Trabzon): Atatürk'ün okuduğu, duvarlarında şehit adları yazılı binanın yıkılmamasını istedi. “Bu bina tarihin ta kendisidir ve biz tarihi yıkamayız.”" + PR +
+       "Bina için karar ne?",
+       [("Korunsun, müze olsun.", itibar(1) + subay(1), 7), ("Arsa satılsın, yeni orduevi yapılsın.", borc(-1) + subay(-1), 3), ("Karar sonraya kalsın.", "", 4)],
+       "Dönem 10, cilt 11, 61. birleşim, 4 Mayıs 1956, s. 5-6.")
+
+meclis(6722, "Mebus muyuz, Milletvekili mi?", "1956.5.10", "1956.7.15", DPH,
+       zabit(10, 11, 61, "4 Mayıs 1956") + " Soru." + PR +
+       "Selâhattin Karayavuz (Trabzon): önceki bakanın söz verdiği Dil Akademisi'ni sordu." + S +
+       "Millî Eğitim Bakanı: bunu, ileride kurulacak bir ilim akademisinin kolu olarak düşündüğünü söyledi." + S +
+       "Karayavuz: Anayasa'nın diline dönüldükten sonra bile yeni kanunlarda “Genelkurmay Başkanlığı” yazıldığını gösterdi. “Saylavlığı başımızdan çoktan attık ama, milletvekili miyiz, mebusmuyuz bunu henüz öğrenmiş değiliz.”" + PR +
+       "Kanun hangi dille yazılacak?",
+       [("Dil Akademisi kurulsun.", kurum(1) + borc(1), 6), ("Öz Türkçeye dönülsün.", pp(-5), 4), ("İkisi de yazılsın.", "", 5)],
+       "Dönem 10, cilt 11, 61. birleşim, 4 Mayıs 1956, s. 11-12.")
+
+meclis(6723, "Melbourne", "1957.2.11", "1957.4.10", HERH,
+       zabit(10, 17, 37, "11 Şubat 1957") + " Yazılı soru." + PR +
+       "Mehmet Özbey (Burdur): Melbourne'deki güreş derecelerinin neden beğenilmediğini sordu. Mayıs 1956'da İstanbul'daki Dünya Kupası'nda serbestte altı birincilik alınmıştı." + S +
+       "Millî Eğitim Bakanı'nın cevabı: gazetelerdeki aşırı iyimser tahminleri suçladı. İstanbul'a 12, olimpiyata 27 ülke katıldı; rakipler hırslanıp geldi. Gezinin masrafı: 239.233 lira." + PR +
+       "Güreş için ne yapılacak?",
+       [("Federasyon değişsin.", "", 4), ("Güreşçilere iş ve aylık verilsin.", borc(1) + itibar(1), 7), ("Kusur gazetelerde.", "", 3)],
+       "Dönem 10, cilt 17, 37. birleşim, 11 Şubat 1957, s. 35-38.", False)
+
+meclis(6724, "Resmî Plakalı Araba", "1957.2.1", "1957.4.1", HERH,
+       zabit(10, 17, 33, "1 Şubat 1957") + " Soru." + PR +
+       "Bir gazetenin yazdığı: 23 Aralık 1956 akşamı Gebze yolunda iki otobüs çarpıştı; yirmi beş kadar kişi yaralandı. Resmî plakalı bir araba işaret üzerine durdu. Birkaç yaralıyı hastaneye yetiştirmesi rica edildi; kabul etmeyip gitti." + S +
+       "Devlet Bakanı: böyle bir arabanın bulunamadığını söyledi. (Soldan “numarası ne idi” sesleri, şiddetli gürültü.)" + S +
+       "Nuri Sertoğlu (Sinop): hükümetin bu arabayı bir ayda bulamamasını, arabanın görevde olmadığına yordu. Devlet arabalarına yılda 12,4 milyon lira gittiğini hatırlattı." + PR +
+       "Olay gazetenin iddiasıdır; doğrulanmadı. Resmî arabalar için ne yapılacak?",
+       [("Araba defteri tutulsun.", kurum(1), 7), ("Araçların çoğu satılsın.", borc(-1) + pp(-5), 4), ("Haber yalanlansın.", kurum(-1), 3)],
+       "Dönem 10, cilt 17, 33. birleşim, 1 Şubat 1957, s. 11-13.", False)
+
+meclis(6725, "Yasaklanan Konferans", "1957.3.25", "1957.5.25", DPH,
+       zabit(10, 18, 50, "25 Mart 1957") + " Soru." + PR +
+       "Olay: Türk Hukuk Kurumu Ankara'da bir konferans hazırladı. Eski doçent Münci Kapani, hâkimlerin hükümet karşısındaki bağımsızlığını anlatacaktı. Valilik izin vermedi." + S +
+       "İçişleri Bakanı, yasağı doğruladıktan sonra: “Münhasıran ilim ve sanat mevzularında verilecek olan konferansların mahzurlu değil, bilâkis faydalı olacağı bir hakikattir.” Bu konferansın ise gerçekte siyasi göründüğünü söyledi." + S +
+       "Cemal Köprülü (Edirne): konunun Kapani'nin doçentlik tezi olduğunu, kendisinin iktidar partisinden bir mebusun kardeşi olduğunu ve hiçbir partiyle ilgisi bulunmadığını anlattı." + PR +
+       "Konferans için karar ne?",
+       [("İzin verilsin.", kurum(2) + pp(-5), 6), ("Yasak savunulsun.", kurum(-2) + pp(5), 5), ("Hâkim teminatı kanunla güçlensin.", kurum(2) + pp(-15), 3)],
+       "Dönem 10, cilt 18, 50. birleşim, 25 Mart 1957, s. 6-10.")
+
+meclis(6726, "Evin Yerinde Yeller", "1957.4.1", "1957.6.1", HERH + var_ust("t45_sehir", 20),
+       zabit(10, 18, 53, "1 Nisan 1957") + " Soru." + PR +
+       "Emrullah Nutku (Trabzon): şehirlerdeki yıkımların parasını ve planını sordu." + S +
+       "Devlet Bakanı: her adımın planlı olduğunu, sırrın Kristof Kolomb'un yumurtası gibi basit olduğunu söyledi." + S +
+       "Nutku: Ankara'da 850 dükkânın “yıkılmak üzere” denip yirmi dört saat mühletle yıktırıldığını; bu çürük binaları buldozerlerin günlerce uğraşarak yıkabildiğini anlattı. Bir komşusundan duyduğu: “geçen ay kiracımın ev kirasını getirmesini bekledim, fakat kirayı bir türlü getirmedi. Hiç de geciktirmiyordu. Merak ettim, yerine gittim, bir de baktım ki, evin yerinde yeller esiyor, dedi.” (Gülüşmeler.) Nutku: bunlar gülünecek şeyler değildir." + PR +
+       "Yıkımlar nasıl sürecek?",
+       [("Para önce ödensin.", borc(1) + kurum(1), 7), ("Yıkıma devam.", kurum(-1) + pp(5), 4), ("Evsiz kalana konut verilsin.", borc(2) + gecim(-1), 5)],
+       "Dönem 10, cilt 18, 53. birleşim, 1 Nisan 1957, s. 2-5.")
+
+meclis(6727, "Ne İşçi Ne Memur", "1957.5.8", "1957.7.5", HERH,
+       zabit(10, 19, 65, "8 Mayıs 1957") + " Soru." + PR +
+       "Fethi Ülkü (Tunceli): köy eğitmenlerini sordu. Sayıları 2.907'ye indi. Yirmi yıldır en uzak köylerde ders veriyorlar; emeklilik, ikramiye ve çocuk parası alamıyorlar." + S +
+       "Millî Eğitim Bakanı: yerlerine öğretmen geldikçe bu geçici görevin sona ereceğini, o güne kadar ücretlerinin gözetileceğini söyledi. İlk ücret on liraydı; 1956'da yüz liraya çıktı." + PR +
+       "Eğitmenler için ne yapılacak?",
+       [("Emeklilik hakkı verilsin.", borc(1) + kurum(1), 7), ("Toplu para verilip ayrılsınlar.", borc(1), 3), ("Kursla öğretmen yapılsınlar.", kurum(1), 6)],
+       "Dönem 10, cilt 19, 65. birleşim, 8 Mayıs 1957, s. 4-6.", False)
+
+meclis(6728, "Lastik", "1957.5.15", "1957.7.10", DPH,
+       zabit(10, 19, 68, "15 Mayıs 1957") + " Soru." + PR +
+       "Olay: 28 Nisan 1957'de, depremden zarar gören Köyceğiz'i gezen Başbakan'a bir otobüs sahibi seslendi: elli bin liralık arabası lastiksizlikten yatıyor. Jandarma adamı karakola götürdü." + S +
+       "İçişleri Bakanı: adamın sözünden değil, içkili ve taşkın olmasından ötürü götürüldüğünü söyledi. Kendisine beş lastik verildiğini ekledi." + S +
+       "Emrullah Nutku (Trabzon): adamın mektubunu okudu; sözü durmadan kesildi. Kesenlere: “Bu mektubu hürmetle dinlemek mecburiyetindesiniz, çünkü, sizler onun vekilisiniz.” (Gürültüler.)" + PR +
+       "Lastik isteyen adam için hükümet ne diyecek?",
+       [("Serbest bırakılsın, dinlensin.", kurum(2) + pp(-5), 6), ("Lastik kurayla dağıtılsın.", gecim(-1), 6), ("Jandarma korunur.", kurum(-1) + pp(5), 3)],
+       "Dönem 10, cilt 19, 68. birleşim, 15 Mayıs 1957, s. 5-8.")
