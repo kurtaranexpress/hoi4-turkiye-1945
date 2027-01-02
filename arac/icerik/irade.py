@@ -1,8 +1,8 @@
 """Siyasi İrade ve Direnç: ilk dosya, Çiftçiyi Topraklandırma Kanunu (prototip; öteki dosyalar bu beğenilmeden açılmaz).
 
 Oyuncu 7 Haziran 1945'te birinci görüşmesi iki gün önce bitmiş, son oylaması dört gün sonraya konmuş bir tasarıyı devralır.
-1945 tek parti dönemidir: herkes aynı partidendir, açık oylamada ret pazarlığı yoktur. Oylamaya konan kanun geçer. Direnç dört yerde yaşanır: parti grubunda (madde orada yumuşar ya da gündeme alınmaz),
-komisyonda (raporu kim yazarsa), salonda (hayır diyen değil, gelmeyen çoktur) ve taşradaki uygulamada (gelmeyenler ilçelerinde işi ağırdan alır).
+1945 tek parti dönemidir: herkes aynı partidendir, açık oylamada ret pazarlığı yoktur. Oylamaya konan kanun geçer. Direnç dört yerde yaşanır: parti grubunda (gündeme alınmaz),
+komisyonda (raporu kim yazarsa; madde orada yumuşar), salonda (hayır diyen değil, gelmeyen çoktur) ve taşradaki uygulamada (gelmeyenler ilçelerinde işi ağırdan alır).
 Meclis aritmetiği ve koalisyon çok partili seçimden sonra açılacak ayrı bir iştir; burada yapılmadı. Yeri: say() grup ağırlıklarını AK'den alır, ACIK, kanun çıkana kadar yalnız tek parti hükümetinde işler; çıkmış kanunun sahadaki işi hükümet değişse de sürer.
 
 Aktörlerin tutumu kanunun o günkü metnine göredir, genel bir güç puanı değildir; ağırlıkları kuruma göre değişir (Meclis'te iskemle, sahada yavaşlatma gücü).
@@ -17,7 +17,8 @@ Kaynak: TBMM Tutanak Dergisi, 7. dönem, c. 17-18: tasarı 14 Mayıs'ta açıld�
 (69. birleşim); son oylama 11 Haziran (72. birleşim): üye 455, oy veren ve kabul 345, katılmayan 104, boş 6. Katılmayanlar arasında Menderes, Koraltan, Köprülü, Sazak, Arıkoğlu var.
 Uygulama: Kayıran ve Metintaş 2018 (dergipark 604410): 4784 sayılı Toprak İşleri Genel Müdürlüğü kanunu Temmuz 1945; dağıtım 1947'de başladı; kredi alan aile azdı.
 Aktörlerin iskemle sayıları ve tutum puanları model değeridir, tarihî ölçüm değildir. Yalnız tarihî yol 345'e ayarlandı. GRUP_ESIK (bu kadar boş sıra beklenirse grup maddeyi gündeme almaz) model kuralıdır, içtüzük hükmü değildir.
-1945'te ret (tutanak taraması, c. 14-21): 15 Ocak Şirketihayriye 277'ye 7, 29 Mayıs bütçe 368'e 5, aynı gün güven oyu 359'a 7, 27 Aralık bütçesi birkaç oy. Madde ve önerge üzerinde ise çekişme gerçektir:
+1945'te ret (tutanak taraması, c. 14-21): 15 Ocak Şirketihayriye 277'ye 7, 29 Mayıs bütçe 368'e 5, aynı gün güven oyu 359'a 7, 27 Aralık bütçesi 380'e 4. Ayrıntı: arastirma/29-meclis-1945-oylamalar-ve-toprak.md.
+104 katılmayanın hepsi direnç değildir: kırktan fazlası mazeretli, en az otuzu 321 imzalı önergenin sahibi. Anlamlı olan, sert eleştirenlerin hepsinin mazeretsiz gelmemesi. Madde ve önerge üzerinde ise çekişme gerçektir:
 9 Nisan 1945'te bir önerge işari oyla 73'e karşı 92 ile geçti (c. 16, 40. inikat); komisyonlarda 7'ye 6 çıkan kararlar var.
 Kimlikler 7000-7099."""
 import dsl
@@ -147,7 +148,7 @@ E_["kabine"] = ise(f"NOT = {{ check_variable = {{ {V}bakan = t45_kl_tarim }} }}\
 hiz = kur_("hiz", 1) + "".join(ise(k, ek("hiz", n)) for k, n in (
     (_b("t45_toprak_ciddi"), 1), (_b(V + "hazir"), 1), (_b(V + "kredi"), 1), (_b(V + "17"), 2), (_b(V + "kom_kadro"), 1), (_b(V + "kom_parti"), 1), (_b(V + "kom_aga"), -1), (_b(V + "ertelendi"), -1),
     (TOPRAKCI, 1), (SAHIPCI, -1), (vu(V + "s_kadro", 30), 1), (va(V + "s_kadro", 0), -1), (va(V + "s_aga", -10), -1), (va(V + "s_aga", -50), -1), (va("t45_kurum", 20), -1), (vu("t45_kurum", 35), 1), (va(V + "bilgi", 35), -1),
-    (vu(V + "yok", 105), -1), (vu(V + "yok", 135), -1), (_b(V + "zor"), -1)))   # gelmeyen illerinde ağırdan alır; zorla getirilen de
+    (vu(V + "yok", 125), -1), (vu(V + "yok", 145), -1), (_b(V + "zor"), -1)))   # 110 o yılın olağan sayısıdır (77-171), ceza ancak fazlasına; zorla getirilen de ağırdan alır
 E_["saha_ay"] = (hiz + sinir("hiz", 0, 8) + ek("yer", f"{V}hiz") + ek("defter", f"{V}hiz")
     + ise(va(V + "bilgi", 55), f"set_variable = {{ {V}h = 55 }}\nsubtract_from_variable = {{ {V}h = {V}bilgi }}\nmultiply_variable = {{ {V}h = 0.12 }}\n" + ek("defter", f"{V}h"))
     + "".join(ise(es("kapsam", n), sinir("yer", 0, c)) for n, c in ((1, 45), (2, 75), (3, 100))) + sinir("defter", 0, 100)
@@ -198,7 +199,7 @@ O("t45.7000", "Masada Bulduğun Tasarı", "Çiftçiye toprak dağıtılması hak
     ("Tasarı bu hâliyle, 11 Haziran'da oylansın. (Tarihî)", gizli(bayrak(V + "tarihi")) + TARIHI_GUN, 12),
     ("İtiraz edilen maddelere bir daha bakılsın.", takvim(30) + tut(aga=(10, 1), kadro=(-8, 2)), 4),
     ("Görüşme ertelensin, önce mutabakat.", gizli(bayrak(V + "ertelendi") + kur_("asama", 2)) + tut(aga=(20, 15), muh=(8, 15), kadro=(-15, 16), koy=(-18, 16)) + pp(25), 3)], R("meclis2"), {
-    "n": "Tek partinin Meclis'inde hayır oyu nadirdi, boş sıra değildi. Bir tasarının ne kadar istendiği, kabul sayısından çok gelmeyenlerin listesinden okunurdu."})
+    "n": "Tek partinin Meclis'inde hayır oyu nadirdi. Pazarlık kürsüden önce biterdi: komisyonda, imza toplanan koridorda, Başbakan'ın odasında."})
 
 # ================================================================ 2. Oyuncunun dört hamlesi
 def VAZ(n): return ("Şimdi değil.", gizli(f"clr_country_flag = {V}y{n}\n"), 1)
@@ -211,7 +212,7 @@ O("t45.7011", "Tazminat ve Kredi", "Tasarıya göre alınan toprağın bedeli yi
     ("Bedelin yarısı peşin ödensin.", HAMLE + borc(5) + gizli(bayrak(V + "pesin")) + tut(aga=(25, 3), tic=(12, 3), koy=(-5, 3)), 4, _nb(V + "pesin")),
     ("Köylüye tohum ve öküz kredisi sözü ver.", HAMLE + soz(3) + tut(koy=(20, 4), kadro=(12, 4), tic=(-5, 4)), 6, OLUR(3)),
     ("Bankalar tahvili teminat sayacak, söz ver.", HAMLE + soz(7) + tut(tic=(30, 24), aga=(10, 3)), 5, OLUR(7)), VAZ(2)], R("ziraatb"), {
-    "n": "Kanun kredi vaat ediyordu. 1947-50 arasında toprak alanların küçük bir bölümü kredi alabildi; aile başına ortalama iki yüz lira kadardı."})
+    "n": "Meclis son anda tahvilin ilk bin lirasının peşin ödenmesini kabul etti. Kanun kredi de vaat ediyordu. 1947-50 arasında toprak alanların küçük bir bölümü kredi alabildi; aile başına ortalama iki yüz lira kadardı."})
 O("t45.7012", "Parti Disiplini", "Herkes aynı partiden. Grupta karar alırsın, kimse ayağa kalkıp hayır demez; en fazla o gün hasta olur. Genel Sekreterlik iki taslak hazırladı: biri grup kararı, öteki gelmeyenlerin adını isteyen bir yazı.\\n\\nYazının altına not düşülmüş: bu yazı gittikten sonra illerden gelen raporlarda herkes kanunu destekliyor görünür. Disiplin nereye kadar?", [
     ("Grup kararı alınsın.", HAMLE + ipucu("dis1", "Oylamaya katılım §Gartar§!.") + gizli(ek("disiplin", 0.10)) + tut(tes=(12, 5), muh=(-15, 5), aga=(-6, 5)) + haber(-15), 6),
     ("Gelmeyen partiden çıkarılsın.", HAMLE + ipucu("dis2", "Oylamaya katılım §Gçok artar§!.") + gizli(ek("disiplin", 0.28) + bayrak(V + "zor")) + tut(tes=(5, 6), muh=(-35, 6), aga=(-20, 6)) + haber(-35) + rejim(-0.03) + gizli(ek("devir", 8)), 2),
@@ -226,14 +227,14 @@ O("t45.7013", "Komisyona Geri", "Tasarı geçici komisyona dönerse takvim en az
 
 # ================================================================ 3. Oylama
 KAPS = metin("IrKapsam", (es("kapsam", 3), "On yedinci madde metinde duruyor: işleyenin sürdüğü tarla ona verilebilir."), (es("kapsam", 2), "On yedinci madde kaldı, sahibine bırakılan pay büyütüldü."), ("", "On yedinci madde metinden çıktı; dağıtım hazine toprağı ile en büyük çiftliklere kaldı."))
-YOKLUK = metin("IrYokluk", (vu(V + "yok", 112), "Salondan çıkanlar kabul sayısını değil, gelmeyenlerin adlarını konuşuyordu. Boş kalan sıraların sahipleri kendi illerine dönmüş."), (vu(V + "yok", 92), "Aleyhte konuşmuş olanların çoğu hayır demedi, salona gelmedi."), (_b(V + "zor"), "Salon doluydu. Kimse niçin geldiğini söylemedi."), ("", "Salon doluydu. Kürsüde itiraz edenlerin bir kısmı da kabul verdi."))
+YOKLUK = metin("IrYokluk", (vu(V + "yok", 125), "Salondan çıkanlar kabul sayısını değil, gelmeyenlerin adlarını konuşuyordu. Birkaçı o sabah ilinin trenine binmiş."), (vu(V + "yok", 92), "Gelmeyenlerin çoğu izinli ya da görevde. Kanunu kürsüde en sert eleştirenler de hayır demedi, gelmedi."), (_b(V + "zor"), "Salon doluydu. Kimse niçin geldiğini söylemedi."), ("", "Salon doluydu. Kürsüde itiraz edenlerin bir kısmı da kabul verdi."))
 BAS = bayrak("t45_toprak_ciddi")
 O("t45.7005", "Açık Oyun Sonucu", f"TÜRKİYE BÜYÜK MİLLET MECLİSİ. Zabıt özeti.\\n\\nÇiftçiyi Topraklandırma Kanunu kabul edildi. Üye sayısı 455. Kabul: [?{V}kabul|0]. Ret: yok. Oya katılmayan ve boş: [?{V}yok|0].\\n\\n{KAPS} {YOKLUK}\\n\\nKanunu yürütecek olan Bakanlar Kurulu. İlk emir ne olacak?", [
     ("Kadastro ekipleri bu yaz köye insin.", BAS + borc(2) + ist(-0.02) + tut(koy=(10, 19), aga=(-8, 19), kadro=(8, 19)), 5),
     ("Önce teşkilat kurulsun, sonra ölçü.", kurum(2) + pp(-35) + gizli(bayrak(V + "mudur")) + tut(kadro=(18, 21), koy=(-6, 18)), 6),
     ("Hazine toprağından başlansın.", saha(5) + tut(aga=(15, 1), koy=(-10, 2), kadro=(-5, 2)), 8),
     ("Kanun çıktı, uygulamayı zamana bırakalım. (Tarihî)", ist(0.02) + pp(25) + tut(aga=(10, 15), koy=(-10, 18), kadro=(-12, 18)), 12)], R("ulusmeclis"), {
-    "n": "11 Haziran 1945'te 455 üyeden 345'i oy verdi, hepsi kabul dedi; 104 kişi katılmadı. Menderes, Koraltan, Köprülü ve Sazak katılmayanlar arasındaydı.",
+    "n": "11 Haziran 1945'te 455 üyeden 345'i oy verdi, hepsi kabul dedi; 104 kişi katılmadı, bu o yıl olağan bir sayıydı. Ama Menderes, Koraltan, Köprülü, Sazak ve Bayar mazeretsiz yoktu. İki hafta önce bütçeye hayır diyebilmişlerdi.",
     "k": "Toprak reformu Atatürk'ün 1937 Meclis konuşmasındaki vasiyetiydi: topraksız çiftçi bırakılmamalı. Onu kendi sıralarımızdaki ağalar boğdu.",
     "m": "Jandarma dipçiğiyle vergi toplayan devlet birden köylünün dostu kesildi. Köylü tapudan önce bir gün rahat bırakılmak istiyordu.",
     "t": "Köy, milletin ruh köküdür. Ona toprak vermek iyi; ruhunu Ankara'dan gönderilen broşürle değiştirmeye kalkmak başka.",
@@ -277,11 +278,11 @@ O("t45.7029", "Kaydını Aldıranlar", "Nüfus müdürlüğünün üç aylık ce
 O("t45.7030", "Bütçede İki Kalem", "Genelkurmay'dan gelen yazı kısa. Toprak bedelinin yarısını peşin ödeyen karar, bu yılın giyim ve yem ödeneğiyle aynı aya düşüyor. Ordu hâlâ silah altında, sınırda iki kış geçirdi.\\n\\nYazıda kanun hakkında tek söz yok. Ordu toprağı tartışmıyor, parayı soruyor. Hangi kalem bekleyecek?" + KUR, [
     ("Peşin ödeme seneye kalsın.", gizli("clr_country_flag = " + V + "pesin\n") + tut(aga=(-25, 12), tic=(-10, 12)) + guven(-6), 5), ("Ordunun kalemi beklesin.", subay(6) + sd(-0.01), 4), ("İkisi de ödensin, borçla.", borc(5), 6)], R("sarikamis3"), {
     "n": "Gerçek olan: 1945'te ordunun büyük kısmı hâlâ silah altındaydı ve savunma bütçenin en büyük kalemiydi. Yazışma kurgudur."})
-O("t45.7032", "Gruptan Dönen Madde", "Parti grubu dün gece toplandı; zaptı Meclis'e gönderilmedi. Masaya gelen nüshada on yedinci maddenin altına kurşun kalemle bir fıkra eklenmiş: sahibine kalacak pay büyüyor.\\n\\nFıkrayı kimin yazdığını soran olmadı. Toplantıda herkes kanundan yana konuşmuş, sonra herkes bir kelime değiştirmiş. Metin bu gece basılacak. Hangi nüsha matbaaya gidecek?" + KUR, [
+O("t45.7032", "Komisyondan Dönen Madde", "Geçici Komisyon dün gece bir kez daha toplandı. Masaya gelen nüshada on yedinci maddenin altına kurşun kalemle bir fıkra eklenmiş: sahibine kalacak pay büyüyor.\\n\\nFıkrayı kimin yazdığını soran olmadı. Toplantıda herkes kanundan yana konuşmuş, sonra herkes bir kelime değiştirmiş. Metin bu gece basılacak. Hangi nüsha matbaaya gidecek?" + KUR, [
     ("Fıkra kalsın, metin böyle basılsın.", ipucu("k2", "Kanunun kapsamı §Ydaralır§!.") + gizli(kur_("kapsam", 2)) + DEG + tut(aga=(22, 1), tes=(6, 9), koy=(-12, 2), kadro=(-12, 2)), 5),
-    ("Eski nüsha basılsın. Fıkrayı grupta ben geri alırım.", pp(-35) + tut(aga=(-14, 23), tes=(-8, 23), kadro=(10, 21)), 5),
+    ("Eski nüsha basılsın. Komisyona ben gideceğim.", pp(-35) + tut(aga=(-14, 23), tes=(-8, 23), kadro=(10, 21)), 5),
     ("Fıkranın sahibi çıkıp kürsüde savunsun.", haber(12) + pp(-15) + tut(muh=(10, 10), aga=(-6, 23), tes=(-12, 23)), 4)], R("dizgi"), {
-    "n": "Gerçek olan: tek parti yıllarında çekişme açık oylamada değil, grupta, komisyonda ve maddenin yazılışında yaşanırdı. 9 Nisan 1945'te bir önerge el kaldırılarak 73'e karşı 92 oyla geçti. Fıkra ve toplantı kurgudur."})
+    "n": "Gerçek olan: komisyon orta mülke iki bin dönümlük taban koymuştu; Başbakan Saraçoğlu komisyona geldikten sonra taban elli dönüme kadar indi, madde üçüncü kez yazıldı. Fıkra ve gece toplantısı kurgudur."})
 O("t45.7031", "Çekmecede Hazır Metin", "Bakanlıktaki kadro beklerken boş durmamış. Gündemden çekilen tasarının yerine yeni bir metin yazmışlar; bedel cetveli, tip sözleşme, köy köy takvim eklemişler.\\n\\nBunu senden izin almadan yaptılar. Metin şimdi üç gazetecinin elinde de var. Tasarı bu hâliyle eskisinden sağlam, ama gündemi artık sen değil onlar belirliyor. Ne yapılacak?" + KUR, [
     ("Metni sahiplen. Hükümetin tasarısı budur.", tut(kadro=(18, 7), tes=(12, 9), aga=(-12, 8), koy=(10, 9)) + DEG + pp(-15), 5), ("Teşekkür et, çekmeceye koy.", tut(kadro=(-15, 23), aga=(8, 15)), 6), ("Kim sızdırdı, bulunsun.", haber(-20) + tut(kadro=(-28, 6)), 3)], R("disisleri"), {
     "n": "Gerçek olan: toprak tasarısı 1930'lardan beri bakanlıklarda yazılıp bekletilmişti. Kanunu yaşatan, hükümetlerden uzun süre masada kalan memurlardı. Bu metin kurgudur."})
@@ -302,7 +303,8 @@ E_["tahvil_ver"] = bayrak(V + "tahvil") + _ol(ek("shamle", 1) + ses(tic=(15, 25)
 SOZ_AD = metin("IrSonSoz", *((es("son", i), m) for i, (_, m, *_) in SOZ.items())); KIME = metin("IrKime", *((es("son", i), AK[x[0]][0]) for i, x in SOZ.items()))
 O("t45.7040", "Tutulmayan Söz", f"Defterde bir satırın karşısı boş kaldı.\\n\\nSöz: {SOZ_AD}. Muhatap: {KIME}.\\n\\nKimse kapını çalmadı, kimse bağırmadı. Ama bundan sonra masaya koyacağın her söz bu satırla birlikte tartılacak; kabineyi değiştirsen de satır yerinde duruyor. Ne söyleyeceksin?", [
     ("Sözün tutulmadığını açıkça söyle.", guven(6) + pp(-20), 5), ("Şartlar değişti, de.", "", 6), ("Hiçbir şey söyleme.", guven(-5) + pp(10), 3)], GOST)
-O("t45.7041", "Kapanan Satır", f"Söz defterinde bir satır kapandı.\\n\\nSöz: {SOZ_AD}. Muhatap: {KIME}. Karşısına “yerine getirildi” yazıldı.", [("Kaydedilsin.", "", 1)], YAZ)
+O("t45.7041", "Kapanan Satır", f"Söz defterinde bir satır kapandı.\\n\\nSöz: {SOZ_AD}. Muhatap: {KIME}. Karşısına “yerine getirildi” yazıldı.", [("Kaydedilsin.", "", 1)], YAZ, {
+    "n": "Söz kürsüden verilince iş görürdü: Haziran 1945'te Recep Peker, istediği güvenceyi komisyon sözcüsü tutanağa geçirince önergesini geri çekti."})
 
 # ================================================================ 7. 1947 yazı: icraat raporu
 SOZ_SAY = lambda d, n: f"check_variable = {{ var = {V}h_{d} value = {n} compare = greater_than_or_equals }}\n"
@@ -313,7 +315,7 @@ R3 = metin("IrR3", (_nb(V + "gecti"), "Kapasite: ölçüye çıkılmadı."), (vu
 R4 = metin("IrR4", (SOZ_SAY("b", 2), "Sözler: birden çok satır boş. Bundan sonra verilecek söze kimse güvenmiyor."), (SOZ_SAY("b", 1) + SOZ_SAY("t", 1), "Sözler: tutulan da var, tutulmayan da."), (SOZ_SAY("b", 1), "Sözler: verilen söz tutulmadı."), (SOZ_SAY("t", 1), "Sözler: verilen tutuldu."), ("", "Sözler: kapanmış satır yok."))
 R5 = metin("IrR5", (vu(V + "s_koy", 50), "Topraksız köylü: kanunu kendi kanunu sayıyor."), (vu(V + "s_koy", 10), "Topraksız köylü: bekliyor, umudunu kesmedi."), (vu(V + "s_koy", -30), "Topraksız köylü: kendi işine döndü, sormuyor."), ("", "Topraksız köylü: kandırıldığını söylüyor."))
 R6 = metin("IrR6", (_b(V + "cephe") + va(V + "s_muh", -30), "\\n\\nGeriye bakınca: hürriyet isteyenle toprağını koruyan, ikisine birden hayır dendiği gün yan yana geldi."), (vu(V + "devir", 20), "\\n\\nGeriye bakınca: büyük çiftlikler kanunla değil, tapuda bölünerek küçüldü. Ankara'ya kimse haber vermedi."), (va(V + "bilgi", 40), "\\n\\nGeriye bakınca: baskı arttıkça raporlar güzelleşti. Yanlış olanı kimse yazmadı."),
-           (va(V + "s_kadro", 0) + GECTI, "\\n\\nGeriye bakınca: kanuna kimse hayır demedi, imza bekleyen evrak durdurdu."), (_nb(V + "gecti"), "\\n\\nGeriye bakınca: bekletmek sahipleri yatıştırdı, mesele de olduğu yerde kaldı."), (vu(V + "yok", 112), "\\n\\nGeriye bakınca: kanuna hayır diyen çıkmamıştı. İşin en ağır yürüdüğü iller, oylamaya gelmeyenlerin illeri."), ("", ""))
+           (va(V + "s_kadro", 0) + GECTI, "\\n\\nGeriye bakınca: kanuna kimse hayır demedi, imza bekleyen evrak durdurdu."), (_nb(V + "gecti"), "\\n\\nGeriye bakınca: bekletmek sahipleri yatıştırdı, mesele de olduğu yerde kaldı."), (vu(V + "yok", 125), "\\n\\nGeriye bakınca: kanuna hayır diyen çıkmamıştı. İşin en ağır yürüdüğü iller, oylamaya gelmeyenlerin illeri."), ("", ""))
 IYI_, DAR_, YOK_ = GECTI + es("kapsam", 3) + vu(V + "yer", 55), GECTI + degil(es("kapsam", 3) + vu(V + "yer", 55)), _nb(V + "gecti")
 O("t45.7090", "İcraat Raporu", f"HÜKÜMET RAPORU. Toprak işleri, Haziran 1945 ile Haziran 1947 arası.\\n\\n{R1}\\n{R2}\\n{R3}\\n{R4}\\n{R5}{R6}\\n\\nRapor Meclis'e böyle mi gidecek?", [
     ("Olduğu gibi okunsun.", kurum(3) + pp(-25) + guven(8), 6), ("Eksikler takvime bağlansın, sonra okunsun.", kurum(1) + borc(2) + saha(4), 5, GECTI), ("Özet yeter.", pp(35) + haber(-15), 5), ], R("sayistay"), {
