@@ -145,3 +145,107 @@ kurgu(2416, "Rehin Tapu", _b("t45_toprak_ciddi") + _nb("t45_toprak_tuttu") + "da
        ("Kanundaki ortakçılık yasağı gerçekten uygulansın.", kurum(2) + pp(-10), 6),
        ("Serbest anlaşma. Devlet karışmaz.", gecim(1) + pp(5), 5)], YAZI,
       "Gerçek olan: 1945 kanunuyla toprak alanlara makine ve donatım desteği verilemedi, kredi yetersiz kaldı. Kanun bu toprakta ortakçılığı yasakladı, ortakçılık yine sürdü. Köy ve sayılar kurgudur.", 25)
+
+
+# ---- 1951-61'in sessiz ayları: iktidardan bağımsız, takvime bağlı küçük sahneler (2417-2430).
+# Mod işinin ölçümünde iki üç ay olaysız geçen pencerelere yazıldı; nabız havuzu (icerik/nabiz.py) sessizlikte bunları öne çeker.
+def ara(a, b): return f"date > {a}\ndate < {b}\n"
+
+
+kurgu(2417, "Arzuhalci", ara("1952.12.1", "1953.2.20"),
+      "Postanenin önündeki arzuhalcinin daktilosu bozuldu. Kasabada mektubunu kendisi yazamayan çok: askerdeki oğula, mahkemeye, tapuya. Üç gündür kuyruk var, arzuhalci elle yazıyor, yetişmiyor. Posta müdürü bir teklif getirdi: ortaokulun son sınıfı, haftada iki öğleden sonra, bedava yazsın. Arzuhalci karşı: ekmeği bu.",
+      [("Talebeler yazsın, arzuhalci başlarında dursun, yevmiyeli.", kurum(1) + borc(1), 8),
+       ("Daktiloyu tamir ettirin, gerisi onun işi.", "", 8),
+       ("Akşam kursu açılsın: herkes kendi mektubunu yazsın.", kurum(1) + gecim(-1), 6)], YAZI,
+      "Gerçek olan: 1950 sayımında altı yaşından büyük nüfusun ancak üçte biri okuma yazma biliyordu; kadınlarda oran beşte biri bulmuyordu. Kasaba ve arzuhalci kurgudur.", 60)
+
+kurgu(2418, "Kahvenin Radyosu", ara("1953.1.1", "1953.3.1"),
+      "Bir köy kahvesine pilli radyo geldi. Kahveci ajans saatinde sesi açıyor, köy toplanıyor. Geçen hafta radyo buğdayın Ankara'daki fiyatını söyledi. Ertesi gün tüccar geldi, eski fiyatı verdi. Köylü satmadı. Tüccar kahveciye gitti: pili o alacak, yeter ki ajans saatinde müzik çalsın. Kahveci ne yapacağını muhtara sordu, muhtar kaymakama.",
+      [("Radyo ajansı okusun. Pili köy sandığı alsın.", gecim(-1) + kurum(1), 8),
+       ("Kahve kahvecinin. Ne çalacağına o karar verir.", "", 6),
+       ("Her köy odasına bir radyo, fiyat bülteniyle.", gecim(-1) + borc(1), 6)], MEYDAN,
+      "Gerçek olan: Türkiye'de radyo sayısı 1950'de üç yüz bin dolayındaydı, on yılda bir milyonu geçti; köyde radyo çoğu kez tek ve kahvedeydi. Köy ve tüccar kurgudur.", 60)
+
+kurgu(2419, "Tescil", ara("1953.11.1", "1954.1.20"),
+      "Nüfus memuru bir dağ köyünden döndü, defteri kabarık. Köyde otuz iki çocuk kayıtsız: ana babaları imam nikâhlı, resmî nikâh yok, doğum kâğıdı yok. En büyüğü on dokuzunda, askere çağrılamıyor, okula da yazılamamış. Memur hepsini yazmaya hazır. Kanun önce ana babanın nikâhını istiyor; dedelerin bir kısmı da kayıtsız çıktı.",
+      [("Çocuklar bugün yazılsın, nikâhlar arkadan gelsin.", kurum(1) + gecim(-1), 9),
+       ("Önce nikâh. Memur köyde kalsın, topluca kıysın.", kurum(1), 7),
+       ("Kanun neyse o. Kâğıdı olan gelsin.", pp(5), 3)], YAZI,
+      "Gerçek olan: resmî nikâhsız birleşmelerden doğan çocukların nüfusa yazılması için 1933'ten başlayarak birkaç kez özel kanun çıkarıldı; her seferinde yüz binlerce çocuk tescil edildi. Köy ve sayılar kurgudur.", 60)
+
+kurgu(2420, "Yarım Bilet", ara("1953.12.8", "1954.1.25"),
+      "Yılbaşı çekilişinde büyük ikramiyenin yarısı bir kasabaya çıktı. Bileti dokuz kişi ortak almış: bir dairenin odacısı, kâtipleri, bir de müdür. Müdür parayı koymuş, ama bileti almaya odacıyı yollamış; biletin arkasında yalnız odacının adı var. Şimdi dokuz kişi kaymakamın kapısında. Sekizi aynı şeyi anlatıyor. Odacı susuyor.",
+      [("Dokuz pay. Tutanağı kaymakam yazsın.", kurum(1), 9),
+       ("Bilet kimin adınaysa onun. Gerisi mahkemelik.", "", 5),
+       ("Odacı konuşsun. Ne derse o.", "", 6)], MEYDAN,
+      "Gerçek olan: Millî Piyango İdaresi 1939'da kuruldu; yılbaşı çekilişi 1950'lerde radyodan izlenen büyük olaylardandı, biletler çoğu kez ortak alınırdı. Kasaba ve dokuz ortak kurgudur.", 70)
+
+kurgu(2421, "Buzun Üstünde", ara("1954.2.18", "1954.3.25"),
+      "Boğaz'a buz geldi. Tuna'dan kopan kütleler Karadeniz'i geçip kıyıya yığıldı, vapur seferleri durdu. Çocuklar buzun üstünde yürüyor, fotoğrafçılar da. Liman reisi yasak levhası diktirdi; levhanın önünde poz veriyorlar. Karşıya geçemeyen bir ebe var. Bir balıkçı onu sandalla, buzların arasından geçirmeyi teklif etti. Liman reisi izin vermiyor.",
+      [("Balıkçı geçirsin, yanında liman motoru gitsin.", kurum(1), 9),
+       ("Yasak yasaktır. Ebe karşıdan bulunsun.", "", 5),
+       ("Levhayı kaldırın, buza nöbetçi dikin.", "", 5)], MEYDAN,
+      "Gerçek olan: Şubat 1954'te Tuna ağzından gelen buzlar İstanbul Boğazı'nı doldurdu; insanlar buzun üstünde yürüdü, seferler günlerce aksadı. Ebe ve balıkçı kurgudur.", 90)
+
+kurgu(2422, "Vurgun", ara("1956.6.10", "1956.9.1"),
+      "Bir sünger teknesi limana erken döndü. Dalgıçlardan biri vurgun yemiş; belden aşağısı tutmuyor. Yirmi iki yaşında. Kaptan onu yeniden suya indirip ağır ağır çıkarmış, bildiği tek ilaç bu. Kasabada hekim yok, en yakın hastane iki gün. Reisler bu yıl daha derine iniyor, çünkü sığdaki sünger bitti. Liman başkanı bir yazı yazdı: ne yapılsın?",
+      [("Kasabaya hekim ve bir basınç odası.", borc(1) + gecim(-1), 8),
+       ("Derinlik sınırı konsun, tekneler denetlensin.", kurum(1), 7),
+       ("Deniz işidir. Yaralıya bir maaş bağlansın.", "", 5)], MEYDAN,
+      "Gerçek olan: Ege ve Akdeniz kıyılarında süngercilik 1950'lerde birçok kasabanın geçimiydi; vurgun her yıl can aldı, kurtulanların çoğu sakat kaldı. Tekne ve dalgıç kurgudur.", 60)
+
+kurgu(2423, "Yazlık Sinema", ara("1956.7.1", "1956.9.20"),
+      "Kasabaya yazlık sinema açıldı: bir arsa, bir perde, tahta sandalyeler. İlk hafta bir köy filmi oynadı. Filmdeki ağa kötü adamdı. Kasabanın ağası ön sıradaydı; ikinci makarada kalktı, gitti. Ertesi gün arsanın sahibi sinemacıya kirayı iki katına çıkardı. Arsa ağanın. Sinemacı belediyeye geldi: ya başka arsa, ya başka film.",
+      [("Belediye arsası verilsin. Filmi seyirci seçer.", kurum(1) + pp(-5), 8),
+       ("Sinemacı ağayla kendi anlaşsın.", "", 7),
+       ("Filmler önce kaymakamlıkta seyredilsin.", kurum(-1), 3)], MEYDAN,
+      "Gerçek olan: 1950'lerde yerli film sayısı hızla arttı, sinema Anadolu kasabalarına yazlık bahçelerle girdi; köy ve ağa hikâyeleri en çok seyredilenlerdendi. Kasaba ve sinemacı kurgudur.", 60)
+
+kurgu(2424, "Kapak", _NKOM + ara("1956.9.15", "1956.12.1"),
+      "Berber dükkânına renkli bir haftalık dergi geliyor. Kapağında her hafta başka bir kadın: bir artist, bir tayyareci, bir tenis şampiyonu. Berber kapakları aynanın kenarına sıralıyor. Geçen hafta bir müşteri itiraz etti, oğlu tıraş olurken bakıyormuş. Bu hafta müşterinin kızı geldi, on altısında: tayyareci kapağını istiyor, parasını vermeye hazır.",
+      [("Berberin aynası berberin. Kapak da kızın.", "", 9),
+       ("Dergiden bir tane de kız lisesinin kitaplığına.", kurum(1), 7),
+       ("Kapaklar içeride dursun, ayna boş kalsın.", "", 4)], YAZI,
+      "Gerçek olan: renkli baskılı haftalık “Hayat” dergisi Nisan 1956'da çıkmaya başladı, kısa sürede yüz binleri buldu; berberde, muayenehanede elden ele dolaştı. Berber ve müşterileri kurgudur.", 60)
+
+kurgu(2425, "Çadır", ara("1957.6.5", "1957.8.15"),
+      "Deprem üstünden iki hafta geçti. Köy çadırda. Kızılay'ın çadırları sayıyla geldi: hane başına bir tane. Köyde bir hane var ki kırk yıldır iki kardeş aynı avluda, küs oturuyor. Şimdi aynı çadırı paylaşmaları isteniyor. Büyük kardeş dışarıda yatıyor. Muhtar bir çadır daha istedi. Gerekçe hanesine “küslük” yazdı; dağıtım memuru bunu kabul edemiyor.",
+      [("Bir çadır daha. Gerekçeyi memur bulsun.", "", 9),
+       ("Sayı sayıdır. Öbür köyler de bekliyor.", "", 5),
+       ("Evleri önce o avludan başlayarak yapın: iki ev.", borc(1) + gecim(-1), 6)], MEYDAN,
+      "Gerçek olan: 26 Mayıs 1957'de Bolu'nun Abant çevresinde büyük bir deprem oldu; binlerce ev yıkıldı, köyler yazı çadırda geçirdi. Köy ve iki kardeş kurgudur.", 80)
+
+kurgu(2426, "Öksürük", ara("1957.8.15", "1957.10.25"),
+      "Dünyayı dolaşan grip limandan şehre girdi. Ölen az, yatan çok: tramvay seferleri seyrekleşti, fırınlarda usta kalmadı. Okulların açılmasına bir hafta var. Sağlık müdürü ertelemek istiyor. Maarif müdürü istemiyor; geçen yıl da yarım kaldı. Bir ilkokul öğretmeni kendi çözümünü yazmış: dersler bahçede, hava iyi, sıralar dışarı.",
+      [("Okullar iki hafta gecikerek açılsın.", "", 8),
+       ("Zamanında açılsın, dersler bahçede.", kurum(1), 7),
+       ("Zamanında, sınıfta. Grip dediğin nezledir.", gecim(1) + kurum(-1), 3)], MEYDAN,
+      "Gerçek olan: 1957'de Uzak Doğu'da başlayan grip salgını birkaç ayda bütün dünyayı dolaştı, yazın sonunda Türkiye'ye de ulaştı. Şehir ve öğretmen kurgudur.", 70)
+
+kurgu(2427, "Deplasman", ara("1958.9.10", "1958.11.25"),
+      "Kasabanın futbol takımı ilk kez başka bir şehre maça gidecek. Otobüs parası yok. Belediye reisi kamyonunu verdi, kaymakam benzini. Maçtan bir gün önce karşı takımın şehrinden bir telgraf geldi: sahaları çamur, maçı bizim kasabada oynamak istiyorlar. Bizim sahanın yarısında pazar kuruluyor, pazar günü de maç günü.",
+      [("Pazar o hafta meydana taşınsın.", "", 9),
+       ("Maç pazarla birlikte oynansın, yarı sahada.", "", 4),
+       ("Kasabaya gerçek bir saha. Pazar da yerinde kalsın.", borc(1) + gecim(-1), 6)], MEYDAN,
+      "Gerçek olan: bütün yurdu kapsayan Millî Lig Şubat 1959'da başladı; ondan önce lig şehir şehir oynanır, kasaba takımları kendi imkânıyla yola çıkardı. Kasaba ve maç kurgudur.", 60)
+
+kurgu(2428, "Çamaşır Günü", _NKOM + ara("1958.10.1", "1958.12.15"),
+      "Kasabanın eczacısı karısına Avrupa'dan çamaşır makinesi getirtti. Gümrükten çıkması üç ay sürdü. İlk çamaşır günü mahallenin kadınları seyre geldi. Makine yıkadı, sıkamadı; onu yine elle sıktılar. Eczacının karısı bir fikir söyledi: makine evde durmasın, mahalle sırayla kullansın, elektriği herkes ödesin. Eczacı gümrükte ödediği parayı hatırlattı.",
+      [("Bu makineden burada yapacak bir fabrika aransın.", gecim(-1) + borc(1), 7),
+       ("Güzel fikir, ama ev onların. Karışma.", "", 8),
+       ("Gümrük böyle mallardan indirilsin.", gecim(-1) + bati(1), 5)], SANAYI,
+      "Gerçek olan: Türkiye'de ilk yerli çamaşır makinesi 1959'da, ilk yerli buzdolabı 1960'ta üretildi; ondan önce ikisi de yalnız ithal maldı. Eczacı ve mahalle kurgudur.", 60)
+
+kurgu(2429, "Pansiyon", _NKOM + ara("1959.6.10", "1959.8.25"),
+      "Bir kıyı kasabasına sırt çantalı iki yabancı geldi, bir karı koca. Otel yok. Balıkçının dul gelini odasını verdi, parasını aldı, yemeklerini de pişirdi. Bir hafta kaldılar. Giderken adresini yazdırdılar: arkadaşları da gelecekmiş. Kasabada konu bu. Kaymakama iki dilekçe geldi: biri kadının pansiyon ruhsatı için, öteki kadının kendisi için.",
+      [("Ruhsat verilsin. İkinci dilekçe dosyaya.", gecim(-1) + kurum(1), 9),
+       ("Ruhsat için bir usul yazılsın, sonra bakılır.", "", 6),
+       ("Yabancıyı otel ağırlar. Otel yoksa gelmesin.", "", 3)], MEYDAN,
+      "Gerçek olan: 1950'lerin sonunda Türkiye'ye yılda yüz bin dolayında yabancı geliyordu; kıyı kasabalarının çoğunda otel yoktu, ilk konuklar evlerde kaldı. Kasaba ve pansiyon kurgudur.", 60)
+
+kurgu(2430, "İki Nöbet", ara("1959.8.20", "1959.10.20"),
+      "Okul açıldı, sıra yetmedi. Birinci sınıfa yüz kırk çocuk yazıldı; derslik bir tane, öğretmen bir tane. Müdür sınıfı ikiye böldü: sabahçılar, öğlenciler. Öğretmen iki nöbeti de tutuyor, sesi kısıldı. Veliler bir odalı bir ev gösterdi, kirasını kendileri ödeyecek. Müfettiş evi gezdi: penceresi küçük, yönetmeliğe uymuyor.",
+      [("Ev şimdilik sınıf olsun. Pencere büyütülür.", kurum(1), 9),
+       ("İkinci bir öğretmen, bu ay içinde.", borc(1) + gecim(-1), 7),
+       ("Yönetmelik yönetmeliktir. İki nöbet sürsün.", "", 3)], MEYDAN,
+      "Gerçek olan: Türkiye'nin nüfusu 1950'de yirmi bir milyondu, 1960'ta yirmi sekiz milyona yaklaştı; okullar yetişmedi, ikili öğretim olağan hâle geldi. Okul ve sayılar kurgudur.", 60)
