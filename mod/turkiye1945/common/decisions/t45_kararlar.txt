@@ -1377,6 +1377,14 @@ t45_kuzey = {
 			}
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5550 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5550
+				country_event = { id = t45.5550 days = 13 }
+			}
 			custom_effect_tooltip = t45_catlak_p5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_catlak value = 5 }
@@ -1410,6 +1418,14 @@ t45_kuzey = {
 			}
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5555 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5555
+				country_event = { id = t45.5555 days = 13 }
+			}
 			custom_effect_tooltip = t45_catlak_p4_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_catlak value = 4 }
@@ -3040,6 +3056,14 @@ t45_sandik = {
 			NOT = { has_country_flag = t45_jandarma_cekildi }
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5535 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5535
+				country_event = { id = t45.5535 days = 12 }
+			}
 			set_country_flag = t45_jandarma_cekildi
 			custom_effect_tooltip = t45_kurum_p4_tt
 			hidden_effect = {
@@ -3072,6 +3096,14 @@ t45_sandik = {
 			NOT = { has_country_flag = t45_yolvergisi_kalkti }
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5540 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5540
+				country_event = { id = t45.5540 days = 12 }
+			}
 			set_country_flag = t45_yolvergisi_kalkti
 			custom_effect_tooltip = t45_gecim_m3_tt
 			hidden_effect = {
@@ -3103,6 +3135,14 @@ t45_sandik = {
 			has_government = neutrality
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5545 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5545
+				country_event = { id = t45.5545 days = 10 }
+			}
 			set_country_flag = t45_ezan_serbest
 			add_stability = 0.03
 			add_power_balance_value = { id = t45_rejim value = 0.02 }
@@ -15398,6 +15438,14 @@ t45_komsular = {
 		}
 		days_re_enable = 240
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5520 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5520
+				country_event = { id = t45.5520 days = 13 }
+			}
 			custom_effect_tooltip = t45_sov_m7_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_soviet value = -7 }
@@ -15433,6 +15481,14 @@ t45_komsular = {
 		}
 		days_re_enable = 240
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5515 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5515
+				country_event = { id = t45.5515 days = 12 }
+			}
 			custom_effect_tooltip = t45_bati_p5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_west value = 5 }
@@ -15465,6 +15521,14 @@ t45_komsular = {
 		}
 		days_re_enable = 240
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5505 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5505
+				country_event = { id = t45.5505 days = 11 }
+			}
 			custom_effect_tooltip = t45_bati_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_west value = 6 }
@@ -15520,6 +15584,14 @@ t45_komsular = {
 		}
 		days_re_enable = 300
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5560 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5560
+				country_event = { id = t45.5560 days = 12 }
+			}
 			custom_effect_tooltip = t45_gecim_p2_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_hard value = 2 }
@@ -15569,6 +15641,14 @@ t45_komsular = {
 		days_re_enable = 300
 		complete_effect = {
 			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5510 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5510
+				country_event = { id = t45.5510 days = 12 }
+			}
+			if = {
 				limit = { has_idea = t45_moral_1 }
 				modify_timed_idea = { idea = t45_moral_1 days = 120 }
 				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
@@ -15594,6 +15674,14 @@ t45_komsular = {
 			has_country_flag = t45_hatay_gerginligi
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5590 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5590
+				country_event = { id = t45.5590 days = 12 }
+			}
 			clr_country_flag = t45_hatay_gerginligi
 			set_country_flag = t45_suriye_ticareti
 			custom_effect_tooltip = t45_bati_p2_tt
@@ -15631,6 +15719,14 @@ t45_komsular = {
 		}
 		days_re_enable = 365
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5585 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5585
+				country_event = { id = t45.5585 days = 13 }
+			}
 			custom_effect_tooltip = t45_gecim_m5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_hard value = -5 }
@@ -15775,6 +15871,14 @@ t45_komsular = {
 		}
 		days_re_enable = 200
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5570 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5570
+				country_event = { id = t45.5570 days = 11 }
+			}
 			custom_effect_tooltip = t45_sov_p2_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_soviet value = 2 }
@@ -15851,6 +15955,14 @@ t45_komsular = {
 		}
 		days_re_enable = 300
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5575 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5575
+				country_event = { id = t45.5575 days = 12 }
+			}
 			if = {
 				limit = { has_idea = t45_moral_1 }
 				modify_timed_idea = { idea = t45_moral_1 days = 120 }
@@ -16071,6 +16183,14 @@ t45_ic = {
 		}
 		days_re_enable = 365
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5530 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5530
+				country_event = { id = t45.5530 days = 11 }
+			}
 			add_power_balance_value = { id = t45_rejim value = -0.1 }
 			custom_effect_tooltip = t45_bati_m4_tt
 			hidden_effect = {
@@ -16140,6 +16260,14 @@ t45_ic = {
 			custom_trigger_tooltip = { tooltip = t45_gecim_alt45_tt check_variable = { var = t45_hard value = 45 compare = less_than } }
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5500 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5500
+				country_event = { id = t45.5500 days = 10 }
+			}
 			if = { limit = { has_idea = t45_karneli_yillar } remove_ideas = t45_karneli_yillar }
 			add_stability = 0.04
 			custom_effect_tooltip = t45_gecim_m3_tt
@@ -16194,6 +16322,14 @@ t45_ic = {
 			}
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5525 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5525
+				country_event = { id = t45.5525 days = 12 }
+			}
 			custom_effect_tooltip = t45_gecim_m4_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_hard value = -4 }
@@ -16292,6 +16428,14 @@ t45_ic = {
 			check_variable = { var = t45_subay value = 20 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5565 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5565
+				country_event = { id = t45.5565 days = 12 }
+			}
 			custom_effect_tooltip = t45_subay_azalir_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_subay value = -14 }
@@ -16488,6 +16632,14 @@ t45_kultur = {
 			}
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5580 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5580
+				country_event = { id = t45.5580 days = 12 }
+			}
 			air_experience = 15
 			if = {
 				limit = { has_idea = t45_moral_1 }
