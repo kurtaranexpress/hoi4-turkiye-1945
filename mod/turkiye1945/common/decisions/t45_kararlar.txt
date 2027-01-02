@@ -6,8 +6,13 @@ t45_duzen = {
 		visible = {
 			NOT = { has_country_flag = t45_d_hakim }
 		}
-		days_remove = 210
+		days_remove = 126
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 1 }
+				set_variable = { t45_yeni_gun = 126 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5600 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -19,6 +24,7 @@ t45_duzen = {
 			add_stability = -0.01
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6000 } }
 			set_country_flag = t45_d_hakim
 			custom_effect_tooltip = t45_kurum_p9_tt
 			hidden_effect = {
@@ -42,8 +48,13 @@ t45_duzen = {
 		available = {
 			NOT = { has_idea = t45_hileli_sandik }
 		}
-		days_remove = 240
+		days_remove = 144
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 2 }
+				set_variable = { t45_yeni_gun = 144 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5605 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -55,6 +66,7 @@ t45_duzen = {
 			add_political_power = -20
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6001 } }
 			set_country_flag = t45_d_memur
 			custom_effect_tooltip = t45_kurum_p9_tt
 			hidden_effect = {
@@ -83,8 +95,13 @@ t45_duzen = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kurum_ust28_tt check_variable = { var = t45_kurum value = 28 compare = greater_than_or_equals } }
 		}
-		days_remove = 270
+		days_remove = 162
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 3 }
+				set_variable = { t45_yeni_gun = 162 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5610 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -96,6 +113,7 @@ t45_duzen = {
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6002 } }
 			set_country_flag = t45_d_universite
 			custom_effect_tooltip = t45_kurum_p9_tt
 			hidden_effect = {
@@ -125,8 +143,13 @@ t45_duzen = {
 			custom_trigger_tooltip = { tooltip = t45_kurum_ust38_tt check_variable = { var = t45_kurum value = 38 compare = greater_than_or_equals } }
 			NOT = { has_idea = t45_sansur }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 4 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5615 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -148,6 +171,7 @@ t45_duzen = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6003 } }
 			set_country_flag = t45_d_sendika
 			custom_effect_tooltip = t45_kurum_p10_tt
 			hidden_effect = {
@@ -178,8 +202,13 @@ t45_duzen = {
 			custom_trigger_tooltip = { tooltip = t45_kurum_ust50_tt check_variable = { var = t45_kurum value = 50 compare = greater_than_or_equals } }
 			power_balance_value = { id = t45_rejim value > 0 }
 		}
-		days_remove = 330
+		days_remove = 198
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 5 }
+				set_variable = { t45_yeni_gun = 198 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5620 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -191,6 +220,7 @@ t45_duzen = {
 			add_political_power = -40
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6004 } }
 			set_country_flag = t45_d_yuksek
 			custom_effect_tooltip = t45_kurum_p13_tt
 			hidden_effect = {
@@ -226,8 +256,13 @@ t45_duzen = {
 			custom_trigger_tooltip = { tooltip = t45_kurum_ust60_tt check_variable = { var = t45_kurum value = 60 compare = greater_than_or_equals } }
 			has_government = democratic
 		}
-		days_remove = 240
+		days_remove = 144
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 6 }
+				set_variable = { t45_yeni_gun = 144 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5625 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -239,6 +274,7 @@ t45_duzen = {
 			add_political_power = -60
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6005 } }
 			set_country_flag = t45_d_nispi
 			custom_effect_tooltip = t45_kurum_p10_tt
 			hidden_effect = {
@@ -265,8 +301,13 @@ t45_duzen = {
 			date > 1946.3.1
 			NOT = { has_country_flag = t45_d_seker }
 		}
-		days_remove = 240
+		days_remove = 144
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 7 }
+				set_variable = { t45_yeni_gun = 144 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5630 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -283,6 +324,7 @@ t45_duzen = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6006 } }
 			set_country_flag = t45_d_seker
 			346 = {
 				if = {
@@ -309,8 +351,13 @@ t45_duzen = {
 			NOT = { has_country_flag = t45_d_yol }
 			has_country_flag = t45_d_seker
 		}
-		days_remove = 210
+		days_remove = 126
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 8 }
+				set_variable = { t45_yeni_gun = 126 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5635 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -327,6 +374,7 @@ t45_duzen = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6007 } }
 			set_country_flag = t45_d_yol
 			49 = {
 				if = {
@@ -361,8 +409,13 @@ t45_duzen = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kurum_ust30_tt check_variable = { var = t45_kurum value = 30 compare = greater_than_or_equals } }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 9 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5640 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -374,6 +427,7 @@ t45_duzen = {
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6008 } }
 			set_country_flag = t45_d_plan
 			custom_effect_tooltip = t45_borc_m8_tt
 			hidden_effect = {
@@ -408,8 +462,13 @@ t45_duzen = {
 		available = {
 			has_country_flag = t45_d_plan
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 10 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5645 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -426,6 +485,7 @@ t45_duzen = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6009 } }
 			set_country_flag = t45_d_montaj
 			340 = {
 				if = {
@@ -463,8 +523,13 @@ t45_duzen = {
 			num_of_factories > 36
 			custom_trigger_tooltip = { tooltip = t45_borc_alt70_tt check_variable = { var = t45_borc value = 70 compare = less_than } }
 		}
-		days_remove = 365
+		days_remove = 219
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 11 }
+				set_variable = { t45_yeni_gun = 219 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5650 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -481,6 +546,7 @@ t45_duzen = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6010 } }
 			set_country_flag = t45_d_makine
 			347 = {
 				if = {
@@ -520,8 +586,13 @@ t45_duzen = {
 			date > 1946.6.1
 			NOT = { has_country_flag = t45_d_arsiv }
 		}
-		days_remove = 210
+		days_remove = 126
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 12 }
+				set_variable = { t45_yeni_gun = 126 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5655 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -533,6 +604,7 @@ t45_duzen = {
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6011 } }
 			set_country_flag = t45_d_arsiv
 			custom_effect_tooltip = t45_itibar_p10_tt
 			hidden_effect = {
@@ -553,8 +625,13 @@ t45_duzen = {
 			NOT = { has_country_flag = t45_d_sahne }
 			has_country_flag = t45_d_arsiv
 		}
-		days_remove = 240
+		days_remove = 144
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 13 }
+				set_variable = { t45_yeni_gun = 144 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5660 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -566,6 +643,7 @@ t45_duzen = {
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6012 } }
 			set_country_flag = t45_d_sahne
 			custom_effect_tooltip = t45_itibar_p11_tt
 			hidden_effect = {
@@ -594,8 +672,13 @@ t45_duzen = {
 		available = {
 			has_country_flag = t45_d_universite
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 14 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5665 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -612,6 +695,7 @@ t45_duzen = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6013 } }
 			set_country_flag = t45_d_burs
 			custom_effect_tooltip = t45_itibar_p12_tt
 			hidden_effect = {
@@ -647,8 +731,13 @@ t45_duzen = {
 			custom_trigger_tooltip = { tooltip = t45_kurum_ust40_tt check_variable = { var = t45_kurum value = 40 compare = greater_than_or_equals } }
 			NOT = { has_idea = t45_sansur }
 		}
-		days_remove = 330
+		days_remove = 198
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 15 }
+				set_variable = { t45_yeni_gun = 198 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5670 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -660,6 +749,7 @@ t45_duzen = {
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6014 } }
 			set_country_flag = t45_d_film
 			custom_effect_tooltip = t45_itibar_p14_tt
 			hidden_effect = {
@@ -693,6 +783,11 @@ t45_duzen = {
 			check_variable = { var = t45_west value = 30 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 16 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5675 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -735,6 +830,11 @@ t45_duzen = {
 			check_variable = { var = t45_borc value = 15 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 17 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5680 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -771,6 +871,11 @@ t45_duzen = {
 			check_variable = { var = t45_borc value = 40 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 18 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5685 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -810,6 +915,19 @@ t45_duzen = {
 		}
 		days_re_enable = 240
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 19 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5800 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5800
+				country_event = { id = t45.5800 days = 11 }
+			}
 			add_political_power = 70
 			custom_effect_tooltip = t45_kurum_m5_tt
 			hidden_effect = {
@@ -837,6 +955,19 @@ t45_duzen = {
 		}
 		days_re_enable = 400
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 20 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5802 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5802
+				country_event = { id = t45.5802 days = 11 }
+			}
 			add_political_power = 90
 			custom_effect_tooltip = t45_kurum_m8_tt
 			hidden_effect = {
@@ -864,6 +995,19 @@ t45_duzen = {
 		}
 		days_re_enable = 300
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 21 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5804 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5804
+				country_event = { id = t45.5804 days = 11 }
+			}
 			if = {
 				limit = { has_idea = t45_moral_2 }
 				modify_timed_idea = { idea = t45_moral_2 days = 120 }
@@ -1425,6 +1569,11 @@ t45_kuzey = {
 			custom_trigger_tooltip = { tooltip = t45_sov_ust50_tt check_variable = { var = t45_soviet value = 50 compare = greater_than_or_equals } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 22 }
+				set_variable = { t45_yeni_gun = 20 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_kuzey_yolu
 			custom_effect_tooltip = t45_sov_m8_tt
 			hidden_effect = {
@@ -1456,6 +1605,19 @@ t45_kuzey = {
 			is_subject = no
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 23 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5806 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5806
+				country_event = { id = t45.5806 days = 11 }
+			}
 			add_ideas = t45_sovyet_ustleri
 			custom_effect_tooltip = t45_sov_m20_tt
 			hidden_effect = {
@@ -1496,6 +1658,11 @@ t45_kuzey = {
 			has_war_support > 0.4
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 24 }
+				set_variable = { t45_yeni_gun = 5 }
+				t45_is_ekle = yes
+			}
 			country_event = { id = t45.479 days = 5 }
 		}
 		ai_will_do = { factor = 0 }
@@ -1521,6 +1688,11 @@ t45_kuzey = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 25 }
+				set_variable = { t45_yeni_gun = 13 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5550 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -1562,6 +1734,11 @@ t45_kuzey = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 26 }
+				set_variable = { t45_yeni_gun = 13 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5555 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -1613,6 +1790,19 @@ t45_kuzey = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 27 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5820 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5820
+				country_event = { id = t45.5820 days = 11 }
+			}
 			if = {
 				limit = { has_country_flag = t45_philby_dustu }
 				custom_effect_tooltip = t45_catlak_p8_tt
@@ -1682,6 +1872,19 @@ t45_kuzey = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 28 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5822 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5822
+				country_event = { id = t45.5822 days = 11 }
+			}
 			custom_effect_tooltip = t45_catlak_m10_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_catlak value = -10 }
@@ -1721,10 +1924,16 @@ t45_dr_moskova = {
 		}
 		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 29 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_moskova
 			add_political_power = -10
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6015 } }
 			set_country_flag = t45_cozum_moskova
 			custom_effect_tooltip = t45_sov_m12_tt
 			hidden_effect = {
@@ -1758,6 +1967,11 @@ t45_dr_moskova = {
 		}
 		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 30 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_moskova
 			custom_effect_tooltip = t45_bati_m8_tt
 			hidden_effect = {
@@ -1767,6 +1981,7 @@ t45_dr_moskova = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6016 } }
 			set_country_flag = t45_cozum_moskova
 			custom_effect_tooltip = t45_sov_m18_tt
 			hidden_effect = {
@@ -1797,6 +2012,11 @@ t45_dr_moskova = {
 		}
 		days_remove = 210
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 31 }
+				set_variable = { t45_yeni_gun = 210 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_moskova
 			custom_effect_tooltip = t45_gecim_p6_tt
 			hidden_effect = {
@@ -1812,6 +2032,7 @@ t45_dr_moskova = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6017 } }
 			set_country_flag = t45_cozum_moskova
 			custom_effect_tooltip = t45_sov_m14_tt
 			hidden_effect = {
@@ -1839,8 +2060,13 @@ t45_dr_ekmek = {
 		visible = {
 			NOT = { has_country_flag = t45_silo }
 		}
-		days_remove = 240
+		days_remove = 144
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 32 }
+				set_variable = { t45_yeni_gun = 144 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5690 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -1857,6 +2083,7 @@ t45_dr_ekmek = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6018 } }
 			set_country_flag = t45_silo
 			custom_effect_tooltip = t45_gecim_m4_tt
 			hidden_effect = {
@@ -1885,6 +2112,19 @@ t45_dr_ekmek = {
 			NOT = { has_country_flag = t45_cozum_ekmek }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 33 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5808 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5808
+				country_event = { id = t45.5808 days = 11 }
+			}
 			set_country_flag = t45_kolay_fiyat
 			custom_effect_tooltip = t45_gecim_m12_tt
 			hidden_effect = {
@@ -1921,11 +2161,17 @@ t45_dr_ekmek = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 34 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ekmek
 			add_stability = -0.06
 			add_popularity = { ideology = neutrality popularity = -0.03 }
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6019 } }
 			set_country_flag = t45_cozum_ekmek
 			custom_effect_tooltip = t45_gecim_m12_tt
 			hidden_effect = {
@@ -1956,6 +2202,11 @@ t45_dr_ekmek = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 35 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ekmek
 			custom_effect_tooltip = t45_borc_p9_tt
 			hidden_effect = {
@@ -1965,6 +2216,7 @@ t45_dr_ekmek = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6020 } }
 			set_country_flag = t45_cozum_ekmek
 			custom_effect_tooltip = t45_gecim_m10_tt
 			hidden_effect = {
@@ -2008,10 +2260,16 @@ t45_dr_ekmek = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 36 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ekmek
 			add_political_power = -20
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6021 } }
 			set_country_flag = t45_cozum_ekmek
 			custom_effect_tooltip = t45_gecim_m10_tt
 			hidden_effect = {
@@ -2038,8 +2296,13 @@ t45_dr_doviz = {
 		visible = {
 			NOT = { has_country_flag = t45_ihracat }
 		}
-		days_remove = 270
+		days_remove = 162
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 37 }
+				set_variable = { t45_yeni_gun = 162 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5695 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -2051,6 +2314,7 @@ t45_dr_doviz = {
 			add_political_power = -10
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6022 } }
 			set_country_flag = t45_ihracat
 			custom_effect_tooltip = t45_borc_m6_tt
 			hidden_effect = {
@@ -2072,11 +2336,16 @@ t45_dr_doviz = {
 		icon = generic_decision
 		cost = 70
 		fire_only_once = yes
-		days_remove = 300
+		days_remove = 180
 		visible = {
 			date > 1947.1.1
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 38 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5700 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -2093,6 +2362,7 @@ t45_dr_doviz = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6023 } }
 			797 = {
 				if = {
 					limit = { is_owned_by = TUR }
@@ -2128,6 +2398,19 @@ t45_dr_doviz = {
 			NOT = { has_country_flag = t45_cozum_doviz }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 39 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5810 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5810
+				country_event = { id = t45.5810 days = 11 }
+			}
 			set_country_flag = t45_kolay_para
 			custom_effect_tooltip = t45_borc_m12_tt
 			hidden_effect = {
@@ -2165,6 +2448,11 @@ t45_dr_doviz = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 40 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_doviz
 			custom_effect_tooltip = t45_borc_p9_tt
 			hidden_effect = {
@@ -2180,6 +2468,7 @@ t45_dr_doviz = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6024 } }
 			set_country_flag = t45_cozum_doviz
 			355 = {
 				if = {
@@ -2224,6 +2513,11 @@ t45_dr_doviz = {
 		}
 		days_remove = 450
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 41 }
+				set_variable = { t45_yeni_gun = 450 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_doviz
 			custom_effect_tooltip = t45_gecim_p7_tt
 			hidden_effect = {
@@ -2234,6 +2528,7 @@ t45_dr_doviz = {
 			add_stability = -0.03
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6025 } }
 			set_country_flag = t45_cozum_doviz
 			custom_effect_tooltip = t45_borc_m15_tt
 			hidden_effect = {
@@ -2283,6 +2578,11 @@ t45_dr_doviz = {
 		}
 		days_remove = 400
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 42 }
+				set_variable = { t45_yeni_gun = 400 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_doviz
 			custom_effect_tooltip = t45_bati_p4_tt
 			hidden_effect = {
@@ -2298,6 +2598,7 @@ t45_dr_doviz = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6026 } }
 			set_country_flag = t45_cozum_doviz
 			347 = {
 				if = {
@@ -2338,10 +2639,16 @@ t45_dr_hurriyet = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 43 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_hurriyet
 			add_political_power = -50
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6027 } }
 			set_country_flag = t45_cozum_hurriyet
 			custom_effect_tooltip = t45_kurum_p12_tt
 			hidden_effect = {
@@ -2374,11 +2681,17 @@ t45_dr_hurriyet = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 44 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_hurriyet
 			add_popularity = { ideology = democratic popularity = 0.03 }
 			add_political_power = -30
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6028 } }
 			set_country_flag = t45_cozum_hurriyet
 			custom_effect_tooltip = t45_kurum_p12_tt
 			hidden_effect = {
@@ -2413,6 +2726,11 @@ t45_dr_hurriyet = {
 		}
 		days_remove = 480
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 45 }
+				set_variable = { t45_yeni_gun = 480 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_hurriyet
 			custom_effect_tooltip = t45_subay_artar_tt
 			hidden_effect = {
@@ -2427,6 +2745,7 @@ t45_dr_hurriyet = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6029 } }
 			set_country_flag = t45_cozum_hurriyet
 			custom_effect_tooltip = t45_kurum_p12_tt
 			hidden_effect = {
@@ -2457,6 +2776,19 @@ t45_dr_kisla = {
 			NOT = { has_country_flag = t45_cozum_kisla }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 46 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5812 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5812
+				country_event = { id = t45.5812 days = 11 }
+			}
 			set_country_flag = t45_kolay_pasa
 			custom_effect_tooltip = t45_subay_azalir_tt
 			hidden_effect = {
@@ -2479,6 +2811,11 @@ t45_dr_kisla = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 47 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_kisla
 			custom_effect_tooltip = t45_borc_p7_tt
 			hidden_effect = {
@@ -2494,6 +2831,7 @@ t45_dr_kisla = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6030 } }
 			set_country_flag = t45_cozum_kisla
 			custom_effect_tooltip = t45_subay_azalir_tt
 			hidden_effect = {
@@ -2518,6 +2856,11 @@ t45_dr_kisla = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 48 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_kisla
 			custom_effect_tooltip = t45_subay_artar_tt
 			hidden_effect = {
@@ -2527,6 +2870,7 @@ t45_dr_kisla = {
 			add_political_power = -30
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6031 } }
 			set_country_flag = t45_cozum_kisla
 			custom_effect_tooltip = t45_subay_azalir_tt
 			hidden_effect = {
@@ -2561,6 +2905,11 @@ t45_dr_kisla = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 49 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_kisla
 			add_manpower = 40000
 			custom_effect_tooltip = t45_gecim_m4_tt
@@ -2577,6 +2926,7 @@ t45_dr_kisla = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6032 } }
 			set_country_flag = t45_cozum_kisla
 			custom_effect_tooltip = t45_subay_azalir_tt
 			hidden_effect = {
@@ -2599,6 +2949,11 @@ t45_dr_dogu = {
 			NOT = { has_country_flag = t45_mufettis_kalkti }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 50 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5705 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -2633,6 +2988,11 @@ t45_dr_dogu = {
 			NOT = { has_country_flag = t45_surgun_donus }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 51 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5710 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -2676,6 +3036,11 @@ t45_dr_dogu = {
 			custom_trigger_tooltip = { tooltip = t45_kurum_ust25_tt check_variable = { var = t45_kurum value = 25 compare = greater_than_or_equals } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 52 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5715 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -2720,8 +3085,13 @@ t45_dr_dogu = {
 		visible = {
 			NOT = { has_country_flag = t45_dogu_hastane }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 53 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5720 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -2738,6 +3108,7 @@ t45_dr_dogu = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6033 } }
 			set_country_flag = t45_dogu_hastane
 			custom_effect_tooltip = t45_dogu_m5_tt
 			hidden_effect = {
@@ -2778,6 +3149,19 @@ t45_dr_dogu = {
 			NOT = { has_country_flag = t45_cozum_dogu }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 54 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5814 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5814
+				country_event = { id = t45.5814 days = 11 }
+			}
 			set_country_flag = t45_kolay_dogu
 			custom_effect_tooltip = t45_dogu_m14_tt
 			hidden_effect = {
@@ -2821,6 +3205,11 @@ t45_dr_dogu = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 55 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_dogu
 			custom_effect_tooltip = t45_subay_artar_tt
 			hidden_effect = {
@@ -2830,6 +3219,7 @@ t45_dr_dogu = {
 			add_political_power = -30
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6034 } }
 			set_country_flag = t45_cozum_dogu
 			custom_effect_tooltip = t45_dogu_m15_tt
 			hidden_effect = {
@@ -2871,6 +3261,11 @@ t45_dr_dogu = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 56 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_dogu
 			custom_effect_tooltip = t45_borc_p10_tt
 			hidden_effect = {
@@ -2880,6 +3275,7 @@ t45_dr_dogu = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6035 } }
 			set_country_flag = t45_cozum_dogu
 			custom_effect_tooltip = t45_dogu_m13_tt
 			hidden_effect = {
@@ -2930,6 +3326,11 @@ t45_dr_dogu = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 57 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_dogu
 			custom_effect_tooltip = t45_subay_artar_tt
 			hidden_effect = {
@@ -2940,6 +3341,7 @@ t45_dr_dogu = {
 			add_political_power = -40
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6036 } }
 			set_country_flag = t45_cozum_dogu
 			custom_effect_tooltip = t45_dogu_m20_tt
 			hidden_effect = {
@@ -2973,6 +3375,11 @@ t45_dr_azinlik = {
 			NOT = { has_country_flag = t45_varlik_hesabi }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 58 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5725 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -3020,6 +3427,11 @@ t45_dr_azinlik = {
 			NOT = { has_country_flag = t45_vakif_iade }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 59 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5730 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -3064,6 +3476,11 @@ t45_dr_azinlik = {
 			date > 1948.1.1
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 60 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5735 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -3112,6 +3529,19 @@ t45_dr_azinlik = {
 			NOT = { has_country_flag = t45_cozum_azinlik }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 61 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5816 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5816
+				country_event = { id = t45.5816 days = 11 }
+			}
 			set_country_flag = t45_kolay_miting
 			custom_effect_tooltip = t45_azinlik_p9_tt
 			hidden_effect = {
@@ -3145,11 +3575,17 @@ t45_dr_azinlik = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 62 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_azinlik
 			add_political_power = -30
 			add_popularity = { ideology = fascism popularity = 0.02 }
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6037 } }
 			set_country_flag = t45_cozum_azinlik
 			custom_effect_tooltip = t45_azinlik_m16_tt
 			hidden_effect = {
@@ -3191,6 +3627,11 @@ t45_dr_azinlik = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 63 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_azinlik
 			custom_effect_tooltip = t45_borc_p10_tt
 			hidden_effect = {
@@ -3200,6 +3641,7 @@ t45_dr_azinlik = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6038 } }
 			set_country_flag = t45_cozum_azinlik
 			custom_effect_tooltip = t45_azinlik_m18_tt
 			hidden_effect = {
@@ -3241,11 +3683,17 @@ t45_dr_azinlik = {
 		}
 		days_remove = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 64 }
+				set_variable = { t45_yeni_gun = 365 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_azinlik
 			add_political_power = -40
 			add_war_support = -0.03
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6039 } }
 			set_country_flag = t45_cozum_azinlik
 			custom_effect_tooltip = t45_azinlik_m16_tt
 			hidden_effect = {
@@ -3280,6 +3728,11 @@ t45_sandik = {
 			NOT = { has_country_flag = t45_jandarma_cekildi }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 65 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5535 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -3320,6 +3773,11 @@ t45_sandik = {
 			NOT = { has_country_flag = t45_yolvergisi_kalkti }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 66 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5540 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -3359,6 +3817,11 @@ t45_sandik = {
 			has_government = neutrality
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 67 }
+				set_variable = { t45_yeni_gun = 10 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5545 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -3395,6 +3858,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 68 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_traktor
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3420,6 +3888,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 69 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_ray
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3445,6 +3918,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 70 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_enstitu
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3471,6 +3949,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 71 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_ocak
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3495,6 +3978,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 72 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_saglik
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3520,6 +4008,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 73 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_kuyu
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3546,6 +4039,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 74 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_vergi
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3569,6 +4067,11 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_sol }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 75 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_sol
 			hidden_effect = {
 				# sayılmaz
@@ -3593,6 +4096,11 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_nazim }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 76 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_nazim
 			hidden_effect = {
 				# sayılmaz
@@ -3616,6 +4124,11 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_sabahattin }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 77 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_sabahattin
 			hidden_effect = {
 				# sayılmaz
@@ -3642,6 +4155,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 78 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_kanat
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3668,6 +4186,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 79 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_petrol
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3692,6 +4215,11 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_radyo }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 80 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_radyo
 			hidden_effect = {
 				# sayılmaz
@@ -3715,6 +4243,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 81 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_ebe
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3739,6 +4272,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 82 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_senet
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3765,6 +4303,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 83 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_teknik
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3788,6 +4331,11 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_urguplu }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 84 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_urguplu
 			hidden_effect = {
 				# sayılmaz
@@ -3817,6 +4365,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 85 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_cakmak
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3846,6 +4399,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 86 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_numan
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3873,6 +4431,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 87 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_kursu
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3895,6 +4458,11 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_gulek }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 88 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_gulek
 			hidden_effect = {
 				# sayılmaz
@@ -3920,6 +4488,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 89 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_halide
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3945,6 +4518,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 90 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_mufide
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3973,6 +4551,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 91 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_sertel
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -3998,6 +4581,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 92 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_makal
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -4023,6 +4611,11 @@ t45_dosya = {
 			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 93 }
+				set_variable = { t45_yeni_gun = 6 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_sr_yalman
 			hidden_effect = {
 				add_to_variable = { var = t45_acik value = 1 }
@@ -5410,6 +6003,11 @@ t45_ilk = {
 		}
 		days_remove = 12
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 94 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_ilk_moskova_tt
 		}
 		remove_effect = {
@@ -5428,6 +6026,11 @@ t45_ilk = {
 		}
 		days_remove = 21
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 95 }
+				set_variable = { t45_yeni_gun = 21 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_ilk_karne_tt
 		}
 		remove_effect = {
@@ -5447,6 +6050,11 @@ t45_ilk = {
 		}
 		days_remove = 35
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 96 }
+				set_variable = { t45_yeni_gun = 35 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_ilk_kadastro_tt
 		}
 		remove_effect = {
@@ -5465,6 +6073,11 @@ t45_ilk = {
 		}
 		days_remove = 24
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 97 }
+				set_variable = { t45_yeni_gun = 24 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_ilk_sinir_tt
 		}
 		remove_effect = {
@@ -5483,6 +6096,11 @@ t45_ilk = {
 		}
 		days_remove = 18
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 98 }
+				set_variable = { t45_yeni_gun = 18 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_ilk_gezi_tt
 		}
 		remove_effect = {
@@ -5501,6 +6119,11 @@ t45_ilk = {
 		}
 		days_remove = 9
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 99 }
+				set_variable = { t45_yeni_gun = 9 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_ilk_basin_tt
 		}
 		remove_effect = {
@@ -5520,6 +6143,11 @@ t45_ilk = {
 		}
 		days_remove = 30
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 100 }
+				set_variable = { t45_yeni_gun = 30 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_ilk_tohum_tt
 		}
 		remove_effect = {
@@ -5539,6 +6167,11 @@ t45_ilk = {
 		}
 		days_remove = 21
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 101 }
+				set_variable = { t45_yeni_gun = 21 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_ilk_vagon_tt
 		}
 		remove_effect = {
@@ -5555,8 +6188,13 @@ t45_refah = {
 		visible = {
 			NOT = { has_country_flag = t45_rf_mahalle }
 		}
-		days_remove = 365
+		days_remove = 219
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 102 }
+				set_variable = { t45_yeni_gun = 219 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5740 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -5573,6 +6211,7 @@ t45_refah = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6040 } }
 			set_country_flag = t45_rf_mahalle
 			custom_effect_tooltip = t45_bek_m16_tt
 			hidden_effect = {
@@ -5602,8 +6241,13 @@ t45_refah = {
 		visible = {
 			NOT = { has_country_flag = t45_rf_universite }
 		}
-		days_remove = 365
+		days_remove = 219
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 103 }
+				set_variable = { t45_yeni_gun = 219 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5745 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -5620,6 +6264,7 @@ t45_refah = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6041 } }
 			set_country_flag = t45_rf_universite
 			custom_effect_tooltip = t45_bek_m14_tt
 			hidden_effect = {
@@ -5649,8 +6294,13 @@ t45_refah = {
 		available = {
 			date > 1955.6.1
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 104 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			add_manpower = -30000
 		}
 		remove_effect = {
@@ -5678,8 +6328,13 @@ t45_refah = {
 		visible = {
 			NOT = { has_country_flag = t45_rf_isik }
 		}
-		days_remove = 450
+		days_remove = 270
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 105 }
+				set_variable = { t45_yeni_gun = 270 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5750 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -5696,6 +6351,7 @@ t45_refah = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6042 } }
 			set_country_flag = t45_rf_isik
 			custom_effect_tooltip = t45_bek_m18_tt
 			hidden_effect = {
@@ -5739,8 +6395,13 @@ t45_refah = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kurum_ust45_tt check_variable = { var = t45_kurum value = 45 compare = greater_than_or_equals } }
 		}
-		days_remove = 270
+		days_remove = 162
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 106 }
+				set_variable = { t45_yeni_gun = 162 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5755 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -5757,6 +6418,7 @@ t45_refah = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6043 } }
 			set_country_flag = t45_rf_halef
 			custom_effect_tooltip = t45_bek_m20_tt
 			hidden_effect = {
@@ -5780,6 +6442,11 @@ t45_refah = {
 		fire_only_once = no
 		days_re_enable = 240
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 107 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5760 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -5808,6 +6475,11 @@ t45_refah = {
 		fire_only_once = no
 		days_re_enable = 360
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 108 }
+				set_variable = { t45_yeni_gun = 300 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_bek_m10_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_beklenti value = -10 }
@@ -5838,8 +6510,13 @@ t45_dr_sehir = {
 		visible = {
 			NOT = { has_country_flag = t45_sh_boru }
 		}
-		days_remove = 240
+		days_remove = 144
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 109 }
+				set_variable = { t45_yeni_gun = 144 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5765 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -5856,6 +6533,7 @@ t45_dr_sehir = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6044 } }
 			set_country_flag = t45_sh_boru
 			custom_effect_tooltip = t45_sehir_m3_tt
 			hidden_effect = {
@@ -5880,8 +6558,13 @@ t45_dr_sehir = {
 		visible = {
 			NOT = { has_country_flag = t45_sh_dolmus }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 110 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5770 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -5893,6 +6576,7 @@ t45_dr_sehir = {
 			add_political_power = -10
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6045 } }
 			set_country_flag = t45_sh_dolmus
 			custom_effect_tooltip = t45_sehir_m2_tt
 			hidden_effect = {
@@ -5917,8 +6601,13 @@ t45_dr_sehir = {
 		visible = {
 			NOT = { has_country_flag = t45_sh_muhur }
 		}
-		days_remove = 150
+		days_remove = 90
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 111 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5775 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -5930,6 +6619,7 @@ t45_dr_sehir = {
 			add_political_power = -10
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6046 } }
 			set_country_flag = t45_sh_muhur
 			custom_effect_tooltip = t45_sehir_m3_tt
 			hidden_effect = {
@@ -5959,6 +6649,19 @@ t45_dr_sehir = {
 			NOT = { has_country_flag = t45_cozum_sehir }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 112 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5818 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5818
+				country_event = { id = t45.5818 days = 11 }
+			}
 			set_country_flag = t45_kolay_tapu
 			custom_effect_tooltip = t45_sehir_m14_tt
 			hidden_effect = {
@@ -5990,6 +6693,11 @@ t45_dr_sehir = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 113 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_sehir
 			custom_effect_tooltip = t45_borc_p6_tt
 			hidden_effect = {
@@ -5999,6 +6707,7 @@ t45_dr_sehir = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6047 } }
 			set_country_flag = t45_cozum_sehir
 			custom_effect_tooltip = t45_sehir_m9_tt
 			hidden_effect = {
@@ -6035,10 +6744,16 @@ t45_dr_sehir = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 114 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_sehir
 			add_political_power = -20
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6048 } }
 			set_country_flag = t45_cozum_sehir
 			custom_effect_tooltip = t45_sehir_m8_tt
 			hidden_effect = {
@@ -6081,6 +6796,11 @@ t45_dr_sehir = {
 		}
 		days_remove = 600
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 115 }
+				set_variable = { t45_yeni_gun = 600 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_sehir
 			custom_effect_tooltip = t45_borc_p9_tt
 			hidden_effect = {
@@ -6090,6 +6810,7 @@ t45_dr_sehir = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6049 } }
 			set_country_flag = t45_cozum_sehir
 			custom_effect_tooltip = t45_sehir_m9_tt
 			hidden_effect = {
@@ -6124,11 +6845,17 @@ t45_dr_ixyalniz = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_yalniz_yoklama }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 116 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6050 } }
 			set_country_flag = t45_ix_yalniz_yoklama
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6154,11 +6881,17 @@ t45_dr_ixyalniz = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_yalniz_soru }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 117 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6051 } }
 			set_country_flag = t45_ix_yalniz_soru
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6189,11 +6922,17 @@ t45_dr_ixyalniz = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_yalniz_defter }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 118 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6052 } }
 			set_country_flag = t45_ix_yalniz_defter
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6253,11 +6992,17 @@ t45_dr_ixyalniz = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 119 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixyalniz
 			add_political_power = -40
 			add_popularity = { ideology = democratic popularity = 0.06 }
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6053 } }
 			set_country_flag = t45_cozum_ixyalniz
 			set_country_flag = t45_ix_yalniz_bolun
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -6301,6 +7046,11 @@ t45_dr_ixyalniz = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 120 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixyalniz
 			custom_effect_tooltip = t45_subay_artar_tt
 			hidden_effect = {
@@ -6310,6 +7060,7 @@ t45_dr_ixyalniz = {
 			add_political_power = -20
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6054 } }
 			set_country_flag = t45_cozum_ixyalniz
 			set_country_flag = t45_ix_yalniz_kanat
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -6337,11 +7088,17 @@ t45_dr_ixkazanan = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_kazanan_kaybeden }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 121 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6055 } }
 			set_country_flag = t45_ix_kazanan_kaybeden
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6372,11 +7129,17 @@ t45_dr_ixkazanan = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_kazanan_yeniyuz }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 122 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6056 } }
 			set_country_flag = t45_ix_kazanan_yeniyuz
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6400,11 +7163,17 @@ t45_dr_ixkazanan = {
 		available = {
 			NOT = { has_idea = t45_sansur }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 123 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6057 } }
 			set_country_flag = t45_ix_kazanan_radyo
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6464,10 +7233,16 @@ t45_dr_ixkazanan = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 124 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixkazanan
 			add_political_power = -45
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6058 } }
 			set_country_flag = t45_cozum_ixkazanan
 			set_country_flag = t45_ix_kazanan_nobet
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -6513,11 +7288,17 @@ t45_dr_ixkazanan = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 125 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixkazanan
 			add_political_power = -30
 			add_stability = -0.02
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6059 } }
 			set_country_flag = t45_cozum_ixkazanan
 			set_country_flag = t45_ix_kazanan_yenilen
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -6546,11 +7327,17 @@ t45_dr_ixkapali = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_kapali_sayim }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 126 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6060 } }
 			set_country_flag = t45_ix_kapali_sayim
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6581,11 +7368,17 @@ t45_dr_ixkapali = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_kapali_mektup }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 127 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6061 } }
 			set_country_flag = t45_ix_kapali_mektup
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6611,11 +7404,17 @@ t45_dr_ixkapali = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_kapali_gazete }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 128 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6062 } }
 			set_country_flag = t45_ix_kapali_gazete
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6678,6 +7477,11 @@ t45_dr_ixkapali = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 129 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixkapali
 			add_political_power = -50
 			custom_effect_tooltip = t45_subay_artar_tt
@@ -6687,6 +7491,7 @@ t45_dr_ixkapali = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6063 } }
 			set_country_flag = t45_cozum_ixkapali
 			set_country_flag = t45_ix_kapali_takvim
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -6732,10 +7537,16 @@ t45_dr_ixkapali = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 130 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixkapali
 			add_political_power = -60
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6064 } }
 			set_country_flag = t45_cozum_ixkapali
 			set_country_flag = t45_ix_kapali_denetim
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -6768,11 +7579,17 @@ t45_dr_ixdemirag = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_demirag_kasa }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 131 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6065 } }
 			set_country_flag = t45_ix_demirag_kasa
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6803,11 +7620,17 @@ t45_dr_ixdemirag = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_demirag_ihale }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 132 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6066 } }
 			set_country_flag = t45_ix_demirag_ihale
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6833,11 +7656,17 @@ t45_dr_ixdemirag = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_demirag_isci }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 133 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6067 } }
 			set_country_flag = t45_ix_demirag_isci
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -6900,6 +7729,11 @@ t45_dr_ixdemirag = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 134 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixdemirag
 			add_political_power = -60
 			custom_effect_tooltip = t45_borc_p4_tt
@@ -6910,6 +7744,7 @@ t45_dr_ixdemirag = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6068 } }
 			set_country_flag = t45_cozum_ixdemirag
 			set_country_flag = t45_ix_demirag_vakif
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -6959,6 +7794,11 @@ t45_dr_ixdemirag = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 135 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixdemirag
 			custom_effect_tooltip = t45_borc_p7_tt
 			hidden_effect = {
@@ -6968,6 +7808,7 @@ t45_dr_ixdemirag = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6069 } }
 			set_country_flag = t45_cozum_ixdemirag
 			set_country_flag = t45_ix_demirag_rekabet
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7014,11 +7855,17 @@ t45_dr_ixmillet = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_millet_usul }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 136 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6070 } }
 			set_country_flag = t45_ix_millet_usul
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7043,11 +7890,17 @@ t45_dr_ixmillet = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_millet_miras }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 137 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6071 } }
 			set_country_flag = t45_ix_millet_miras
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7068,11 +7921,17 @@ t45_dr_ixmillet = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_millet_carsi }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 138 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6072 } }
 			set_country_flag = t45_ix_millet_carsi
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7134,10 +7993,16 @@ t45_dr_ixmillet = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 139 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixmillet
 			add_political_power = -40
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6073 } }
 			set_country_flag = t45_cozum_ixmillet
 			set_country_flag = t45_ix_millet_senato
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7178,11 +8043,17 @@ t45_dr_ixmillet = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 140 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixmillet
 			add_political_power = -30
 			add_stability = -0.02
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6074 } }
 			set_country_flag = t45_cozum_ixmillet
 			set_country_flag = t45_ix_millet_koalisyon
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7216,11 +8087,17 @@ t45_dr_ixbdogu = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_bdogu_vicdan }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 141 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6075 } }
 			set_country_flag = t45_ix_bdogu_vicdan
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7251,11 +8128,17 @@ t45_dr_ixbdogu = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_bdogu_alevi }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 142 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6076 } }
 			set_country_flag = t45_ix_bdogu_alevi
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7293,11 +8176,17 @@ t45_dr_ixbdogu = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_bdogu_mektep }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 143 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6077 } }
 			set_country_flag = t45_ix_bdogu_mektep
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7362,6 +8251,11 @@ t45_dr_ixbdogu = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 144 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixbdogu
 			custom_effect_tooltip = t45_borc_m2_tt
 			hidden_effect = {
@@ -7372,6 +8266,7 @@ t45_dr_ixbdogu = {
 			add_political_power = -50
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6078 } }
 			set_country_flag = t45_cozum_ixbdogu
 			set_country_flag = t45_ix_bdogu_ayri
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7422,6 +8317,11 @@ t45_dr_ixbdogu = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 145 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixbdogu
 			custom_effect_tooltip = t45_borc_p4_tt
 			hidden_effect = {
@@ -7431,6 +8331,7 @@ t45_dr_ixbdogu = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6079 } }
 			set_country_flag = t45_cozum_ixbdogu
 			set_country_flag = t45_ix_bdogu_hizmet
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7464,11 +8365,17 @@ t45_dr_ixbasyuce = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_basyuce_itiraz }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 146 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6080 } }
 			set_country_flag = t45_ix_basyuce_itiraz
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7493,11 +8400,17 @@ t45_dr_ixbasyuce = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_basyuce_hapis }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 147 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6081 } }
 			set_country_flag = t45_ix_basyuce_hapis
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7530,11 +8443,17 @@ t45_dr_ixbasyuce = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_basyuce_kadin }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 148 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6082 } }
 			set_country_flag = t45_ix_basyuce_kadin
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7603,6 +8522,11 @@ t45_dr_ixbasyuce = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 149 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixbasyuce
 			add_political_power = -80
 			custom_effect_tooltip = t45_subay_azalir_tt
@@ -7612,6 +8536,7 @@ t45_dr_ixbasyuce = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6083 } }
 			set_country_flag = t45_cozum_ixbasyuce
 			set_country_flag = t45_ix_basyuce_kurultay
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7655,11 +8580,17 @@ t45_dr_ixbasyuce = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 150 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixbasyuce
 			add_political_power = -60
 			add_popularity = { ideology = fascism popularity = -0.04 }
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6084 } }
 			set_country_flag = t45_cozum_ixbasyuce
 			set_country_flag = t45_ix_basyuce_gidis
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7694,11 +8625,17 @@ t45_dr_ixturan = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_turan_soyagaci }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 151 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6085 } }
 			set_country_flag = t45_ix_turan_soyagaci
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7735,11 +8672,17 @@ t45_dr_ixturan = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_turan_dil }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 152 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6086 } }
 			set_country_flag = t45_ix_turan_dil
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7771,11 +8714,17 @@ t45_dr_ixturan = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_turan_muhacir }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 153 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6087 } }
 			set_country_flag = t45_ix_turan_muhacir
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7844,11 +8793,17 @@ t45_dr_ixturan = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 154 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixturan
 			add_political_power = -60
 			add_popularity = { ideology = fascism popularity = -0.06 }
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6088 } }
 			set_country_flag = t45_cozum_ixturan
 			set_country_flag = t45_ix_turan_yurttas
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7901,6 +8856,11 @@ t45_dr_ixturan = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 155 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixturan
 			custom_effect_tooltip = t45_borc_p6_tt
 			hidden_effect = {
@@ -7910,6 +8870,7 @@ t45_dr_ixturan = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6089 } }
 			set_country_flag = t45_cozum_ixturan
 			set_country_flag = t45_ix_turan_kultur
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -7954,11 +8915,17 @@ t45_dr_ixsosyalist = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_sosyalist_konsey }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 156 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6090 } }
 			set_country_flag = t45_ix_sosyalist_konsey
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -7989,11 +8956,17 @@ t45_dr_ixsosyalist = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_sosyalist_maas }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 157 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6091 } }
 			set_country_flag = t45_ix_sosyalist_maas
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8014,11 +8987,17 @@ t45_dr_ixsosyalist = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_sosyalist_sendika }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 158 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6092 } }
 			set_country_flag = t45_ix_sosyalist_sendika
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8078,6 +9057,11 @@ t45_dr_ixsosyalist = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 159 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixsosyalist
 			custom_effect_tooltip = t45_sov_p6_tt
 			hidden_effect = {
@@ -8088,6 +9072,7 @@ t45_dr_ixsosyalist = {
 			add_political_power = -40
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6093 } }
 			set_country_flag = t45_cozum_ixsosyalist
 			set_country_flag = t45_ix_sosyalist_cok
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -8134,6 +9119,11 @@ t45_dr_ixsosyalist = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 160 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixsosyalist
 			custom_effect_tooltip = t45_borc_p5_tt
 			hidden_effect = {
@@ -8149,6 +9139,7 @@ t45_dr_ixsosyalist = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6094 } }
 			set_country_flag = t45_cozum_ixsosyalist
 			set_country_flag = t45_ix_sosyalist_ozyonetim
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -8195,11 +9186,17 @@ t45_dr_ixuniforma = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_uniforma_kaymakam }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 161 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6095 } }
 			set_country_flag = t45_ix_uniforma_kaymakam
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8229,11 +9226,17 @@ t45_dr_ixuniforma = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_uniforma_butce }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 162 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6096 } }
 			set_country_flag = t45_ix_uniforma_butce
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8264,11 +9267,17 @@ t45_dr_ixuniforma = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_uniforma_talim }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 163 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6097 } }
 			set_country_flag = t45_ix_uniforma_talim
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8329,6 +9338,11 @@ t45_dr_ixuniforma = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 164 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixuniforma
 			add_political_power = -50
 			custom_effect_tooltip = t45_subay_artar_tt
@@ -8338,6 +9352,7 @@ t45_dr_ixuniforma = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6098 } }
 			set_country_flag = t45_cozum_ixuniforma
 			set_country_flag = t45_ix_uniforma_devir
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -8386,10 +9401,16 @@ t45_dr_ixuniforma = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 165 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixuniforma
 			add_political_power = -40
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6099 } }
 			set_country_flag = t45_cozum_ixuniforma
 			set_country_flag = t45_ix_uniforma_yemin
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -8422,11 +9443,17 @@ t45_dr_ixhanedan = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_hanedan_tahsisat }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 166 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6100 } }
 			set_country_flag = t45_ix_hanedan_tahsisat
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8457,11 +9484,17 @@ t45_dr_ixhanedan = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_hanedan_arsa }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 167 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6101 } }
 			set_country_flag = t45_ix_hanedan_arsa
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8487,11 +9520,17 @@ t45_dr_ixhanedan = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_hanedan_cumhur }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 168 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6102 } }
 			set_country_flag = t45_ix_hanedan_cumhur
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8556,10 +9595,16 @@ t45_dr_ixhanedan = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 169 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixhanedan
 			add_political_power = -40
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6103 } }
 			set_country_flag = t45_cozum_ixhanedan
 			set_country_flag = t45_ix_hanedan_kitap
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -8599,11 +9644,17 @@ t45_dr_ixhanedan = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 170 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixhanedan
 			add_political_power = -30
 			add_stability = -0.02
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6104 } }
 			set_country_flag = t45_cozum_ixhanedan
 			set_country_flag = t45_ix_hanedan_halk
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -8643,11 +9694,17 @@ t45_dr_ixyetim = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_yetim_sinav }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 171 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6105 } }
 			set_country_flag = t45_ix_yetim_sinav
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8672,11 +9729,17 @@ t45_dr_ixyetim = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_yetim_aile }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 172 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6106 } }
 			set_country_flag = t45_ix_yetim_aile
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8707,11 +9770,17 @@ t45_dr_ixyetim = {
 		visible = {
 			NOT = { has_country_flag = t45_ix_yetim_soru }
 		}
-		days_remove = 180
+		days_remove = 108
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 173 }
+				set_variable = { t45_yeni_gun = 108 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6107 } }
 			set_country_flag = t45_ix_yetim_soru
 			custom_effect_tooltip = t45_iktidar_m4_tt
 			hidden_effect = {
@@ -8771,10 +9840,16 @@ t45_dr_ixyetim = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 174 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixyetim
 			add_political_power = -40
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6108 } }
 			set_country_flag = t45_cozum_ixyetim
 			set_country_flag = t45_ix_yetim_program
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -8815,6 +9890,11 @@ t45_dr_ixyetim = {
 		}
 		days_remove = 540
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 175 }
+				set_variable = { t45_yeni_gun = 540 }
+				t45_is_ekle = yes
+			}
 			set_country_flag = t45_cb_ixyetim
 			custom_effect_tooltip = t45_borc_p6_tt
 			hidden_effect = {
@@ -8824,6 +9904,7 @@ t45_dr_ixyetim = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6109 } }
 			set_country_flag = t45_cozum_ixyetim
 			set_country_flag = t45_ix_yetim_atolye
 			custom_effect_tooltip = t45_iktidar_m9_tt
@@ -8868,9 +9949,15 @@ t45_kusatma_kat = {
 		days_remove = 120
 		days_re_enable = 500
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 176 }
+				set_variable = { t45_yeni_gun = 120 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6110 } }
 			custom_effect_tooltip = t45_kusatma_m8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kusatma value = -8 }
@@ -8901,9 +9988,15 @@ t45_kusatma_kat = {
 		days_remove = 120
 		days_re_enable = 500
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 177 }
+				set_variable = { t45_yeni_gun = 120 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6111 } }
 			custom_effect_tooltip = t45_kusatma_m9_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kusatma value = -9 }
@@ -8932,9 +10025,15 @@ t45_kusatma_kat = {
 		days_remove = 120
 		days_re_enable = 500
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 178 }
+				set_variable = { t45_yeni_gun = 120 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6112 } }
 			custom_effect_tooltip = t45_kusatma_m7_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kusatma value = -7 }
@@ -8970,12 +10069,18 @@ t45_ysk_sosyalist_0 = {
 			NOT = { has_country_flag = t45_ys_sosyalist_0_g }
 			has_country_flag = t45_ys_sosyalist_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 179 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6113 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -9016,12 +10121,18 @@ t45_ysk_sosyalist_0 = {
 			NOT = { has_country_flag = t45_ys_sosyalist_0_g }
 			has_country_flag = t45_ys_sosyalist_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 180 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6114 } }
 			custom_effect_tooltip = t45_sinav_m12_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -12 }
@@ -9059,6 +10170,11 @@ t45_ysk_sosyalist_0 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 181 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -9098,12 +10214,18 @@ t45_ysk_sosyalist_1 = {
 			NOT = { has_country_flag = t45_ys_sosyalist_1_g }
 			has_country_flag = t45_ys_sosyalist_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 182 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6115 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -9138,12 +10260,18 @@ t45_ysk_sosyalist_1 = {
 			NOT = { has_country_flag = t45_ys_sosyalist_1_g }
 			has_country_flag = t45_ys_sosyalist_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 183 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6116 } }
 			custom_effect_tooltip = t45_sinav_m12_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -12 }
@@ -9181,6 +10309,11 @@ t45_ysk_sosyalist_1 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 184 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -9226,12 +10359,18 @@ t45_ysk_sosyalist_2 = {
 			NOT = { has_country_flag = t45_ys_sosyalist_2_g }
 			has_country_flag = t45_ys_sosyalist_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 185 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6117 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -9272,12 +10411,18 @@ t45_ysk_sosyalist_2 = {
 			NOT = { has_country_flag = t45_ys_sosyalist_2_g }
 			has_country_flag = t45_ys_sosyalist_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 186 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6118 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -9321,6 +10466,11 @@ t45_ysk_sosyalist_2 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 187 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -9360,12 +10510,18 @@ t45_ysk_sosyalist_3 = {
 			NOT = { has_country_flag = t45_ys_sosyalist_3_g }
 			has_country_flag = t45_ys_sosyalist_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 188 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6119 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -9406,12 +10562,18 @@ t45_ysk_sosyalist_3 = {
 			NOT = { has_country_flag = t45_ys_sosyalist_3_g }
 			has_country_flag = t45_ys_sosyalist_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 189 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6120 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -9461,6 +10623,11 @@ t45_ysk_sosyalist_3 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 190 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -9500,12 +10667,18 @@ t45_ysk_turan_0 = {
 			NOT = { has_country_flag = t45_ys_turan_0_g }
 			has_country_flag = t45_ys_turan_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 191 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6121 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -9541,12 +10714,18 @@ t45_ysk_turan_0 = {
 			NOT = { has_country_flag = t45_ys_turan_0_g }
 			has_country_flag = t45_ys_turan_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 192 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6122 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -9586,6 +10765,11 @@ t45_ysk_turan_0 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 193 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -9630,12 +10814,18 @@ t45_ysk_turan_1 = {
 			NOT = { has_country_flag = t45_ys_turan_1_g }
 			has_country_flag = t45_ys_turan_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 194 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6123 } }
 			custom_effect_tooltip = t45_sinav_m12_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -12 }
@@ -9676,12 +10866,18 @@ t45_ysk_turan_1 = {
 			NOT = { has_country_flag = t45_ys_turan_1_g }
 			has_country_flag = t45_ys_turan_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 195 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6124 } }
 			custom_effect_tooltip = t45_sinav_m16_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -16 }
@@ -9731,6 +10927,11 @@ t45_ysk_turan_1 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 196 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -9775,12 +10976,18 @@ t45_ysk_turan_2 = {
 			NOT = { has_country_flag = t45_ys_turan_2_g }
 			has_country_flag = t45_ys_turan_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 197 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6125 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -9816,12 +11023,18 @@ t45_ysk_turan_2 = {
 			NOT = { has_country_flag = t45_ys_turan_2_g }
 			has_country_flag = t45_ys_turan_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 198 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6126 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -9871,6 +11084,11 @@ t45_ysk_turan_2 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 199 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -9922,12 +11140,18 @@ t45_ysk_turan_3 = {
 			NOT = { has_country_flag = t45_ys_turan_3_g }
 			has_country_flag = t45_ys_turan_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 200 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6127 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -9968,12 +11192,18 @@ t45_ysk_turan_3 = {
 			NOT = { has_country_flag = t45_ys_turan_3_g }
 			has_country_flag = t45_ys_turan_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 201 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6128 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -10017,6 +11247,11 @@ t45_ysk_turan_3 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 202 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -10057,12 +11292,18 @@ t45_ysk_basyuce_0 = {
 			NOT = { has_country_flag = t45_ys_basyuce_0_g }
 			has_country_flag = t45_ys_basyuce_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 203 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6129 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -10105,12 +11346,18 @@ t45_ysk_basyuce_0 = {
 			NOT = { has_country_flag = t45_ys_basyuce_0_g }
 			has_country_flag = t45_ys_basyuce_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 204 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6130 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -10156,6 +11403,11 @@ t45_ysk_basyuce_0 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 205 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -10197,12 +11449,18 @@ t45_ysk_basyuce_1 = {
 			NOT = { has_country_flag = t45_ys_basyuce_1_g }
 			has_country_flag = t45_ys_basyuce_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 206 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6131 } }
 			custom_effect_tooltip = t45_sinav_m16_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -16 }
@@ -10245,12 +11503,18 @@ t45_ysk_basyuce_1 = {
 			NOT = { has_country_flag = t45_ys_basyuce_1_g }
 			has_country_flag = t45_ys_basyuce_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 207 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6132 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -10286,6 +11550,11 @@ t45_ysk_basyuce_1 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 208 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -10327,12 +11596,18 @@ t45_ysk_basyuce_2 = {
 			NOT = { has_country_flag = t45_ys_basyuce_2_g }
 			has_country_flag = t45_ys_basyuce_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 209 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6133 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -10370,12 +11645,18 @@ t45_ysk_basyuce_2 = {
 			NOT = { has_country_flag = t45_ys_basyuce_2_g }
 			has_country_flag = t45_ys_basyuce_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 210 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6134 } }
 			custom_effect_tooltip = t45_sinav_m16_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -16 }
@@ -10421,6 +11702,11 @@ t45_ysk_basyuce_2 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 211 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -10461,12 +11747,18 @@ t45_ysk_basyuce_3 = {
 			NOT = { has_country_flag = t45_ys_basyuce_3_g }
 			has_country_flag = t45_ys_basyuce_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 212 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6135 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -10502,12 +11794,18 @@ t45_ysk_basyuce_3 = {
 			NOT = { has_country_flag = t45_ys_basyuce_3_g }
 			has_country_flag = t45_ys_basyuce_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 213 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6136 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -10552,6 +11850,11 @@ t45_ysk_basyuce_3 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 214 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -10596,12 +11899,18 @@ t45_ysk_enver_0 = {
 			NOT = { has_country_flag = t45_ys_enver_0_g }
 			has_country_flag = t45_ys_enver_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 215 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6137 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -10636,12 +11945,18 @@ t45_ysk_enver_0 = {
 			NOT = { has_country_flag = t45_ys_enver_0_g }
 			has_country_flag = t45_ys_enver_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 216 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6138 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -10685,6 +12000,11 @@ t45_ysk_enver_0 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 217 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -10729,12 +12049,18 @@ t45_ysk_enver_1 = {
 			NOT = { has_country_flag = t45_ys_enver_1_g }
 			has_country_flag = t45_ys_enver_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 218 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6139 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -10777,12 +12103,18 @@ t45_ysk_enver_1 = {
 			NOT = { has_country_flag = t45_ys_enver_1_g }
 			has_country_flag = t45_ys_enver_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 219 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6140 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -10828,6 +12160,11 @@ t45_ysk_enver_1 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 220 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -10874,12 +12211,18 @@ t45_ysk_enver_2 = {
 			NOT = { has_country_flag = t45_ys_enver_2_g }
 			has_country_flag = t45_ys_enver_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 221 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6141 } }
 			custom_effect_tooltip = t45_sinav_m16_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -16 }
@@ -10915,12 +12258,18 @@ t45_ysk_enver_2 = {
 			NOT = { has_country_flag = t45_ys_enver_2_g }
 			has_country_flag = t45_ys_enver_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 222 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6142 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -10966,6 +12315,11 @@ t45_ysk_enver_2 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 223 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -11006,12 +12360,18 @@ t45_ysk_enver_3 = {
 			NOT = { has_country_flag = t45_ys_enver_3_g }
 			has_country_flag = t45_ys_enver_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 224 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6143 } }
 			custom_effect_tooltip = t45_sinav_m16_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -16 }
@@ -11048,12 +12408,18 @@ t45_ysk_enver_3 = {
 			NOT = { has_country_flag = t45_ys_enver_3_g }
 			has_country_flag = t45_ys_enver_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 225 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6144 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -11093,6 +12459,11 @@ t45_ysk_enver_3 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 226 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -11141,12 +12512,18 @@ t45_ysk_devlet_0 = {
 			NOT = { has_country_flag = t45_ys_devlet_0_g }
 			has_country_flag = t45_ys_devlet_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 227 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6145 } }
 			custom_effect_tooltip = t45_sinav_m16_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -16 }
@@ -11190,12 +12567,18 @@ t45_ysk_devlet_0 = {
 			NOT = { has_country_flag = t45_ys_devlet_0_g }
 			has_country_flag = t45_ys_devlet_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 228 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6146 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -11237,6 +12620,11 @@ t45_ysk_devlet_0 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 229 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -11274,12 +12662,18 @@ t45_ysk_devlet_1 = {
 			NOT = { has_country_flag = t45_ys_devlet_1_g }
 			has_country_flag = t45_ys_devlet_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 230 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6147 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -11323,12 +12717,18 @@ t45_ysk_devlet_1 = {
 			NOT = { has_country_flag = t45_ys_devlet_1_g }
 			has_country_flag = t45_ys_devlet_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 231 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6148 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -11376,6 +12776,11 @@ t45_ysk_devlet_1 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 232 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -11413,12 +12818,18 @@ t45_ysk_devlet_2 = {
 			NOT = { has_country_flag = t45_ys_devlet_2_g }
 			has_country_flag = t45_ys_devlet_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 233 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6149 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -11462,12 +12873,18 @@ t45_ysk_devlet_2 = {
 			NOT = { has_country_flag = t45_ys_devlet_2_g }
 			has_country_flag = t45_ys_devlet_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 234 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6150 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -11514,6 +12931,11 @@ t45_ysk_devlet_2 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 235 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -11561,12 +12983,18 @@ t45_ysk_devlet_3 = {
 			NOT = { has_country_flag = t45_ys_devlet_3_g }
 			has_country_flag = t45_ys_devlet_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 236 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6151 } }
 			custom_effect_tooltip = t45_sinav_m17_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -17 }
@@ -11605,12 +13033,18 @@ t45_ysk_devlet_3 = {
 			NOT = { has_country_flag = t45_ys_devlet_3_g }
 			has_country_flag = t45_ys_devlet_3_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 237 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6152 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -11652,6 +13086,11 @@ t45_ysk_devlet_3 = {
 		days_remove = 45
 		days_re_enable = 320
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 238 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -11696,12 +13135,18 @@ t45_ysk_hanedan_0 = {
 			NOT = { has_country_flag = t45_ys_hanedan_0_g }
 			has_country_flag = t45_ys_hanedan_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 239 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6153 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -11742,12 +13187,18 @@ t45_ysk_hanedan_0 = {
 			NOT = { has_country_flag = t45_ys_hanedan_0_g }
 			has_country_flag = t45_ys_hanedan_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 240 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6154 } }
 			custom_effect_tooltip = t45_sinav_m11_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -11 }
@@ -11787,6 +13238,11 @@ t45_ysk_hanedan_0 = {
 		days_remove = 45
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 241 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -11837,12 +13293,18 @@ t45_ysk_hanedan_1 = {
 			NOT = { has_country_flag = t45_ys_hanedan_1_g }
 			has_country_flag = t45_ys_hanedan_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 242 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6155 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -11878,12 +13340,18 @@ t45_ysk_hanedan_1 = {
 			NOT = { has_country_flag = t45_ys_hanedan_1_g }
 			has_country_flag = t45_ys_hanedan_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 243 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6156 } }
 			custom_effect_tooltip = t45_sinav_m12_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -12 }
@@ -11935,6 +13403,11 @@ t45_ysk_hanedan_1 = {
 		days_remove = 45
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 244 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -11975,12 +13448,18 @@ t45_ysk_hanedan_2 = {
 			NOT = { has_country_flag = t45_ys_hanedan_2_g }
 			has_country_flag = t45_ys_hanedan_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 245 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6157 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12016,12 +13495,18 @@ t45_ysk_hanedan_2 = {
 			NOT = { has_country_flag = t45_ys_hanedan_2_g }
 			has_country_flag = t45_ys_hanedan_2_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 246 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6158 } }
 			custom_effect_tooltip = t45_sinav_m11_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -11 }
@@ -12060,6 +13545,11 @@ t45_ysk_hanedan_2 = {
 		days_remove = 45
 		days_re_enable = 390
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 247 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -12097,12 +13587,18 @@ t45_ysk_aydinlanma_0 = {
 			NOT = { has_country_flag = t45_ys_aydinlanma_0_g }
 			has_country_flag = t45_ys_aydinlanma_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 248 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6159 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12140,12 +13636,18 @@ t45_ysk_aydinlanma_0 = {
 			NOT = { has_country_flag = t45_ys_aydinlanma_0_g }
 			has_country_flag = t45_ys_aydinlanma_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 249 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6160 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -12180,6 +13682,11 @@ t45_ysk_aydinlanma_0 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 250 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -12221,12 +13728,18 @@ t45_ysk_aydinlanma_1 = {
 			NOT = { has_country_flag = t45_ys_aydinlanma_1_g }
 			has_country_flag = t45_ys_aydinlanma_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 251 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6161 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12265,12 +13778,18 @@ t45_ysk_aydinlanma_1 = {
 			NOT = { has_country_flag = t45_ys_aydinlanma_1_g }
 			has_country_flag = t45_ys_aydinlanma_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 252 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6162 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -12317,6 +13836,11 @@ t45_ysk_aydinlanma_1 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 253 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -12357,12 +13881,18 @@ t45_ysk_demokrat_0 = {
 			NOT = { has_country_flag = t45_ys_demokrat_0_g }
 			has_country_flag = t45_ys_demokrat_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 254 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6163 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -12393,12 +13923,18 @@ t45_ysk_demokrat_0 = {
 			NOT = { has_country_flag = t45_ys_demokrat_0_g }
 			has_country_flag = t45_ys_demokrat_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 255 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6164 } }
 			custom_effect_tooltip = t45_sinav_m12_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -12 }
@@ -12433,6 +13969,11 @@ t45_ysk_demokrat_0 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 256 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -12468,12 +14009,18 @@ t45_ysk_demokrat_1 = {
 			NOT = { has_country_flag = t45_ys_demokrat_1_g }
 			has_country_flag = t45_ys_demokrat_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 257 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6165 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12510,12 +14057,18 @@ t45_ysk_demokrat_1 = {
 			NOT = { has_country_flag = t45_ys_demokrat_1_g }
 			has_country_flag = t45_ys_demokrat_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 258 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6166 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -12549,6 +14102,11 @@ t45_ysk_demokrat_1 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 259 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -12586,12 +14144,18 @@ t45_ysk_demirag_0 = {
 			NOT = { has_country_flag = t45_ys_demirag_0_g }
 			has_country_flag = t45_ys_demirag_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 260 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6167 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12619,12 +14183,18 @@ t45_ysk_demirag_0 = {
 			NOT = { has_country_flag = t45_ys_demirag_0_g }
 			has_country_flag = t45_ys_demirag_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 261 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6168 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -12662,6 +14232,11 @@ t45_ysk_demirag_0 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 262 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -12699,12 +14274,18 @@ t45_ysk_demirag_1 = {
 			NOT = { has_country_flag = t45_ys_demirag_1_g }
 			has_country_flag = t45_ys_demirag_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 263 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6169 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12733,12 +14314,18 @@ t45_ysk_demirag_1 = {
 			NOT = { has_country_flag = t45_ys_demirag_1_g }
 			has_country_flag = t45_ys_demirag_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 264 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6170 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12775,6 +14362,11 @@ t45_ysk_demirag_1 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 265 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -12813,12 +14405,18 @@ t45_ysk_senato_0 = {
 			NOT = { has_country_flag = t45_ys_senato_0_g }
 			has_country_flag = t45_ys_senato_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 266 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6171 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12847,12 +14445,18 @@ t45_ysk_senato_0 = {
 			NOT = { has_country_flag = t45_ys_senato_0_g }
 			has_country_flag = t45_ys_senato_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 267 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6172 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12885,6 +14489,11 @@ t45_ysk_senato_0 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 268 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -12923,12 +14532,18 @@ t45_ysk_senato_1 = {
 			NOT = { has_country_flag = t45_ys_senato_1_g }
 			has_country_flag = t45_ys_senato_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 269 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6173 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -12957,12 +14572,18 @@ t45_ysk_senato_1 = {
 			NOT = { has_country_flag = t45_ys_senato_1_g }
 			has_country_flag = t45_ys_senato_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 270 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6174 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -12990,6 +14611,11 @@ t45_ysk_senato_1 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 271 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -13025,12 +14651,18 @@ t45_ysk_vicdan_0 = {
 			NOT = { has_country_flag = t45_ys_vicdan_0_g }
 			has_country_flag = t45_ys_vicdan_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 272 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6175 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -13062,12 +14694,18 @@ t45_ysk_vicdan_0 = {
 			NOT = { has_country_flag = t45_ys_vicdan_0_g }
 			has_country_flag = t45_ys_vicdan_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 273 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6176 } }
 			custom_effect_tooltip = t45_sinav_m12_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -12 }
@@ -13097,6 +14735,11 @@ t45_ysk_vicdan_0 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 274 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -13138,12 +14781,18 @@ t45_ysk_vicdan_1 = {
 			NOT = { has_country_flag = t45_ys_vicdan_1_g }
 			has_country_flag = t45_ys_vicdan_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 275 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6177 } }
 			custom_effect_tooltip = t45_sinav_m15_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -15 }
@@ -13181,12 +14830,18 @@ t45_ysk_vicdan_1 = {
 			NOT = { has_country_flag = t45_ys_vicdan_1_g }
 			has_country_flag = t45_ys_vicdan_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 276 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6178 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -13221,6 +14876,11 @@ t45_ysk_vicdan_1 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 277 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -13262,12 +14922,18 @@ t45_ysk_karabekir_0 = {
 			NOT = { has_country_flag = t45_ys_karabekir_0_g }
 			has_country_flag = t45_ys_karabekir_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 278 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6179 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -13311,12 +14977,18 @@ t45_ysk_karabekir_0 = {
 			NOT = { has_country_flag = t45_ys_karabekir_0_g }
 			has_country_flag = t45_ys_karabekir_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 279 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6180 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -13358,6 +15030,11 @@ t45_ysk_karabekir_0 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 280 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -13389,12 +15066,18 @@ t45_ysk_karabekir_1 = {
 			NOT = { has_country_flag = t45_ys_karabekir_1_g }
 			has_country_flag = t45_ys_karabekir_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 281 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6181 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -13432,12 +15115,18 @@ t45_ysk_karabekir_1 = {
 			NOT = { has_country_flag = t45_ys_karabekir_1_g }
 			has_country_flag = t45_ys_karabekir_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 282 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6182 } }
 			custom_effect_tooltip = t45_sinav_m13_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -13 }
@@ -13484,6 +15173,11 @@ t45_ysk_karabekir_1 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 283 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -13518,12 +15212,18 @@ t45_ysk_kursu_0 = {
 			NOT = { has_country_flag = t45_ys_kursu_0_g }
 			has_country_flag = t45_ys_kursu_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 284 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6183 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -13553,12 +15253,18 @@ t45_ysk_kursu_0 = {
 			NOT = { has_country_flag = t45_ys_kursu_0_g }
 			has_country_flag = t45_ys_kursu_0_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 285 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6184 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -13597,6 +15303,11 @@ t45_ysk_kursu_0 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 286 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -13636,12 +15347,18 @@ t45_ysk_kursu_1 = {
 			NOT = { has_country_flag = t45_ys_kursu_1_g }
 			has_country_flag = t45_ys_kursu_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 287 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6185 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -13677,12 +15394,18 @@ t45_ysk_kursu_1 = {
 			NOT = { has_country_flag = t45_ys_kursu_1_g }
 			has_country_flag = t45_ys_kursu_1_b
 		}
-		days_remove = 150
+		days_remove = 90
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 288 }
+				set_variable = { t45_yeni_gun = 90 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6186 } }
 			custom_effect_tooltip = t45_sinav_m14_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_sinav value = -14 }
@@ -13721,6 +15444,11 @@ t45_ysk_kursu_1 = {
 		days_remove = 45
 		days_re_enable = 420
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 289 }
+				set_variable = { t45_yeni_gun = 45 }
+				t45_is_ekle = yes
+			}
 
 		}
 		remove_effect = {
@@ -13819,8 +15547,13 @@ t45_kr_toprak = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_tmo_grea50_ipucu check_variable = { var = t45_kr_tmo value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 290 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_tmo_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_tmo value = 6 }
@@ -13829,6 +15562,7 @@ t45_kr_toprak = {
 			set_country_flag = t45_kh_tmo
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6187 } }
 			custom_effect_tooltip = t45_borc_p5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_borc value = 5 }
@@ -13917,8 +15651,13 @@ t45_kr_toprak = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_ziraat_grea50_ipucu check_variable = { var = t45_kr_ziraat value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 291 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_ziraat_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_ziraat value = 6 }
@@ -13927,6 +15666,7 @@ t45_kr_toprak = {
 			set_country_flag = t45_kh_ziraat
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6188 } }
 			custom_effect_tooltip = t45_borc_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_borc value = 6 }
@@ -14014,8 +15754,13 @@ t45_kr_toprak = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_demir_grea50_ipucu check_variable = { var = t45_kr_demir value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 292 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_demir_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_demir value = 6 }
@@ -14024,6 +15769,7 @@ t45_kr_toprak = {
 			set_country_flag = t45_kh_demir
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6189 } }
 			custom_effect_tooltip = t45_borc_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_borc value = 6 }
@@ -14113,8 +15859,13 @@ t45_kr_kasa = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_sumer_grea50_ipucu check_variable = { var = t45_kr_sumer value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 293 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_sumer_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_sumer value = 6 }
@@ -14123,6 +15874,7 @@ t45_kr_kasa = {
 			set_country_flag = t45_kh_sumer
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6190 } }
 			custom_effect_tooltip = t45_borc_p7_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_borc value = 7 }
@@ -14231,8 +15983,13 @@ t45_kr_kasa = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_eti_grea50_ipucu check_variable = { var = t45_kr_eti value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 294 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_eti_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_eti value = 6 }
@@ -14241,6 +15998,7 @@ t45_kr_kasa = {
 			set_country_flag = t45_kh_eti
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6191 } }
 			custom_effect_tooltip = t45_borc_p7_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_borc value = 7 }
@@ -14342,8 +16100,13 @@ t45_kr_kasa = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_merkez_grea50_ipucu check_variable = { var = t45_kr_merkez value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 295 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_merkez_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_merkez value = 6 }
@@ -14352,6 +16115,7 @@ t45_kr_kasa = {
 			set_country_flag = t45_kh_merkez
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6192 } }
 			custom_effect_tooltip = t45_kurum_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kurum value = 6 }
@@ -14441,8 +16205,13 @@ t45_kr_soz = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_dil_grea50_ipucu check_variable = { var = t45_kr_dil value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 296 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_dil_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_dil value = 6 }
@@ -14451,6 +16220,7 @@ t45_kr_soz = {
 			set_country_flag = t45_kh_dil
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6193 } }
 			custom_effect_tooltip = t45_itibar_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_itibar value = 8 }
@@ -14568,8 +16338,13 @@ t45_kr_soz = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_halkev_grea50_ipucu check_variable = { var = t45_kr_halkev value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 297 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_halkev_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_halkev value = 6 }
@@ -14578,6 +16353,7 @@ t45_kr_soz = {
 			set_country_flag = t45_kh_halkev
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6194 } }
 			custom_effect_tooltip = t45_kurum_p5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kurum value = 5 }
@@ -14662,8 +16438,13 @@ t45_kr_soz = {
 		available = {
 			custom_trigger_tooltip = { tooltip = t45_kr_hifzi_grea50_ipucu check_variable = { var = t45_kr_hifzi value = 50 compare = greater_than_or_equals } }
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 298 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_kr_hifzi_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_kr_hifzi value = 6 }
@@ -14672,6 +16453,7 @@ t45_kr_soz = {
 			set_country_flag = t45_kh_hifzi
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6195 } }
 			custom_effect_tooltip = t45_borc_p4_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_borc value = 4 }
@@ -14810,6 +16592,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 299 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5824 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5824
+				country_event = { id = t45.5824 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -14836,6 +16631,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 300 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5826 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5826
+				country_event = { id = t45.5826 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p9_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 9 }
@@ -14867,6 +16675,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 301 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5828 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5828
+				country_event = { id = t45.5828 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -14894,6 +16715,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 302 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5830 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5830
+				country_event = { id = t45.5830 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -14915,6 +16749,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 303 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5832 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5832
+				country_event = { id = t45.5832 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p9_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 9 }
@@ -14939,6 +16786,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 304 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5834 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5834
+				country_event = { id = t45.5834 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -14965,6 +16825,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 305 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5836 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5836
+				country_event = { id = t45.5836 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -14990,6 +16863,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 306 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5838 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5838
+				country_event = { id = t45.5838 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p9_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 9 }
@@ -15016,6 +16902,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 307 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5840 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5840
+				country_event = { id = t45.5840 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p7_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 7 }
@@ -15043,6 +16942,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 308 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5842 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5842
+				country_event = { id = t45.5842 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p7_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 7 }
@@ -15066,6 +16978,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 309 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5844 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5844
+				country_event = { id = t45.5844 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -15096,6 +17021,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 310 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5846 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5846
+				country_event = { id = t45.5846 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p11_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 11 }
@@ -15126,6 +17064,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 311 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5848 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5848
+				country_event = { id = t45.5848 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -15151,6 +17102,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 312 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5850 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5850
+				country_event = { id = t45.5850 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -15177,6 +17141,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 313 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5852 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5852
+				country_event = { id = t45.5852 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p10_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 10 }
@@ -15209,6 +17186,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 314 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5854 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5854
+				country_event = { id = t45.5854 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -15230,6 +17220,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 315 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5856 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5856
+				country_event = { id = t45.5856 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -15254,6 +17257,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 316 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5858 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5858
+				country_event = { id = t45.5858 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p11_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 11 }
@@ -15281,6 +17297,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 317 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5860 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5860
+				country_event = { id = t45.5860 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -15302,6 +17331,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 318 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5862 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5862
+				country_event = { id = t45.5862 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -15328,6 +17370,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 319 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5864 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5864
+				country_event = { id = t45.5864 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p10_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 10 }
@@ -15354,6 +17409,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 320 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5866 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5866
+				country_event = { id = t45.5866 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -15375,6 +17443,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 321 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5868 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5868
+				country_event = { id = t45.5868 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -15402,6 +17483,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 322 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5870 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5870
+				country_event = { id = t45.5870 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -15429,6 +17523,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 323 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5872 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5872
+				country_event = { id = t45.5872 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -15451,6 +17558,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 324 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5874 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5874
+				country_event = { id = t45.5874 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -15477,6 +17597,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 325 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5876 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5876
+				country_event = { id = t45.5876 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p11_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 11 }
@@ -15510,6 +17643,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 326 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5878 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5878
+				country_event = { id = t45.5878 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -15531,6 +17677,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 327 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5880 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5880
+				country_event = { id = t45.5880 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 8 }
@@ -15557,6 +17716,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 328 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5882 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5882
+				country_event = { id = t45.5882 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p10_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 10 }
@@ -15587,6 +17759,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 329 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5884 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5884
+				country_event = { id = t45.5884 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p6_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 6 }
@@ -15614,6 +17799,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 330 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5886 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5886
+				country_event = { id = t45.5886 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p7_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 7 }
@@ -15635,6 +17833,19 @@ t45_ulku_kat = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 331 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5888 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5888
+				country_event = { id = t45.5888 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p10_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 10 }
@@ -15726,6 +17937,11 @@ t45_komsular = {
 		}
 		days_re_enable = 240
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 332 }
+				set_variable = { t45_yeni_gun = 13 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5520 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -15769,6 +17985,11 @@ t45_komsular = {
 		}
 		days_re_enable = 240
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 333 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5515 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -15809,6 +18030,11 @@ t45_komsular = {
 		}
 		days_re_enable = 240
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 334 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5505 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -15843,6 +18069,19 @@ t45_komsular = {
 		}
 		days_re_enable = 150
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 335 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5890 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5890
+				country_event = { id = t45.5890 days = 11 }
+			}
 			GRE = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = TUR } }
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = -1500 }
 			custom_effect_tooltip = t45_bati_p4_tt
@@ -15872,6 +18111,11 @@ t45_komsular = {
 		}
 		days_re_enable = 300
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 336 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5560 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -15928,6 +18172,11 @@ t45_komsular = {
 		}
 		days_re_enable = 300
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 337 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5510 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -15962,6 +18211,11 @@ t45_komsular = {
 			has_country_flag = t45_hatay_gerginligi
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 338 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5590 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16007,6 +18261,11 @@ t45_komsular = {
 		}
 		days_re_enable = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 339 }
+				set_variable = { t45_yeni_gun = 13 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5585 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16046,6 +18305,19 @@ t45_komsular = {
 		}
 		days_re_enable = 200
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 340 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5892 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5892
+				country_event = { id = t45.5892 days = 11 }
+			}
 			custom_effect_tooltip = t45_gecim_m5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_hard value = -5 }
@@ -16082,6 +18354,19 @@ t45_komsular = {
 			has_country_flag = t45_musaddik_yasadi
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 341 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5894 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5894
+				country_event = { id = t45.5894 days = 11 }
+			}
 			custom_effect_tooltip = t45_ulku_p5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_ulku value = 5 }
@@ -16123,6 +18408,19 @@ t45_komsular = {
 		}
 		days_re_enable = 300
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 342 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5896 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5896
+				country_event = { id = t45.5896 days = 11 }
+			}
 			custom_effect_tooltip = t45_sov_m4_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_soviet value = -4 }
@@ -16159,6 +18457,11 @@ t45_komsular = {
 		}
 		days_re_enable = 200
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 343 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5570 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16203,6 +18506,19 @@ t45_komsular = {
 		}
 		days_re_enable = 200
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 344 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5898 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5898
+				country_event = { id = t45.5898 days = 11 }
+			}
 			add_popularity = { ideology = fascism popularity = 0.01 }
 			custom_effect_tooltip = t45_sov_p2_tt
 			hidden_effect = {
@@ -16243,6 +18559,11 @@ t45_komsular = {
 		}
 		days_re_enable = 300
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 345 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5575 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16285,6 +18606,19 @@ t45_komsular = {
 			has_country_flag = t45_gocmen_kabul
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 346 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5900 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5900
+				country_event = { id = t45.5900 days = 11 }
+			}
 			custom_effect_tooltip = t45_gecim_m5_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_hard value = -5 }
@@ -16305,6 +18639,19 @@ t45_komsular = {
 			has_country_flag = t45_kibris_gerginligi
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 347 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5902 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5902
+				country_event = { id = t45.5902 days = 11 }
+			}
 			clr_country_flag = t45_kibris_gerginligi
 			custom_effect_tooltip = t45_bati_p4_tt
 			hidden_effect = {
@@ -16334,6 +18681,19 @@ t45_komsular = {
 		}
 		days_re_enable = 200
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 348 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5904 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5904
+				country_event = { id = t45.5904 days = 11 }
+			}
 			if = {
 				limit = { has_idea = t45_moral_1 }
 				modify_timed_idea = { idea = t45_moral_1 days = 120 }
@@ -16367,6 +18727,11 @@ t45_ic = {
 			check_variable = { var = t45_hard value = 45 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 349 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2870 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16403,6 +18768,11 @@ t45_ic = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 350 }
+				set_variable = { t45_yeni_gun = 10 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2875 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16436,6 +18806,11 @@ t45_ic = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 351 }
+				set_variable = { t45_yeni_gun = 15 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2880 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16471,6 +18846,11 @@ t45_ic = {
 		}
 		days_re_enable = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 352 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5530 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16512,6 +18892,11 @@ t45_ic = {
 			check_variable = { var = t45_hard value = 40 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 353 }
+				set_variable = { t45_yeni_gun = 13 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2885 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16548,6 +18933,11 @@ t45_ic = {
 			custom_trigger_tooltip = { tooltip = t45_gecim_alt45_tt check_variable = { var = t45_hard value = 45 compare = less_than } }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 354 }
+				set_variable = { t45_yeni_gun = 10 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5500 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16584,6 +18974,11 @@ t45_ic = {
 			check_variable = { var = t45_hard value = 45 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 355 }
+				set_variable = { t45_yeni_gun = 200 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { has_idea = t45_moral_2 }
 				modify_timed_idea = { idea = t45_moral_2 days = 120 }
@@ -16610,6 +19005,11 @@ t45_ic = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 356 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5525 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16651,6 +19051,11 @@ t45_ic = {
 			NOT = { has_country_flag = t45_yol_turan }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 357 }
+				set_variable = { t45_yeni_gun = 300 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_sov_m12_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_soviet value = -12 }
@@ -16681,6 +19086,11 @@ t45_ic = {
 			NOT = { has_country_flag = t45_yol_sosyalist }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 358 }
+				set_variable = { t45_yeni_gun = 300 }
+				t45_is_ekle = yes
+			}
 			custom_effect_tooltip = t45_bati_p9_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_west value = 9 }
@@ -16716,6 +19126,11 @@ t45_ic = {
 			check_variable = { var = t45_subay value = 20 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 359 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5565 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16746,8 +19161,21 @@ t45_ic = {
 		visible = {
 			has_idea = t45_yedek_parca
 		}
-		days_remove = 300
+		days_remove = 180
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 360 }
+				set_variable = { t45_yeni_gun = 180 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5906 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5906
+				country_event = { id = t45.5906 days = 11 }
+			}
 			army_experience = -5
 			custom_effect_tooltip = t45_borc_p4_tt
 			hidden_effect = {
@@ -16757,6 +19185,7 @@ t45_ic = {
 			}
 		}
 		remove_effect = {
+			hidden_effect = { country_event = { id = t45.6196 } }
 			if = { limit = { has_idea = t45_yedek_parca } remove_ideas = t45_yedek_parca }
 			army_experience = 15
 			custom_effect_tooltip = t45_subay_azalir_tt
@@ -16784,6 +19213,11 @@ t45_kultur = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 361 }
+				set_variable = { t45_yeni_gun = 24 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2830 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16817,6 +19251,11 @@ t45_kultur = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 362 }
+				set_variable = { t45_yeni_gun = 27 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2800 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16849,6 +19288,11 @@ t45_kultur = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 363 }
+				set_variable = { t45_yeni_gun = 24 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2840 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16887,6 +19331,11 @@ t45_kultur = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 364 }
+				set_variable = { t45_yeni_gun = 15 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2805 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16920,6 +19369,11 @@ t45_kultur = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 365 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_5580 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16947,6 +19401,19 @@ t45_kultur = {
 		}
 		days_re_enable = 365
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 366 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5908 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5908
+				country_event = { id = t45.5908 days = 11 }
+			}
 			add_power_balance_value = { id = t45_rejim value = 0.05 }
 			if = {
 				limit = { has_idea = t45_moral_2 }
@@ -16972,6 +19439,11 @@ t45_kultur = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 367 }
+				set_variable = { t45_yeni_gun = 18 }
+				t45_is_ekle = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = t45_sb_2835 } }
 				custom_effect_tooltip = t45_sonuc_gelir
@@ -16998,6 +19470,19 @@ t45_kultur = {
 			date > 1952.6.1
 		}
 		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 368 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5910 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5910
+				country_event = { id = t45.5910 days = 11 }
+			}
 			add_stability = 0.05
 			add_war_support = 0.04
 			custom_effect_tooltip = t45_bati_m1_tt
@@ -17117,3 +19602,4 @@ t45_savas = {
 		ai_will_do = { factor = 10 }
 	}
 }
+

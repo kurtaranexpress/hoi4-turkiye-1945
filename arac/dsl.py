@@ -248,8 +248,14 @@ def kategori(id, ad, acik, ikon="generic_political_actions", oncelik=50, gorunur
         f"\tvisible = {{ has_global_flag = t45_active {gorunur} }}\n}}\n")
 
 
+SURELI = {}   # karar: (süre, bitince, etki); icerik/isler.py okur
+
+
 def karar(kat, id, ad, acik, maliyet, etki, gorunur="", kosul_="", tekrar=0, bir_kez=False, ikon="generic_decision", ai=1, sure=0, bitince=""):
     loc(id, ad); loc(id + "_desc", acik)
+    # Süreler gerçek saate göre kısaltıldı: bir yıllık iş oyuncunun 80 dakikası. Büyük çözümler (cz_) uzun kalır.
+    if sure >= 150 and "cz_" not in id: sure = round(sure * 0.6)
+    SURELI[id] = (sure, bitince, etki)
     if tekrar: etki = moral(etki)
     b = [f"icon = {ikon}", f"cost = {maliyet}", f"fire_only_once = {'yes' if bir_kez else 'no'}"]
     if gorunur: b.append("visible = {\n" + gir(gorunur) + "\n}")
@@ -279,7 +285,6 @@ def _sonuc_bagla():
 
 
 def karar_yaz():
-    _sonuc_bagla()
     for k, v in KARAR.items():
         yaz("common/decisions/t45_kararlar.txt", f"{k} = {{\n" + gir("\n".join(v)) + "\n}\n" if v else "")
 
@@ -307,6 +312,8 @@ def bitir():
     from icerik import tanisma; tanisma.uygula()
     from icerik import acilis; acilis.uygula()
     from icerik import nabiz; nabiz.uygula()
+    _sonuc_bagla()
+    from icerik import isler; isler.uygula()
     odak_yaz(); olay_yaz(); karar_yaz(); fikir_yaz(); loc_yaz()
     for y in DOSYA: DOSYA[y] = surume_uydur(DOSYA[y])
     (KOK / "mod" / "turkiye1945.mod").write_text(DOSYA["descriptor.mod"] + 'path="mod/turkiye1945"\n', encoding="utf-8")

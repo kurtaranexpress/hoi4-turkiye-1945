@@ -46,6 +46,7 @@ def uygula():
         g = f"if = {{\n\tlimit = {{ date < {t} }}\n\t{s}\n" + (f"\telse = {{\n{gir(g, 2)}\n\t}}\n" if g else "") + "}"
     m += f"t45_olay_geldi = {{\n\tif = {{\n\t\tlimit = {{ original_tag = TUR }}\n\t\tset_country_flag = {{ flag = t45_bugun days = 2 value = 1 }}\n{gir(g, 2)}\n\t}}\n}}\n"
     m += f"""t45_gunluk = {{
+	t45_isler_gun = yes
 	if = {{
 		limit = {{
 			NOT = {{ has_country_flag = t45_yeni_olay }}
