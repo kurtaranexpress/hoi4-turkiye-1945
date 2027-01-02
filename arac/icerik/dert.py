@@ -6,6 +6,7 @@ Bitti sayılması için: gösterge eşiğin altında, bir büyük çözüm kurul
 Kaynak: arastirma/11-yer-ve-zorluk.md, 12-1950-1961.md. Çözümlerin çoğu kurgudur; gerçekte ne olduğu metinde yazar."""
 import dsl
 from dsl import *
+from icerik.toprak_oy import TOPRAK_DP, DEGIL_COK
 from icerik.temel import BARIS, _DEM, _TEK, _NKOM, _NFAS, _BAR, _b, _nb
 from icerik.odaklar import iktidar, parti
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT, SOVY
@@ -104,9 +105,9 @@ for d in SIRA:
 G_ = "t45_dpguc"
 DPS = [("", 10, "Yirmi yıllık iktidarın yorgunluğu"), (JAN, 18, "Jandarma dayağı"), (YOLV, 12, "Yol vergisi"), (vu("t45_hard", 50), 15, "Pahalılık"), (vu("t45_hard", 30) + va("t45_hard", 50), 8, "Azalan pahalılık"),
        ("has_idea = t45_hileli_sandik\n", 18, "1946'nın sandığı"), ("has_idea = t45_sansur\n", 8, "Kapatılan gazete"), (rj("<", -0.3), 12, "Tek parti düzeni"), ("has_idea = t45_karneli_yillar\n", 6, "Karne"), (_nb("t45_ezan_serbest"), 8, "Ezan"),
-       ("has_idea = t45_toprak\n" + _nb(CZ("ekmek")), 8, "Toprağı gidecek olanlar onlara yazıldı"), ("date > 1950.6.1\n", 8, "Yıpranma: beşinci yıl"), ("date > 1954.6.1\n", 10, "Yıpranma: dokuzuncu yıl"), ("date > 1958.6.1\n", 10, "Yıpranma: on üçüncü yıl"), ("date > 1955.1.1\nhas_country_flag = t45_jandarma_cekildi\n", 12, "Çözülen dert unutulur: genç seçmen jandarma dayağını bilmiyor"),
+       *TOPRAK_DP, ("date > 1950.6.1\n", 8, "Yıpranma: beşinci yıl"), ("date > 1954.6.1\n", 10, "Yıpranma: dokuzuncu yıl"), ("date > 1958.6.1\n", 10, "Yıpranma: on üçüncü yıl"), ("date > 1955.1.1\nhas_country_flag = t45_jandarma_cekildi\n", 12, "Çözülen dert unutulur: genç seçmen jandarma dayağını bilmiyor"),
        (_b("t45_sehir_acik") + _nb("t45_bitti_sehir") + vu("t45_sehir", 50), 9, "Şehrin kenarında su bekleyenler"), (_b("t45_bitti_sehir"), -6, "Tapusunu alan mahalle"),
-       (_b("t45_d_memur"), -8, "Partisiz memur"), (_b(CZ("ekmek")), -10, "Köyde çözülen toprak işi"), (_b("t45_dort_iceride"), -6, "Dördü de hâlâ senin partinde"), (_b(B("dogu")), -4, "Doğu'nun güveni")]
+       (_b("t45_d_memur"), -8, "Partisiz memur"), (_b(CZ("ekmek")) + DEGIL_COK, -10, "Köyde çözülen toprak işi"), (_b("t45_dort_iceride"), -6, "Dördü de hâlâ senin partinde"), (_b(B("dogu")), -4, "Doğu'nun güveni")]
 # Talepler bir açılış derdidir: çözülmezse de sonsuza kadar sürmez, rafa kalkar; ama rafa kalkan dert ödül vermez
 eger(_b(B("moskova")) + _nb("t45_talep_kapandi"), bayrak("t45_talep_kapandi"))
 eger(BARIS + _nb("t45_talep_kapandi") + _nb("t45_sovyet_anlasma") + va("t45_soviet", 85) + "OR = {\n\tAND = {\n\t\tdate > 1947.7.1\n\t\tNOT = { has_country_flag = t45_cb_moskova }\n\t\tNOT = { has_game_rule = { rule = t45_stalin option = SERT } }\n\t}\n\tdate > 1948.9.1\n}\n",

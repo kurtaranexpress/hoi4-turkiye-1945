@@ -7,6 +7,7 @@ from datetime import date
 from multiprocessing import Pool
 import oynat
 from oynat import ETKI, KOSUL, al, coz, M
+from icerik.toprak_oy import TOPRAK_DP
 V = "t45_ir_"
 ODAK = {al(f, "id"): f for k, _, a in coz((M / "common/national_focus/t45_turkiye.txt").read_text("utf-8")) for q, _, f in a if q == "focus"}
 def o(i): return f"t45.{i}"
@@ -34,7 +35,9 @@ def tane(a):
         if n == 2 and ad in ("uzlaşmacı", "herkese söz veren"): return O[-1]
         c = oynat.iyi(s, i, O) if ad == "sonuna kadar götüren" and n not in range(7000, 7100) else oynat.tarihi(s, i, O)
         H[n] = O.index(c); return c
+    oy = {}
     def gunluk(s):
+        if s.t.day == 9 and (s.t.year, s.t.month) in ((1945, 12), (1946, 2), (1946, 7), (1947, 5)): oy[str(s.t)[2:7]] = (round(sum(n for k, n, _ in TOPRAK_DP if s.k(coz(k)))), round(s.v.get("t45_dpguc", 0)))
         for k, t in odak.items():
             k = "T45_" + k
             if s.t >= t and k not in s.odak and s.k(al(ODAK[k], "available", [])): s.odak[k] = s.t; s.e(al(ODAK[k], "completion_reward", []))
@@ -49,7 +52,7 @@ def tane(a):
     s, _ = oynat.oyna(tohum, sec, [], date(1948, 12, 1), gunluk)
     ir = [int(i[4:]) for _, i in s.gor if 7000 <= int(i[4:]) < 7100 or i == o(228)]
     v = s.v
-    return dict(ir=ir, yol=yol, son={a: round(v[V + "s_" + a]) for a in "aga kadro tic tes muh koy".split()}, kapsam=round(v[V + "kapsam"]) if V + "gecti" in s.f else 0, soz={i: round(v[f"{V}z{i}"]) for i in range(1, 9) if v[f"{V}z{i}"]}, devir=round(v[V + "devir"]), tuttu="t45_toprak_tuttu" in s.f, surec=[i for _, i in s.gor if 600 <= int(i[4:]) < 609], ilk=[(str(t), i) for t, i in s.gor if 7000 <= int(i[4:]) < 7100 or i == o(228)], dp=round(v.get("t45_dpguc", 0)))
+    return dict(ir=ir, yol=yol, son={a: round(v[V + "s_" + a]) for a in "aga kadro tic tes muh koy".split()}, kapsam=round(v[V + "kapsam"]) if V + "gecti" in s.f else 0, soz={i: round(v[f"{V}z{i}"]) for i in range(1, 9) if v[f"{V}z{i}"]}, devir=round(v[V + "devir"]), tuttu="t45_toprak_tuttu" in s.f, surec=[i for _, i in s.gor if 600 <= int(i[4:]) < 609], ilk=[(str(t), i) for t, i in s.gor if 7000 <= int(i[4:]) < 7100 or i == o(228)], dp=round(v.get("t45_dpguc", 0)), oy=oy)
 if __name__ == "__main__":
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 6; tipler = [t for t in TIP if len(sys.argv) < 3 or sys.argv[2] in t]
     with Pool() as p: R = p.map(tane, [(t, i) for t in tipler for i in range(N)], chunksize=1)
@@ -59,5 +62,6 @@ if __name__ == "__main__":
         print("  yer/defter/haber/itibar 45,46,47:", r[0]["yol"].get(1945), r[0]["yol"].get(1946), [x["yol"].get(1947) for x in r][:5])
         print("  tutum:", r[0]["son"], "devir:", [x["devir"] for x in r], "sözler:", [x["soz"] for x in r][:4])
         print("  tarlada tuttu:", sum(x["tuttu"] for x in r), "/", N, "süreç:", r[0]["surec"], "DP gücü:", [x["dp"] for x in r])
+        print("  Sandık Hesabı (toprak, toplam):", r[0]["oy"], r[-1]["oy"])
         print("  olaylar:", dict(sorted(Counter(i for x in r for i in x["ir"]).items())))
         print("  ilk oyun:", " ".join(f"{a[2:]}:{i[4:]}" for a, i in r[0]["ilk"]))
