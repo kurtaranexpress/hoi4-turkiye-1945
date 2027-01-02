@@ -1220,5 +1220,27 @@ ideas = {
 				political_power_factor = 0.08
 			}
 		}
+
+		t45_sehir_agir = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				consumer_goods_factor = 0.03
+				production_speed_buildings_factor = -0.05
+			}
+		}
+
+		t45_bitti_ruh_sehir = {
+			picture = t45_dert_bitti_sehir
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.06
+				production_speed_buildings_factor = 0.06
+				monthly_population = 0.05
+			}
+		}
 	}
 }

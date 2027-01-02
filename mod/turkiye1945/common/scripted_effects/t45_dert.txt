@@ -91,6 +91,20 @@ t45_dp_hesap = {
 	}
 	if = {
 		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			check_variable = { var = t45_sehir value = 50 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_dpguc value = 9 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bitti_sehir
+		}
+		add_to_variable = { var = t45_dpguc value = -6 }
+	}
+	if = {
+		limit = {
 			has_country_flag = t45_d_memur
 		}
 		add_to_variable = { var = t45_dpguc value = -8 }
@@ -121,7 +135,8 @@ t45_dert_ay = {
 	if = {
 		limit = {
 			NOT = { has_country_flag = t45_bitti_moskova }
-			check_variable = { var = t45_soviet value = 15 compare = less_than_or_equals }
+			check_variable = { var = t45_soviet value = 30 compare = less_than_or_equals }
+			date > 1946.10.20
 			has_country_flag = t45_cozum_moskova
 		}
 		add_to_variable = { var = t45_say_moskova value = 1 }
@@ -130,7 +145,8 @@ t45_dert_ay = {
 		limit = {
 			NOT = {
 				AND = {
-					check_variable = { var = t45_soviet value = 15 compare = less_than_or_equals }
+					check_variable = { var = t45_soviet value = 30 compare = less_than_or_equals }
+					date > 1946.10.20
 					has_country_flag = t45_cozum_moskova
 				}
 			}
@@ -140,7 +156,8 @@ t45_dert_ay = {
 	if = {
 		limit = {
 			NOT = { has_country_flag = t45_bitti_moskova }
-			check_variable = { var = t45_say_moskova value = 12 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_talep_rafta }
+			check_variable = { var = t45_say_moskova value = 4 compare = greater_than_or_equals }
 		}
 		set_country_flag = t45_bitti_moskova
 		country_event = { id = t45.500 days = 2 }
@@ -560,7 +577,7 @@ t45_dert_ay = {
 	if = {
 		limit = {
 			has_country_flag = t45_bitti_moskova
-			check_variable = { var = t45_soviet value = 15 compare = greater_than_or_equals }
+			check_variable = { var = t45_soviet value = 30 compare = greater_than_or_equals }
 		}
 		add_to_variable = { var = t45_soviet value = -2.5 }
 	}
@@ -598,6 +615,35 @@ t45_dert_ay = {
 			check_variable = { var = t45_azinlik value = 15 compare = greater_than_or_equals }
 		}
 		add_to_variable = { var = t45_azinlik value = -2.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bitti_moskova
+			NOT = { has_country_flag = t45_talep_kapandi }
+		}
+		set_country_flag = t45_talep_kapandi
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = t45_sscb_dagildi }
+			NOT = { has_country_flag = t45_birlikte }
+			NOT = { has_war_with = SOV }
+			NOT = { is_in_faction_with = SOV }
+			NOT = { has_country_flag = t45_talep_kapandi }
+			NOT = { has_country_flag = t45_sovyet_anlasma }
+			check_variable = { var = t45_soviet value = 85 compare = less_than }
+			OR = {
+				AND = {
+					date > 1947.7.1
+					NOT = { has_country_flag = t45_cb_moskova }
+					NOT = { has_game_rule = { rule = t45_stalin option = SERT } }
+				}
+				date > 1948.9.1
+			}
+		}
+		set_country_flag = t45_talep_kapandi
+		set_country_flag = t45_talep_rafta
+		country_event = { id = t45.2337 days = 5 }
 	}
 	t45_dp_hesap = yes
 	if = {

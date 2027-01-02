@@ -305,6 +305,7 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_kolay = 0 }
 	set_variable = { t45_dogu = 60 }
 	set_variable = { t45_azinlik = 60 }
+	set_variable = { t45_bk_savas = 0 }
 	set_variable = { t45_bk_gre = 50 }
 	set_variable = { t45_bp_gre = 0 }
 	set_variable = { t45_bk_bul = 34 }
@@ -684,9 +685,9 @@ def ay(ko, *d):
     b = "\n".join(f"\tadd_to_variable = {{ {GOSTERGE[g][0] if g in GOSTERGE else g} = {n} }}" for g, n in d)
     A.append(f"if = {{\n\tlimit = {{\n{gir(ko, 2)}\n\t}}\n{b}\n}}" if ko else b.replace("\n\t", "\n").lstrip("\t"))
 YUN_K = "any_country = { original_tag = GRE has_government = communism has_civil_war = no }"
-ay("has_game_rule = { rule = t45_stalin option = TARIHI }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 1.5))
-ay("has_game_rule = { rule = t45_stalin option = SAKIN }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 0.7))
-ay("has_game_rule = { rule = t45_stalin option = SERT }\nNOT = { has_country_flag = t45_sovyet_anlasma }", ("sov", 2.5))
+ay("has_game_rule = { rule = t45_stalin option = TARIHI }\nNOT = { has_country_flag = t45_sovyet_anlasma }\nNOT = { has_country_flag = t45_talep_kapandi }", ("sov", 1.5))
+ay("has_game_rule = { rule = t45_stalin option = SAKIN }\nNOT = { has_country_flag = t45_sovyet_anlasma }\nNOT = { has_country_flag = t45_talep_kapandi }", ("sov", 0.7))
+ay("has_game_rule = { rule = t45_stalin option = SERT }\nNOT = { has_country_flag = t45_sovyet_anlasma }\nNOT = { has_country_flag = t45_talep_kapandi }", ("sov", 2.5))
 ay("has_country_flag = t45_birlikte", ("t45_catlak", 0.3))
 ay("has_country_flag = t45_sovyet_anlasma", ("sov", -2), ("bati", -0.5))
 ay("has_country_flag = t45_jupiter\nNOT = { has_global_flag = t45_sscb_dagildi }", ("sov", 0.4))
@@ -762,8 +763,8 @@ ay(var_ust("t45_west", 75), ("bati", -0.8))
 # Eşikler
 def esik(ko, fl, ol, gun): A.append(f"if = {{\n\tlimit = {{\n{gir(ko, 2)}\n\t\tNOT = {{ has_country_flag = {fl} }}\n\t}}\n\tset_country_flag = {{ flag = {fl} days = {gun} value = 1 }}\n\tcountry_event = {{ id = {ol} days = 3 }}\n}}")
 BARIS = "NOT = { has_global_flag = t45_sscb_dagildi }\nNOT = { has_country_flag = t45_birlikte }\nNOT = { has_war_with = SOV }\nNOT = { is_in_faction_with = SOV }\n"
-esik(BARIS + var_ust("t45_soviet", 45), "t45_f_sinir", "t45.60", 300)
-esik(BARIS + var_ust("t45_soviet", 65), "t45_f_yiginak", "t45.61", 365)
+esik(BARIS + "NOT = { has_country_flag = t45_talep_kapandi }\n" + var_ust("t45_soviet", 45), "t45_f_sinir", "t45.60", 300)
+esik(BARIS + "NOT = { has_country_flag = t45_talep_kapandi }\n" + var_ust("t45_soviet", 65), "t45_f_yiginak", "t45.61", 365)
 esik(BARIS + var_ust("t45_soviet", 85), "t45_f_ultimatom", "t45.62", 540)
 # Savaş ancak Türkiye hem yalnız hem hazırlıksızsa çıkar; o zaman bile her ay yarı yarıya ihtimalle
 A.append("if = {\n\tlimit = {\n" + gir(BARIS + var_ust("t45_soviet", 99) + var_alt("t45_west", 50) + "has_country_flag = t45_ultimatom_ret\nNOT = { has_idea = t45_erzurum_hatti }\nNOT = { has_country_flag = t45_f_savas }", 2) +

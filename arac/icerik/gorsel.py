@@ -3,7 +3,7 @@ import re
 import dsl
 from icerik.gorsel_esleme import OYUN, FOTO, ODAK, DANISMAN, LIDER, RUH, ADAYLI, KARARG, KATEGORI
 
-DERT = "moskova ekmek doviz hurriyet kisla dogu azinlik".split()  # mühürleri arac/gorsel/dert_ciz.py çizer
+DERT = "moskova ekmek doviz hurriyet kisla dogu azinlik sehir".split()  # mühürleri arac/gorsel/dert_ciz.py çizer
 GFX = dsl.MOD / "gfx"
 TUR = {  # tür: (klasör, sprite öneki)
     "olay": ("event_pictures/t45", "GFX_t45_olay_"), "odak": ("interface/goals/t45", "GFX_t45_odak_"),

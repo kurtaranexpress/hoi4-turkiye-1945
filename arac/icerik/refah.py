@@ -17,7 +17,7 @@ SEB = [("", 0.7, "İnsan iyiye çabuk alışır"), (f"check_variable = {{ var = 
 hal = metin("Beklenti", (vu(V, 80), "§RSabırsız§!"), (vu(V, 50), "§YHomurdanıyor§!"), ("", "§GUmutlu§!"))
 kategori("t45_refah", "Tok Evin Derdi", f"Büyük dertlerin çoğu geride kaldı. Kimse teşekkür etmedi, herkes sıradakini sordu. Bu, kötü bir haber değil; yalnız yorucu.\\n\\nBeklenti: §Y[?TUR.{V}|0]§! / 100 {hal}\\n\\n§YHer ay sebepler:§!" + dokum("Bek", SEB) +
          "\\n\\n60'ın üstünde siyasi güç ve istikrar aşınır, 90'da memleket sana hesap sorar. 20'nin altında üç büyük işle birlikte tutulursa bu dert de biter.", oncelik=190, gorunur=AC_.strip() + " " + _nb("t45_bitti_refah").strip())
-S_M.append(f"set_variable = {{ {N_} = 0 }}"); [ayda(_b(B(d)), ekle(N_, 1)) for d in DERTLER]
+S_M.append(f"set_variable = {{ {N_} = 0 }}"); [ayda(_b(B(d)), ekle(N_, 1)) for d in DERTLER + ["sehir"]]
 ayda(vu(N_, 4) + "date > 1950.1.1\n" + _nb("t45_refah_acik") + _nb("t45_cunta"), bayrak("t45_refah_acik") + f"set_variable = {{ {V} = 30 }}\ncountry_event = {{ id = t45.990 days = 9 }}\n")
 SUR = AC_ + _nb("t45_bitti_refah")
 for k, n, _ in SEB: ayda(SUR + k, ekle(V, n))

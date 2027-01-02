@@ -4,7 +4,8 @@ from dsl import *
 from icerik.komsu import PANO, KARAR_IZ, bk
 from icerik.odaklar import parti
 S = "has_global_flag = t45_active"
-kategori("t45_durum", "Memleketin Hâli", "Sovyet Baskısı: §Y[?TUR.t45_soviet|0]§! / 100\\nBatı'nın Güveni: §Y[?TUR.t45_west|0]§! / 100\\nGeçim Sıkıntısı: §Y[?TUR.t45_hard|0]§! / 100\\nÜlküye Yürüyüş: §Y[?TUR.t45_ulku|0]§! / 100\\n\\nBaskı 45'te sınır olayı, 65'te yığınak, 85'te ültimatom getirir. Batı'nın güveni 50'yi aşınca Moskova temkinli davranır, 75'i aşınca iyice. Geçim 70'i geçerse çarşı, 85'i geçerse fabrika karışır.", oncelik=200)
+from icerik.sehir import UST_
+kategori("t45_durum", "Memleketin Hâli", UST_[0] + "Batı'nın Güveni: §Y[?TUR.t45_west|0]§! / 100\\nGeçim Sıkıntısı: §Y[?TUR.t45_hard|0]§! / 100\\nÜlküye Yürüyüş: §Y[?TUR.t45_ulku|0]§! / 100" + UST_[1] + "\\n\\nGeçim 70'i geçerse çarşı, 85'i geçerse fabrika karışır.", oncelik=200)
 kategori("t45_anlatici", "Anlatıcı", "Olaylar aynı kalır, altındaki not değişir. Seçim oyunun gidişini etkilemez.", oncelik=40)
 kategori("t45_ulku_kat", "Ülkü ve Mücadele", "Her görüşün kendi ülküsü, her ülkünün kendi engeli var. Buradaki kararlar yürüyüşü hızlandırır ama bedelsiz değildir.", oncelik=180, gorunur="OR = { " + " ".join(f"has_country_flag = t45_yol_{y}" for y in "aydinlanma demokrat mukaddes turan sosyalist devlet demirag enver hanedan karabekir senato".split()) + " }")
 kategori("t45_enver_kat", "Enver Bey mi, Enver Paşa mı?", "Enver Paşa'ya Kayış: §Y[?TUR.t45_pasa|0]§! / 100\\n\\n50'nin altında örgüt sağlam, haber doğru, masa açık. 50'nin üstünde yalnız dağ yolu kalır. Sansür her ay biraz daha iter.", oncelik=170, gorunur="has_country_flag = t45_yol_enver NOT = { has_country_flag = t45_utopya }")

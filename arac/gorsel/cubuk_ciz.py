@@ -53,6 +53,14 @@ def ulku(d):  # doğan güneş
 def catlak(d):  # çatlayan yıldız
     sovyet(d); cizgi(d, (18, 12, 10), 1.9, (11.5, 1), (8.6, 7), (11.8, 10.6), (8.4, 14), (10.4, 19.5))
 
+def sehir(d):  # yan yana iki ev, biri eğri çatılı
+    kutu(d, 2, 10, 9.6, 17.4, (196, 168, 128)); sekil(d, n((0.8, 10.6), (4.6, 4.6), (10.8, 9.2)), (150, 66, 44)); kutu(d, 4.4, 12.8, 7, 17.4, (70, 46, 30), 0.6)
+    kutu(d, 10.4, 7.6, 18, 17.4, (222, 204, 170)); sekil(d, n((9.4, 8), (14.2, 2.4), (19, 8)), (176, 62, 44))
+    for x in (11.8, 15): kutu(d, x, 10, x + 1.9, 12.4, (246, 208, 104), 0.5)
+def sandik(d):  # oy sandığı
+    sekil(d, n((6, 1.6), (14, 1.6), (14, 9), (6, 9)), (240, 234, 216), 0.7); cizgi(d, (176, 40, 36), 1.3, (8, 4.6), (9.6, 6.4), (12.4, 3.2))
+    kutu(d, 2, 8, 18, 17.8, (134, 92, 54)); kutu(d, 5, 9.2, 15, 10.8, (40, 26, 16), 0.3)
+
 
 # Tema: yükleme ekranlarıyla aynı üç renk. Sıcak siyah zemin, krem çizgi, kızıl vurgu.
 KREM = (226, 214, 190); KIZIL = (176, 34, 36); CIZGI = (116, 100, 82)
@@ -82,10 +90,10 @@ def kaydet(im, ad): isle.dds(im, HEDEF / f"{ad}.dds")
 
 
 if __name__ == "__main__":
-    for i, f in enumerate((sovyet, bati, gecim, kurum, borc, kultur, dogu, yurttas, ulku, catlak), 1):
+    for i, f in enumerate((sovyet, bati, gecim, kurum, borc, kultur, dogu, yurttas, ulku, catlak, sehir, sandik), 1):
         im, d = tuval(20, 20); f(d); kaydet(im.resize((20, 20), Image.LANCZOS), f"gosterge_{i}"); kaydet(im.resize((16, 16), Image.LANCZOS), f"kucuk_{i}")
     im, d = tuval(20, 20); cizgi(d, (150, 220, 120), 2.6, (4, 10.5), (8.5, 15), (16.5, 5)); kaydet(im.resize((20, 20), Image.LANCZOS), "tik")
-    kaydet(zemin(57, 18), "kutu"); kaydet(zemin(230, 26), "satir"); kaydet(zemin(250, 326, (28, 21, 20), (16, 12, 12), baslik=32, kose=True), "pano")
+    kaydet(zemin(57, 18), "kutu"); kaydet(zemin(230, 26), "satir"); kaydet(zemin(250, 382, (28, 21, 20), (16, 12, 12), baslik=32, kose=True), "pano")
     im = zemin(26, 26); d = ImageDraw.Draw(im); d.rectangle((12, 6, 13, 19), fill=KREM); d.rectangle((6, 12, 19, 13), fill=KREM); kaydet(im, "arti")
     im = zemin(26, 26); d = ImageDraw.Draw(im)
     for u in (0, 1): d.line((7 + u, 7, 18 + u, 18), fill=KREM); d.line((18 + u, 7, 7 + u, 18), fill=KREM)

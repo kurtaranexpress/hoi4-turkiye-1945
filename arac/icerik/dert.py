@@ -6,7 +6,7 @@ Bitti sayılması için: gösterge eşiğin altında, bir büyük çözüm kurul
 Kaynak: arastirma/11-yer-ve-zorluk.md, 12-1950-1961.md. Çözümlerin çoğu kurgudur; gerçekte ne olduğu metinde yazar."""
 import dsl
 from dsl import *
-from icerik.temel import _DEM, _TEK, _NKOM, _NFAS, _BAR, _b, _nb
+from icerik.temel import BARIS, _DEM, _TEK, _NKOM, _NFAS, _BAR, _b, _nb
 from icerik.odaklar import iktidar, parti
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT, SOVY
 from icerik.duzen import rj, sonra, ksil, DP
@@ -42,7 +42,7 @@ CZ = lambda d: f"t45_cozum_{d}"
 JAN, YOLV = _nb("t45_jandarma_cekildi"), _nb("t45_yolvergisi_kalkti")
 GEVSEK = "OR = {\n\thas_country_flag = t45_cozum_ekmek\n\thas_country_flag = t45_toprak_tuttu\n}\n"  # tapu yetmez; tohum, öküz, kredi ve yol da gerekir (surec.py)
 DERT = {  # ad, değişken, yüksek mi kötü, eşik, ek koşul (metin, koşul), açıklama, sebepler, kendi aylığı var mı
- "moskova": ("Moskova'nın Gölgesi", "t45_soviet", True, 15, "", "", "Kars ve Ardahan'ı, Boğazlar'da üssü isteyen bir komşu. Kuzeydeki asker tarladaki adamdır.", [
+ "moskova": ("Moskova'nın Gölgesi", "t45_soviet", True, 30, "1946'nın notaları cevaplandı", "date > 1946.10.20\n", "Kars ve Ardahan'ı, Boğazlar'da üssü isteyen bir komşu. Kuzeydeki asker tarladaki adamdır. Bu, savaştan kalma bir derttir: erken cevap verirsen erken kapanır, beklersen senin yerine başkaları kapatır ve hesabını da onlar tutar.", [
     (_nb("t45_sovyet_anlasma") + "NOT = { has_global_flag = t45_sscb_dagildi }\n", 1.5, "Talepler masada duruyor (Stalin kuralına göre 0,7 ile 2,5 arası)"),
     ("has_global_flag = t45_iran_bunalimi\n", 0.8, "Kızıl Ordu İran'da"), ("date > 1946.4.15\nany_country = { original_tag = GRE has_civil_war = yes }\n", 0.4, "Yunanistan'da iç savaş"), (_b("t45_jupiter"), 0.4, "İzmir'de füze"),
     ("date > 1947.6.1\n", -1, "Moskova'nın başı başka yerde"), (vu("t45_west", 50), -0.7, "Batı'nın güveni"), (vu("t45_west", 75), -0.8, "Batı'nın tam güveni"), ("is_in_faction_with = USA\n", -2, "Atlantik Paktı"), (_b("t45_sovyet_anlasma"), -2, "Moskova'yla anlaşma"),
@@ -68,6 +68,7 @@ DERT = {  # ad, değişken, yüksek mi kötü, eşik, ek koşul (metin, koşul),
     (_b("t45_kolay_miting"), 0.5, "Kürsüden gösterilen komşu"), ("", -0.5, "Gündelik hayat: aynı çarşı, aynı vapur"), (vu("t45_kurum", 45), -0.3, "İşleyen mahkeme"), (_b("t45_cozum_azinlik"), -0.4, "Kurulan çözüm işliyor")], True),
 }
 SAY = {d: f"t45_say_{d}" for d in SIRA}
+AY = {"moskova": 4}  # kaç ay tutmalı; öbürleri 12
 def bitebilir(d):
     _, v, kotu, es, _, ek, *_ = DERT[d]
     return (f"check_variable = {{ var = {v} value = {es} compare = {'less_than_or_equals' if kotu else 'greater_than_or_equals'} }}\n") + ek + _b(CZ(d))
@@ -75,20 +76,20 @@ GENEL = ""
 for n, d in enumerate(SIRA):
     ad, v, kotu, es, ekad, ek, acik, seb, kendi = DERT[d]
     A_, K_ = (vu(v, 70), vu(v, 40)) if kotu else (va(v, 25), va(v, 50))
-    hal = metin("Hal" + d, (_b(B(d)), "§GBitti§!"), (A_, "§RAğır§!"), (K_, "§YSürüyor§!"), ("", "§GHafifledi§!"))
+    hal = metin("Hal" + d, (_b(B(d)), "§GBitti§!"), *([(_b("t45_talep_rafta"), "Rafta")] if d == "moskova" else []), (A_, "§RAğır§!"), (K_, "§YSürüyor§!"), ("", "§GHafifledi§!"))
     sayi = "" if d == "kisla" else f" ({'Kurumlar ' if d == 'hurriyet' else ''}[?TUR.{v}|0])"
     GENEL += f"\\n{ad}: {hal}{sayi}"
     yol = metin("Yol" + d, (_b(CZ(d)), "§Gkuruldu§!"), ("", "§Ryok§!"))
     hedef = (f"huzursuzluk neredeyse bitsin" if d == "kisla" else f"{'Kurumlar' if d == 'hurriyet' else 'sayı'} {es} {'ya da altı' if kotu else 've üstü'}") + (f", {ekad}" if ekad else "")
     kategori(f"t45_dr_{d}", "Dert: " + ad, f"{acik}\\n\\nHâli: {hal}{sayi}\\n\\n§YHer ay sebepler{' (kurumları aşındıran +, güçlendiren -)' if d == 'hurriyet' else ''}:§!" + dokum(d.capitalize(), seb) +
-             f"\\n\\n§YBitmesi için:§! {hedef}; bir büyük çözüm ({yol}); bu hâl 12 ay sürsün ([?TUR.{SAY[d]}|0]/12).", oncelik=180 - n,
-             gorunur=f"NOT = {{ has_country_flag = {B(d)} }}" + (" NOT = { has_country_flag = t45_birlikte } NOT = { is_in_faction_with = SOV }" if d == "moskova" else ""))
+             f"\\n\\n§YBitmesi için:§! {hedef}; bir büyük çözüm ({yol}); bu hâl {AY.get(d, 12)} ay sürsün ([?TUR.{SAY[d]}|0]/{AY.get(d, 12)}).", oncelik=180 - n,
+             gorunur=f"NOT = {{ has_country_flag = {B(d)} }}" + (" NOT = { has_country_flag = t45_talep_kapandi } NOT = { has_country_flag = t45_birlikte } NOT = { is_in_faction_with = SOV }" if d == "moskova" else ""))
     if kendi:
         for k, s, _ in seb: (eger(k, ekle(v, s)) if k else M.append(ekle(v, s).strip()))
     M.append(f"clamp_variable = {{ var = {v} min = 0 max = 100 }}")
     eger(_nb(B(d)) + bitebilir(d), ekle(SAY[d], 1))
     eger("NOT = {\n" + gir("AND = {\n" + gir(bitebilir(d)) + "\n}") + "\n}", f"set_variable = {{ {SAY[d]} = 0 }}\n")
-    eger(_nb(B(d)) + vu(SAY[d], 12), bayrak(B(d)) + f"country_event = {{ id = t45.{500 + n} days = 2 }}\n")
+    eger(_nb(B(d)) + (_nb("t45_talep_rafta") if d == "moskova" else "") + vu(SAY[d], AY.get(d, 12)), bayrak(B(d)) + f"country_event = {{ id = t45.{500 + n} days = 2 }}\n")
 # Mevcut göstergelere yeni eklenen sebepler
 eger(_b("t45_kolay_fiyat"), ekle("t45_hard", 0.4)); eger(YOLV, ekle("t45_hard", 0.2)); eger(GEVSEK, ekle("t45_hard", -0.3)); eger("NOT = {\n" + gir(GEVSEK) + "\n}\n", ekle("t45_hard", 1)); eger("date > 1950.1.1\n" + _nb(CZ("ekmek")), ekle("t45_hard", 0.5)); eger("date > 1954.6.1\n" + _b("t45_silo"), ekle("t45_hard", -0.5))
 eger(_b("t45_kolay_para"), ekle("t45_borc", 0.5)); eger("num_of_factories < 31", ekle("t45_borc", 0.15)); eger("num_of_factories > 42", ekle("t45_borc", -0.2)); eger(_b("t45_ihracat"), ekle("t45_borc", -0.3))
@@ -104,7 +105,12 @@ G_ = "t45_dpguc"
 DPS = [("", 10, "Yirmi yıllık iktidarın yorgunluğu"), (JAN, 18, "Jandarma dayağı"), (YOLV, 12, "Yol vergisi"), (vu("t45_hard", 50), 15, "Pahalılık"), (vu("t45_hard", 30) + va("t45_hard", 50), 8, "Azalan pahalılık"),
        ("has_idea = t45_hileli_sandik\n", 18, "1946'nın sandığı"), ("has_idea = t45_sansur\n", 8, "Kapatılan gazete"), (rj("<", -0.3), 12, "Tek parti düzeni"), ("has_idea = t45_karneli_yillar\n", 6, "Karne"), (_nb("t45_ezan_serbest"), 8, "Ezan"),
        ("has_idea = t45_toprak\n" + _nb(CZ("ekmek")), 8, "Toprağı gidecek olanlar onlara yazıldı"), ("date > 1950.6.1\n", 8, "Yıpranma: beşinci yıl"), ("date > 1954.6.1\n", 10, "Yıpranma: dokuzuncu yıl"), ("date > 1958.6.1\n", 10, "Yıpranma: on üçüncü yıl"), ("date > 1955.1.1\nhas_country_flag = t45_jandarma_cekildi\n", 12, "Çözülen dert unutulur: genç seçmen jandarma dayağını bilmiyor"),
+       (_b("t45_sehir_acik") + _nb("t45_bitti_sehir") + vu("t45_sehir", 50), 9, "Şehrin kenarında su bekleyenler"), (_b("t45_bitti_sehir"), -6, "Tapusunu alan mahalle"),
        (_b("t45_d_memur"), -8, "Partisiz memur"), (_b(CZ("ekmek")), -10, "Köyde çözülen toprak işi"), (_b("t45_dort_iceride"), -6, "Dördü de hâlâ senin partinde"), (_b(B("dogu")), -4, "Doğu'nun güveni")]
+# Talepler bir açılış derdidir: çözülmezse de sonsuza kadar sürmez, rafa kalkar; ama rafa kalkan dert ödül vermez
+eger(_b(B("moskova")) + _nb("t45_talep_kapandi"), bayrak("t45_talep_kapandi"))
+eger(BARIS + _nb("t45_talep_kapandi") + _nb("t45_sovyet_anlasma") + va("t45_soviet", 85) + "OR = {\n\tAND = {\n\t\tdate > 1947.7.1\n\t\tNOT = { has_country_flag = t45_cb_moskova }\n\t\tNOT = { has_game_rule = { rule = t45_stalin option = SERT } }\n\t}\n\tdate > 1948.9.1\n}\n",
+     bayrak("t45_talep_kapandi") + bayrak("t45_talep_rafta") + "country_event = { id = t45.2337 days = 5 }\n")
 ESKI, M = M, []
 M.append(f"set_variable = {{ {G_} = 0 }}")
 for k, n, _ in DPS: (eger(k, ekle(G_, n)) if k else M.append(ekle(G_, n).strip()))
@@ -151,9 +157,9 @@ for d, k, ad, acik, etki in [
 def cozum(d, k, ad, acik, bedel, hemen, sonuc, sart, gun=365):
     f = f"t45_cb_{d}"
     karar(f"t45_dr_{d}", f"t45_cz_{k}", "Büyük Çözüm: " + ad, acik + "\\n\\n§YBu dert için tek bir büyük çözüm seçilir.§!", bedel, bayrak(f) + hemen, _nb(f), sart, bir_kez=True, sure=gun, bitince=bayrak(CZ(d)) + sonuc, ai=1)
-cozum("moskova", "atlantik", "Atlantik Kapısı", "Yalnız olmayan bir ülkeye nota yazmak zordur. Bedeli: kapının anahtarı ortak.", 140, pp(-10), sov(-12) + bati(5) + "army_experience = 20\n", "OR = {\n\thas_country_flag = t45_natoda\n" + gir(vu("t45_west", 65)) + "\n}\n")
-cozum("moskova", "komsu", "Sessiz Komşu", "Üs yok, ittifak yok, her yıl yenilenen sıkıcı bir antlaşma var. Hariciyede bir kâtip yalnız virgüllere bakıyor.", 140, bati(-8), sov(-18) + itibar(3), _nb("t45_natoda") + "NOT = { has_idea = t45_sovyet_ustleri }\n" + kosul("sov", 55, False))
-cozum("moskova", "kirpi", "Kirpi", "Kars'tan Erzurum'a her köyün bir planı, her okulun bir sığınağı var. Kimseyi yenmez, kimseye de yutulmaz.", 165, gecim(6) + borc(4), sov(-14) + sd(0.08) + "army_experience = 30\n" + bina(353, "infrastructure"), "has_idea = t45_erzurum_hatti\n")
+cozum("moskova", "atlantik", "Atlantik Kapısı", "Yalnız olmayan bir ülkeye nota yazmak zordur. Bedeli: kapının anahtarı ortak.", 90, pp(-10), sov(-12) + bati(5) + "army_experience = 20\n", "OR = {\n\thas_country_flag = t45_natoda\n" + gir(vu("t45_west", 50)) + "\n}\n", 180)
+cozum("moskova", "komsu", "Sessiz Komşu", "Üs yok, ittifak yok, her yıl yenilenen sıkıcı bir antlaşma var. Hariciyede bir kâtip yalnız virgüllere bakıyor.", 90, bati(-8), sov(-18) + itibar(3), _nb("t45_natoda") + "NOT = { has_idea = t45_sovyet_ustleri }\n" + kosul("sov", 55, False), 180)
+cozum("moskova", "kirpi", "Kirpi", "Kars'tan Erzurum'a her köyün bir planı, her okulun bir sığınağı var. Kimseyi yenmez, kimseye de yutulmaz.", 110, gecim(6) + borc(4), sov(-14) + sd(0.08) + "army_experience = 30\n" + bina(353, "infrastructure"), "has_idea = t45_erzurum_hatti\n", 210)
 cozum("ekmek", "toprak", "Kanun Sonuna Kadar", "On yedinci madde, kadastro, tapu, tohum, öküz. Ağa Meclis'te, köylü tarlada, kadastrocu ikisinin arasında.", 165, ist(-0.06) + pop("neutrality", -0.03), gecim(-12) + ist(0.08), "has_country_flag = t45_toprak_tuttu\n")
 cozum("ekmek", "traktor", "Traktör ve Kasaba", "Traktör gelince açıkta kalan yarıcıya kasabada iş. Un fabrikası, kiremit ocağı, bir de sinema. Yarıcı ilk maaşıyla sinemaya gitti, filmde traktör vardı.", 150, borc(9), gecim(-10) + bina(344, "industrial_complex") + bina(346, "industrial_complex"), kosul("borc", 65, False))
 cozum("ekmek", "kooperatif", "Ortağın Harmanı", "Kredi, ambar ve pazar köylünün ortaklığında. Başkan her yıl değişiyor, bu yüzden hesap defteri okunaklı.", 150, pp(-20), gecim(-10) + kurum(5) + ist(0.04), kosul("kurum", 28))
@@ -186,7 +192,7 @@ for d, (a, t, r, m) in SP.items(): fikir("t45_bitti_ruh_" + d, a, t, r, m)
 def bitti(n, bas, met, sec, resim, notu):
     d = SIRA[n]; ruh = fikir_ekle("t45_bitti_ruh_" + d)
     O(f"t45.{500 + n}", "Bitti: " + bas, met + "\\n\\n§GBu dert bir daha gelmeyecek.§!", [(a, ruh + e + sonra(510 + n, 420), 8 - i) for i, (a, e) in enumerate(sec)], resim, {"n": notu})
-bitti(0, "Nöbetçinin Çamaşırı", "Kars'ta sınır karakolu. On iki aydır ne nota var ne manevra. Karşı kuledeki nöbetçi sabah çamaşırını korkuluğa astı. Bizimki rapor yazdı: “Gömlek, iki. Çorap, tek.” Yüzbaşı raporu okudu, arşive kaldırdı, sonra geri alıp duvara astı.", [("Askerin yarısı harmana gitsin.", gecim(-8) + "add_manpower = 60000\n" + ist(0.05)), ("Nöbet sürsün, çorabın teki bulunana kadar.", sd(0.05) + pp(120))], P + "turkish_soldiers", "Büyük tehlikelerin bittiği gün belli olmaz. Bir sabah raporda yazacak şey kalmamıştır.")
+bitti(0, "Nöbetçinin Çamaşırı", "Kars'ta sınır karakolu. Aylardır ne nota var ne manevra. Karşı kuledeki nöbetçi sabah çamaşırını korkuluğa astı. Bizimki rapor yazdı: “Gömlek, iki. Çorap, tek.” Yüzbaşı raporu okudu, arşive kaldırdı, sonra geri alıp duvara astı.", [("Askerin yarısı harmana gitsin.", gecim(-8) + "add_manpower = 60000\n" + ist(0.05)), ("Nöbet sürsün, çorabın teki bulunana kadar.", sd(0.05) + pp(120))], P + "turkish_soldiers", "Büyük tehlikelerin bittiği gün belli olmaz. Bir sabah raporda yazacak şey kalmamıştır.")
 bitti(1, "Artan Ekmek", "Ankara'da bir fırıncı akşam dört ekmek artırdı. Şaşırdı, saydı, yine dört. On yıl önce bu kapıda karne yırtılıyordu. Ekmekleri kuşlara ufaladı; kuşlar alışık değildi, biraz bekledi.", [("Artan para okula.", itibar(5) + kurum(3) + ist(0.05)), ("Artan para makineye.", bina(346, "industrial_complex") + bina(344, "industrial_complex"))], OL, "Açlığın tarihi yazılır, tokluğunki yazılmaz. Oysa ikincisi daha çok iş ister.")
 bitti(2, "Çivi", "Karabük'ten bir sandık çivi geldi, üstünde yabancı harf yok. Marangoz birini aldı, çaktı, eğildi. İkincisi girdi. “Bu oldu,” dedi. Eğileni cebine attı; evde çekmecede İsveç, Alman, Amerikan çivilerinin yanına koyacak.", [("Borcun son taksitini öde.", borc(-15) + bati(4) + itibar(5)), ("Bir fabrika daha.", bina(347, "industrial_complex") + bina(355, "industrial_complex"))], P + "upheaval_celebration", "Bir ülke kendi çivisini yapınca zengin olmaz. Ama fiyatını başkasına sormaz.")
 bitti(3, "Anahtar", "Bir belediye seçimini iktidar kaybetti. Ertesi sabah eski başkan yenisine anahtarları verdi: kapı, kasa, arşiv, bir de ne olduğunu kimsenin bilmediği küçük bir tane. Bir saat oturdular, hangi musluğun aktığını anlattı. Gazeteler haberi dördüncü sayfaya koydu.", [("Dördüncü sayfa. İşte başardık.", ist(0.08) + bati(8) + itibar(6)), ("Küçük anahtarın kilidini bulun.", kurum(6) + pp(150))], MEC, "İktidarı almak haberdir, bırakmak değildir. Bırakmak haber olmaktan çıktığı gün iş bitmiştir.")
@@ -205,6 +211,9 @@ for n, (bas, met, sec, resim, nt) in enumerate([
  ("Dönenler", "Selanik'ten, Hayfa'dan, Marsilya'dan mektup geliyor: dönmek istiyoruz. Bazısının evinde başkası oturuyor, o da iyi niyetle almış, tapusu var. İki aile aynı salonda çay içti. Saat duvarda, ikisi de saatin kendisinin olduğunu biliyor.", [("İkisine de ev. Saati sahibine.", borc(7) + itibar(8) + ist(0.02), 8), ("Yalnız misafir olarak gelsinler.", itibar(-5) + azinlik(6), 3)], YAZ, "Haksızlık düzeltilirken ortada hep iyi niyetli biri oturur. Kanun ona da sandalye bulmalıdır.")]):
     O(f"t45.{510 + n}", "Faturası: " + bas, met, sec, resim, {"n": nt})
 
+O("t45.2337", "Rafa Kalkan Dosya", "Hariciye arşivinde bir kavas “Kars, Ardahan, Boğazlar” yazılı dosyayı masadan aldı, rafa koydu. Cevaplanacak yeni nota yok. Moskova'nın gözü Berlin'de, Washington'unki Atina ile Ankara'da. Dosya kapanmadı, yalnız üstüne başka dosyalar geldi. Kavas etiketin yanına kurşun kalemle yazdı: “Açılırsa haber verin.”\\n\\n§YSovyet talepleri artık gündemin başında değil.§! Bunu sen bitirmedin, dünya değişti. Bundan sonrası tarlada, çarşıda, sandıkta.", [
+    ("Kurşun kalemi sil, mürekkeple yaz.", sov(-14) + bati(3) + pp(-20), 8), ("Askerin bir kısmı tarlasına dönsün.", sov(-8) + gecim(-5) + ist(0.02), 7)], GOST, {
+    "n": "Krizlerin çoğu çözülmez, sahibinin başka işi çıkar. Sovyet hükümeti taleplerinden ancak Mayıs 1953'te resmen vazgeçti. Aradaki altı yılda dosya rafta durdu, borcu ve ittifakı masada."})
 # ---------------------------------------------------------------- Ağırlaşan dertlerin olayları
 fikir("t45_dogu_agir", "Susan Doğu", "Diyarbakır'ın doğusunda devlet var, devlete inanan az. Rapor sakin, kahveler boş.", "generic_disjointed_gov", "stability_factor = -0.06\nproduction_speed_buildings_factor = -0.06\nconscription_factor = -0.04")
 fikir("t45_azinlik_agir", "Hazır Bavullar", "Kurtuluş'ta, Balat'ta, Samatya'da bavullar yatağın altında. Giden ustanın dükkânını alan, mesleğini alamıyor.", "generic_disjointed_gov", "trade_opinion_factor = -0.1\nresearch_speed_factor = -0.04\nconsumer_goods_factor = 0.03")
@@ -278,7 +287,7 @@ O("t45.552", "Kırk Dokuzlar", "17 Aralık 1959. Elli Kürt öğrenci, yazar, av
 O("t45.553", "Olmadı: Kırk Dokuzlar", "17 Aralık 1959. Gerçekte bugün elli Kürt öğrenci, yazar ve avukat tutuklandı. Burada Diyarbakır'da iki dilli bir gazetenin sıradan bir sayısı çıktı: pamuk fiyatı, kayıp koyun, Musa Anter'in köşesi. Savcı bulmacanın Kürtçe yarısını çözemedi, gazeteyi arayıp cevabı istedi. Yarın yayımlanacakmış. (Kurgu.)", [
     ("Savcı yarını beklesin.", ist(0.03) + kurum(4) + itibar(4), 10)], YAZ, {"n": "Bir gazetenin sıradan olabilmesi için önce yasak olmaktan çıkması gerekir. Sıradanlık, uzun bir mücadelenin sonucudur."})
 
-kategori("t45_dertler", "Ana Dertler", "1945'in Türkiye'si yedi dertle uyanıyor. Olaylar bu dertlerden doğar: sebebi kalkan kavga çıkmaz, bitirdiğin dert geri dönmez.\\n" + GENEL +
+kategori("t45_dertler", "Ana Dertler", "1945'in Türkiye'si yedi dertle uyanıyor. Savaştan kalanı erken kapanır, köyden doğanı sonra gelir. Olaylar bu dertlerden doğar: sebebi kalkan kavga çıkmaz, bitirdiğin dert geri dönmez.\\n" + GENEL +
          "\\n\\nHer derdin altında kendi kategorisi var: sebepleri, sebebi kaldıran kararlar, aralarından birini seçeceğin üç büyük çözüm. §RKolay Yol§! bugünü kurtarır, yarına yeni bir sebep bırakır.", oncelik=188)
 yaz("common/scripted_effects/t45_dert.txt", "# Demokratların gücü: sebeplerin toplamı\nt45_dp_hesap = {\n" + gir("\n".join(HESAP)) + "\n}\n")
 yaz("common/scripted_effects/t45_dert.txt", "# Yedi ana dert: sebepler, sayaçlar, bitiş ve Demokratların gücü\nt45_dert_ay = {\n" + gir("\n".join(M)) + "\n}\n")

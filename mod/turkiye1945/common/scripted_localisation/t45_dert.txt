@@ -8,18 +8,24 @@ defined_text = {
 	}
 	text = {
 		trigger = {
-			check_variable = { var = t45_soviet value = 70 compare = greater_than_or_equals }
+			has_country_flag = t45_talep_rafta
 		}
 		localization_key = t45_sl_Halmoskova_1
 	}
 	text = {
 		trigger = {
-			check_variable = { var = t45_soviet value = 40 compare = greater_than_or_equals }
+			check_variable = { var = t45_soviet value = 70 compare = greater_than_or_equals }
 		}
 		localization_key = t45_sl_Halmoskova_2
 	}
 	text = {
+		trigger = {
+			check_variable = { var = t45_soviet value = 40 compare = greater_than_or_equals }
+		}
 		localization_key = t45_sl_Halmoskova_3
+	}
+	text = {
+		localization_key = t45_sl_Halmoskova_4
 	}
 }
 defined_text = {
@@ -1297,7 +1303,9 @@ defined_text = {
 	name = GetT45DpS15
 	text = {
 		trigger = {
-			has_country_flag = t45_d_memur
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			check_variable = { var = t45_sehir value = 50 compare = greater_than_or_equals }
 		}
 		localization_key = t45_sl_DpS15_0
 	}
@@ -1309,7 +1317,7 @@ defined_text = {
 	name = GetT45DpS16
 	text = {
 		trigger = {
-			has_country_flag = t45_cozum_ekmek
+			has_country_flag = t45_bitti_sehir
 		}
 		localization_key = t45_sl_DpS16_0
 	}
@@ -1321,7 +1329,7 @@ defined_text = {
 	name = GetT45DpS17
 	text = {
 		trigger = {
-			has_country_flag = t45_dort_iceride
+			has_country_flag = t45_d_memur
 		}
 		localization_key = t45_sl_DpS17_0
 	}
@@ -1333,9 +1341,33 @@ defined_text = {
 	name = GetT45DpS18
 	text = {
 		trigger = {
-			has_country_flag = t45_bitti_dogu
+			has_country_flag = t45_cozum_ekmek
 		}
 		localization_key = t45_sl_DpS18_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45DpS19
+	text = {
+		trigger = {
+			has_country_flag = t45_dort_iceride
+		}
+		localization_key = t45_sl_DpS19_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45DpS20
+	text = {
+		trigger = {
+			has_country_flag = t45_bitti_dogu
+		}
+		localization_key = t45_sl_DpS20_0
 	}
 	text = {
 		localization_key = ""
@@ -1765,6 +1797,239 @@ defined_text = {
 	}
 	text = {
 		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Halsehir
+	text = {
+		trigger = {
+			has_country_flag = t45_bitti_sehir
+		}
+		localization_key = t45_sl_Halsehir_0
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sehir value = 65 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sl_Halsehir_1
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sehir value = 35 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sl_Halsehir_2
+	}
+	text = {
+		localization_key = t45_sl_Halsehir_3
+	}
+}
+defined_text = {
+	name = GetT45Yolsehir
+	text = {
+		trigger = {
+			has_country_flag = t45_cozum_sehir
+		}
+		localization_key = t45_sl_Yolsehir_0
+	}
+	text = {
+		localization_key = t45_sl_Yolsehir_1
+	}
+}
+defined_text = {
+	name = GetT45SehirS0
+	text = {
+		localization_key = t45_sl_SehirS0_0
+	}
+}
+defined_text = {
+	name = GetT45SehirS1
+	text = {
+		trigger = {
+			date > 1950.6.1
+		}
+		localization_key = t45_sl_SehirS1_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS2
+	text = {
+		trigger = {
+			date > 1954.6.1
+		}
+		localization_key = t45_sl_SehirS2_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS3
+	text = {
+		trigger = {
+			NOT = {
+				OR = {
+					has_country_flag = t45_cozum_ekmek
+					has_country_flag = t45_toprak_tuttu
+				}
+			}
+		}
+		localization_key = t45_sl_SehirS3_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS4
+	text = {
+		trigger = {
+			OR = {
+				has_idea = t45_marshall
+				has_idea = t45_bolluk
+			}
+		}
+		localization_key = t45_sl_SehirS4_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS5
+	text = {
+		trigger = {
+			num_of_factories > 42
+		}
+		localization_key = t45_sl_SehirS5_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS6
+	text = {
+		trigger = {
+			has_country_flag = t45_kolay_tapu
+		}
+		localization_key = t45_sl_SehirS6_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS7
+	text = {
+		trigger = {
+			date > 1956.9.1
+			has_government = democratic
+			NOT = { has_country_flag = t45_cozum_sehir }
+		}
+		localization_key = t45_sl_SehirS7_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS8
+	text = {
+		trigger = {
+			has_country_flag = t45_sh_boru
+		}
+		localization_key = t45_sl_SehirS8_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS9
+	text = {
+		trigger = {
+			has_country_flag = t45_sh_dolmus
+		}
+		localization_key = t45_sl_SehirS9_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS10
+	text = {
+		trigger = {
+			has_country_flag = t45_sh_muhur
+		}
+		localization_key = t45_sl_SehirS10_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS11
+	text = {
+		trigger = {
+			has_country_flag = t45_rf_mahalle
+		}
+		localization_key = t45_sl_SehirS11_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45SehirS12
+	text = {
+		trigger = {
+			has_country_flag = t45_cozum_sehir
+		}
+		localization_key = t45_sl_SehirS12_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45UstSov
+	text = {
+		trigger = {
+			NOT = { has_country_flag = t45_talep_kapandi }
+		}
+		localization_key = t45_sl_UstSov_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45UstSehir
+	text = {
+		trigger = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+		}
+		localization_key = t45_sl_UstSehir_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45UstSovAcik
+	text = {
+		trigger = {
+			NOT = { has_country_flag = t45_talep_kapandi }
+		}
+		localization_key = t45_sl_UstSovAcik_0
+	}
+	text = {
+		localization_key = t45_sl_UstSovAcik_1
 	}
 }
 defined_text = {
@@ -3962,6 +4227,18 @@ defined_text = {
 			has_country_flag = t45_iz_duman_kotu
 		}
 		localization_key = t45_sl_Izdumankotu_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45Izkamyon
+	text = {
+		trigger = {
+			has_country_flag = t45_iz_kamyon
+		}
+		localization_key = t45_sl_Izkamyon_0
 	}
 	text = {
 		localization_key = ""

@@ -9,7 +9,7 @@ YOLLAR = "aydinlanma demokrat mukaddes turan sosyalist devlet demirag enver hane
 YOLDA = "OR = {\n" + "\n".join(f"\thas_country_flag = t45_yol_{y}" for y in YOLLAR) + "\n}\nNOT = { has_country_flag = t45_utopya }\n"
 # (ad, değişken, yüksekse kötü mü: True/False/None, sarı eşiği, üst eşik, koşul, açıklama)
 GOSTERGELER = [
-    ("Sovyet Baskısı", "t45_soviet", True, 45, 65, "", "Moskova'nın Boğazlar ve Kars üzerindeki ağırlığı. Yükseldikçe millet savaşa hazırlanır, hükümetin siyasi gücü erir. 45, 65 ve 85 sınırda yeni bir basamaktır.\\n\\nBatı'nın Güveni 50'yi aşınca Moskova temkinli davranır."),
+    ("Sovyet Baskısı", "t45_soviet", True, 45, 65, "NOT = { has_country_flag = t45_talep_kapandi }\n", "Moskova'nın Boğazlar ve Kars üzerindeki ağırlığı. Yükseldikçe millet savaşa hazırlanır, hükümetin siyasi gücü erir. 45, 65 ve 85 sınırda yeni bir basamaktır.\\n\\nBatı'nın Güveni 50'yi aşınca Moskova temkinli davranır."),
     ("Batı'nın Güveni", "t45_west", False, 25, 50, "", "Londra ve Washington'un sana ne kadar inandığı. Yardımın, kredinin ve ittifakın kapısı buradan açılır; Moskova da bu sayıya bakar."),
     ("Geçim Sıkıntısı", "t45_hard", True, 45, 70, "", "Ekmeğin, bezin ve kiranın ağırlığı. 30'un altı istikrar ve siyasi güç kazandırır, üstü ikisini de yer. 70'ten sonra çarşı, 85'ten sonra fabrika karışır."),
     ("Kurumlar", "t45_kurum", False, 42, 60, "", "Mahkeme, üniversite, sendika, basın, memur. Yavaş büyür. Serbest seçimi taşımak için 42, çoğulculuğu taşımak için 60 gerekir; hürriyet kurumlardan hızlı açılırsa içi boş kalır."),
@@ -19,7 +19,10 @@ GOSTERGELER = [
     ("Azınlıkların Güvensizliği", "t45_azinlik", True, 40, 70, "", "Kâğıttaki eşitlikle defterdeki ayrı sütun arasındaki fark. Yükselirse ticaret ve araştırma zarar görür. Kıbrıs kızıştıkça büyür."),
     ("Ülküye Yürüyüş", "t45_ulku", None, 0, 0, YOLDA, "Seçtiğin yolun ne kadarını yürüdüğün. Yolun kendi odakları ve kararları ilerletir."),
     ("Sovyet Çatlağı", "t45_catlak", None, 0, 0, "NOT = { has_global_flag = t45_sscb_dagildi }\n", "Dışarıdan tek parça görünen komşunun içindeki kırıklar. Zaman kapatır, kriz büyütür."),
+    ("Şehrin Yükü", "t45_sehir", True, 35, 65, "has_country_flag = t45_sehir_acik\nNOT = { has_country_flag = t45_bitti_sehir }\n", "Köyden gelenin evi, suyu, yolu. 50'den sonra istikrarı yer ve sandıkta sorulur. Köyde tutunan insan, borusu döşenen mahalle düşürür."),
+    ("Muhalefetin Gücü", "t45_dpguc", True, 50, 70, "has_country_flag = t45_talep_kapandi\nhas_government = neutrality\nNOT = { has_country_flag = t45_dp_yasak }\n", "Demokratların bıraktığın sebeplerle büyüyen gücü. 50 başa baş, 70 sandıkta ezer. Sebeplerin dökümü Sandık Hesabı'nda."),
 ]
+DIZI = [1, 12, 11, 3, 5, 2, 4, 6, 7, 8, 9, 10]  # soldan sağa: önce dönemin derdi. Sovyet talepleri kapanınca yerine içerinin dertleri geçer
 KAPALI = [10]  # başta gizli gelen kutular
 SEN = "has_global_flag = t45_active\noriginal_tag = TUR\n"
 GEN = 58
@@ -53,7 +56,7 @@ yaz("common/scripted_localisation/t45_cubuk.txt", _secim("GetT45CubukDeger", deg
 # --- Etkiler: dizi her gün ve her tıklamada bayraklardan yeniden kurulur
 N = range(1, len(GOSTERGELER) + 1)
 tazele = "clear_array = t45_cubuk\n" + "".join(
-    f"if = {{\n\tlimit = {{\n\t\tNOT = {{ has_country_flag = t45_cb_gizli_{i} }}\n" + (gir(GOSTERGELER[i - 1][5], 2) + "\n" if GOSTERGELER[i - 1][5] else "") + f"\t}}\n\tadd_to_array = {{ t45_cubuk = {i} }}\n}}\n" for i in N)
+    f"if = {{\n\tlimit = {{\n\t\tcheck_variable = {{ var = t45_cubuk^num value = 10 compare = less_than }}\n\t\tNOT = {{ has_country_flag = t45_cb_gizli_{i} }}\n" + (gir(GOSTERGELER[i - 1][5], 2) + "\n" if GOSTERGELER[i - 1][5] else "") + f"\t}}\n\tadd_to_array = {{ t45_cubuk = {i} }}\n}}\n" for i in DIZI)
 ilk = ("if = {\n\tlimit = { NOT = { has_country_flag = t45_cb_kuruldu } }\n\tset_country_flag = t45_cb_kuruldu\n" + "".join(f"\tset_country_flag = t45_cb_gizli_{i}\n" for i in KAPALI) + "}\n")
 yaz("common/scripted_effects/t45_cubuk.txt", "t45_cubuk_tazele = {\n" + gir(ilk + tazele) + "\n}\n")
 SENARYO = "has_start_date > 1945.6.1"
@@ -124,7 +127,7 @@ yaz("interface/t45_cubuk.gui", blok("guiTypes",
     pencere("t45_cubuk_pencere", X, Y, 5 * GEN, 37, dugme("t45_cubuk_arti", "GFX_t45_cubuk_arti", 0, 5, "t45_cubuk_arti_ipucu")
             + blok("gridboxtype", f'name = "t45_cubuk_liste"\n{yer(0, 0)}size = {{ width = {5 * GEN} height = 37 }}\nslotsize = {{ width = {GEN} height = 19 }}\nmax_slots_horizontal = 5\nadd_horizontal = yes\nformat = "UPPER_LEFT"'))
     + pencere("t45_cubuk_kutu", 0, 0, GEN, 19, dugme("t45_cubuk_zemin", "GFX_t45_cubuk_kutu", 0, 0, "t45_cubuk_ipucu") + resim("t45_cubuk_simge", "GFX_t45_cubuk_k1", 4, 1) + metin("t45_cubuk_sayi", "[GetT45CubukDeger]", 22, 1, 32, "center", "hoi_16mbs"))
-    + pencere("t45_cubuk_pano", X, 84, 250, 326, resim("t45_cubuk_pano_zemin", "GFX_t45_cubuk_pano", 0, 0).replace("alwaystransparent = yes", "alwaystransparent = no") + metin("t45_cubuk_pano_baslik", "t45_cubuk_baslik", 12, 10, 190, "left")
+    + pencere("t45_cubuk_pano", X, 84, 250, 382, resim("t45_cubuk_pano_zemin", "GFX_t45_cubuk_pano", 0, 0).replace("alwaystransparent = yes", "alwaystransparent = no") + metin("t45_cubuk_pano_baslik", "t45_cubuk_baslik", 12, 10, 190, "left")
               + dugme("t45_cubuk_kapat", "GFX_t45_cubuk_kapat", 214, 7, "CLOSE") + satirlar)))
 def sprite(ad, dosya, dug=False): return blok("spriteType", f'name = "GFX_t45_cubuk_{ad}"\ntexturefile = "gfx/interface/cubuk/t45/{dosya}.dds"' + ('\neffectFile = "gfx/FX/buttonstate.lua"' if dug else ""))
 yaz("interface/t45_cubuk.gfx", blok("spriteTypes", "".join(sprite(i, f"gosterge_{i}") for i in N) + "".join(sprite(f"k{i}", f"kucuk_{i}") for i in N) + sprite("tik", "tik") + sprite("pano", "pano") + "".join(sprite(a, a, True) for a in ("kutu", "satir", "arti", "kapat"))))

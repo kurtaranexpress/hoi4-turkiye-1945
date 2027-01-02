@@ -18,7 +18,7 @@ def kisla(d):  # miğfer
     c.sekil(d, c.n((1.2, 12.4), (18.8, 12.4), (18.8, 14.8), (1.2, 14.8)), (86, 92, 56)); c.cizgi(d, (150, 156, 104), 0.9, (6, 8.6), (8.4, 6.2))
 
 
-ISARET = {"moskova": c.sovyet, "ekmek": c.gecim, "doviz": c.borc, "hurriyet": c.kurum, "kisla": kisla, "dogu": c.dogu, "azinlik": c.yurttas}
+ISARET = {"moskova": c.sovyet, "ekmek": c.gecim, "doviz": c.borc, "hurriyet": c.kurum, "kisla": kisla, "dogu": c.dogu, "azinlik": c.yurttas, "sehir": c.sehir}
 
 
 def isaret(f, boy):

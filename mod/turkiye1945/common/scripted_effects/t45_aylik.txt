@@ -4,6 +4,7 @@ t45_aylik = {
 		limit = {
 			has_game_rule = { rule = t45_stalin option = TARIHI }
 			NOT = { has_country_flag = t45_sovyet_anlasma }
+			NOT = { has_country_flag = t45_talep_kapandi }
 		}
 		add_to_variable = { t45_soviet = 1.5 }
 	}
@@ -11,6 +12,7 @@ t45_aylik = {
 		limit = {
 			has_game_rule = { rule = t45_stalin option = SAKIN }
 			NOT = { has_country_flag = t45_sovyet_anlasma }
+			NOT = { has_country_flag = t45_talep_kapandi }
 		}
 		add_to_variable = { t45_soviet = 0.7 }
 	}
@@ -18,6 +20,7 @@ t45_aylik = {
 		limit = {
 			has_game_rule = { rule = t45_stalin option = SERT }
 			NOT = { has_country_flag = t45_sovyet_anlasma }
+			NOT = { has_country_flag = t45_talep_kapandi }
 		}
 		add_to_variable = { t45_soviet = 2.5 }
 	}
@@ -375,6 +378,7 @@ t45_aylik = {
 			NOT = { has_country_flag = t45_birlikte }
 			NOT = { has_war_with = SOV }
 			NOT = { is_in_faction_with = SOV }
+			NOT = { has_country_flag = t45_talep_kapandi }
 			check_variable = { var = t45_soviet value = 45 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_f_sinir }
 		}
@@ -387,6 +391,7 @@ t45_aylik = {
 			NOT = { has_country_flag = t45_birlikte }
 			NOT = { has_war_with = SOV }
 			NOT = { is_in_faction_with = SOV }
+			NOT = { has_country_flag = t45_talep_kapandi }
 			check_variable = { var = t45_soviet value = 65 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_f_yiginak }
 		}
