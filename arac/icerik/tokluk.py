@@ -1,7 +1,7 @@
 """Çözülen derdin doğurduğu yeni dert: 1957-61 için beş küçük süreç. Takvimle değil, bir büyük derdin bitmesiyle başlar; hangi dert bittiyse onun artığı gelir.
 Kimlikler 2070-2099 ve 2180-2199, gizli kapılar +1000. Kişiler ve sahneler kurgudur."""
 from dsl import *
-from icerik.temel import _b, _nb
+from icerik.temel import _b, _nb, _NKOM
 from icerik.olaylar import YAZ, GOST, MEC, PROT
 from icerik.surec import surec, miras, DUZ, K
 from icerik.dert import B, vu, va, OL, dogu
@@ -42,7 +42,7 @@ surec("korkusuz", 2080, DUZ + _b(B("moskova")) + "date > 1958.4.1\ndate < 1960.9
  hal=[(va("t45_soviet", 20), 1), (vu("t45_itibar", 50), 1)], esikler=(8, 2), sinir=0)
 
 # ================================================================ Doğu'nun derdi bitti: yol iki yöne de çalışıyor
-surec("yolucu", 2090, DUZ + _b(B("dogu")) + "date > 1959.2.1\ndate < 1960.12.1\n", [
+surec("yolucu", 2090, _b(B("dogu")) + "date > 1959.2.1\ndate < 1960.12.1\n", [
  ("Son Bakırcı", "Yol Bitlis'e ulaştı, ilk kamyon alüminyum tencere getirdi. Mesleği Mıgırdıç ustadan öğrenen bakırcı Salih'in dükkânı üç yüz yıllık çarşının sonuncusu. Kamyoncu ona da bir tencere hediye etti. Salih tencereyi çekiciyle yokladı, ses vermedi. “Bu konuşmuyor,” dedi." + K_, [
    ("Çarşıya kredi, dışarıya satış, çırağa maaş.", borc(3) + itibar(2), 4, 4), ("Tencere ucuz. Kadınlar memnun, ben de.", gecim(-3) + bek(-2), 0, 6), ("Yola gümrük koyacak değiliz ya.", pp(20), -2, 5)], GOST, {
    "n": "Yol, malı götürmeden önce getirir. Kasabanın dışarıya satacak şeyi hazır değilse yol tek yönlüdür."}, 150),
@@ -58,7 +58,7 @@ surec("yolucu", 2090, DUZ + _b(B("dogu")) + "date > 1959.2.1\ndate < 1960.12.1\n
  hal=[(_b("t45_dogu_hastane"), 1), (_b("t45_iz_ebe_iyi"), 1), (va("t45_dogu", 25), 1)], esikler=(8, 2), sinir=0)
 
 # ================================================================ Ekmek derdi bitti: artan para taksite gidiyor
-surec("taksit", 2180, DUZ + _b(B("ekmek")) + "date > 1959.10.1\ndate < 1961.1.1\n", [
+surec("taksit", 2180, _NKOM + _b(B("ekmek")) + "date > 1959.10.1\ndate < 1961.1.1\n", [
  ("On İki İmza", "Eskişehir'de bir dükkân buzdolabını taksitle veriyor: on iki ay, on iki senet, on iki imza. Şimendifer işçisi Hüsnü dolabı aldı, içine koyacak bir şey aramaya çıktı. Dükkâncı senetleri aynı akşam bankaya kırdırdı. Banka da başka yere. Hüsnü kime borçlu olduğunu bilmiyor." + K_, [
    ("Senet bir kez devredilsin, borçluya haber verilsin.", kurum(3) + pp(-30), 4, 5), ("Serbest. Çarşı canlandı.", gecim(-2) + bek(-4) + borc(1), -2, 6), ("Peşinatı dörtte bire çıkar.", bek(2) + borc(-1), 3, 4)], R("ankcadde"), {
    "n": "Kıtlıkta insanı ekmek, bollukta taksit sıraya sokar. İkincisinin kuyruğu görünmez, çünkü herkes evinde bekler."}, 150),
@@ -74,7 +74,7 @@ surec("taksit", 2180, DUZ + _b(B("ekmek")) + "date > 1959.10.1\ndate < 1961.1.1\
  hal=[(va("t45_gecim", 40), 1), (K("merkez", 55), 1)], esikler=(8, 2), sinir=0)
 
 # ================================================================ Üç büyük dert bitti: şehir ısınıyor, hava kararıyor
-surec("duman", 2190, DUZ + "check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }\ndate > 1960.3.1\ndate < 1961.1.15\n", [
+surec("duman", 2190, "check_variable = { var = t45_bitti_say value = 3 compare = greater_than_or_equals }\ndate > 1960.3.1\ndate < 1961.1.15\n", [
  ("Çankaya'dan Görünmeyen Şehir", "Ocak sabahı. Yeni apartmanların kalorifer bacaları aynı saatte tütüyor. Köşkten bakınca Ankara yok, üstünde kirli bir yorgan var. Kapıcı Dursun kömürü küreklerken övündü: “Eskiden üşürdük.” Bir çocuk doktoru o hafta kırk öksürük yazdı, hepsi aynı çukur mahalleden." + K_, [
    ("Kaloriferlere kok kömürü mecburi olsun.", gecim(3) + kurum(2) + bek(2), 4, 4), ("Hava ölçülsün, her gün gazetede çıksın.", borc(1) + kurum(3) + pp(-30), 3, 4), ("Duman medeniyet alametidir.", pp(30) + bek(-1), -3, 6)], R("ankuzak"), {
    "n": "Ankara bir çanağın içindedir. 1923'te manzarası için seçilmedi, dumanı için de uyarılmadı."}, 150),

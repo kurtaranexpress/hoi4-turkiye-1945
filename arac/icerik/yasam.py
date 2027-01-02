@@ -1,7 +1,7 @@
 """Kişilerin hayatından ve memleketin işlerinden gelen süreçler. Kaynaklar: arastirma/15 ve 16 (kaynak listesi orada).
 Gerçek olan notlarda ve tarihli cümlelerdedir; karşılıklı konuşmalar ve iyi sonlar kurgudur. Nâzım'ın şiirlerinden alıntı yapılmaz."""
 from dsl import *
-from icerik.temel import _b, _nb
+from icerik.temel import _b, _nb, _NKOM
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT
 from icerik.dert import vu, va, OL, dogu, azinlik
 from icerik.surec import surec, miras, kr, K, DUZ
@@ -90,7 +90,7 @@ surec("radyo", 750, DUZ + "date > 1950.2.20\ndate < 1960.4.1\n" + _nb("t45_sal")
  hal=[(vu("t45_kurum", 45), 1), (_b("t45_halkevi_kasabanin"), 1)], esikler=(7, 2), sinir=0, dosya=("Kırmızı Işık", "Radyoevinden bir soru: mikrofonun başına kim, hangi sırayla oturacak?"))
 
 # ================================================================ Ebe: 1936'da her köye ebe sözü
-surec("ebe", 760, DUZ + "date > 1957.3.1\n", [
+surec("ebe", 760, "date > 1957.3.1\n", [
  ("Duvardaki Gazete", "Köy odasının duvarı eski gazeteyle kaplı. Yıl 1936, başlık: 1940'a kadar her nahiyeye doktor, her köye ebe. Elif doğum sancısıyla o duvarın dibinde yatıyor. Kayınvalidesi okuma bilmiyor, torunu okudu. “Kaçtayız?” dedi kadın. Çocuk yılı söyledi. Kadın sıcak su istedi.", [
    ("Köy kızlarına ebe okulu aç, kendi köyüne dönsün.", borc(3) + gecim(-1), 4, 5), ("Doktorlara mecburi köy hizmeti.", pp(-30) + ist(-0.01), 1, 5), ("Gazeteyi yenile.", pp(25), -3, 6)], YAZ, {
    "n": "Otuz sekiz bin köyün on bir bini yüz elli kişiden azdı. Her köye ebe sözü bu hesap yapılmadan verildi.", "s": "Söz duvardaydı, soba borusunun biraz altında. Kışın en çok o okunurdu."}, 220),
@@ -106,7 +106,7 @@ surec("ebe", 760, DUZ + "date > 1957.3.1\n", [
  hal=[(K("hifzi", 50), 1), (_b("t45_d_yol"), 1), (va("t45_hard", 50), 1)], esikler=(7, 2), dosya=("Elif'in Köyü", "Bir köy odasının duvarındaki eski gazete, devlete bir şey hatırlatıyor."))
 
 # ================================================================ İki senet, bir tarla
-surec("senet", 900, DUZ + "date > 1955.6.1\n", [
+surec("senet", 900, _NKOM + "date > 1955.6.1\n", [
  ("İki Mühür", "Urfa. Aynı tarlanın iki senedi var, ikisi de mühürlü, ikisi de gerçek. Birini Hamo'nun dedesi almış, ötekini ağanın babası, aynı tapu memurundan, aynı hafta. Memur ölmüş, mezarı bile iki ayrı köyde gösteriliyor.", [
    ("Kadastroyu buradan başlat.", borc(3) + dogu(-2) + pp(-25), 3, 5), ("Hangi senet güzel yazılmışsa.", pp(20) + dogu(3), -3, 5), ("Tarla mahkeme bitene kadar eken kişide kalsın.", dogu(-2) + gecim(-1), 2, 5)], GOST, {
    "n": "Medenî Kanun'un bir maddesi, tapusuz toprağı uzun süre elinde tutana veriyordu. Kimin tuttuğunu ise muhtar yazıyordu, muhtarı da ağa."}, 200),

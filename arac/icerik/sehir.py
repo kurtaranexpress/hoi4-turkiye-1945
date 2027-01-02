@@ -85,7 +85,7 @@ O("t45.2350", "Damdakiler", "Yıkım ekibi üç kamyonla geldi. Kadınlar ve ço
     ("Kamyonlar geri dönsün. Arsayla gelirler.", sehir(-14) + borc(8) + pp(-90) + ist(0.02), 6), ("Yık.", sehir(-9) + ist(-0.08) + itibar(-5) + kurum(-3) + pop("communism", 0.02) + pop("democratic", 0.02), 4), ("Meşgul çalsın.", sehir(5) + kurum(-4), 5)], PROT, {"n": "Dama çıkan kadınlar dönemin anlatılarında tekrar tekrar geçer. Ekiplerin yanında merdiven olurdu, adres olmazdı."})
 
 # ---------------------------------------------------------------- Süreç: bir aile üç durakta
-surec("kamyon", 2360, DUZ + _b(AC_) + _nb(BT) + "date > 1949.9.1\ndate < 1957.6.1\n", [
+surec("kamyon", 2360, _b(AC_) + _nb(BT) + "date > 1949.9.1\ndate < 1957.6.1\n", [
  ("Dört Yorgan", "Yozgat yolunda bir kamyon. Kasada dört yorgan, bir kazan, bir tavuk, beş kişi. Satılmış köyde yarıcıydı; bu yıl ağanın işini iki haftada bir makine bitirdi. Karısı Döne kazanın içine toprak koymuş, bir avuç. “Nane dikerim,” dedi. Şoför iki lira istedi, tavuğu aldı." + K_, [
    ("Köyüne iş bul: yol, baraj, şantiye.", borc(4) + gecim(-1) + pp(-20), 2, 5), ("Garda bir iş ve işçi bulma masası.", borc(1) + pp(-35), 2, 5), ("Herkes yolunu bulur." + T, pp(20) + sehir(2), -2, 10)], GOST, {
    "n": "Göç eden adam sayımda bir eksilir, bir artar. Aradaki kamyon hiçbir sütuna yazılmaz.", "s": "Makine ağanındı, boş kalan eller Satılmış'ın."}, 210),
