@@ -162,14 +162,47 @@ def kararlar():
     return r
 
 
-def deniz(im):
-    """Oyunun su renk haritasını turkuaza çevirir: derin yer koyu petrol, sığ yer açık turkuaz. Saydamlık kanalı aynen kalır."""
-    a = np.array(im.convert("RGBA"), float); L = (a[:, :, :3] * np.array([0.25, 0.45, 0.30])).sum(axis=2) / 255
-    L = ((L - 0.10) / 0.55).clip(0, 1)[:, :, None]
-    koyu, orta, acik = np.array([20, 84, 98.0]), np.array([47, 149, 160.0]), np.array([150, 212, 206.0])
-    a[:, :, :3] = np.where(L < 0.5, koyu + (orta - koyu) * (L * 2), orta + (acik - orta) * (L * 2 - 1))
+def senaryo():
+    """Senaryo seçme penceresi (oyunun dokularıyla aynı ölçü): ceviz gövde, kilim şeridi, altta krem tarihçe kâğıdı; seçim kartı ve bizim resmimiz."""
+    W, H = 579, 512; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    im.paste(ahsap(W - 8, H - 44, 11), (4, 40)); im.paste(ahsap(404, 40, 12, (54, 35, 24)), (88, 4))
+    d.rectangle((4, 40, W - 5, H - 5), outline=MUREKKEP + (255,), width=2); d.rectangle((88, 4, 491, 43), outline=MUREKKEP + (255,), width=2)
+    d.rectangle((90, 6, 489, 41), outline=(196, 164, 110, 255)); im.paste(kilim(W - 12), (6, 44)); im.paste(kilim(W - 12), (6, 262))
+    im.paste(ahsap(W - 12, 28, 13, (54, 35, 24)), (6, 270)); k = kagit_duz(W - 24, 152, 14); im.paste(k, (12, 298)); d.rectangle((11, 297, W - 12, 450), outline=MUREKKEP + (255,))
+    kart = Image.new("RGBA", (464, 211), (0, 0, 0, 0))
+    for i, cizgi in enumerate(((120, 96, 64), (226, 178, 84))):
+        x = i * 232; kart.paste(ahsap(204, 170, 15 + i, (58, 38, 26)), (x + 15, 16)); kd = ImageDraw.Draw(kart)
+        kd.rectangle((x + 15, 16, x + 218, 185), outline=MUREKKEP + (255,), width=2); kd.rectangle((x + 18, 19, x + 215, 182), outline=cizgi + (255,), width=1 + i)
+        kd.rectangle((x + 25, 26, x + 208, 133), outline=MUREKKEP + (255,), width=2); kd.rectangle((x + 27, 28, x + 206, 131), fill=(20, 14, 10, 255))
+    f = Image.open(MOD / "gfx/loadingscreens/load_4.dds").convert("RGB"); w, h = f.size; kh = int(h * 0.62); kw = int(kh * 180 / 104)
+    r = f.crop((w - kw - int(w * 0.02), int(h * 0.2), w - int(w * 0.02), int(h * 0.2) + kh)).resize((180, 104), Image.LANCZOS).convert("RGBA")
+    return {"select_date_bg": im, "bookmark_entry_bg": kart, "t45/senaryo": r}
+
+
+def kagit_duz(w, h, tohum):
+    r = np.random.default_rng(tohum); a = np.array(KAGIT, float)[None, None, :] + r.normal(0, 2.0, (h, w, 1))
+    return Image.fromarray(np.dstack([a.clip(0, 255), np.full((h, w, 1), 255.0)]).astype("uint8"), "RGBA")
+
+
+def ilim():
+    """Araştırma paneli: oyunun aynı ölçüdeki satır ve baş dokuları yerine kâğıt satır, ceviz baş."""
+    r = {}
+    for ad, cizgi in (("research_line_bg", SOLUK), ("military_industrial_organization/research_line_mio_bg", HARDAL)):
+        im = Image.new("RGBA", (508, 99), (0, 0, 0, 0)); im.paste(kagit(500, 91, tohum=51), (4, 4)); d = ImageDraw.Draw(im)
+        d.rectangle((4, 4, 503, 94), outline=MUREKKEP + (255,)); d.rectangle((4, 4, 8, 94), fill=cizgi + (255,)); d.ellipse((14, 16, 50, 52), outline=(196, 184, 160, 255), width=2); r[ad] = im
+    im = Image.new("RGBA", (548, 138), (0, 0, 0, 0)); im.paste(ahsap(540, 130, 52), (4, 4)); im.paste(kilim(540), (4, 98)); d = ImageDraw.Draw(im)
+    d.rectangle((4, 4, 543, 133), outline=MUREKKEP + (255,), width=2); r["research_top_win"] = im
+    return r
+
+
+def sepya(im):
+    """Oyunun gri araştırma ağacı resimlerini bizim fotoğrafların sıcak tonuna çeker."""
+    a = np.array(im.convert("RGBA"), float); gri = a[:, :, :3].mean(axis=2, keepdims=True)
+    a[:, :, :3] = gri * np.array((1.12, 0.96, 0.76))[None, None, :] * 0.95 + 6
     return Image.fromarray(a.clip(0, 255).astype("uint8"), "RGBA")
 
+
+AGAC = ["techtree/%s_techtree_bg" % n for n in ("air", "artillery", "engineering", "industry", "infantry", "naval", "support")] + ["armortech_bg"]
 
 if __name__ == "__main__":
     oyun = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "-" else None
@@ -183,12 +216,14 @@ if __name__ == "__main__":
         for ad in ("topbar/armyoverview_buttons_bg", "topbar/topbar_date_overlay", "topbar/armyoverview_button", "topbar/navyoverview_button", "topbar/airoverview_button"):
             p = oyun / "gfx/interface" / f"{ad}.dds"
             if p.exists(): cikti[ad] = boya(Image.open(p)); isle.dds(cikti[ad], G / f"{ad}.dds")
-    if oyun:  # deniz: oyunun üç su haritası, aynı biçimde (DXT5) geri yazılır
-        for i in range(3):
-            p = oyun / f"map/terrain/colormap_water_{i}.dds"
-            if p.exists():
-                su = deniz(Image.open(p)); h = MOD / f"map/terrain/colormap_water_{i}.dds"; h.parent.mkdir(parents=True, exist_ok=True); su.save(h, pixel_format="DXT5")
-                if i == 1: cikti["su"] = su
+    cikti.update(senaryo())
+    il = ilim(); cikti.update(il)
+    for ad, im in il.items(): isle.dds(im, G / f"{ad}.dds")
+    if oyun:  # araştırma ağacı fonları oyunun resminden türer, depoya konmaz
+        for ad in AGAC:
+            p = oyun / "gfx/interface" / f"{ad}.dds"
+            if p.exists(): isle.dds(sepya(Image.open(p)), G / f"{ad}.dds")
+    for ad in ("select_date_bg", "bookmark_entry_bg", "t45/senaryo"): isle.dds(cikti[ad], G / f"{ad}.dds")
     if oniz:
         oniz.mkdir(parents=True, exist_ok=True)
         for ad, im in {**cikti, **s}.items(): im.save(oniz / (ad.replace("/", "_") + ".png"))
