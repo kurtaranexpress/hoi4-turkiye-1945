@@ -8,6 +8,7 @@ import dsl
 from dsl import yaz, loc, gir
 from icerik.koltuk import ADAY, KOLTUK, ACIK
 from icerik.cubuk import blok, dugme, resim, metin, pencere, yer, SEN, SENARYO
+from icerik.arayuz import sekme, SEKME_YER
 
 RESIM = dsl.MOD / "gfx/interface/kabine/t45"
 S = list(KOLTUK)
@@ -26,7 +27,7 @@ for s, n, k, a in KISI:
     loc(f"t45_kb_ad_{k}", a[1]); loc(f"t45_kb_guc_{k}", f"§G+§! {a[2]}"); loc(f"t45_kb_zaaf_{k}", f"§R-§! {a[3]}"); loc(f"t45_kb_resim_{k}", resim_adi(s, n))
     loc(f"t45_kb_tanit_{k}", f"§Y{a[1]}§!" + (f"\\n\\n{a[6]}" if a[6] else "") + f"\\n\\n§GGücü:§! {a[2]}\\n§RZaafı:§! {a[3]}")
 for s in S: loc(f"t45_kb_koltuk_{s}", KOLTUK[s][0]); loc(f"t45_kb_bedel_{s}", f"Ata: {KOLTUK[s][1]} siyasi güç")
-loc("t45_kb_baslik", "Bakanlar Kurulu"); loc("t45_kb_gorevde", "§YGörevde§!"); loc("t45_kb_adaylar", "§Y[GetT45KbKoltuk]§! için adaylar")
+loc("t45_kb_baslik", "Bakanlar Kurulu"); loc("t45_kb_gorevde", "§YGörevde§!"); loc("t45_kb_adaylar", "[GetT45KbKoltuk] için adaylar")
 loc("t45_kb_yok", "Bu koltuğa şu an atanacak başka aday yok. Aday listesi zamana ve hükümete göre değişir.")
 loc("t45_kb_tanit", "[GetT45KbTanit]"); loc("t45_kb_dugme_ipucu", "§YBakanlar Kurulu§!\\n\\nAltı kilit koltukta kim oturuyor, yerine kim gelebilir.")
 loc("t45_kb_koltuk_ipucu", "Tıkla: bu koltuğun adaylarını gör."); loc("t45_kb_ata_ipucu", "Atadığın kişiyle en az 300 gün çalışırsın, koltuk o süre değişmez.")
@@ -73,19 +74,28 @@ gui = ("context_type = player_context\nwindow_name = \"t45_kb_pencere\"\nparent_
 yaz("common/scripted_guis/t45_kabine.txt", blok("scripted_gui", blok("t45_kb_dugme_gui", "context_type = player_context\nwindow_name = \"t45_kb_dugme_pencere\"\nparent_window_token = top_bar\n" + blok("visible", SEN) + blok("effects", blok("t45_kb_dugme_click", ac)))
                                                        + blok("t45_kb_gui", gui)))
 
+# Sade görünüm: krem kâğıt pencere, tepede dar çini bandı, koyu mürekkep yazı. Ölçüler arac/gorsel/kabine_ciz.py ile aynıdır.
+# Koyu yazı için oyunun kendi yazı tipleri başka renkle yeniden tanımlanır; yeni harf dosyası yoktur.
+def yazi(ad, dosyalar, renk): return blok("bitmapfont", f'name = "{ad}"\n' + blok("fontfiles", "\n".join(f'"gfx/fonts/{d}"' for d in dosyalar)) + f"color = 0x{renk}\n" + blok("textcolors", "G = { 35 117 63 }\nR = { 168 42 32 }\nY = { 43 26 15 }\nH = { 43 26 15 }\nT = { 43 26 15 }\nW = { 43 26 15 }\ng = { 138 118 92 }"))
+yaz("interface/t45_yazi.gfx", blok("bitmapfonts", yazi("t45_m16", ("hoi_16mbs", "hoi_16mbs_cryllic"), "ff2b1a0f") + yazi("t45_s16", ("hoi_16mbs", "hoi_16mbs_cryllic"), "ff8a765c")
+                                   + yazi("t45_m18", ("hoi_18mbs", "hoi_18mbs_cryllic"), "ff2b1a0f") + yazi("t45_m24", ("hoi_26mbs", "hoi_26mbs_cryllic"), "ff2b1a0f")))
+PW, PH, AD = 800, 740, 128
 kartlar = ""
 for i, s in enumerate(S, 1):
-    x = 12 + 126 * (i - 1)
-    kartlar += (dugme(f"t45_kb_koltuk_{i}", "GFX_t45_kabine_koltuk", x, 42, "t45_kb_koltuk_ipucu") + resim(f"t45_kb_secili_{i}", "GFX_t45_kabine_secili", x, 42) + metin(f"t45_kb_koltuk_ad_{i}", f"t45_kb_koltuk_{s}", x + 4, 46, 114, "center", "hoi_16mbs")
-                + resim(f"t45_kb_portre_{s}", "GFX_t45_kabine_bos", x + 37, 65) + metin(f"t45_kb_oturan_{i}", f"[GetT45KbOturan_{s}]", x + 4, 130, 114, "center", "hoi_16mbs").replace("maxHeight = 22", "maxHeight = 36"))
+    x = 30 + AD * (i - 1)
+    kartlar += (dugme(f"t45_kb_koltuk_{i}", "GFX_t45_kabine_koltuk", x, 76, "t45_kb_koltuk_ipucu") + resim(f"t45_kb_portre_{s}", "GFX_t45_kabine_bos", x, 76)
+                + metin(f"t45_kb_koltuk_ad_{i}", f"t45_kb_koltuk_{s}", x, 205, 124, "left", "t45_s16")
+                + metin(f"t45_kb_oturan_{i}", f"[GetT45KbOturan_{s}]", x, 222, 124, "left", "t45_m16").replace("maxHeight = 22", "maxHeight = 36")
+                + resim(f"t45_kb_secili_{i}", "GFX_t45_kabine_secili", x, 262))
 yaz("interface/t45_kabine.gui", blok("guiTypes",
-    pencere("t45_kb_dugme_pencere", 798, 3, 34, 36, dugme("t45_kb_dugme", "GFX_t45_kabine_dugme", 0, 0, "t45_kb_dugme_ipucu"))
-    + pencere("t45_kb_pencere", 552, 84, 780, 634, resim("t45_kb_zemin", "GFX_t45_kabine_pencere", 0, 0).replace("alwaystransparent = yes", "alwaystransparent = no") + metin("t45_kb_baslik_yazi", "t45_kb_baslik", 14, 8, 600, "left", "hoi_24header").replace("maxHeight = 22", "maxHeight = 30")
-              + dugme("t45_kb_kapat", "GFX_t45_cubuk_kapat", 744, 9, "CLOSE") + kartlar + metin("t45_kb_adaylar_yazi", "t45_kb_adaylar", 14, 176, 700, "left")
-              + blok("gridboxtype", f'name = "t45_kb_liste"\n{yer(12, 202)}size = {{ width = 756 height = 420 }}\nslotsize = {{ width = 756 height = 70 }}\nmax_slots_horizontal = 1\nadd_horizontal = no\nformat = "UPPER_LEFT"')
-              + metin("t45_kb_yok", "t45_kb_yok", 14, 284, 740, "left"))
-    + pencere("t45_kb_satir", 0, 0, 756, 70, dugme("t45_kb_satir_zemin", "GFX_t45_kabine_satir", 0, 0, "t45_kb_tanit") + resim("t45_kb_portre", "GFX_t45_kabine_bos", 4, 2) + metin("t45_kb_ad", "[GetT45KbAd]", 62, 5, 540, "left")
-              + metin("t45_kb_guc", "[GetT45KbGuc]", 62, 26, 550, "left", "hoi_16mbs") + metin("t45_kb_zaaf", "[GetT45KbZaaf]", 62, 45, 550, "left", "hoi_16mbs")
-              + dugme("t45_kb_ata", "GFX_t45_kabine_ata", 616, 19, "t45_kb_ata_ipucu") + metin("t45_kb_ata_yazi", "[GetT45KbBedel]", 618, 26, 128, "center", "hoi_16mbs") + metin("t45_kb_gorevde", "t45_kb_gorevde", 618, 26, 128, "center"))))
+    pencere("t45_kb_dugme_pencere", 217 + SEKME_YER["kabine"], 36 + sekme.Y, sekme.KABINE, sekme.YUK, dugme("t45_kb_dugme", "GFX_t45_sekme_kabine", 0, 0, "t45_kb_dugme_ipucu"))  # sekme şeridinde, Kararlar'ın sağında
+    + pencere("t45_kb_pencere", 368, 84, PW, PH, resim("t45_kb_zemin", "GFX_t45_kabine_pencere", 0, 0).replace("alwaystransparent = yes", "alwaystransparent = no") + metin("t45_kb_baslik_yazi", "t45_kb_baslik", 30, 34, 600, "left", "t45_m24").replace("maxHeight = 22", "maxHeight = 30")
+              + dugme("t45_kb_kapat", "GFX_t45_kabine_kapat", PW - 56, 34, "CLOSE") + kartlar + metin("t45_kb_adaylar_yazi", "t45_kb_adaylar", 30, 274, 700, "left", "t45_m16")
+              + blok("gridboxtype", f'name = "t45_kb_liste"\n{yer(30, 304)}size = {{ width = 740 height = 420 }}\nslotsize = {{ width = 740 height = 60 }}\nmax_slots_horizontal = 1\nadd_horizontal = no\nformat = "UPPER_LEFT"')
+              + metin("t45_kb_yok", "t45_kb_yok", 30, 376, 740, "left", "t45_m16"))
+    + pencere("t45_kb_satir", 0, 0, 740, 60, dugme("t45_kb_satir_zemin", "GFX_t45_kabine_satir", 0, 0, "t45_kb_tanit") + resim("t45_kb_portre", "GFX_t45_kabine_bos", 0, 2).replace("alwaystransparent = yes", "scale = 0.44\nalwaystransparent = yes")
+              + metin("t45_kb_ad", "[GetT45KbAd]", 58, 4, 500, "left", "t45_m18")
+              + metin("t45_kb_guc", "[GetT45KbGuc]", 58, 24, 505, "left", "t45_m16") + metin("t45_kb_zaaf", "[GetT45KbZaaf]", 58, 40, 505, "left", "t45_m16")
+              + dugme("t45_kb_ata", "GFX_t45_kabine_ata", 570, 13, "t45_kb_ata_ipucu") + metin("t45_kb_ata_yazi", "[GetT45KbBedel]", 570, 21, 170, "center", "t45_m16") + resim("t45_kb_gorevde", "GFX_t45_kabine_gorevde", 596, 6))))
 def sprite(ad, dug=False): return blok("spriteType", f'name = "GFX_t45_kabine_{ad}"\ntexturefile = "gfx/interface/kabine/t45/{ad}.dds"' + ('\neffectFile = "gfx/FX/buttonstate.lua"' if dug else ""))
-yaz("interface/t45_kabine.gfx", blok("spriteTypes", "".join(sprite(f.stem, f.stem in ("dugme", "koltuk", "satir", "ata")) for f in sorted(RESIM.glob("*.dds")))))
+yaz("interface/t45_kabine.gfx", blok("spriteTypes", "".join(sprite(f.stem, f.stem in ("dugme", "koltuk", "satir", "ata", "kapat")) for f in sorted(RESIM.glob("*.dds")))))

@@ -10,10 +10,13 @@ from PIL import Image, ImageDraw
 B = Path(__file__).resolve().parent
 sys.path[:0] = [str(B), str(B.parent)]
 import isle
-from cubuk_ciz import zemin, dugme_zemin, KREM, KIZIL
+from cubuk_ciz import dugme_zemin, KREM
+from PIL import ImageFont
+import numpy as np
+MUREKKEP, KAGIT, KIRMIZI, KOBALT, TURKUAZ = (43, 26, 15), (246, 237, 214), (181, 48, 31), (28, 63, 122), (31, 163, 160)
 from icerik.gorsel_esleme import KARARG
 MOD = B.parents[1] / "mod/turkiye1945"; G = MOD / "gfx"; HEDEF = G / "interface/kabine/t45"
-W, H = 48, 64
+W, H = 100, 125  # koltuktaki boy; aday satırında aynı resim küçültülerek gösterilir
 KARARG = {**KARARG, "t45_kl_bas_7": ("p_urguplu", "lacivert")}  # karar simgesi olmayan aday
 KIRP = json.loads((B / "kirpma.json").read_text("utf-8"))
 
@@ -23,14 +26,14 @@ def ac(p): return Image.open(p).convert("RGBA")
 
 def cerceve(im):
     im = im.convert("RGBA").resize((W, H), Image.LANCZOS); d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, W - 1, H - 1), outline=(12, 11, 9, 255)); d.rectangle((1, 1, W - 2, H - 2), outline=(168, 154, 130, 255))
+    d.rectangle((0, 0, W - 1, H - 1), outline=MUREKKEP + (255,))
     return im
 
 
 def portre(karar, kisi, klasor):
     f = klasor / f"p_{kisi}" if klasor else None
     if f and f.exists():
-        x, y, z = KIRP.get(f"p_{kisi}", [0.5, 0.3, 1.1]); return isle.ton(isle.kirp(Image.open(f), W * 4, H * 4, (x, y), z)), "özgün"
+        x, y, z = KIRP.get(f"p_{kisi}", [0.5, 0.3, 1.1]); return isle.ton(isle.kirp(Image.open(f), W * 3, H * 3, (x, y), z), koyu=(24, 20, 17), acik=(238, 228, 206)), "özgün"
     p = G / f"leaders/T45/{kisi}.dds"
     if p.exists(): return ac(p).crop((12, 14, 144, 190)), "lider"
     p = G / f"interface/ideas/t45/{kisi}.dds"
@@ -41,27 +44,59 @@ def portre(karar, kisi, klasor):
 
 
 def siluet():
-    im = Image.new("RGBA", (W * 4, H * 4), (52, 48, 42, 255)); d = ImageDraw.Draw(im)
-    d.ellipse((62, 44, 130, 132), fill=(24, 22, 20, 255)); d.ellipse((20, 140, 172, 330), fill=(24, 22, 20, 255)); return im
+    im = Image.new("RGBA", (192, 256), (200, 190, 168, 255)); d = ImageDraw.Draw(im)
+    d.ellipse((62, 44, 130, 132), fill=(120, 108, 90, 255)); d.ellipse((20, 140, 172, 330), fill=(120, 108, 90, 255)); return im
 
+
+def kagit(w, h, kenar=0, tohum=1):
+    """Krem kâğıt: hafif benekli düz yüzey. kenar: mürekkep çerçevenin kalınlığı."""
+    r = np.random.default_rng(tohum); a = np.array(KAGIT, float)[None, None, :] + r.normal(0, 2.2, (h, w, 1)) + r.normal(0, 1.2, (h, w, 3))
+    im = Image.fromarray(np.dstack([a.clip(0, 255), np.full((h, w, 1), 255.0)]).astype("uint8"), "RGBA")
+    for i in range(kenar): ImageDraw.Draw(im).rectangle((i, i, w - 1 - i, h - 1 - i), outline=MUREKKEP + (255,))
+    return im
+
+
+def cini(w, h):
+    """Pencerenin tepesindeki dar çini bandı: sekiz köşeli kobalt yıldız, turkuaz göbek (özgün çizim)."""
+    Z = 6; n = h * Z; k = Image.new("RGBA", (n, n), (251, 247, 234, 255)); c = n / 2; r = n * .31
+    y = Image.new("RGBA", (n, n), (0, 0, 0, 0)); ImageDraw.Draw(y).rectangle((c - r, c - r, c + r, c + r), fill=KOBALT + (255,))
+    k.alpha_composite(y); k.alpha_composite(y.rotate(45, Image.BICUBIC)); d = ImageDraw.Draw(k)
+    for q, renk in ((.62, (251, 247, 234)), (.42, TURKUAZ), (.16, KIRMIZI)): d.ellipse((c - r * q, c - r * q, c + r * q, c + r * q), fill=renk + (255,))
+    for x in (0, n):
+        for yy in (0, n): d.ellipse((x - n * .16, yy - n * .16, x + n * .16, yy + n * .16), fill=TURKUAZ + (255,)); d.ellipse((x - n * .08, yy - n * .08, x + n * .08, yy + n * .08), fill=(251, 247, 234, 255))
+    k = k.resize((h, h), Image.LANCZOS); b = Image.new("RGBA", (w, h))
+    for x in range(0, w, h): b.paste(k, (x, 0))
+    return b
+
+
+def kase(yazi, renk=(35, 117, 63)):
+    """Eğik lastik kaşe."""
+    f = ImageFont.truetype(str(B / "font/oswald.ttf"), 56); f.set_variation_by_axes([600])
+    im = Image.new("RGBA", (440, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 34
+    d.rounded_rectangle((8, 26, 431, 124), 10, outline=renk + (225,), width=9)
+    for c in yazi: d.text((x, 38), c, font=f, fill=renk + (225,)); x += f.getlength(c) + 13
+    return im.rotate(5, Image.BICUBIC, expand=True).resize((118, 48), Image.LANCZOS)
+
+
+PW, PH = 800, 740   # pencere; ölçüler icerik/kabine.py ile aynı olmalı
 
 if __name__ == "__main__":
     kl = Path(sys.argv[1]) if len(sys.argv) > 1 else None; say = {}
     for karar, (k, _) in KARARG.items():
         im, n = portre(karar, k[2:], kl); say.setdefault(n, []).append(karar[7:])
-        y = HEDEF / f"{karar[7:]}.dds"
-        if im is None: continue
-        if n != "özgün" and kl is None and y.exists(): isle.dds(cerceve(ac(y)), y); continue  # elde daha iyisi varken bozma, yalnız çerçeveyi yenile
-        isle.dds(cerceve(im), y)
+        if im is not None: isle.dds(cerceve(im), HEDEF / f"{karar[7:]}.dds")
     isle.dds(cerceve(siluet()), HEDEF / "bos.dds")
-    isle.dds(zemin(780, 634, (28, 21, 20), (15, 11, 11), baslik=36, kose=True), HEDEF / "pencere.dds")
-    im = zemin(122, 126, (46, 36, 33), (26, 20, 19)); ImageDraw.Draw(im).line((8, 21, 113, 21), fill=(116, 100, 82, 255)); isle.dds(im, HEDEF / "koltuk.dds")
-    isle.dds(zemin(756, 68, (36, 28, 26), (24, 18, 17), (84, 72, 60)), HEDEF / "satir.dds")
-    isle.dds(dugme_zemin(132, 30), HEDEF / "ata.dds")
-    im = Image.new("RGBA", (122, 126), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    for i in range(0, 3): d.rectangle((i, i, 121 - i, 125 - i), outline=KIZIL + (255,))
-    d.rectangle((3, 3, 118, 122), outline=KREM + (255,)); d.rectangle((0, 0, 121, 4), fill=(206, 44, 44, 255))
-    isle.dds(im, HEDEF / "secili.dds")
+    im = kagit(PW, PH, 2); im.paste(cini(PW - 4, 18), (2, 2)); d = ImageDraw.Draw(im); d.line((2, 20, PW - 3, 20), fill=MUREKKEP + (255,), width=2)
+    for y in (297, 300): d.line((30, y, PW - 31, y), fill=MUREKKEP + (255,))   # adaylar başlığının altındaki çift çizgi
+    isle.dds(im, HEDEF / "pencere.dds")
+    isle.dds(kagit(100, 190, 0, 2), HEDEF / "koltuk.dds")
+    im = kagit(740, 60, 0, 3); ImageDraw.Draw(im).line((0, 59, 739, 59), fill=(196, 184, 160, 255)); isle.dds(im, HEDEF / "satir.dds")
+    isle.dds(kagit(170, 34, 2, 4), HEDEF / "ata.dds")
+    isle.dds(Image.new("RGBA", (100, 4), KIRMIZI + (255,)), HEDEF / "secili.dds")
+    isle.dds(kase("GÖREVDE"), HEDEF / "gorevde.dds")
+    im = kagit(26, 26, 0, 5); d = ImageDraw.Draw(im)
+    for u in (0, 1): d.line((7 + u, 7, 18 + u, 18), fill=MUREKKEP + (255,)); d.line((18 + u, 7, 7 + u, 18), fill=MUREKKEP + (255,))
+    isle.dds(im, HEDEF / "kapat.dds")
     im = dugme_zemin(34, 36); b = Image.new("RGBA", (340, 360), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
     for x, y, r in ((95, 130, 34), (245, 130, 34), (170, 110, 42)):  # masa başında üç kişi
         d.ellipse((x - r, y - r, x + r, y + r), fill=KREM + (255,), outline=(40, 10, 12, 255), width=8); d.pieslice((x - r * 1.5, y + r * .8, x + r * 1.5, y + r * 4), 180, 360, fill=KREM + (255,), outline=(40, 10, 12, 255), width=8)

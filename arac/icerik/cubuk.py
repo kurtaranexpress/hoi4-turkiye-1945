@@ -117,7 +117,8 @@ def ust_cubuk():
     for ad, x, y in (("land", -9000, -9000), ("navy", -9000, -9000), ("air", -9000, -9000), ("nukes", 20, 58)):
         t, n = re.subn(r'(containerWindowType\s*=\s*\{\s*name\s*=\s*"%s"\s*position\s*=\s*)\{[^}]*\}' % ad, lambda m: f"{m[1]}{{ x = {x} y = {y} }}", t)
         assert n == 1, f"topbar.gui içinde {ad} kutusu bulunamadı"
-    yaz("interface/topbar.gui", t)
+    import sys; sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gorsel")); import sekme
+    yaz("interface/topbar.gui", sekme.ust_cubuk(t))  # düğmeler yazılı sekmelere döner, sırası değişir
 
 
 ust_cubuk()
