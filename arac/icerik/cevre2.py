@@ -84,11 +84,14 @@ O("t45.7472", "Adana'dan Kalkan Nakliye Uçakları", "Bağdat'ta krallık bir sa
 basla(7472, _b("t45_natoda") + arasi("1958.6.30", "1958.9.15"), 17, 4)
 
 # ================================================================ Tarihi olmayan hudut işleri: nabız havuzu çağırır, bir oyunda bir kez gelir
+# En erken gelebildiği ay: hepsi ilk yıla yığılmasın, komşunun bakışı o güne kadar biçimlensin
+ILK = {7454: "1945.9.1", 7450: "1946.3.1", 7452: "1946.9.1", 7464: "1947.3.1", 7455: "1947.8.1", 7460: "1948.2.1", 7458: "1948.6.1", 7462: "1949.3.1", 7459: "1949.10.1", 7453: "1950.3.1", 7456: "1951.3.1", 7457: "1951.10.1",
+       7461: "1952.6.1", 7451: "1953.5.1", 7465: "1955.4.1", 7463: "1956.5.1", 7466: "1954.1.15"}
 def is_(k, no, ad, metin, sec, resim, not_, kosul_="", sans=22):
     t = KOM[k][0]
     O(f"t45.{no}", ad, metin + K_, sec, resim, ger(not_) if not_[0] != "!" else {"n": not_[1:]})
     f = f"t45_cv_{no}"
-    S_M.append(eger(ulke(t) + _nb("t45_ara") + _nb(f) + kosul_, f"random = {{\n\tchance = {sans}\n\tset_country_flag = {f}\n{gir(ARA)}\n\tcountry_event = {{ id = t45.{no} days = 2 random_days = 12 }}\n}}\n").strip())
+    S_M.append(eger(ulke(t) + _nb("t45_ara") + _nb(f) + f"date > {ILK[no]}\n" + kosul_, f"random = {{\n\tchance = {sans}\n\tset_country_flag = {f}\n{gir(ARA)}\n\tcountry_event = {{ id = t45.{no} days = 2 random_days = 12 }}\n}}\n").strip())
 DOST = lambda k: vu(BK(k), 55)
 SOGUK = lambda k: va(BK(k), 40)
 
@@ -135,7 +138,7 @@ is_("gre", 7457, "Meis'e Giden Ekmek", "Kaş'ın karşısındaki Meis'te fırın
     ("Ekmek başımızın üstünde, kâğıdı da olsun.", bk("gre", 2) + kurum(1) + pp(-5), 7),
     ("Jandarma ekmek istiyorsa kendi fırınını yapsın.", bk("gre", -7) + sd(0.02), 3),
     ("Ada için ortak bir iskele ve sağlık odası.", bk("gre", 10) + borc(2) + itibar(2), 8, DOST("gre"))], R("ballik"),
-    "Meis savaşta ağır zarar gördü, halkının çoğu göçtü; On İki Ada ile birlikte 1947'de Yunanistan'a geçti. Kaş kıyısına iki kilometre kadar uzaktır ve erzakını oradan alırdı. Pasaport sahnesi kurgudur.", "date > 1947.3.7\nNOT = { has_completed_focus = T45_on_iki_ada }\n")
+    "Meis savaşta ağır zarar gördü, halkının çoğu göçtü; On İki Ada ile birlikte 1947'de Yunanistan'a geçti. Kaş kıyısına iki kilometre kadar uzaktır ve erzakını oradan alırdı. Pasaport sahnesi kurgudur.", "NOT = { has_completed_focus = T45_on_iki_ada }\n")
 is_("gre", 7458, "Enez'de Yanlış Atılan Ağ", "Meriç'in ağzında iki balıkçı aynı ağı çekti, ağın iki ucu iki devlette. İçinden bir mersin balığı çıktı, yüz kiloya yakın, karnı havyar dolu. Balık hudut ihlali yapmış sayılırsa müsadere edilir. İki karakol balığın başında, üç saattir buz eriyor.\\n\\nBalık ne olacak?", [
     ("Ortadan kesilsin, zabıt tutulsun.", bk("gre", 5) + ist(0.01), 8),
     ("Havyar Ankara'ya, balık onlara.", bk("gre", -2) + pp(15), 5),
@@ -151,18 +154,18 @@ is_("bul", 7460, "Bahçıvan Casus", "Edirne Emniyeti bir adam yakaladı: cebind
     ("Mahkemeye çıkar, gazeteye yaz.", bk("bul", -6) + sov(3) + bati(3) + sd(0.02), 6),
     ("Bahçıvanı konuştur, sonra bırak.", bk("bul", -2) + pp(25) + kurum(-2), 7, huy("sert")),
     ("Avukatı olsun, delil neyse o.", bk("bul", 1) + kurum(3) + bati(1), 7, huy("kanun"))], R("gazeteci"),
-    "iki blok arasındaki Trakya hududunda iki taraf da haber topladı, casusluk davaları gazetelere çıktı. Bu iki adam kurgudur.", "date > 1947.1.1\nBUL = { has_government = communism }\n")
+    "iki blok arasındaki Trakya hududunda iki taraf da haber topladı, casusluk davaları gazetelere çıktı. Bu iki adam kurgudur.", "BUL = { has_government = communism }\n")
 is_("yug", 7461, "Manastır'dan Bir Fotoğraf", "Belgrad elçiliğine bir zarf geldi. İçinde Manastır Askerî İdadisi'nin 1899 tarihli sınıf fotoğrafı; arkasında Makedonca bir not: “Binada artık müze var, boş bir odamız kaldı, ne koyalım?” Hariciye'de üç kişi fotoğrafa büyüteçle baktı, ikisi aynı çocuğu gösterdi.\\n\\nOdaya ne koyalım?", [
     ("Okulun hikâyesi; iki dilde, iki hükûmetin parasıyla.", bk("yug", 8) + borc(1) + itibar(4), 7),
     ("Bir büst gönder.", bk("yug", 3) + itibar(2) + borc(1), 7),
     ("Blok değiştiren ülkeye emanet verilmez.", bk("yug", -5) + pp(10), 3)], R("belgradpazar"),
-    "Mustafa Kemal 1896-1899 arasında Manastır Askerî İdadisi'nde okudu; bina bugün müzedir ve içinde ona ayrılmış bir oda vardır. Zarf ve not kurgudur.", "date > 1949.1.1\n")
+    "Mustafa Kemal 1896-1899 arasında Manastır Askerî İdadisi'nde okudu; bina bugün müzedir ve içinde ona ayrılmış bir oda vardır. Zarf ve not kurgudur.")
 is_("yug", 7462, "Çimento, Erik, Torna", "Belgrad'ın teklifi bir sayfalık cetvel:\\n\\nVerecekleri: torna tezgâhı, çimento, kuru erik.\\nİstedikleri: pamuk, krom, susam.\\nPara: yok. İki tarafta da yok; bu yüzden takas.\\n\\nSanayi dairesi tornaları beğendi. Tarım dairesi eriği sormuş, bizde de var. Bir de not düşmüşler: cevap postayla değil, elden.\\n\\nTakas edelim mi?", [
     ("Torna karşılığı pamuk.", bk("yug", 5) + bina(343, "industrial_complex") + gecim(2) + sov(1), 7),
     ("Kromu Batı'dan dövizle satarız, takas az olsun.", bk("yug", -2) + borc(-2) + bati(1), 6),
     ("Çimentoyu al, göçmene ev yap.", bk("yug", 4) + gecim(-2) + borc(1), 6),
     ("Beş yıllık anlaşma, erik dahil.", bk("yug", 9) + borc(-3) + bina(343, "industrial_complex") + bati(1), 8, huy("plan"))], R("izmirliman"),
-    "1950'lerin başında dövizi az ülkeler ticareti takas ve kliring hesabıyla yürüttü; Türkiye ile Yugoslavya arasında da böyle anlaşmalar yapıldı. Cetvel kurgudur.", "date > 1948.9.1\n")
+    "1950'lerin başında dövizi az ülkeler ticareti takas ve kliring hesabıyla yürüttü; Türkiye ile Yugoslavya arasında da böyle anlaşmalar yapıldı. Cetvel kurgudur.")
 # Koltuktakinin huyu dışarıdan da görülür: aynı hafta iki sefir, tek cümle
 is_("irq", 7463, "Sefirlerin Kâğıt Oyunu", "Ankara Palas'ta çarşambaları üç komşu sefiri kâğıt oynar. Bu hafta oyundan çok Hariciye'yi konuştular. Biri bakanın sözünün nereye kadar geçtiğini sordu, öteki kimin telefonuna çıktığını. Garson her şeyi duydu, Hariciye'ye yalnız kimin kazandığını bildirdi.\\n\\nSefirler bizden ne beklesin?", [
     ("Her ay üçü birden kahveye çağrılsın.", bk("irq", 4) + bk("per", 4) + bk("syr", 4) + pp(-20), 7),
@@ -174,7 +177,7 @@ is_("per", 7464, "Hoy'dan Gelen Talebe", "Ankara'daki fakülteye Hoy'dan on iki 
     ("Talebe talebedir. Liste yok, burs var.", bk("per", -5) + itibar(3) + borc(1) + kurum(1), 6),
     ("Yalnız adlar ve bölümler.", bk("per", 3) + kurum(-1), 6),
     ("Karşılık iste: bizden de on iki talebe Tahran'a.", bk("per", 6) + itibar(2) + borc(1), 8)], R("dtcf"),
-    "İran'ın kuzeybatısında milyonlarca insan Azerbaycan Türkçesi konuşur; Tebriz'in okulları 1946 sonunda yeniden Farsçaya döndü. Talebeler ve liste kurgudur.", "date > 1947.3.1\n")
+    "İran'ın kuzeybatısında milyonlarca insan Azerbaycan Türkçesi konuşur; Tebriz'in okulları 1946 sonunda yeniden Farsçaya döndü. Talebeler ve liste kurgudur.")
 is_("syr", 7465, "Halep'teki Terzi", "Halep'te bir terzi, 1915'te Antep'ten çıkarılmış bir ailenin oğlu, konsolosluğa geldi. Vize istemiyor; annesinin evinin kapı numarasını istiyor, yazıp duvara asacakmış. Tapu kaydı bulundu. Ev bugün bir kaymakamın. Konsolos kaydı göndermeden önce ne göndermiş olacağını soruyor.\\n\\nKaydı verelim mi?", [
     ("Ver. Numara onun, hatıra da.", azinlik(-4) + itibar(3) + sd(-0.01) + pop("fascism", 0.01), 5),
     ("Ver, yanına ziyaret izni ekle.", azinlik(-6) + itibar(4) + bati(2) + pp(-20), 5),
@@ -184,4 +187,4 @@ is_("bul", 7466, "Tuna'dan Gelen Buz", "Karadeniz'de bu kış buz var; Tuna'dan 
     ("Çıksın. Bayrağı sonra sorarız.", bk("bul", 8) + sov(-2) + itibar(3) + "add_manpower = -10\n", 9),
     ("Çıksın, gemi limana alınınca aransın.", bk("bul", -1) + bati(1) + kurum(1), 6),
     ("Varna'dan kendi gemileri gelsin.", bk("bul", -9) + itibar(-4) + ist(-0.02), 2)], R("bogaz"),
-    "Şubat 1954'te Tuna'dan gelen buz parçaları İstanbul Boğazı'nı kapladı, yürüyerek karşıya geçen oldu. Kilyos'ta eskiden beri bir tahlisiye istasyonu vardır. Şilep kurgudur.", "date > 1954.1.15\ndate < 1954.3.20\n", 90)
+    "Şubat 1954'te Tuna'dan gelen buz parçaları İstanbul Boğazı'nı kapladı, yürüyerek karşıya geçen oldu. Kilyos'ta eskiden beri bir tahlisiye istasyonu vardır. Şilep kurgudur.", "date < 1954.3.20\n", 90)
