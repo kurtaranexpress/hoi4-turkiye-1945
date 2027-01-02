@@ -856,3 +856,194 @@ meclis(6671, "Boş Sağlık Evi", "1953.5.22", "1953.7.25", HERH,
        "Önce hangisi?",
        [("Hemen bir ebe ve bir memur gitsin.", gecim(-1), 7), ("Ebe okulları çoğalsın; bina sonra.", borc(1) + kurum(1), 6), ("Önce yol.", borc(1), 4)],
        "Dönem 9, cilt 22, 86. birleşim, 22 Mayıs 1953, s. 36-37.", False)
+
+
+# ---- Yedinci parti: Kasım 1954 - Ocak 1958 (T54, T55, T56, T57, T58). Çoğu partiden bağımsız (HERH); bakan adı yok, özel kişi ve yayınevi adı yok.
+# T55-03 ve T55-09'un kesin sonucu okunmadı: "kabul edildi" ya da "düştü" yazılmadı. T56-01 (toplantı kısıtı bayrağı yok) ve T56-04 yazılmadı.
+meclis(6672, "Dönenler", "1954.12.20", "1955.2.20", HERH,
+       zabit(10, 3, 19, "20 Aralık 1954") + " Soru." + PR +
+       "Devlet Bakanı'nın sayıları: İskân Kanunu'yla Tunceli'den batıya 3.380 aile gönderildi. 1947 kanunundan sonra 1.374'ü döndü. Verilenler: 11.259 dönüm toprak, 319 çift hayvanı, 64 pulluk, 907 kilo çivi; 299 aileye biner lira." + S +
+       "Fethi Ülkü (Tunceli): dosyaların çoğunun beklediğini, sekiz kazanın yalnız birinde iskân memuru bulunduğunu söyledi. Dönenlerin yol kavşağındaki mağaralarda yaşadığını anlattı: “Hattâ bu insanlar arasında mağarayı bölüşememekten mütevellit kavgalar bile olmaktadır.”" + S +
+       "Okuduğu köylü mektubundan: “Ben şark'tan garba garptan şarka taşınmakla coluğumla çocuğumla sürünmekteyim.”" + S +
+       "Gereken para, Ülkü'ye göre: iki buçuk milyon lira." + PR +
+       "Dönenler için ne yapılacak?",
+       [("Para bir defada verilsin.", gecim(-1) + borc(1) + kurum(1), 6), ("Önce memur ve komisyon gitsin.", kurum(1), 6), ("Yıllara yayılsın.", "", 4)],
+       "Dönem 10, cilt 3, 19. birleşim, 20 Aralık 1954, s. 5-7.")
+
+meclis(6673, "Yirmi İki Kaza", "1955.1.5", "1955.3.5", HERH,
+       zabit(10, 4, 23, "5 Ocak 1955") + " Soru." + PR +
+       "Sayı: 1954'te 22 tren kazası. 33 ölü, 76 yaralı." + S +
+       "Ulaştırma Bakanı: yükün 1938'deki 5 milyardan 14 milyar ham ton-kilometreye çıktığını, tek hatta günde kırk tren geçtiğini, emniyet tesislerinin ihalesine yeni başlandığını söyledi. Sorumlu tutulan 35 demiryolcuyu saydı." + S +
+       "Bahadır Dülger (Erzurum): “Bizim karşımıza yol çavuşunu, makasçıyı, yağcıyı çıkarmasın.” Alınan motorlu trenlerin, hatların taşıyamayacağı ağırlıkta olduğunun iki yıl sonra anlaşıldığını anlattı. Kazaları olağan mı sayacağız, diye sordu. (“Öyle şey yok” sesleri.)" + PR +
+       "Demiryolunda önce ne yapılacak?",
+       [("İşaret sistemi kurulsun.", borc(2) + kurum(1), 7), ("Sefer sayısı azalsın.", gecim(1), 4), ("Sorumlular mahkemeye verilsin.", "", 4)],
+       "Dönem 10, cilt 4, 23. birleşim, 5 Ocak 1955, s. 6-10.")
+
+meclis(6674, "Kaftan", "1955.1.14", "1955.3.15", HERH,
+       zabit(10, 4, 27, "14 Ocak 1955") + " Soru." + PR +
+       "Olay: 1953'te Paris'teki Türk sanatı sergisine 410 parça gönderildi. Dönüşte eksik çıkmadı. İki kaftan hafif, bir entari ile bir kaftan ağırca yıpranmış; bir topuzun taşlı parçası ve bir balta sapının sedefleri düşmüş. Bilirkişi kötü paketlemeyi ve sarsıntıyı gösterdi." + S +
+       "Turhan Akarca (Muğla), konuyu müzelere getirdi: uzman yok, fiş yok; binalar medrese ve saray; ışık ve ısı denetimsiz. “Bizde müzecilik, daha ziyade bekçilik mânasına gelir, eserlerin muhafızlığından ibarettir.” (“Bravo” sesleri.)" + PR +
+       "Müzeler için ne yapılacak?",
+       [("Müzeci yetiştirilsin.", kurum(1) + borc(1), 7), ("Eserler bir daha yurt dışına çıkmasın.", itibar(-1), 4), ("Vitrinler ve depolar yenilensin.", borc(1), 5)],
+       "Dönem 10, cilt 4, 27. birleşim, 14 Ocak 1955, s. 3-8.")
+
+meclis(6675, "Gazetedeki Ad", "1955.2.16", "1955.4.15", HERH,
+       zabit(10, 5, 41, "16 Şubat 1955") + " Soru." + PR +
+       "Konu: gazeteler saldırıya uğrayan kadınların ve çocukların adını, adresini yazıyor." + S +
+       "Edibe Sayar (Zonguldak): yasaklanmasını istedi; Basın Kanunu'na ek bir teklif verdi. Küçük yaştaki mağdurun adının yazılması için: “o çocuğu küçük yaşta, henüz hayata atılmadan mânen öldürmek demektir” (“Bravo” sesleri, alkışlar.)" + S +
+       "Adalet Bakanı: görüşünü komisyonda açıklayacağını söyledi." + PR +
+       "Hüküm ne kadar geniş olacak?",
+       [("Yalnız mağdurun adı yasaklansın.", kurum(1), 7), ("Gazeteciler kendi kuralını koysun.", "", 5), ("Fırsat bu: geniş bir yasak çıksın.", kurum(-2) + pp(5), 3)],
+       "Dönem 10, cilt 5, 41. birleşim, 16 Şubat 1955, s. 6-7.")
+
+meclis(6676, "Elli Dört", "1955.3.25", "1955.5.25", HERH,
+       zabit(10, 6, 55, "25 Mart 1955") + " Soru." + PR +
+       "Olay: Zonguldak'ta grizu patladı. 54 işçi öldü, 19'u yaralandı." + S +
+       "Ödenen: kanun aylığın yüzde otuzunu gelir bağlıyor, cenaze için 75 lira veriyor. İşletmenin, Amele Birliği'nin, Kızılay'ın ve sendikaların katkısıyla aile başına 1.700 lira." + S +
+       "İşletmeler Bakanı: mahkeme bakmadan kusur hakkında konuşmadı. Üretimdeki bir aylık aksamanın son on günde kapatıldığını bildirdi." + S +
+       "Fethi Ülkü (Tunceli): birkaç işçiye bir grizu lambası düştüğünü, duran vantilatörü anlattı. Yetkililerin, Almanya ocaklarında kaza oranı daha yüksek, dediğini aktardı: “Bu, bir bakımdan küçük bir tesellidir.”" + PR +
+       "Ocaklar için ne yapılacak?",
+       [("Ocaklar havalandırılsın.", borc(2) + gecim(-1), 7), ("Ailelere gelir bağlansın, üretim sürsün.", borc(1), 5), ("Sendika denetime katılsın.", kurum(2) + pp(-10), 4)],
+       "Dönem 10, cilt 6, 55. birleşim, 25 Mart 1955, s. 5-8.")
+
+meclis(6677, "Altın Çay Takımı", "1955.3.28", "1955.5.28", HERH,
+       zabit(10, 6, 56, "28 Mart 1955") + " Soru." + PR +
+       "Geçmiş: savaşta İstanbul'dan Ankara'ya taşınan iki sandık saray eşyası Meclis sığınağında mühürlü duruyordu. İstanbul'a gönderilince mühür, ilgili komisyona haber verilmeden açıldı." + S +
+       "Ali Yeniaras (Kars): “muayene neticesinde bir çay takımı, altın olduğu halde, gümüş olarak tesbit ettirilmiş” Biçilen değer: 4.000 lira. Darphane'den gelen uzmanlar takımın altın olduğunu saptadı. Kimseyi suçlamadığını, ihmalin kötüye gidebileceğini söyledi." + S +
+       "Başkanlık: konunun önceden cevaplandığını bildirdi. (“Bunlar eski lâflar, o bitti” sesleri.)" + PR +
+       "Sandıklar ne olacak?",
+       [("Baştan sayım yapılsın.", kurum(1), 7), ("Müzeye devredilsin.", kurum(1) + itibar(1), 5), ("Uzatılmasın; yeniden mühürlensin.", "", 3)],
+       "Dönem 10, cilt 6, 56. birleşim, 28 Mart 1955, s. 4-6.")
+
+meclis(6678, "Hayat mı, Kitap mı?", "1955.4.13", "1955.6.15", HERH + MUKSIZ,
+       zabit(10, 6, 63, "13 Nisan 1955") + " Kanun teklifi." + PR +
+       "Sayı: Medeni Kanun'dan beri dört af kanunuyla 5.744.259 doğum sonradan kaydedildi. Beşinci teklif, evli erkeğin başka kadından olan çocuğunu da babaya kaydediyor." + S +
+       "Hamid Şevket İnce (Erzurum): “Hayatla kitap karşı karşıyadır. Biri realitedir, biri kitaptır.”" + S +
+       "Turan Güneş (Kocaeli): “İnce üstadımız, kitap mı, vâkıa mı, diyorlar. Tabiî, kitap. Kitap olmasa idi Yüksek Meclis kanun yapar mı idi?” Sonra: “şimdi bu memleketin kadınlarını ne yapıyorsunuz arkadaşlar? O çocuğun anası bu memlekette neden haklarından istifade etmiyor?” (Alkışlar.)" + PR +
+       "Senin grubun ne diyecek?",
+       [("Çocuklar kaydedilsin.", gecim(-1), 6), ("Kaydedilsin; anneye de hak tanınsın.", kurum(2) + pp(-10), 5), ("Önce köye nüfus memuru.", kurum(1) + borc(1), 5)],
+       "Dönem 10, cilt 6, 62-65. birleşimler, Nisan 1955. Birinci madde komisyona döndü; Aralık 1955'te henüz gelmemişti.")
+
+meclis(6679, "On Bir Hayvanlık Yer", "1955.4.16", "1955.6.20", HERH,
+       zabit(10, 6, 63, "13 Nisan 1955") + " Soru." + PR +
+       "Sağlık Bakanı'nın sayıları: belediyeler 1953'te 183.883, 1954'te 239.171 başıboş köpek öldürdü. Aşı istasyonu 96'dan 153'e çıktı." + S +
+       "Agâh Erozan (Bursa), gözlem yerlerini gezmiş: “İstanbul'da 11 hayvanlık bir müşahedehane vardır. 12 hayvan gelecek olsa bunu müşahede altına almak mümkün değildir.” Ankara'da 15 hayvanlık yer var; aradaki kafes kırık." + S +
+       "Anlattığı: kuduz aşısı yapan uzman muayenehane açamıyor, maaşından başka geliri yok. Elazığ'daki kuduz kurumuna doktor bulunamadı. (Alkışlar.)" + PR +
+       "Laboratuvarda kim çalışacak?",
+       [("Laboratuvar tazminatı verilsin.", borc(1) + kurum(1), 7), ("Mecburi hizmetle doldurulsun.", kurum(-1), 4), ("İş belediyelere yüklensin.", "", 3)],
+       "Dönem 10, cilt 6, 63. birleşim, 13 Nisan 1955, s. 3-6.")
+
+meclis(6680, "Yirmi Üç Kuruş", "1955.11.23", "1956.1.15", HERH,
+       zabit(10, 8, 5, "23 Kasım 1955") + " Soru." + PR +
+       "Olay: beş altı cezaevinde birbiri ardınca isyan çıktı; ölen oldu." + S +
+       "Adalet Bakanı: sebep olarak kumarın, uyuşturucunun ve mahkûmların işlettiği kantinlerin yasaklanmasını gösterdi." + S +
+       "İbrahim Us (Kars): sebebin açlık olduğunu söyledi. “Peynirin kilosu yedi liradır. Böyle bir memlekette 23 kuruş karın doyurur mu?” (“Bununla alâkası yok” sesleri.) Gardiyanın küçük bahşişlere muhtaç kaldığını; bakanlığın genelgeyi ve hâkim raporlarını gizli diye vermediğini anlattı." + PR +
+       "Yirmi üç kuruş mahkûmun günlük yiyecek parasıdır. Cezaevleri için ne yapılacak?",
+       [("Yiyecek parası artsın.", borc(1) + kurum(1), 7), ("Sıkı disiplin.", kurum(-1), 4), ("Müfettiş raporu Meclis'e açılsın.", kurum(2) + pp(-10), 4)],
+       "Dönem 10, cilt 8, 5. birleşim, 23 Kasım 1955, s. 10-13.")
+
+meclis(6681, "Ot Yok", "1955.11.26", "1956.2.1", HERH,
+       zabit(10, 8, 5, "23 Kasım 1955") + " Soru." + PR +
+       "Yer: Kars. Kuraklık otlağı yaktı. Köylü hayvanını satmak istedi, alıcı bulamadı." + S +
+       "Mehmet Hazer (Kars): valiliğin halkı zengin bulduğunu, yardıma gerek görmediğini söyledi. İstedikleri: et kombinası hemen alım yapsın; ordu kavurma alsın; devlet hayvanlarının yemi başka yerden gelsin." + S +
+       "Hükümetin bildirdikleri: arpa ve tohum dağıtıldı. Sınır kapısından 110 bin koyun ve on bin sığır ihracına izin verildi. Iğdır'dan 500 ton ot gönderildi." + PR +
+       "Kars'a hangi çare?",
+       [("Kombina pahalıya alsın.", gecim(-1) + borc(1), 6), ("Yem ve ot gönderilsin.", gecim(-1) + borc(1), 6), ("Vali haklı; beklensin.", gecim(1), 3)],
+       "Dönem 10, cilt 8, 5. birleşim, 23 Kasım 1955, s. 13-15.", False)
+
+meclis(6682, "Muhtarın Hutbesi", "1955.2.21", "1955.4.20", HERH,
+       zabit(10, 5, 45, "21 Şubat 1955") + " Diyanet bütçesi." + PR +
+       "Kemal Özçoban (Afyon), avukatlığından bir dava anlattı. 1945, bir köy: halk muhtardan yana olanlar ve olmayanlar diye ikiye ayrılmış. Cuma günü bir taraf caminin sağında, öteki solunda oturuyor." + S +
+       "İmamın basılı hutbeye eklediği: “İyi geçinenler gül bahçesindeki güllere benzer.” Sola dönüp: “geçinmiyenler de pıtrak tarlasındaki dikenlere benzerler, ki sizin gibi diyor.” Sonunda: “Kötü geçinenler de meşe odununa benzerler. Meşe odunundan ise pelit çıkar, sizin gibi...” (Üç kez gülüşmeler.)" + S +
+       "Cemaat imamı dışarı çıkardı; mahkûm oldu. Salondan: muhtar tarafında, muhtar tarafında!" + PR +
+       "Böyle bir köyde hükümet ne yapar?",
+       [("Muhtara dokunulmaz.", pp(5), 5), ("İmam değiştirilir.", kurum(1), 7), ("Cemaat affedilir.", "", 4)],
+       "Dönem 10, cilt 5, 45. birleşim, 21 Şubat 1955, s. 46.")
+
+meclis(6683, "İnsülin", "1954.11.10", "1955.1.10", HERH,
+       zabit(10, 2, 2, "10 Kasım 1954") + " Yazılı soru." + PR +
+       "Sedat Barı (Seyhan): piyasada insülin ve çocuk maması bulunmadığını, bulunanın çok pahalı olduğunu yazdı. Soru 28 Haziran'da verildi; cevap kasımda geldi." + S +
+       "Ekonomi ve Ticaret Bakanlığı'nın cevabı: yıl içinde ilaç için iki kez onar milyon lira döviz ayrıldı. Dağıtım ilaç ithalatçılarının cemiyetine bırakıldı. Yıllık insülin ihtiyacı en çok 300 bin lira. Eylülde ayrıca 57.500 liralık insülin getirildi. Mama için 350 bin lira ayrıldı." + PR +
+       "Döviz kimin eliyle dağıtılacak?",
+       [("İlaca öncelikli döviz.", gecim(-1) + borc(1), 7), ("Dağıtım hastanelere verilsin.", kurum(1), 6), ("Sırası gelen alır.", "", 2)],
+       "Dönem 10, cilt 2, 2. birleşim, 10 Kasım 1954, s. 19-21.", False)
+
+meclis(6684, "Harita", "1954.11.22", "1955.1.25", HERH,
+       zabit(10, 2, 7, "22 Kasım 1954") + " Soru." + PR +
+       "Şekip İnal (Hatay): ilkokul dördüncü sınıf coğrafya kitabının ikinci baskısına, Hatay'ı sınırın dışında gösteren bir harita eklendiğini sordu." + S +
+       "Millî Eğitim Bakanı: Talim ve Terbiye'nin onayladığı ilk nüshada bu haritanın bulunmadığını söyledi. Kitabı derslerden kaldırdığını, yazarlar ve yayıncı hakkında soruşturma açtığını bildirdi." + PR +
+       "Onaydan sonra değişen kitap için ne yapılacak?",
+       [("Kitap toplansın, yenisi basılsın.", borc(1), 6), ("Her baskı yeniden incelensin.", kurum(1), 7), ("Harita elle düzeltilsin.", "", 3)],
+       "Dönem 10, cilt 2, 7. birleşim, 22 Kasım 1954, s. 6-8.", False)
+
+meclis(6685, "Nal Var, Mıh Yok", "1955.5.2", "1955.7.5", HERH,
+       zabit(10, 7, 70, "2 Mayıs 1955") + " Soru." + PR +
+       "Durum: nal yerli. Nal çivisi dışarıdan geliyor; 1952'de 1.106 ton ithal edildi." + S +
+       "Bakanların anlattığı: Yugoslavya'ya ısmarlanan, parası ödenen mal limana kadar geldi; oradaki makamların kararıyla bekletildi. Tüccarın getirdiği 700 ton, karaborsaya kaymasın diye valiliklerdeki veterinerlere dağıttırıldı." + S +
+       "Şefik Bakay (Kırklareli): işin Zirai Donatım Kurumu'na verilmesini istemişti; öyle yapıldı." + PR +
+       "Mıh nereden gelecek?",
+       [("Yerli yapılsın.", borc(1) + kurum(1), 7), ("Kurum dağıtsın.", "", 5), ("Başka ülkeden alınsın.", borc(1), 4)],
+       "Dönem 10, cilt 7, 70. birleşim, 2 Mayıs 1955, s. 4-6.", False)
+
+meclis(6686, "İkinci Kış", "1956.11.21", "1957.1.25", HERH,
+       zabit(10, 14, 6, "21 Kasım 1956") + " Soru." + PR +
+       "Olay: 13-14 Şubat 1956 gecesi Gerze'nin dörtte üçünden çoğu yandı. Meclis özel kanun çıkardı. 4 milyon 800 bin lira bağış toplandı. 919 ev 12 milyon liraya ihale edildi." + S +
+       "Kasımda: yalnız 180 evin temeli kazılmış. Plan, kadastro ve ilan yazı götürdü. 67 aile tütün deposunda ve okulda. Evlerin bitişi sözleşmeye göre Şubat 1958." + S +
+       "Soran: Haşim Tan (Sinop). Cevaplayan: Bayındırlık Bakanı." + PR +
+       "Gerze ikinci kışa nasıl girecek?",
+       [("Kışa kadar baraka.", gecim(-1) + borc(1), 7), ("Plan beklensin.", "", 4), ("Halk kendi yapsın, malzeme verilsin.", gecim(-1), 6)],
+       "Dönem 10, cilt 14, 6. birleşim, 21 Kasım 1956, s. 8-10.", False)
+
+meclis(6687, "İlaç Var, Markası Yok", "1956.12.24", "1957.2.25", HERH,
+       zabit(10, 15, 20, "24 Aralık 1956") + " Soru." + PR +
+       "Hasan Erdoğan (Kars): antibiyotiğin, kalp ilacının, hormonun, streptomisinin aylarca bulunamadığını sordu." + S +
+       "Sayı: yıllık ihtiyaç 20-25 milyon lira. O yıl ayrılan döviz 22 milyonun üstünde." + S +
+       "Sağlık Bakanı: darlığın bir bölümünü markaya bağladı. Reçetede yabancı marka yazılıysa eczacı aynı maddenin yerlisini vermiyor. Bir reçetenin izini sürmüş: “Eczanenin camekânında kilolarca kinin ve yüzlerce gram papaverin vardı, ama o şekilde yazıldığı için yok demek mecburiyeti hâsıl oldu.” (“Bravo” sesleri.)" + PR +
+       "İlaç darlığına hangi çare?",
+       [("Reçeteye madde adı yazılsın.", gecim(-1) + pp(-5), 7), ("Döviz artsın.", gecim(-1) + borc(1), 5), ("Yerli fabrikaya hammadde verilsin.", borc(1) + kurum(1), 5)],
+       "Dönem 10, cilt 15, 20. birleşim, 24 Aralık 1956, s. 5-8.")
+
+meclis(6688, "Camın Arkasından", "1957.1.28", "1957.3.30", HERH,
+       zabit(10, 16, 31, "28 Ocak 1957") + " Soru." + PR +
+       "Geçmiş: Meclis 1951'de Elazığ Cüzzam Hastanesi'nin şehirden taşınmasına karar vermişti." + S +
+       "Sağlık Bakanı: yeni ilaçlarla hastaların ayaktan iyileşebildiğini, tecrit anlayışının değiştiğini, hastalığın eskisi gibi korkunç sayılmadığını söyledi." + S +
+       "Ömer Faruk Sanaç (Elazığ): “Bu doktor arkadaş hastaları birkaç camın arkasından muayene etmektedir.” Sözünü ettiği, hastanenin başındaki doktor. Halkın korkusunun sözle geçmeyeceğini savundu." + PR +
+       "Hastane ne olacak?",
+       [("Uzağa taşınsın.", borc(1) + pp(5), 5), ("Dispanser açılsın, hasta evine gitsin.", gecim(-1) + pp(-5), 6), ("Önce doktorlar eğitilsin.", kurum(1), 6)],
+       "Dönem 10, cilt 16, 31. birleşim, 28 Ocak 1957, s. 5-8.")
+
+meclis(6689, "Dördüncü Grup", "1958.1.10", "1958.3.15", HERH,
+       zabit(11, 1, 23, "10 Ocak 1958") + " Soru." + PR +
+       "Sayı: 965 şehir okulundan 24'ü üçlü, İstanbul'daki 4'ü dörtlü öğretim yapıyor." + S +
+       "Selim Soley (Ankara), günün son grubuna giren altı yaşındaki çocuk için: “40 dakikalık 4 ders 160 devamlı dakika okuyup bu kış kıyamette yatsıdan tam bir saat sonra evine döner.” Altındağ'daki bir ilkokul için: “Bodrumun dibinde, pençeresiz bir yerde, elektrikle okuyorlar. Ankara'nın bu kadar haşmetine, bu kadar basit bir mektep yakışır mı?”" + S +
+       "Millî Eğitim Bakanı: dörtlü öğretimin gün aşırı olduğunu, yalnız İstanbul'da her yıl 12-15 bin öğrenci arttığını, çocuğu sokakta bırakmaktansa bunu seçtiklerini söyledi. (Alkışlar, gürültüler.)" + PR +
+       "Şehir okulları için ne yapılacak?",
+       [("Okul yapılsın.", borc(2) + gecim(-1), 7), ("Üçlü öğretim sürsün.", "", 4), ("Boş devlet binaları okula verilsin.", kurum(1), 6)],
+       "Dönem 11, cilt 1, 23. birleşim, 10 Ocak 1958, s. 6-9.")
+
+meclis(6690, "Yüz Altmış Altı", "1955.2.18", "1955.4.20", HERH + _b("t45_korede"),
+       zabit(10, 5, 41, "16 Şubat 1955") + " Soru." + PR +
+       "Sabri Dilek (Trabzon): gazetelerin, yüz Türk askerinin Çin'in elinde olduğunu yazdığını sordu." + S +
+       "Dışişleri Bakanı: listedeki esirlerin geri verildiğini, 166 askerden haber alınamadığını, bir kısmının esir olabileceğini söyledi. Birleşmiş Milletler Genel Sekreteri Pekin'e gitmeden önce künyeleri kendisine verilmiş; sonuç çıkmamış." + PR +
+       "Haber alınamayan askerler için ne yapılacak?",
+       [("Birleşmiş Milletler'den yeniden istensin.", itibar(1), 6), ("Ailelere aylık bağlansın.", borc(1) + gecim(-1), 7), ("Resmen şehit ilan edilsinler.", subay(1), 3)],
+       "Dönem 10, cilt 5, 41. birleşim, 16 Şubat 1955, s. 7-8.", False)
+
+meclis(6691, "Demokrasimizin Resmi", "1956.12.7", "1957.2.5", DPH,
+       zabit(10, 15, 13, "7 Aralık 1956") + " Soru." + PR +
+       "Ahmet Bilgin (Kırşehir), Karadeniz gezisini anlattı: Çorum'a 25 kilometre kala polis karşılamış; kahve içtikleri masanın dibine kadar sokulmuş. Gazeteci fotoğraf çekince bir memur kaçmış, öteki yüzünü şapkasıyla örtmüş." + S +
+       "Osman Bölükbaşı'nın o memura söylediği, Bilgin'in aktarmasıyla: “Ayıpsa niçin bizi takibediyorsun? Eğer ayıp değilse yüzünü niçin şapka ile kapatıyorsun?” Fotoğraf gazetede şu sözle çıktı: “Bölükbaşı, bu resmin altına «Demokrasimizin resmi» yazılsın, dedi.”" + S +
+       "Bilgin hocalıktan gelen bakana yüklenirken Bölükbaşı, yerinden: “Hocadır, fazla incitme Ahmet Bey.” (Gülüşmeler.)" + PR +
+       "Muhalefet gezilerinde polis ne yapacak?",
+       [("Takip bırakılsın.", kurum(2) + pp(-10), 5), ("Siviller daha iyi gizlensin.", kurum(-1), 5), ("Fotoğraf çekmek yasaklansın.", kurum(-2) + pp(5), 3)],
+       "Dönem 10, cilt 15, 13. birleşim, 7 Aralık 1956, s. 17-20.")
+
+meclis(6692, "Depo Yarım", "1957.1.14", "1957.3.15", HERH + "country_exists = EGY\n",
+       zabit(10, 16, 25, "14 Ocak 1957") + " Soru." + PR +
+       "Sebep: Süveyş Kanalı kapandı, boru hatlarının bir bölümü yıkıldı. Petrol Ümit Burnu'ndan geliyor; yol üç katına çıktı." + S +
+       "Stok, Kasım 1956 başı, ton: benzin 9 bin, gaz 7 bin, motorin 8 bin. Bir önceki kasımda satılan: 30 bin, 26 bin, 36 bin." + S +
+       "Devlet Bakanı: dağıtım komitesi kurulduğunu, tarlaya ve şehirlerarası taşımaya öncelik verildiğini bildirdi. Fransa'nın otomobile ayda 20-30 litre verdiğini örnek gösterdi." + S +
+       "Fethi Çelikbaş (Burdur): stokun baştan düşük tutulduğunu, tedbirin geç geldiğini söyledi." + PR +
+       "Eldeki yakıt önce kime?",
+       [("Önce traktör.", gecim(-1), 6), ("Önce fabrika ve kamyon.", borc(-1) + gecim(1), 5), ("Önce evlerin gazı.", gecim(-1) + borc(1), 5)],
+       "Dönem 10, cilt 16, 25. birleşim, 14 Ocak 1957, s. 13-15.", False)
