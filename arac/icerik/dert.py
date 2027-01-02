@@ -288,6 +288,6 @@ O("t45.553", "Olmadı: Kırk Dokuzlar", "17 Aralık 1959. Gerçekte bugün elli 
     ("Savcı yarını beklesin.", ist(0.03) + kurum(4) + itibar(4), 10)], YAZ, {"n": "Bir gazetenin sıradan olabilmesi için önce yasak olmaktan çıkması gerekir. Sıradanlık, uzun bir mücadelenin sonucudur."})
 
 kategori("t45_dertler", "Ana Dertler", "1945'in Türkiye'si yedi dertle uyanıyor. Savaştan kalanı erken kapanır, köyden doğanı sonra gelir. Olaylar bu dertlerden doğar: sebebi kalkan kavga çıkmaz, bitirdiğin dert geri dönmez.\\n" + GENEL +
-         "\\n\\nHer derdin altında kendi kategorisi var: sebepleri, sebebi kaldıran kararlar, aralarından birini seçeceğin üç büyük çözüm. §RKolay Yol§! bugünü kurtarır, yarına yeni bir sebep bırakır.", oncelik=188)
+         "\\n\\nHer dert, memleketin gündemine girdiği gün aşağıda kendi başlığıyla açılır: sebepleri, sebebi kaldıran kararlar, aralarından birini seçeceğin üç büyük çözüm. §RKolay Yol§! bugünü kurtarır, yarına yeni bir sebep bırakır.", oncelik=188)
 yaz("common/scripted_effects/t45_dert.txt", "# Demokratların gücü: sebeplerin toplamı\nt45_dp_hesap = {\n" + gir("\n".join(HESAP)) + "\n}\n")
 yaz("common/scripted_effects/t45_dert.txt", "# Yedi ana dert: sebepler, sayaçlar, bitiş ve Demokratların gücü\nt45_dert_ay = {\n" + gir("\n".join(M)) + "\n}\n")

@@ -214,6 +214,7 @@ t45_duzen = {
 		cost = 55
 		fire_only_once = yes
 		visible = {
+			date > 1946.3.1
 			NOT = { has_country_flag = t45_d_seker }
 		}
 		days_remove = 240
@@ -428,6 +429,7 @@ t45_duzen = {
 		cost = 45
 		fire_only_once = yes
 		visible = {
+			date > 1946.6.1
 			NOT = { has_country_flag = t45_d_arsiv }
 		}
 		days_remove = 210
@@ -565,6 +567,11 @@ t45_duzen = {
 			custom_trigger_tooltip = { tooltip = t45_bati_ust30_tt check_variable = { var = t45_west value = 30 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 240
+		visible = {
+			date > 1946.9.7
+			check_variable = { var = t45_borc value = 78 compare = less_than }
+			check_variable = { var = t45_west value = 30 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_borc_p13_tt
 			hidden_effect = {
@@ -596,6 +603,9 @@ t45_duzen = {
 			custom_trigger_tooltip = { tooltip = t45_borc_ust15_tt check_variable = { var = t45_borc value = 15 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 200
+		visible = {
+			check_variable = { var = t45_borc value = 15 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_borc_m9_tt
 			hidden_effect = {
@@ -621,6 +631,9 @@ t45_duzen = {
 			custom_trigger_tooltip = { tooltip = t45_borc_ust25_tt check_variable = { var = t45_borc value = 25 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 365
+		visible = {
+			check_variable = { var = t45_borc value = 40 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_borc_m5_tt
 			hidden_effect = {
@@ -750,6 +763,7 @@ t45_defter = {
 		cost = 20
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			date > 1945.9.14
 			date < 1949.10.1
 		}
@@ -764,6 +778,7 @@ t45_defter = {
 		cost = 15
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			date > 1945.7.1
 			date < 1947.1.1
 		}
@@ -778,6 +793,7 @@ t45_defter = {
 		cost = 20
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			date > 1946.9.23
 			date < 1949.1.1
 			NOT = { has_country_flag = t45_birlikte }
@@ -824,6 +840,7 @@ t45_defter = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			date > 1945.11.1
 			date < 1950.5.1
 		}
@@ -838,6 +855,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			date > 1946.4.15
 			date < 1948.8.1
 		}
@@ -852,6 +870,7 @@ t45_defter = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			date > 1946.5.1
 			date < 1948.6.1
 		}
@@ -866,6 +885,7 @@ t45_defter = {
 		cost = 35
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			date > 1947.1.10
 			date < 1951.1.1
 		}
@@ -880,6 +900,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			date > 1947.6.1
 			date < 1953.1.1
 		}
@@ -894,6 +915,7 @@ t45_defter = {
 		cost = 20
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			date > 1945.9.1
 			date < 1952.1.1
 		}
@@ -936,6 +958,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			date > 1945.7.1
 			date < 1950.7.15
 		}
@@ -950,6 +973,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			date > 1945.7.1
 			date < 1950.7.15
 		}
@@ -979,6 +1003,7 @@ t45_defter = {
 		cost = 20
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			date > 1948.5.1
 			date < 1953.6.1
 		}
@@ -993,6 +1018,7 @@ t45_defter = {
 		cost = 20
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			date > 1946.3.1
 			date < 1950.5.14
 			has_country_flag = t45_dp_kuruldu
@@ -1008,6 +1034,7 @@ t45_defter = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			date > 1945.10.1
 			date < 1950.5.1
 		}
@@ -1022,6 +1049,7 @@ t45_defter = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			date > 1945.9.1
 			date < 1952.1.1
 		}
@@ -1036,6 +1064,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			date > 1946.3.1
 			date < 1949.1.20
 			NOT = { has_global_flag = t45_sscb_dagildi }
@@ -1051,6 +1080,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			date > 1946.6.1
 			date < 1950.12.1
 		}
@@ -1065,6 +1095,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			date > 1946.1.1
 			date < 1950.6.16
 			NOT = { has_government = communism }
@@ -1080,6 +1111,7 @@ t45_defter = {
 		cost = 20
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			date > 1945.8.1
 			date < 1951.6.1
 		}
@@ -1094,6 +1126,7 @@ t45_defter = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			date > 1949.6.1
 			date < 1960.5.1
 		}
@@ -1108,6 +1141,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			date > 1948.11.22
 			date < 1955.1.1
 			NOT = { has_government = communism }
@@ -1123,6 +1157,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			date > 1945.8.1
 			NOT = { has_country_flag = t45_birlikte }
 			NOT = { has_global_flag = t45_sscb_dagildi }
@@ -1138,6 +1173,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			date > 1946.3.1
 			date < 1952.1.1
 		}
@@ -1152,6 +1188,7 @@ t45_defter = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			date > 1945.9.1
 			date < 1954.1.1
 		}
@@ -1166,6 +1203,7 @@ t45_defter = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			date > 1946.8.7
 			date < 1948.6.10
 		}
@@ -1180,6 +1218,7 @@ t45_defter = {
 		cost = 10
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			date > 1948.1.1
 			date < 1950.1.1
 		}
@@ -1194,6 +1233,7 @@ t45_defter = {
 		cost = 25
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			date > 1946.4.17
 			date < 1950.1.1
 			country_exists = SYR
@@ -1209,6 +1249,7 @@ t45_defter = {
 		cost = 20
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			date > 1945.9.1
 			date < 1948.1.1
 			has_government = neutrality
@@ -1324,6 +1365,17 @@ t45_kuzey = {
 			NOT = { has_country_flag = t45_sovyet_anlasma }
 		}
 		days_re_enable = 180
+		visible = {
+			OR = {
+				check_variable = { var = t45_catlak value = 30 compare = greater_than_or_equals }
+				OR = {
+					AND = {
+						check_variable = { var = t45_ay value = 1 compare = greater_than_or_equals }
+						check_variable = { var = t45_ay value = 3 compare = less_than_or_equals }
+					}
+				}
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_catlak_p5_tt
 			hidden_effect = {
@@ -1346,6 +1398,17 @@ t45_kuzey = {
 		cost = 50
 		fire_only_once = no
 		days_re_enable = 240
+		visible = {
+			OR = {
+				check_variable = { var = t45_catlak value = 30 compare = greater_than_or_equals }
+				OR = {
+					AND = {
+						check_variable = { var = t45_ay value = 4 compare = greater_than_or_equals }
+						check_variable = { var = t45_ay value = 6 compare = less_than_or_equals }
+					}
+				}
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_catlak_p4_tt
 			hidden_effect = {
@@ -1378,6 +1441,17 @@ t45_kuzey = {
 			NOT = { has_country_flag = t45_sovyet_anlasma }
 		}
 		days_re_enable = 240
+		visible = {
+			OR = {
+				check_variable = { var = t45_catlak value = 30 compare = greater_than_or_equals }
+				OR = {
+					AND = {
+						check_variable = { var = t45_ay value = 7 compare = greater_than_or_equals }
+						check_variable = { var = t45_ay value = 9 compare = less_than_or_equals }
+					}
+				}
+			}
+		}
 		complete_effect = {
 			if = {
 				limit = { has_country_flag = t45_philby_dustu }
@@ -1436,6 +1510,17 @@ t45_kuzey = {
 		cost = 35
 		fire_only_once = no
 		days_re_enable = 240
+		visible = {
+			OR = {
+				check_variable = { var = t45_catlak value = 30 compare = greater_than_or_equals }
+				OR = {
+					AND = {
+						check_variable = { var = t45_ay value = 10 compare = greater_than_or_equals }
+						check_variable = { var = t45_ay value = 12 compare = less_than_or_equals }
+					}
+				}
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_catlak_m10_tt
 			hidden_effect = {
@@ -1465,12 +1550,13 @@ t45_dr_moskova = {
 		cost = 90
 		fire_only_once = yes
 		visible = {
+			date > 1945.8.1
 			NOT = { has_country_flag = t45_cb_moskova }
 		}
 		available = {
 			OR = {
 				has_country_flag = t45_natoda
-				check_variable = { var = t45_west value = 50 compare = greater_than_or_equals }
+				custom_trigger_tooltip = { tooltip = t45_west_grea50_ipucu check_variable = { var = t45_west value = 50 compare = greater_than_or_equals } }
 			}
 		}
 		days_remove = 180
@@ -1502,6 +1588,7 @@ t45_dr_moskova = {
 		cost = 90
 		fire_only_once = yes
 		visible = {
+			date > 1945.8.1
 			NOT = { has_country_flag = t45_cb_moskova }
 		}
 		available = {
@@ -1542,6 +1629,7 @@ t45_dr_moskova = {
 		cost = 110
 		fire_only_once = yes
 		visible = {
+			date > 1945.8.1
 			NOT = { has_country_flag = t45_cb_moskova }
 		}
 		available = {
@@ -1623,6 +1711,8 @@ t45_dr_ekmek = {
 		cost = 10
 		fire_only_once = yes
 		visible = {
+			date > 1945.12.1
+			check_variable = { var = t45_hard value = 40 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kolay_fiyat }
 			NOT = { has_country_flag = t45_cozum_ekmek }
 		}
@@ -1650,6 +1740,12 @@ t45_dr_ekmek = {
 		cost = 165
 		fire_only_once = yes
 		visible = {
+			date > 1945.12.1
+			OR = {
+				has_country_flag = t45_silo
+				has_country_flag = t45_toprak_tuttu
+				has_country_flag = t45_toprak_ciddi
+			}
 			NOT = { has_country_flag = t45_cb_ekmek }
 		}
 		available = {
@@ -1679,6 +1775,12 @@ t45_dr_ekmek = {
 		cost = 150
 		fire_only_once = yes
 		visible = {
+			date > 1945.12.1
+			OR = {
+				has_country_flag = t45_silo
+				has_country_flag = t45_toprak_tuttu
+				has_country_flag = t45_toprak_ciddi
+			}
 			NOT = { has_country_flag = t45_cb_ekmek }
 		}
 		available = {
@@ -1725,6 +1827,12 @@ t45_dr_ekmek = {
 		cost = 150
 		fire_only_once = yes
 		visible = {
+			date > 1945.12.1
+			OR = {
+				has_country_flag = t45_silo
+				has_country_flag = t45_toprak_tuttu
+				has_country_flag = t45_toprak_ciddi
+			}
 			NOT = { has_country_flag = t45_cb_ekmek }
 		}
 		available = {
@@ -1789,6 +1897,9 @@ t45_dr_doviz = {
 		cost = 70
 		fire_only_once = yes
 		days_remove = 300
+		visible = {
+			date > 1947.1.1
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_borc_p6_tt
 			hidden_effect = {
@@ -1827,6 +1938,8 @@ t45_dr_doviz = {
 		cost = 10
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.7
+			check_variable = { var = t45_borc value = 40 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kolay_para }
 			NOT = { has_country_flag = t45_cozum_doviz }
 		}
@@ -1855,6 +1968,12 @@ t45_dr_doviz = {
 		cost = 180
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.7
+			OR = {
+				has_country_flag = t45_ihracat
+				has_country_flag = t45_d_plan
+				has_country_flag = t45_d_seker
+			}
 			NOT = { has_country_flag = t45_cb_doviz }
 		}
 		available = {
@@ -1908,6 +2027,12 @@ t45_dr_doviz = {
 		cost = 150
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.7
+			OR = {
+				has_country_flag = t45_ihracat
+				has_country_flag = t45_d_plan
+				has_country_flag = t45_d_seker
+			}
 			NOT = { has_country_flag = t45_cb_doviz }
 		}
 		available = {
@@ -1961,6 +2086,12 @@ t45_dr_doviz = {
 		cost = 150
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.7
+			OR = {
+				has_country_flag = t45_ihracat
+				has_country_flag = t45_d_plan
+				has_country_flag = t45_d_seker
+			}
 			NOT = { has_country_flag = t45_cb_doviz }
 		}
 		available = {
@@ -2014,6 +2145,7 @@ t45_dr_hurriyet = {
 		cost = 165
 		fire_only_once = yes
 		visible = {
+			date > 1946.1.1
 			NOT = { has_country_flag = t45_cb_hurriyet }
 		}
 		available = {
@@ -2049,6 +2181,7 @@ t45_dr_hurriyet = {
 		cost = 165
 		fire_only_once = yes
 		visible = {
+			date > 1946.1.1
 			NOT = { has_country_flag = t45_cb_hurriyet }
 		}
 		available = {
@@ -2086,6 +2219,7 @@ t45_dr_hurriyet = {
 		cost = 150
 		fire_only_once = yes
 		visible = {
+			date > 1946.1.1
 			NOT = { has_country_flag = t45_cb_hurriyet }
 		}
 		available = {
@@ -2133,6 +2267,8 @@ t45_dr_kisla = {
 		cost = 10
 		fire_only_once = yes
 		visible = {
+			date > 1946.8.1
+			check_variable = { var = t45_subay value = 40 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kolay_pasa }
 			NOT = { has_country_flag = t45_cozum_kisla }
 		}
@@ -2154,6 +2290,7 @@ t45_dr_kisla = {
 		cost = 140
 		fire_only_once = yes
 		visible = {
+			date > 1946.8.1
 			NOT = { has_country_flag = t45_cb_kisla }
 		}
 		days_remove = 365
@@ -2189,6 +2326,7 @@ t45_dr_kisla = {
 		cost = 165
 		fire_only_once = yes
 		visible = {
+			date > 1946.8.1
 			NOT = { has_country_flag = t45_cb_kisla }
 		}
 		available = {
@@ -2227,6 +2365,7 @@ t45_dr_kisla = {
 		cost = 150
 		fire_only_once = yes
 		visible = {
+			date > 1946.8.1
 			NOT = { has_country_flag = t45_cb_kisla }
 		}
 		available = {
@@ -2330,6 +2469,7 @@ t45_dr_dogu = {
 		cost = 85
 		fire_only_once = yes
 		visible = {
+			date > 1948.1.1
 			NOT = { has_country_flag = t45_dil_serbest }
 		}
 		available = {
@@ -2416,6 +2556,8 @@ t45_dr_dogu = {
 		cost = 10
 		fire_only_once = yes
 		visible = {
+			date > 1947.6.1
+			check_variable = { var = t45_dogu value = 40 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kolay_dogu }
 			NOT = { has_country_flag = t45_cozum_dogu }
 		}
@@ -2449,6 +2591,12 @@ t45_dr_dogu = {
 		cost = 165
 		fire_only_once = yes
 		visible = {
+			date > 1947.6.1
+			OR = {
+				has_country_flag = t45_mufettis_kalkti
+				has_country_flag = t45_surgun_donus
+				has_country_flag = t45_dogu_hastane
+			}
 			NOT = { has_country_flag = t45_cb_dogu }
 		}
 		available = {
@@ -2494,6 +2642,12 @@ t45_dr_dogu = {
 		cost = 180
 		fire_only_once = yes
 		visible = {
+			date > 1947.6.1
+			OR = {
+				has_country_flag = t45_mufettis_kalkti
+				has_country_flag = t45_surgun_donus
+				has_country_flag = t45_dogu_hastane
+			}
 			NOT = { has_country_flag = t45_cb_dogu }
 		}
 		available = {
@@ -2546,6 +2700,12 @@ t45_dr_dogu = {
 		cost = 195
 		fire_only_once = yes
 		visible = {
+			date > 1947.6.1
+			OR = {
+				has_country_flag = t45_mufettis_kalkti
+				has_country_flag = t45_surgun_donus
+				has_country_flag = t45_dogu_hastane
+			}
 			NOT = { has_country_flag = t45_cb_dogu }
 		}
 		available = {
@@ -2632,6 +2792,7 @@ t45_dr_azinlik = {
 		cost = 55
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.1
 			NOT = { has_country_flag = t45_vakif_iade }
 		}
 		complete_effect = {
@@ -2663,6 +2824,7 @@ t45_dr_azinlik = {
 		cost = 90
 		fire_only_once = yes
 		visible = {
+			date > 1948.1.1
 			NOT = { has_country_flag = t45_kibris_formul }
 		}
 		available = {
@@ -2704,6 +2866,8 @@ t45_dr_azinlik = {
 		cost = 10
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.1
+			check_variable = { var = t45_azinlik value = 40 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kolay_miting }
 			NOT = { has_country_flag = t45_cozum_azinlik }
 		}
@@ -2728,6 +2892,11 @@ t45_dr_azinlik = {
 		cost = 165
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.1
+			OR = {
+				has_country_flag = t45_varlik_hesabi
+				has_country_flag = t45_vakif_iade
+			}
 			NOT = { has_country_flag = t45_cb_azinlik }
 		}
 		available = {
@@ -2769,6 +2938,11 @@ t45_dr_azinlik = {
 		cost = 165
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.1
+			OR = {
+				has_country_flag = t45_varlik_hesabi
+				has_country_flag = t45_vakif_iade
+			}
 			NOT = { has_country_flag = t45_cb_azinlik }
 		}
 		available = {
@@ -2815,6 +2989,11 @@ t45_dr_azinlik = {
 		cost = 180
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.1
+			OR = {
+				has_country_flag = t45_varlik_hesabi
+				has_country_flag = t45_vakif_iade
+			}
 			NOT = { has_country_flag = t45_cb_azinlik }
 		}
 		available = {
@@ -2917,6 +3096,7 @@ t45_sandik = {
 		cost = 50
 		fire_only_once = yes
 		visible = {
+			date > 1946.4.1
 			NOT = { has_country_flag = t45_ezan_serbest }
 		}
 		available = {
@@ -2938,6 +3118,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1948.11.1
@@ -2949,7 +3130,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_traktor }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_traktor
@@ -2967,6 +3148,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1946.11.1
@@ -2975,7 +3157,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_ray }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_ray
@@ -2993,13 +3175,14 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			has_government = neutrality
 			date > 1946.8.20
 			date < 1953.1.1
 			NOT = { has_country_flag = t45_sr_enstitu }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_enstitu
@@ -3017,6 +3200,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1949.5.15
@@ -3024,7 +3208,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_ocak }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_ocak
@@ -3042,12 +3226,13 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			date > 1946.2.21
 			date < 1960.1.1
 			NOT = { has_country_flag = t45_sr_saglik }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_saglik
@@ -3065,13 +3250,14 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			date > 1945.9.20
 			date < 1947.5.1
 			NOT = { has_government = communism }
 			NOT = { has_country_flag = t45_sr_kuyu }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_kuyu
@@ -3089,6 +3275,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1945.10.15
@@ -3096,7 +3283,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_vergi }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_vergi
@@ -3114,6 +3301,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1946.8.25
@@ -3136,6 +3324,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1946.2.1
@@ -3182,6 +3371,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1947.10.1
@@ -3189,7 +3379,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_kanat }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_kanat
@@ -3207,6 +3397,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1947.9.1
@@ -3214,7 +3405,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_petrol }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_petrol
@@ -3232,6 +3423,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1950.2.20
@@ -3255,13 +3447,14 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 0 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1957.3.1
 			NOT = { has_country_flag = t45_sr_ebe }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_ebe
@@ -3279,13 +3472,14 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 1 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1955.6.1
 			NOT = { has_country_flag = t45_sr_senet }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_senet
@@ -3303,6 +3497,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 2 compare = equals }
 			NOT = { has_government = communism }
 			NOT = { has_government = fascism }
 			date > 1945.12.1
@@ -3310,7 +3505,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_teknik }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_teknik
@@ -3362,7 +3557,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_cakmak }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_cakmak
@@ -3380,6 +3575,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 3 compare = equals }
 			has_government = neutrality
 			NOT = { has_country_flag = t45_cunta }
 			date > 1946.2.1
@@ -3390,7 +3586,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_numan }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 2 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less2_ipucu check_variable = { var = t45_acik value = 2 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_numan
@@ -3417,7 +3613,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_kursu }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_kursu
@@ -3464,7 +3660,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_halide }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_halide
@@ -3489,7 +3685,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_mufide }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_mufide
@@ -3507,6 +3703,7 @@ t45_dosya = {
 		cost = 30
 		fire_only_once = yes
 		visible = {
+			check_variable = { var = t45_cep value = 4 compare = equals }
 			has_government = neutrality
 			NOT = { has_country_flag = t45_cunta }
 			has_government = neutrality
@@ -3516,7 +3713,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_sertel }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_sertel
@@ -3541,7 +3738,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_makal }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_makal
@@ -3566,7 +3763,7 @@ t45_dosya = {
 			NOT = { has_country_flag = t45_sr_yalman }
 		}
 		available = {
-			check_variable = { var = t45_acik value = 3 compare = less_than }
+			custom_trigger_tooltip = { tooltip = t45_acik_less3_ipucu check_variable = { var = t45_acik value = 3 compare = less_than } }
 		}
 		complete_effect = {
 			set_country_flag = t45_sr_yalman
@@ -5434,6 +5631,8 @@ t45_dr_sehir = {
 		cost = 10
 		fire_only_once = yes
 		visible = {
+			date > 1949.1.1
+			check_variable = { var = t45_sehir value = 40 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kolay_tapu }
 			NOT = { has_country_flag = t45_cozum_sehir }
 		}
@@ -5456,6 +5655,12 @@ t45_dr_sehir = {
 		cost = 140
 		fire_only_once = yes
 		visible = {
+			date > 1949.1.1
+			OR = {
+				has_country_flag = t45_sh_boru
+				has_country_flag = t45_sh_dolmus
+				has_country_flag = t45_sh_muhur
+			}
 			NOT = { has_country_flag = t45_cb_sehir }
 		}
 		available = {
@@ -5495,6 +5700,12 @@ t45_dr_sehir = {
 		cost = 145
 		fire_only_once = yes
 		visible = {
+			date > 1949.1.1
+			OR = {
+				has_country_flag = t45_sh_boru
+				has_country_flag = t45_sh_dolmus
+				has_country_flag = t45_sh_muhur
+			}
 			NOT = { has_country_flag = t45_cb_sehir }
 		}
 		available = {
@@ -5535,6 +5746,12 @@ t45_dr_sehir = {
 		cost = 165
 		fire_only_once = yes
 		visible = {
+			date > 1949.1.1
+			OR = {
+				has_country_flag = t45_sh_boru
+				has_country_flag = t45_sh_dolmus
+				has_country_flag = t45_sh_muhur
+			}
 			NOT = { has_country_flag = t45_cb_sehir }
 		}
 		available = {
@@ -5583,6 +5800,11 @@ t45_kr_toprak = {
 		cost = 45
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1945.9.1
+			check_variable = { var = t45_donem value = 3 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 6 compare = less_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_kr_tmo_p15_tt
 			hidden_effect = {
@@ -5604,9 +5826,15 @@ t45_kr_toprak = {
 		cost = 0
 		fire_only_once = no
 		available = {
-			check_variable = { var = t45_kr_tmo value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_tmo_grea20_ipucu check_variable = { var = t45_kr_tmo value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
+		visible = {
+			date > 1945.9.1
+			check_variable = { var = t45_donem value = 3 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 6 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_tmo value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			add_political_power = 55
 			custom_effect_tooltip = t45_kr_tmo_m20_tt
@@ -5629,10 +5857,14 @@ t45_kr_toprak = {
 		cost = 75
 		fire_only_once = yes
 		visible = {
+			date > 1945.9.1
+			check_variable = { var = t45_donem value = 3 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 6 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_tmo value = 50 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kh_tmo }
 		}
 		available = {
-			check_variable = { var = t45_kr_tmo value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_tmo_grea50_ipucu check_variable = { var = t45_kr_tmo value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -5666,6 +5898,11 @@ t45_kr_toprak = {
 		cost = 45
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1945.11.1
+			check_variable = { var = t45_donem value = 5 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 8 compare = less_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_kr_ziraat_p15_tt
 			hidden_effect = {
@@ -5687,9 +5924,15 @@ t45_kr_toprak = {
 		cost = 0
 		fire_only_once = no
 		available = {
-			check_variable = { var = t45_kr_ziraat value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_ziraat_grea20_ipucu check_variable = { var = t45_kr_ziraat value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
+		visible = {
+			date > 1945.11.1
+			check_variable = { var = t45_donem value = 5 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 8 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_ziraat value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			add_political_power = 55
 			custom_effect_tooltip = t45_kr_ziraat_m20_tt
@@ -5712,10 +5955,14 @@ t45_kr_toprak = {
 		cost = 70
 		fire_only_once = yes
 		visible = {
+			date > 1945.11.1
+			check_variable = { var = t45_donem value = 5 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 8 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_ziraat value = 50 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kh_ziraat }
 		}
 		available = {
-			check_variable = { var = t45_kr_ziraat value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_ziraat_grea50_ipucu check_variable = { var = t45_kr_ziraat value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -5748,6 +5995,11 @@ t45_kr_toprak = {
 		cost = 45
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1946.1.1
+			check_variable = { var = t45_donem value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 10 compare = less_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_kr_demir_p15_tt
 			hidden_effect = {
@@ -5769,9 +6021,15 @@ t45_kr_toprak = {
 		cost = 0
 		fire_only_once = no
 		available = {
-			check_variable = { var = t45_kr_demir value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_demir_grea20_ipucu check_variable = { var = t45_kr_demir value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
+		visible = {
+			date > 1946.1.1
+			check_variable = { var = t45_donem value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 10 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_demir value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			add_political_power = 55
 			custom_effect_tooltip = t45_kr_demir_m20_tt
@@ -5794,10 +6052,14 @@ t45_kr_toprak = {
 		cost = 80
 		fire_only_once = yes
 		visible = {
+			date > 1946.1.1
+			check_variable = { var = t45_donem value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 10 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_demir value = 50 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kh_demir }
 		}
 		available = {
-			check_variable = { var = t45_kr_demir value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_demir_grea50_ipucu check_variable = { var = t45_kr_demir value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -5832,6 +6094,11 @@ t45_kr_kasa = {
 		cost = 45
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1946.5.1
+			check_variable = { var = t45_donem value = 11 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 14 compare = less_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_kr_sumer_p15_tt
 			hidden_effect = {
@@ -5853,9 +6120,15 @@ t45_kr_kasa = {
 		cost = 0
 		fire_only_once = no
 		available = {
-			check_variable = { var = t45_kr_sumer value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_sumer_grea20_ipucu check_variable = { var = t45_kr_sumer value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
+		visible = {
+			date > 1946.5.1
+			check_variable = { var = t45_donem value = 11 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 14 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_sumer value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			add_political_power = 55
 			custom_effect_tooltip = t45_kr_sumer_m20_tt
@@ -5878,10 +6151,14 @@ t45_kr_kasa = {
 		cost = 85
 		fire_only_once = yes
 		visible = {
+			date > 1946.5.1
+			check_variable = { var = t45_donem value = 11 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 14 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_sumer value = 50 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kh_sumer }
 		}
 		available = {
-			check_variable = { var = t45_kr_sumer value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_sumer_grea50_ipucu check_variable = { var = t45_kr_sumer value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -5929,6 +6206,13 @@ t45_kr_kasa = {
 		cost = 45
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1946.9.1
+			OR = {
+				check_variable = { var = t45_donem value = 15 compare = greater_than_or_equals }
+				check_variable = { var = t45_donem value = 0 compare = less_than_or_equals }
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_kr_eti_p15_tt
 			hidden_effect = {
@@ -5950,9 +6234,17 @@ t45_kr_kasa = {
 		cost = 0
 		fire_only_once = no
 		available = {
-			check_variable = { var = t45_kr_eti value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_eti_grea20_ipucu check_variable = { var = t45_kr_eti value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
+		visible = {
+			date > 1946.9.1
+			OR = {
+				check_variable = { var = t45_donem value = 15 compare = greater_than_or_equals }
+				check_variable = { var = t45_donem value = 0 compare = less_than_or_equals }
+			}
+			check_variable = { var = t45_kr_eti value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			add_political_power = 55
 			custom_effect_tooltip = t45_kr_eti_m20_tt
@@ -5975,10 +6267,16 @@ t45_kr_kasa = {
 		cost = 85
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.1
+			OR = {
+				check_variable = { var = t45_donem value = 15 compare = greater_than_or_equals }
+				check_variable = { var = t45_donem value = 0 compare = less_than_or_equals }
+			}
+			check_variable = { var = t45_kr_eti value = 50 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kh_eti }
 		}
 		available = {
-			check_variable = { var = t45_kr_eti value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_eti_grea50_ipucu check_variable = { var = t45_kr_eti value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -6025,6 +6323,11 @@ t45_kr_kasa = {
 		cost = 45
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1946.7.1
+			check_variable = { var = t45_donem value = 13 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 16 compare = less_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_kr_merkez_p15_tt
 			hidden_effect = {
@@ -6046,9 +6349,15 @@ t45_kr_kasa = {
 		cost = 0
 		fire_only_once = no
 		available = {
-			check_variable = { var = t45_kr_merkez value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_merkez_grea20_ipucu check_variable = { var = t45_kr_merkez value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
+		visible = {
+			date > 1946.7.1
+			check_variable = { var = t45_donem value = 13 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 16 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_merkez value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			add_political_power = 55
 			custom_effect_tooltip = t45_kr_merkez_m20_tt
@@ -6071,10 +6380,14 @@ t45_kr_kasa = {
 		cost = 90
 		fire_only_once = yes
 		visible = {
+			date > 1946.7.1
+			check_variable = { var = t45_donem value = 13 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 16 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_merkez value = 50 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kh_merkez }
 		}
 		available = {
-			check_variable = { var = t45_kr_merkez value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_merkez_grea50_ipucu check_variable = { var = t45_kr_merkez value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -6109,6 +6422,11 @@ t45_kr_soz = {
 		cost = 45
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1947.1.1
+			check_variable = { var = t45_donem value = 1 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 4 compare = less_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_kr_dil_p15_tt
 			hidden_effect = {
@@ -6130,9 +6448,15 @@ t45_kr_soz = {
 		cost = 0
 		fire_only_once = no
 		available = {
-			check_variable = { var = t45_kr_dil value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_dil_grea20_ipucu check_variable = { var = t45_kr_dil value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
+		visible = {
+			date > 1947.1.1
+			check_variable = { var = t45_donem value = 1 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 4 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_dil value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			add_political_power = 55
 			custom_effect_tooltip = t45_kr_dil_m20_tt
@@ -6155,10 +6479,14 @@ t45_kr_soz = {
 		cost = 60
 		fire_only_once = yes
 		visible = {
+			date > 1947.1.1
+			check_variable = { var = t45_donem value = 1 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 4 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_dil value = 50 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kh_dil }
 		}
 		available = {
-			check_variable = { var = t45_kr_dil value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_dil_grea50_ipucu check_variable = { var = t45_kr_dil value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -6197,6 +6525,11 @@ t45_kr_soz = {
 		cost = 45
 		fire_only_once = no
 		visible = {
+			date > 1946.11.1
+			OR = {
+				check_variable = { var = t45_donem value = 17 compare = greater_than_or_equals }
+				check_variable = { var = t45_donem value = 2 compare = less_than_or_equals }
+			}
 			OR = {
 				has_idea = t45_milli_sef
 				has_country_flag = t45_halkevi_kasabanin
@@ -6226,6 +6559,12 @@ t45_kr_soz = {
 		cost = 0
 		fire_only_once = no
 		visible = {
+			date > 1946.11.1
+			OR = {
+				check_variable = { var = t45_donem value = 17 compare = greater_than_or_equals }
+				check_variable = { var = t45_donem value = 2 compare = less_than_or_equals }
+			}
+			check_variable = { var = t45_kr_halkev value = 20 compare = greater_than_or_equals }
 			OR = {
 				has_idea = t45_milli_sef
 				has_country_flag = t45_halkevi_kasabanin
@@ -6234,7 +6573,7 @@ t45_kr_soz = {
 			}
 		}
 		available = {
-			check_variable = { var = t45_kr_halkev value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_halkev_grea20_ipucu check_variable = { var = t45_kr_halkev value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
 		complete_effect = {
@@ -6259,6 +6598,12 @@ t45_kr_soz = {
 		cost = 60
 		fire_only_once = yes
 		visible = {
+			date > 1946.11.1
+			OR = {
+				check_variable = { var = t45_donem value = 17 compare = greater_than_or_equals }
+				check_variable = { var = t45_donem value = 2 compare = less_than_or_equals }
+			}
+			check_variable = { var = t45_kr_halkev value = 50 compare = greater_than_or_equals }
 			OR = {
 				has_idea = t45_milli_sef
 				has_country_flag = t45_halkevi_kasabanin
@@ -6268,7 +6613,7 @@ t45_kr_soz = {
 			NOT = { has_country_flag = t45_kh_halkev }
 		}
 		available = {
-			check_variable = { var = t45_kr_halkev value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_halkev_grea50_ipucu check_variable = { var = t45_kr_halkev value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -6298,6 +6643,11 @@ t45_kr_soz = {
 		cost = 45
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1946.3.1
+			check_variable = { var = t45_donem value = 9 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 12 compare = less_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_kr_hifzi_p15_tt
 			hidden_effect = {
@@ -6319,9 +6669,15 @@ t45_kr_soz = {
 		cost = 0
 		fire_only_once = no
 		available = {
-			check_variable = { var = t45_kr_hifzi value = 20 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_hifzi_grea20_ipucu check_variable = { var = t45_kr_hifzi value = 20 compare = greater_than_or_equals } }
 		}
 		days_re_enable = 540
+		visible = {
+			date > 1946.3.1
+			check_variable = { var = t45_donem value = 9 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 12 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_hifzi value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			add_political_power = 55
 			custom_effect_tooltip = t45_kr_hifzi_m20_tt
@@ -6344,10 +6700,14 @@ t45_kr_soz = {
 		cost = 60
 		fire_only_once = yes
 		visible = {
+			date > 1946.3.1
+			check_variable = { var = t45_donem value = 9 compare = greater_than_or_equals }
+			check_variable = { var = t45_donem value = 12 compare = less_than_or_equals }
+			check_variable = { var = t45_kr_hifzi value = 50 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_kh_hifzi }
 		}
 		available = {
-			check_variable = { var = t45_kr_hifzi value = 50 compare = greater_than_or_equals }
+			custom_trigger_tooltip = { tooltip = t45_kr_hifzi_grea50_ipucu check_variable = { var = t45_kr_hifzi value = 50 compare = greater_than_or_equals } }
 		}
 		days_remove = 300
 		complete_effect = {
@@ -6389,6 +6749,7 @@ t45_anlatici = {
 		cost = 0
 		fire_only_once = no
 		visible = {
+			has_country_flag = t45_anlatici_masada
 			OR = { has_country_flag = t45_anlati_kemalist has_country_flag = t45_anlati_muhafazakar has_country_flag = t45_anlati_turkcu has_country_flag = t45_anlati_sol }
 		}
 		complete_effect = {
@@ -6405,6 +6766,7 @@ t45_anlatici = {
 		cost = 0
 		fire_only_once = no
 		visible = {
+			has_country_flag = t45_anlatici_masada
 			NOT = { has_country_flag = t45_anlati_kemalist }
 		}
 		complete_effect = {
@@ -6422,6 +6784,7 @@ t45_anlatici = {
 		cost = 0
 		fire_only_once = no
 		visible = {
+			has_country_flag = t45_anlatici_masada
 			NOT = { has_country_flag = t45_anlati_muhafazakar }
 		}
 		complete_effect = {
@@ -6439,6 +6802,7 @@ t45_anlatici = {
 		cost = 0
 		fire_only_once = no
 		visible = {
+			has_country_flag = t45_anlatici_masada
 			NOT = { has_country_flag = t45_anlati_turkcu }
 		}
 		complete_effect = {
@@ -6456,6 +6820,7 @@ t45_anlatici = {
 		cost = 0
 		fire_only_once = no
 		visible = {
+			has_country_flag = t45_anlatici_masada
 			NOT = { has_country_flag = t45_anlati_sol }
 		}
 		complete_effect = {
@@ -6464,6 +6829,19 @@ t45_anlatici = {
 			clr_country_flag = t45_anlati_turkcu
 			clr_country_flag = t45_anlati_sol
 			set_country_flag = t45_anlati_sol
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_a_degistir = {
+		icon = generic_decision
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = t45_anlatici_masada }
+		}
+		complete_effect = {
+			set_country_flag = { flag = t45_anlatici_masada days = 5 value = 1 }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -7384,6 +7762,13 @@ t45_komsular = {
 		cost = 40
 		fire_only_once = no
 		visible = {
+			date > 1945.8.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 1 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 3 compare = less_than_or_equals }
+				}
+			}
 			NOT = { has_war_with = SOV }
 		}
 		days_re_enable = 240
@@ -7409,6 +7794,13 @@ t45_komsular = {
 		cost = 35
 		fire_only_once = no
 		visible = {
+			date > 1945.8.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 4 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 6 compare = less_than_or_equals }
+				}
+			}
 			country_exists = ENG
 		}
 		available = {
@@ -7437,6 +7829,13 @@ t45_komsular = {
 		cost = 45
 		fire_only_once = no
 		visible = {
+			date > 1945.8.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 9 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 11 compare = less_than_or_equals }
+				}
+			}
 			country_exists = USA
 		}
 		days_re_enable = 240
@@ -7533,6 +7932,13 @@ t45_komsular = {
 		cost = 30
 		fire_only_once = no
 		visible = {
+			date > 1945.8.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 7 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 9 compare = less_than_or_equals }
+				}
+			}
 			country_exists = GRE
 		}
 		days_re_enable = 300
@@ -7588,6 +7994,13 @@ t45_komsular = {
 		cost = 50
 		fire_only_once = no
 		visible = {
+			date > 1945.8.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 4 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 8 compare = less_than_or_equals }
+				}
+			}
 			country_exists = IRQ
 			has_country_flag = t45_irak_antlasmasi
 		}
@@ -7690,6 +8103,13 @@ t45_komsular = {
 		cost = 45
 		fire_only_once = no
 		visible = {
+			date > 1945.8.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 5 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 9 compare = less_than_or_equals }
+				}
+			}
 			has_country_flag = t45_balkan_pakti
 		}
 		days_re_enable = 300
@@ -7795,6 +8215,13 @@ t45_komsular = {
 		cost = 35
 		fire_only_once = no
 		visible = {
+			date > 1945.8.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 10 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 12 compare = less_than_or_equals }
+				}
+			}
 			country_exists = BUL
 		}
 		days_re_enable = 300
@@ -7911,6 +8338,9 @@ t45_ic = {
 		cost = 50
 		fire_only_once = no
 		days_re_enable = 180
+		visible = {
+			check_variable = { var = t45_hard value = 45 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_gecim_m7_tt
 			hidden_effect = {
@@ -7927,6 +8357,18 @@ t45_ic = {
 		cost = 35
 		fire_only_once = no
 		days_re_enable = 180
+		visible = {
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 11 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 12 compare = less_than_or_equals }
+				}
+				AND = {
+					check_variable = { var = t45_ay value = 1 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 2 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_gecim_m4_tt
 			hidden_effect = {
@@ -7943,6 +8385,15 @@ t45_ic = {
 		cost = 60
 		fire_only_once = no
 		days_re_enable = 365
+		visible = {
+			date > 1945.12.5
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 1 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 4 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			add_power_balance_value = { id = t45_rejim value = 0.08 }
 			custom_effect_tooltip = t45_bati_p4_tt
@@ -7961,6 +8412,12 @@ t45_ic = {
 		cost = 25
 		fire_only_once = no
 		visible = {
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 11 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 12 compare = less_than_or_equals }
+				}
+			}
 			NOT = { has_idea = t45_sansur }
 		}
 		days_re_enable = 365
@@ -7987,6 +8444,16 @@ t45_ic = {
 		cost = 30
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1946.1.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 3 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 5 compare = less_than_or_equals }
+				}
+			}
+			check_variable = { var = t45_hard value = 40 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_gecim_m8_tt
 			hidden_effect = {
@@ -8033,6 +8500,16 @@ t45_ic = {
 		cost = 15
 		fire_only_once = no
 		days_re_enable = 365
+		visible = {
+			date > 1946.3.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 6 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 8 compare = less_than_or_equals }
+				}
+			}
+			check_variable = { var = t45_hard value = 45 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			if = {
 				limit = { has_idea = t45_moral_2 }
@@ -8050,6 +8527,15 @@ t45_ic = {
 		cost = 30
 		fire_only_once = no
 		days_re_enable = 300
+		visible = {
+			date > 1946.1.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 9 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 11 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_gecim_m4_tt
 			hidden_effect = {
@@ -8078,6 +8564,8 @@ t45_ic = {
 		cost = 40
 		fire_only_once = yes
 		visible = {
+			date > 1945.9.1
+			check_variable = { var = t45_soviet value = 40 compare = greater_than_or_equals }
 			NOT = { has_government = fascism }
 			NOT = { has_country_flag = t45_yol_turan }
 		}
@@ -8106,6 +8594,8 @@ t45_ic = {
 		cost = 40
 		fire_only_once = yes
 		visible = {
+			date > 1946.9.1
+			check_variable = { var = t45_west value = 60 compare = less_than }
 			NOT = { has_government = communism }
 			NOT = { has_country_flag = t45_yol_sosyalist }
 		}
@@ -8134,6 +8624,16 @@ t45_ic = {
 		cost = 60
 		fire_only_once = no
 		days_re_enable = 365
+		visible = {
+			date > 1946.5.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 6 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 9 compare = less_than_or_equals }
+				}
+			}
+			check_variable = { var = t45_subay value = 20 compare = greater_than_or_equals }
+		}
 		complete_effect = {
 			custom_effect_tooltip = t45_subay_azalir_tt
 			hidden_effect = {
@@ -8185,6 +8685,15 @@ t45_kultur = {
 		cost = 30
 		fire_only_once = no
 		days_re_enable = 365
+		visible = {
+			date > 1945.7.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 1 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 3 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			if = {
 				limit = { has_idea = t45_moral_1 }
@@ -8201,6 +8710,15 @@ t45_kultur = {
 		cost = 30
 		fire_only_once = no
 		days_re_enable = 365
+		visible = {
+			date > 1945.7.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 9 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 11 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			if = {
 				limit = { has_idea = t45_moral_2 }
@@ -8216,6 +8734,15 @@ t45_kultur = {
 		cost = 30
 		fire_only_once = no
 		days_re_enable = 300
+		visible = {
+			date > 1945.7.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 7 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 9 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			if = {
 				limit = { has_idea = t45_moral_1 }
@@ -8237,6 +8764,15 @@ t45_kultur = {
 		cost = 25
 		fire_only_once = no
 		days_re_enable = 365
+		visible = {
+			date > 1945.7.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 4 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 6 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			add_war_support = 0.02
 			if = {
@@ -8253,6 +8789,15 @@ t45_kultur = {
 		cost = 50
 		fire_only_once = no
 		days_re_enable = 540
+		visible = {
+			date > 1945.7.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 3 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 5 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			air_experience = 15
 			if = {
@@ -8288,6 +8833,15 @@ t45_kultur = {
 		cost = 25
 		fire_only_once = no
 		days_re_enable = 365
+		visible = {
+			date > 1945.7.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 10 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 12 compare = less_than_or_equals }
+				}
+			}
+		}
 		complete_effect = {
 			if = {
 				limit = { has_idea = t45_moral_1 }

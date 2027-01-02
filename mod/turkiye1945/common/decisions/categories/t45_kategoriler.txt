@@ -1,14 +1,14 @@
 t45_duzen = {
 	icon = t45_duzen
 	priority = 190
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active  }
+	visible = { date > 1945.12.1 has_global_flag = t45_active  }
 }
 t45_defter = {
 	icon = t45_defter
 	priority = 110
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active  }
 }
@@ -17,7 +17,7 @@ t45_kuzey = {
 	priority = 140
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active NOT = { has_global_flag = t45_sscb_dagildi } }
+	visible = { date > 1946.10.20 has_global_flag = t45_active NOT = { has_global_flag = t45_sscb_dagildi } }
 }
 t45_dr_moskova = {
 	icon = t45_dert_moskova
@@ -38,35 +38,35 @@ t45_dr_doviz = {
 	priority = 178
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_doviz } }
+	visible = { date > 1946.5.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_doviz } }
 }
 t45_dr_hurriyet = {
 	icon = t45_dert_hurriyet
 	priority = 177
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_hurriyet } }
+	visible = { date > 1945.11.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_hurriyet } }
 }
 t45_dr_kisla = {
 	icon = t45_dert_kisla
 	priority = 176
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_kisla } }
+	visible = { date > 1946.8.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_kisla } }
 }
 t45_dr_dogu = {
 	icon = t45_dert_dogu
 	priority = 175
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_dogu } }
+	visible = { date > 1947.1.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_dogu } }
 }
 t45_dr_azinlik = {
 	icon = t45_dert_azinlik
 	priority = 174
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_azinlik } }
+	visible = { date > 1946.3.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_azinlik } }
 }
 t45_sandik = {
 	icon = t45_sandik
@@ -85,16 +85,16 @@ t45_dertler = {
 t45_dosya = {
 	icon = generic_political_actions
 	priority = 165
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active  }
 }
 t45_koltuk = {
 	icon = t45_koltuk
 	priority = 198
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
-	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_cunta }
+	visible = { always = no has_global_flag = t45_active NOT = { has_country_flag = t45_cunta }
 NOT = { has_country_flag = t45_utopya }
 OR = {
 	has_government = neutrality
@@ -108,7 +108,7 @@ OR = {
 t45_ilk = {
 	icon = generic_political_actions
 	priority = 199
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_cunta }
 date < 1946.7.1
@@ -131,21 +131,21 @@ t45_dr_sehir = {
 t45_kr_toprak = {
 	icon = t45_kr_toprak
 	priority = 150
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active  }
 }
 t45_kr_kasa = {
 	icon = t45_kr_kasa
 	priority = 150
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active  }
 }
 t45_kr_soz = {
 	icon = t45_kr_soz
 	priority = 150
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active  }
 }
@@ -194,14 +194,14 @@ t45_komsular = {
 t45_ic = {
 	icon = t45_ic
 	priority = 120
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active  }
 }
 t45_kultur = {
 	icon = t45_kultur
 	priority = 100
-	visible_when_empty = yes
+	visible_when_empty = no
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active  }
 }

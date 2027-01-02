@@ -7,6 +7,7 @@ Fotoğraflar kaynaklar.json'daki kayıtların büyük taramalarıdır, klasörde
 Yazı tipleri (Playfair Display, EB Garamond; SIL OFL) <fotoğraf klasörü>/font altında aranır, yoksa indirilir.
 """
 import json, sys, urllib.request
+import shutil
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
@@ -101,6 +102,8 @@ def main(kl, onizleme=None):
         assert e[0] in K, e[0]
         im = ekran(kl, *e); im.save(y / f"load_{n}.dds", pixel_format="DXT1"); baslik(y / f"load_{n}.dds")
         if onizleme: im.save(Path(onizleme) / f"yukleme_{n}.jpg", quality=88)
+    # Oyunda dokuz ekran var, üç süs paketi birer tane daha getiriyor; adı boş kalan eski resmi gösterir.
+    for i, ad in enumerate("8 9 tfv dod tiger".split(), 1): shutil.copy(y / f"load_{i}.dds", y / f"load_{ad}.dds")
     m = menu(kl); (MOD / "gfx/interface/t45").mkdir(parents=True, exist_ok=True); m.save(MOD / "gfx/interface/t45/anamenu.dds", pixel_format="DXT1"); baslik(MOD / "gfx/interface/t45/anamenu.dds")
     if onizleme: m.save(Path(onizleme) / "anamenu.jpg", quality=88)
     print(len(EKRAN), "yükleme ekranı ve ana menü fonu")

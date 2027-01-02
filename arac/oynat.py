@@ -25,6 +25,8 @@ def al(a, k, d=None): return next((v for q, _, v in a if q == k), d)
 ETKI = {k: v for f in (M / "common/scripted_effects").glob("*.txt") for k, _, v in coz(f.read_text("utf-8"))}
 OLAY = {al(v, "id"): v for k, _, v in oku("events/t45_olaylar.txt") if k in ("country_event", "news_event")}
 KARAR = {k: v for _, _, kat in oku("common/decisions/t45_kararlar.txt") for k, _, v in kat}
+KATEGORI = {k: v for k, _, v in oku("common/decisions/categories/t45_kategoriler.txt")}
+BASLIK = {k: al(KATEGORI.get(a, []), "visible", []) for a, _, kat in oku("common/decisions/t45_kararlar.txt") for k, _, v in kat}
 BAS = date(1945, 6, 7)
 def gun(s): y, a, g = (list(map(int, s.split("."))) + [1, 1])[:3]; return date(y, a, g)
 class D:
@@ -132,7 +134,7 @@ def oyna(tohum, sec, kararlar):
         for k in kararlar:
             b = KARAR[k]
             if k in s.yapilan and (al(b, "fire_only_once") == "yes" or (s.t - s.yapilan[k]).days < int(al(b, "days_re_enable", 0))): continue
-            if not s.k(al(b, "visible", [])) or not s.k(al(b, "available", [])): continue
+            if not s.k(BASLIK[k]) or not s.k(al(b, "visible", [])) or not s.k(al(b, "available", [])): continue
             if s.pp < float(al(b, "cost")): break
             s.pp -= float(al(b, "cost")); s.yapilan[k] = s.t; s.e(al(b, "complete_effect", []))
             if al(b, "remove_effect"): bek.append((s.t + timedelta(int(al(b, "days_remove"))), al(b, "remove_effect")))

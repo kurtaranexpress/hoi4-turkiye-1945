@@ -1,0 +1,29 @@
+# Karar ekranının takvimi. Oyun haziranda başlar.
+t45_acilis_kur = {
+	set_variable = { t45_ay = 6 }
+	set_variable = { t45_donem = 0 }
+	set_variable = { t45_cep = 0 }
+	set_variable = { t45_cep_ay = 0 }
+}
+t45_acilis_ay = {
+	add_to_variable = { t45_ay = 1 }
+	if = {
+		limit = { check_variable = { t45_ay > 12 } }
+		set_variable = { t45_ay = 1 }
+	}
+	add_to_variable = { t45_donem = 1 }
+	if = {
+		limit = { check_variable = { t45_donem > 17 } }
+		set_variable = { t45_donem = 0 }
+	}
+	add_to_variable = { t45_cep_ay = 1 }
+	if = {
+		limit = { check_variable = { t45_cep_ay > 2 } }
+		set_variable = { t45_cep_ay = 0 }
+		add_to_variable = { t45_cep = 1 }
+	}
+	if = {
+		limit = { check_variable = { t45_cep > 4 } }
+		set_variable = { t45_cep = 0 }
+	}
+}
