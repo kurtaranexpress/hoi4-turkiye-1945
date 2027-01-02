@@ -23,7 +23,7 @@ def huy(a):
     return "OR = {\n" + gir("".join(E(*x) for x in _HUY[a])) + "\n}\n"
 _BRS = os.path.exists(os.path.join(os.path.dirname(__file__), "baris.py"))
 def terhis(yedek_):
-    """Ordu bir basamak iner. Yükün hesabı baris.py'de (Savaştan barışa geçiş); o dosya gelene kadar göstergeler doğrudan oynar."""
+    """Ordu bir basamak iner. Yükün hesabı baris.py'de (Savaştan barışa geçiş); o dosya gelene kadar göstergeler doğrudan oynar. Sovyet Baskısı payı da etkinin içindedir, yanına ayrıca sov(+) yazılmaz."""
     return "t45_terhis_kademe = yes\n" if _BRS else yedek_
 def degil(k): return "NOT = {\n\tAND = {\n" + gir(k, 2) + "\n\t}\n}\n"
 ger = lambda m: {"n": "Gerçek olan: " + m}
@@ -137,7 +137,7 @@ kapi(7415, SUR)
 
 ORDU = "OR = {\n\thas_idea = t45_silah_altinda\n\thas_idea = t45_yarim_terhis\n}\n"
 O("t45.7430", "Karşılıklı Adım", "Muhatap ilk kez bir şey teklif etti. Batum'un güneyindeki iki tümen kışlaya dönebilir; aynı hafta Ankara da hududa yakın bir sınıfı evine yollarsa. Kimse ötekinin sözüne güvenmiyor, bunun için gün verildi: ayın on beşi, öğle vakti, iki tarafın dürbünü açık.\\n\\nİlk adımı kim atacak?" + K_, [
-    ("Aynı gün, aynı saatte, iki taraf birden.", mp(2) + sov(-5) + terhis(gecim(-3)) + subay(3) + bayrak("t45_gz_zayif") + git(7416, 22), 7, ORDU),
+    ("Aynı gün, aynı saatte, iki taraf birden.", mp(2) + sov(-8 if _BRS else -5) + terhis(gecim(-3)) + subay(3) + bayrak("t45_gz_zayif") + git(7416, 22), 7, ORDU),
     ("Önce onlar çekilsin, dürbünle bakarız.", mp(0) + sov(-1) + pp(-10) + git(7416, 30), 7),
     ("Köylere iner, hududu birlikte ölçeriz.", mp(1) + sov(-2) + pp(-20) + dogu(-2) + git(7416, 26), 6),
     ("Hududun askeri pazarlık konusu değildir.", mp(-2) + sd(0.03) + sov(2) + subay(-2) + git(7416, 18), 5)], R("leninakan"),
@@ -207,7 +207,7 @@ O("t45.7423", "Kars'ta Satılık Evler", "Kars belediyesinin ilan tahtasında bu
 baski(7423, 50)
 O("t45.7424", "Terhis Listesi", "Genelkurmay'ın çizelgesi:\\n\\nSüresi dolan sınıf bırakılırsa kuzeyde her kilometreye düşen er üçte bir azalır. Bırakılmazsa bu kuşak bir hasadı daha kaçırır. Çizelgenin altında hangisini tavsiye ettiği yazmıyor. Terhis bekleyen erler saç uzatmaya başlamış, bölük komutanları görmezden geliyor.\\n\\nSınıf bırakılsın mı?" + K_, [
     ("Bir kış daha kalsınlar.", ("" if _BRS else gecim(5)) + sov(-5) + ist(-0.03) + subay(2) + bayrak("t45_gz_hazir"), 7),
-    ("Bırak. Tarla da hudut kadar bizim.", terhis(gecim(-5)) + sov(3) + ist(0.03) + bayrak("t45_gz_zayif"), 7),
+    ("Bırak. Tarla da hudut kadar bizim.", terhis(gecim(-5) + sov(3)) + ist(0.03) + bayrak("t45_gz_zayif"), 7),
     ("Yarısı gitsin, yerine kamyon ve telsiz gelsin.", borc(4) + terhis(gecim(-2)) + "army_experience = 10\n" + bayrak("t45_gz_hazir"), 9, huy("yeni_ordu")),
     ("Gitsinler; hudut köyleri nöbete yazılsın.", terhis(gecim(-3)) + dogu(3) + sd(0.03) + bayrak("t45_gz_hazir"), 8, huy("sinir"))], P + "turkish_soldiers", ger("1947 yazında Türkiye hâlâ yaklaşık 600 bin kişiyi silah altında tutuyordu. Amerikan elçiliği bunun kamu hizmetlerini kıstığını, üretimi düşürdüğünü yazdı. Hariciye Vekili 29 Eylül 1947'de bir sınıfın bütçe yüzünden bırakılacağını bildirdi."))
 baski(7424, 52, "OR = {\n\thas_idea = t45_silah_altinda\n\thas_idea = t45_yarim_terhis\n}\n")
