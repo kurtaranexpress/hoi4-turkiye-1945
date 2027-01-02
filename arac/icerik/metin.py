@@ -150,6 +150,21 @@ D = {
     "t45_e2212_d": ("Perkel dosyayı uzattı ve alışılmadık bir şey söyledi: “Yarısı suç. Yarısı arkadaşlık. Ayırmak benim işim değil.”", "Perkel dosyayı uzattı. Okuyan herkes aynı şeyi görüyor: yarısı suç, yarısı arkadaşlık. Ayırmak istihbaratın işi değil."),
     "t45_e2225_d": ("Karaosmanoğlu: “Makas nerede, onu soruyoruz.”", "Ayrılanların derdi tren değil, makastı."),
     "t45_e2227_d": ("Sabaha karşı Kubalı başını kaldırdı: “Bir sorum var: biz bu kâğıdı kimin adına yazıyoruz?”", "Sabaha karşı masada bir soru dolaştı: bu kâğıt kimin adına yazılıyor?"),
+    # 2027-01-02: kurgu etiketli sahnelerde gerçek kişinin ağzından yazılmış sözler anlatıcı diline çevrildi
+    "t45_e2217_d": ("Radyo için türkü seçen Muzaffer Sarısözen'e soruldu: “Fetih havası var mı?” Sarısözen derleme fişlerine baktı: “Köyde yok. Köyde ekmek türküsü var.”", "Radyo bugün için bir fetih havası aradı. Muzaffer Sarısözen'in yönettiği Yurttan Sesler'in derleme fişlerinde öyle bir türkü çıkmadı. Köyden gelenler ekmek türküleriydi."),
+    "t45_e340_d": ("kitabı masaya koydu: “Hangi satır yalan?” (Sahne ve söz kurgudur;", "kitabı masaya koydu. Sorulacak soru belliydi: hangi satır yalan? (Sahne kurgudur;"),
+    "t45_e823_d": ("Aras cevap verdi: “Yarısı benim.” Kimse", "Aras sesin yarısının kendisine ait olduğunu bildirdi. Kimse"),
+    "t45_e825_d": ("Menemencioğlu pencereyi açtı: “Güneş çıkıyor.”", "Menemencioğlu pencereyi açtı, yine havadan söz etti."),
+    "t45_e826_d": ("bir satırı düzeltti: “Bu sevkiyat daha büyüktü.”", "bir satırı düzeltti: sevkiyatın rakamını yukarı çekti."),
+    "t45_e855_d": ("Sirer enstitünün bahçesini gezdi: “Ağaçlar kalsın. Dersleri konuşalım.”", "Sirer enstitünün bahçesini gezdi. Ağaçlara itirazı yoktu, derslere vardı."),
+    "t45_e866_d": ("Tonguç ilk kez gülümsedi: “Komşunuz.”", "Tonguç ilk kez gülümsedi. Cevabı tek kelimeydi: komşu olacaklardı."),
+    "t45_e2204_d": ("kapısını çalıyor: “İşçi hangi kapıya gelsin?”", "kapısını çalıyor. Sorduğu tek şey, işçinin hangi kapıya geleceği."),
+    "t45_e2215_d": ("Hoca sordu: “Grev hakkı tüzükte niçin yok?” Demirsoy cevap verdi: “Kanunda yok da ondan hocam.”", "Hoca grev hakkının tüzükte niçin olmadığını sordu. Cevap kısaydı: kanunda da yoktu."),
+    "t45_e2216_d": ("notu cezaevinden geldi: “Hocam, kapandı orası.” Topçu arkasına cevap yazdı: “Sandalye açık.”", "cezaevinden gelen notu derneğin kapandığını hatırlatıyordu. Topçu arkasına iki kelime yazdı: sandalye açıktı."),
+    "t45_e2219_d": ("Soyak sordu: “Hangi müzeye? Hepsini okuyacak mısınız?”", "Soyak hangi müzeye verileceğini sordu, bir de hepsinin okunup okunmayacağını."),
+    "t45_e2221_d": ("arkadaşı sordu: “Aşil haklı mı?” Erhat: “Haklı. Ama surun önünde herkes haklı.”", "arkadaşıyla aynı yerde takıldılar: Aşil haklı mı? Surun önünde herkes haklı görünüyor."),
+    "t45_e2224_d": ("Ilgaz telefonu kendisi açtı: “Yaprakları bıçakla açın. Kırk ikinci sayfada okulların listesi var.”", "Ilgaz telefonu kendisi açtı; yaprakların bıçakla açılmasını, okul listesinin kırk ikinci sayfada olduğunu bildirdi."),
+    "t45_e2226_d": ("Bilmen afişe baktı, makineye baktı: “Mürekkep aynı mürekkep,” dedi, “kâğıdı iyi olsun.”", "Bilmen afişe baktı, makineye baktı. Mürekkep aynı mürekkepti; kâğıdın iyi olmasını istedi."),
 }
 
 
