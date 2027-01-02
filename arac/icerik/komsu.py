@@ -149,3 +149,21 @@ adim(_b("t45_utopya"), 2332, "Kopya Çekenler", "Komşu ülkelerin muhalefeti se
 adim(od("kuzey_atlantik"), 2333, "Karadeniz'de Değişen Selam", "İttifakın ilk ayında Karadeniz'de balıkçılar bir şeyi fark etti: karşıdan gelen Sovyet tankeri eskiden düdük çalardı, artık çalmıyor. Sinoplu reis yine de çaldı. Tanker biraz geçti, sonra kısa bir düdük geldi, çok kısa. Kaptan belki yanlışlıkla bastı; reis öyle olmadığına karar verdi." + K_, [
     ("Hudut komutanları ayda bir görüşsün.", sov(-5) + bk("bul", 5) + subay(-1), 5), ("Tatbikat ilan et, gözlemci de çağır.", bati(4) + sov(2) + "army_experience = 10\n", 5), ("Düdüğü rapor et.", sov(3) + bati(2) + subay(-2), 4)], R("bogaz"), {
     "n": "İttifaklar haritayı boyar, denizi boyamaz. Aynı fırtınada iki taraf da aynı limana bakar."})
+
+# ================================================================ Başlattığın savaşın dünyadaki ve evdeki karşılığı
+SALDIRI = ("IRQ", "PER", "SYR", "GRE", "BUL")
+SVS = "OR = {\n" + "".join(f"\thas_offensive_war_with = {t}\n" for t in SALDIRI) + "}\nNOT = { has_war_with = SOV }\n"
+SULH = "".join(f"if = {{\n\tlimit = {{ has_war_with = {t} }}\n\twhite_peace = {t}\n}}\n" for t in SALDIRI)
+HEPSI = lambda n: "".join(bk(k, n) for k in ("gre", "syr", "irq", "per"))
+O("t45.2334", "Birleşmiş Milletler'de Boş Sandalye", "Savaşın ilk haftası. Birleşmiş Milletler'de Türk temsilcisinin iki yanındaki sandalyeler boşaldı, oturanlar yer değiştirmiş. Karar tasarısı kısa: ateş kesilsin, askerler eski hududa dönsün. Temsilcimiz söz aldı, 1945'te bu salonun kuruluşunda imzamız olduğunu hatırlattı. Karşıdan bir ses: “Biz de onu hatırlatıyoruz.”" + K_, [
+    ("Ateşi kes, eski hududa dön.", SULH + bati(8) + ist(-0.04) + sd(-0.08) + itibar(-2) + ulku(-4), 4), ("Savaş sürsün, faturası da gelsin.", bati(-18) + borc(8) + gecim(6) + itibar(-8) + sd(0.05) + HEPSI(-10), 5), ("Hakem istiyoruz, silah elde.", bati(-6) + borc(3) + gecim(3) + itibar(-3) + pp(-80), 5)], R("disisleri"), {
+    "n": "Birleşmiş Milletler Şartı, tehdit gördüğü için küçük ülkelerin de canla başla istediği bir kâğıttı. Maddesi herkese aynı yazılmıştır.", "t": "Büyükler hudut çizerken buna tarih denir. Küçükler çizince tasarı gelir."})
+bir(SVS, 2334, 5, 5, False)
+O("t45.2335", "Dönen Trenin Son Vagonu", "Savaş uzadı. Gaziantep garına gelen trenin son vagonunun perdesi kapalı. Gar müdürü vagonu yolcusuz hatta aldırdı; yine de peronda herkes ayağa kalktı, kimse haber vermemişti. Bir kadın müdüre isim sormadı. Yalnız şunu sordu: “Oraya niye gitmiştik?” Müdür tarifeye baktı." + K_, [
+    ("Sulh iste. Bugün.", SULH + ist(0.02) + sd(-0.1) + subay(4) + bati(6), 5), ("İsimleri gazetede yayımla, hepsini.", kurum(3) + ist(-0.03) + sd(-0.03) + gecim(2), 5), ("Trenler gece gelsin.", kurum(-4) + ist(-0.02) + subay(-2) + gecim(3) + pop("communism", 0.01), 4)], R("ankgar"), {
+    "n": "Türkiye 1922'den sonra kendi kararıyla bir komşusuna savaş açmamıştı. Bunun sebebi kuvvetsizlik kadar, peronda bekleyenlerin hafızasıydı."})
+S_M.append(eger(SVS, art("t45_bk_savas", 1)).strip()); bir(SVS + vu("t45_bk_savas", 5), 2335, 4, 8, False)
+O("t45.2336", "Musul'da İlk Sabah", "Yeni vali konağa yerleşti, ilk iş nüfus memurunu çağırdı. Memur eski deftere baktı: Arap, Kürt, Türkmen, Asurî, Ezidî, Yahudi. Yeni cetvelde tek sütun var. Kapıda iki kalabalık toplandı; biri bayrakla gelmiş, öteki kepenkleri kapatıp. Vali ikisinin de sayısını sordu, kimse doğru söylemedi." + K_, [
+    ("Seçilmiş bir vilayet meclisi, her dilde tutanak.", dogu(-3) + azinlik(-3) + bk("irq", 6) + itibar(4) + kurum(3) + pp(-100), 4), ("Askerî idare, bir yıllığına.", dogu(8) + subay(5) + gecim(4) + borc(5) + itibar(-5), 5), ("Plebisit: kendileri karar versin.", bk("irq", 12) + bati(8) + itibar(8) + pp(-120) + sd(-0.04) + ulku(-4), 3)], R("bagdatkale"), {
+    "n": "Milletler Cemiyeti 1925'te Musul'a bir komisyon yolladı. Komisyon kime sorduysa başka cevap aldı, sonunda cevabı kendisi yazdı. Bir şehri almak bir hafta, orada memleket olmak bir ömür sürer."})
+bir("owns_state = 676\n", 2336, 10, 10, False)

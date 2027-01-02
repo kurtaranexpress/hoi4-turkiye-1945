@@ -3676,6 +3676,58 @@ t45_surec_ay = {
 	}
 	if = {
 		limit = {
+			OR = {
+				has_offensive_war_with = IRQ
+				has_offensive_war_with = PER
+				has_offensive_war_with = SYR
+				has_offensive_war_with = GRE
+				has_offensive_war_with = BUL
+			}
+			NOT = { has_war_with = SOV }
+			NOT = { has_country_flag = t45_bo_2334 }
+		}
+		set_country_flag = t45_bo_2334
+		country_event = { id = t45.2334 days = 5 random_days = 5 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_offensive_war_with = IRQ
+				has_offensive_war_with = PER
+				has_offensive_war_with = SYR
+				has_offensive_war_with = GRE
+				has_offensive_war_with = BUL
+			}
+			NOT = { has_war_with = SOV }
+		}
+		add_to_variable = { var = t45_bk_savas value = 1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_offensive_war_with = IRQ
+				has_offensive_war_with = PER
+				has_offensive_war_with = SYR
+				has_offensive_war_with = GRE
+				has_offensive_war_with = BUL
+			}
+			NOT = { has_war_with = SOV }
+			check_variable = { var = t45_bk_savas value = 5 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_bo_2335 }
+		}
+		set_country_flag = t45_bo_2335
+		country_event = { id = t45.2335 days = 4 random_days = 8 }
+	}
+	if = {
+		limit = {
+			owns_state = 676
+			NOT = { has_country_flag = t45_bo_2336 }
+		}
+		set_country_flag = t45_bo_2336
+		country_event = { id = t45.2336 days = 10 random_days = 10 }
+	}
+	if = {
+		limit = {
 			NOT = { has_country_flag = t45_d_memur }
 			check_variable = { var = t45_kr_tmo value = 20 compare = greater_than_or_equals }
 		}

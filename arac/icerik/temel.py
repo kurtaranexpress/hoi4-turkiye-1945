@@ -305,6 +305,7 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_kolay = 0 }
 	set_variable = { t45_dogu = 60 }
 	set_variable = { t45_azinlik = 60 }
+	set_variable = { t45_bk_savas = 0 }
 	set_variable = { t45_bk_gre = 50 }
 	set_variable = { t45_bp_gre = 0 }
 	set_variable = { t45_bk_bul = 34 }
