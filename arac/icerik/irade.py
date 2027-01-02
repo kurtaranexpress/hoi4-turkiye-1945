@@ -57,7 +57,7 @@ A_ = list(AK)
 SEB = ["Tasarıyı bu hâliyle tartıyor.", "Tavizi not etti.", "Metinden eksileni saydı.", "Para hesabını beğendi.", "Köye ayrılan krediyi duydu.", "Grup kararıyla sıraya girdi.", "Aday listesi tehdidini unutmuyor.",
        "Raporu kendi yazdı.", "Raporu karşı tarafın yazdığını biliyor.", "Ortak rapora adını koydu.", "Kürsüde konuştu.", "Tutulan sözü not etti.", "Tutulmayan sözü not etti.", "Kabine değişikliğini okudu.",
        "Bağış teklifi geri çevrildi.", "Kanunun bekletilmesine sevindi.", "Kanunun bekletilmesine kırıldı.", "On yedinci maddenin işletildiğini gördü.", "Aylardır tarlada bir şey değişmedi.",
-       "Tarlada ekip gördü.", "Kapısına müfettiş geldi.", "Komisyonda yerini aldı.", "Komisyona alınmadı.", "İsteği geri çevrildi.", "Söz aldı, bekliyor.", "Tahvilin fiyatına bakıyor.", "Tarlaya jandarma geldi.", "Hürriyet bahsinde karşılık buldu."]
+       "Tarlada ekip gördü.", "Kapısına müfettiş geldi.", "Komisyonda yerini aldı.", "Komisyona alınmadı.", "İsteği geri çevrildi.", "Söz aldı, bekliyor.", "Tahvilin fiyatına bakıyor.", "Tarlaya jandarma geldi.", "Hürriyet bahsinde karşılık buldu.", "Ortakçılıktan çıkarıldı."]
 def _sert(n): return ("yumuşar" if n > 0 else "sertleşir") if abs(n) < 25 else ("belirgin biçimde yumuşar" if n > 0 else "belirgin biçimde sertleşir")
 def tut(**k):
     """tut(aga=(-15, 6)): tutum değişir, sebebi yazılır. Oyuncu yönü görür, sayıyı görmez."""
@@ -112,9 +112,11 @@ def say(on, cikti):
 
 E_ = {}   # betik etkileri
 # Görünen: bilgi düştükçe herkes olduğundan uysal görünür
+# Sahiplerin karşılığı (sahip.py) söz defterinin altında durur: o görünürken en çok üç söz satırı çizilir, dördüncüsü sırası gelince görünür
+KARS_YER = "OR = {\n\tNOT = {\n\t\tOR = {\n" + "".join(f"\t\t\thas_country_flag = {V}k_{a}\n" for a in ("ambar", "tahliye", "istifa", "dava")) + f"\t\t}}\n\t}}\n\tcheck_variable = {{ {V}sozler^num < 3 }}\n}}\n"
 E_["gor"] = (f"set_variable = {{ {V}gul = 50 }}\nsubtract_from_variable = {{ {V}gul = {V}bilgi }}\n" + sinir("gul", 0, 50) + f"multiply_variable = {{ {V}gul = 0.8 }}\n"
              + "".join(f"set_variable = {{ {V}g_{a} = {V}s_{a} }}\n" + ek("g_" + a, f"{V}gul") + sinir("g_" + a, -100, 100) for a in A_) + ise(va(V + "asama", 3), say("g_", "tahmin"))
-             + f"clear_array = {V}sozler\n" + "".join(ise(vu(f"{V}z{i}", 1), f"add_to_array = {{ {V}sozler = {i} }}\n") for i in SOZ))
+             + f"clear_array = {V}sozler\n" + "".join(ise(vu(f"{V}z{i}", 1) + KARS_YER, f"add_to_array = {{ {V}sozler = {i} }}\n") for i in SOZ))
 OYLA_AD = loc("t45_ir_is_oylama", "Toprak kanununun son oylaması")
 def takvim(g): return ipucu(f"gun{g}", f"Oylama §Y{g} gün§! sonra.") + _takvim(g)
 def _takvim(g): return gizli(kur_("gun", g) + kur_("asama", 1)) + is_sil(OYLA_AD) + is_ekle(OYLA_AD, g)
@@ -126,7 +128,7 @@ E_["oyla"] = (say("s_", "kabul") + ise(_b(V + "tarihi") + es("hamle", 0) + es("k
 # ---------------------------------------------------------------- Kuruluş: aynı açılış, her oyunda biraz başka huy
 E_["kur"] = ("".join(f"set_variable_to_random = {{ var = {V}s_{a} min = -6 max = 7 integer = yes }}\n" + ek("s_" + a, x[3]) + kur_("n_" + a, 0) for a, x in AK.items())
              + "".join(kur_(f"z{i}", 0) for i in SOZ) + kur_("itibar", 60) + kur_("bilgi", 68) + kur_("kapsam", 3) + kur_("asama", 1) + kur_("gun", 0) + kur_("sira", 2) + kur_("hamle", 0) + kur_("shamle", 0)
-             + kur_("yer", 0) + kur_("defter", 0) + kur_("devir", 0) + kur_("yok", 0) + kur_("disiplin", 0) + kur_("ay", 30) + kur_("bakan", 1) + bayrak(V + "basladi") + "t45_ir_gor = yes\n" + olay("t45.7000"))
+             + kur_("yer", 0) + kur_("defter", 0) + kur_("devir", 0) + kur_("ofke", 0) + kur_("masa", 0) + kur_("yok", 0) + kur_("disiplin", 0) + kur_("ay", 30) + kur_("bakan", 1) + bayrak(V + "basladi") + "t45_ir_gor = yes\n" + olay("t45.7000"))
 
 # ---------------------------------------------------------------- Sözlerin vadesi: erken tutulan hemen, çiğnenen hemen, kalan vadesinde kapanır
 def kapa(i, iyi):
@@ -153,7 +155,7 @@ E_["saha_ay"] = (hiz + sinir("hiz", 0, 8) + ek("yer", f"{V}hiz") + ek("defter", 
     + ise(va(V + "bilgi", 55), f"set_variable = {{ {V}h = 55 }}\nsubtract_from_variable = {{ {V}h = {V}bilgi }}\nmultiply_variable = {{ {V}h = 0.12 }}\n" + ek("defter", f"{V}h"))
     + "".join(ise(es("kapsam", n), sinir("yer", 0, c)) for n, c in ((1, 45), (2, 75), (3, 100))) + sinir("defter", 0, 100)
     + ise(vu(V + "hiz", 4), ses(koy=(3, 19)), ise(va(V + "hiz", 2), ses(koy=(-3, 18)))) + ise(_b(V + "17"), ses(aga=(-1, 17)))
-    + ise(va(V + "bilgi", 60), ek("bilgi", 1)) + ise(vu(V + "yer", 26) + _nb(V + "tapu"), bayrak(V + "tapu")) + "t45_dp_hesap = yes\n")   # Sandık Hesabı: toprak_oy.py
+    + ise(va(V + "bilgi", 60), ek("bilgi", 1)) + ise(vu(V + "yer", 26) + _nb(V + "tapu"), bayrak(V + "tapu")) + "t45_ir_karsilik = yes\nt45_dp_hesap = yes\n")   # karsilik: sahip.py; Sandık Hesabı: toprak_oy.py
 
 # ---------------------------------------------------------------- Aktörlerin kendi hamleleri. Oyuncu istemese de sıra gelir.
 ONCE, SAHA = va(V + "asama", 3), es("asama", 3)
@@ -179,7 +181,7 @@ E_["gun_"] = ("t45_ir_kabine = yes\nt45_ir_sozler_gun = yes\n"
     + ise(ONCE + vu(V + "gun", 1), f"subtract_from_variable = {{ {V}gun = 1 }}\n" + ise(va(V + "gun", 1), "t45_ir_oyla = yes\n"))
     + f"subtract_from_variable = {{ {V}sira = 1 }}\n" + ise(va(V + "sira", 1), "t45_ir_sira_gel = yes\n")
     + ise(SAHA, f"subtract_from_variable = {{ {V}ay = 1 }}\n" + ise(va(V + "ay", 1), kur_("ay", 30) + "t45_ir_saha_ay = yes\n"))
-    + ise("date > 1947.5.31\n", kur_("asama", 4) + is_sil(OYLA_AD) + olay("t45.7090")) + "t45_ir_gor = yes\n")
+    + ise("date > 1947.5.31\n", kur_("asama", 4) + "t45_ir_karsilik_bitir = yes\n" + is_sil(OYLA_AD) + olay("t45.7090")) + "t45_ir_gor = yes\n")
 E_["gunluk"] = ise(_nb(V + "basladi") + "date < 1945.6.20\n", "t45_ir_kur = yes\n") + ise(_b(V + "basladi") + va(V + "asama", 4), ise(veya(ACIK, SAHA + _nb("t45_cunta")), "t45_ir_gun_ = yes\n", kur_("asama", 5) + is_sil(OYLA_AD)))
 
 # Eski dosyaların bu sisteme bıraktığı izler (odaklar.py, ilkhafta.py, plan.py çağırır)
@@ -314,7 +316,7 @@ R2 = metin("IrR2", (_nb(V + "gecti") + _b(V + "pesin"), "Bütçe: bedel için ay
 R3 = metin("IrR3", (_nb(V + "gecti"), "Kapasite: ölçüye çıkılmadı."), (vu(V + "yer", 60), "Kapasite: ekipler takvimin önünde; tapular köyde dağıtılıyor."), (f"check_variable = {{ var = {V}fark value = 18 compare = greater_than_or_equals }}\n", "Kapasite: deftere yazılan dağıtımla yerinde bulunan birbirini tutmuyor."), (vu(V + "yer", 25), "Kapasite: dağıtım başladı, ağır yürüyor."), ("", "Kapasite: iki yılda ölçülen köy bir elin parmaklarını geçmiyor."))
 R4 = metin("IrR4", (SOZ_SAY("b", 2), "Sözler: birden çok satır boş. Bundan sonra verilecek söze kimse güvenmiyor."), (SOZ_SAY("b", 1) + SOZ_SAY("t", 1), "Sözler: tutulan da var, tutulmayan da."), (SOZ_SAY("b", 1), "Sözler: verilen söz tutulmadı."), (SOZ_SAY("t", 1), "Sözler: verilen tutuldu."), ("", "Sözler: kapanmış satır yok."))
 R5 = metin("IrR5", (vu(V + "s_koy", 50), "Topraksız köylü: kanunu kendi kanunu sayıyor."), (vu(V + "s_koy", 10), "Topraksız köylü: bekliyor, umudunu kesmedi."), (vu(V + "s_koy", -30), "Topraksız köylü: kendi işine döndü, sormuyor."), ("", "Topraksız köylü: kandırıldığını söylüyor."))
-R6 = metin("IrR6", (_b(V + "cephe") + va(V + "s_muh", -30), "\\n\\nGeriye bakınca: hürriyet isteyenle toprağını koruyan, ikisine birden hayır dendiği gün yan yana geldi."), (vu(V + "devir", 20), "\\n\\nGeriye bakınca: büyük çiftlikler kanunla değil, tapuda bölünerek küçüldü. Ankara'ya kimse haber vermedi."), (va(V + "bilgi", 40), "\\n\\nGeriye bakınca: baskı arttıkça raporlar güzelleşti. Yanlış olanı kimse yazmadı."),
+R6 = metin("IrR6", (_b(V + "cephe") + va(V + "s_muh", -30), "\\n\\nGeriye bakınca: hürriyet isteyenle toprağını koruyan, ikisine birden hayır dendiği gün yan yana geldi."), (vu(V + "ofke", 9), "\\n\\nGeriye bakınca: toprak sahipleri kanuna Meclis'te hayır demedi. Cevaplarını ambarda, tarlada ve ilçe binalarında verdiler."), (vu(V + "devir", 20), "\\n\\nGeriye bakınca: büyük çiftlikler kanunla değil, tapuda bölünerek küçüldü. Ankara'ya kimse haber vermedi."), (va(V + "bilgi", 40), "\\n\\nGeriye bakınca: baskı arttıkça raporlar güzelleşti. Yanlış olanı kimse yazmadı."),
            (va(V + "s_kadro", 0) + GECTI, "\\n\\nGeriye bakınca: kanuna kimse hayır demedi, imza bekleyen evrak durdurdu."), (_nb(V + "gecti"), "\\n\\nGeriye bakınca: bekletmek sahipleri yatıştırdı, mesele de olduğu yerde kaldı."), (vu(V + "yok", 125), "\\n\\nGeriye bakınca: kanuna hayır diyen çıkmamıştı. İşin en ağır yürüdüğü iller, oylamaya gelmeyenlerin illeri."), ("", ""))
 IYI_, DAR_, YOK_ = GECTI + es("kapsam", 3) + vu(V + "yer", 55), GECTI + degil(es("kapsam", 3) + vu(V + "yer", 55)), _nb(V + "gecti")
 O("t45.7090", "İcraat Raporu", f"HÜKÜMET RAPORU. Toprak işleri, Haziran 1945 ile Haziran 1947 arası.\\n\\n{R1}\\n{R2}\\n{R3}\\n{R4}\\n{R5}{R6}\\n\\nRapor Meclis'e böyle mi gidecek?", [
@@ -336,8 +338,10 @@ DUGME = {  # ad: (yazı, görünür, basılabilir, etki, ipucu)
     "teftis": ("Müfettiş gönder", SAHA, SHAK + _nb(V + "y6"), yap(6) + olay("t45.7051"), "Defterle tarlayı karşılaştır."),
     "tahvil": ("Tahvile kefil ol", SAHA, SHAK + _nb(V + "tahvil"), borc(4) + "t45_ir_tahvil_ver = yes\n", "Bankalar toprak tahvilini teminat sayar. Dış Borç +4."),
 }
-yaz("common/scripted_triggers/t45_irade.txt", "".join(f"{V}dg_{a} = {{\n{gir(g + k)}\n}}\n" for a, (_, g, k, _, _) in DUGME.items()))
-for a, (_, _, _, e, _) in DUGME.items(): E_["bas_" + a] = e
-yaz("common/scripted_effects/t45_irade.txt", "".join(f"{V}{a} = {{\n{gir(e)}\n}}\n" for a, e in E_.items()))
+def bitir():
+    """Ek dosyalar (sahip.py) düğmelerini ekledikten sonra irade_pencere.py çağırır."""
+    yaz("common/scripted_triggers/t45_irade.txt", "".join(f"{V}dg_{a} = {{\n{gir(g + k)}\n}}\n" for a, (_, g, k, _, _) in DUGME.items()))
+    for a, (_, _, _, e, _) in DUGME.items(): E_["bas_" + a] = e
+    yaz("common/scripted_effects/t45_irade.txt", "".join(f"{V}{a} = {{\n{gir(e)}\n}}\n" for a, e in E_.items()))
 yaz("common/on_actions/t45_irade.txt", "on_actions = {\n\ton_daily_TUR = {\n\t\teffect = {\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\thas_start_date > 1945.6.1\n\t\t\t\t\thas_global_flag = t45_active\n\t\t\t\t\thas_global_flag = t45_ilk_gun_tamam\n\t\t\t\t}\n\t\t\t\tt45_ir_gunluk = yes\n\t\t\t}\n\t\t}\n\t}\n}\n")
 METIN = DERT_SL[_ONCEKI:]
