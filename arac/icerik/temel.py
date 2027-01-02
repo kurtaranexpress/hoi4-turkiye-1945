@@ -321,6 +321,9 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_bk_yug = 36 }
 	set_variable = { t45_bp_yug = 0 }
 	set_variable = { t45_dpguc = 58 }
+	set_variable = { t45_bg_yol = 1 }
+	set_country_flag = t45_bg_tmv
+	t45_baris_hesap = yes
 	t45_surec_kur = yes
 	add_ideas = t45_yer_0
 	t45_gecim_yansit = yes
@@ -720,13 +723,9 @@ ay("date > 1949.9.1", ("sov", -0.5))
 ay(var_ust("t45_west", 50), ("sov", -0.7))
 ay(var_ust("t45_west", 75), ("sov", -0.8))
 ay("is_in_faction_with = USA", ("sov", -2))
-ay("has_idea = t45_silah_altinda", ("sov", -0.6), ("gecim", 1.2))
-ay("has_idea = t45_yarim_terhis", ("sov", -0.3), ("gecim", 0.5))
-ay("has_idea = t45_karneli_yillar", ("gecim", 0.3))
-ay(None, ("gecim", -0.7))
-# Savaş ekonomisinden yavaş yavaş çıkış
-ay("date > 1947.1.1", ("gecim", -0.3))
-ay("date > 1948.7.4", ("gecim", -0.4))
+ay("has_idea = t45_silah_altinda", ("sov", -0.6))   # geçim payı: baris_hesap.GEC
+ay("has_idea = t45_yarim_terhis", ("sov", -0.3))
+# Savaş ekonomisinden çıkış takvimle değil oyuncunun kararıyla gelir: baris_hesap.GEC
 # Söz verilenlerin, göz yumulanların faturası
 ay("has_country_flag = t45_revizyonist", ("bati", -0.3))
 ay("has_country_flag = t45_insan_haklari\ndate < 1948.1.1", ("bati", 0.2))

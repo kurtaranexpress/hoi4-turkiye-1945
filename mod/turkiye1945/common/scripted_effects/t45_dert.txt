@@ -153,6 +153,20 @@ t45_dp_hesap = {
 	}
 	if = {
 		limit = {
+			has_country_flag = t45_bg_tmv
+			date > 1946.2.1
+		}
+		add_to_variable = { var = t45_dpguc value = 5 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_silah_altinda
+			date > 1946.9.1
+		}
+		add_to_variable = { var = t45_dpguc value = 5 }
+	}
+	if = {
+		limit = {
 			has_country_flag = t45_dp_kuruldu
 			has_country_flag = t45_sc_basladi
 			check_variable = { var = t45_sc_org value = 80 compare = greater_than_or_equals }

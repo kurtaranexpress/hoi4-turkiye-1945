@@ -16,7 +16,7 @@ def alt(v, n): return f"check_variable = {{ var = {v} value = {n} compare = less
 # Dert, memleketin gündemine girdiği gün açılır. Yedisi birden açılınca hiçbiri dert gibi durmuyordu.
 KAT = {
     "t45_duzen": t("1945.12.1"), "t45_kuzey": t("1946.10.20"), "t45_dr_hurriyet": t("1945.11.1"), "t45_dr_azinlik": t("1946.3.1"),
-    "t45_dr_doviz": t("1946.5.1"), "t45_dr_kisla": t("1946.8.1"), "t45_dr_dogu": t("1947.1.1"), "t45_koltuk": "always = no\n",   # atama Bakanlar Kurulu penceresinde
+    "t45_dr_doviz": "OR = {\n\thas_country_flag = t45_bg_eylul\n\tdate > 1947.1.1\n}\n", "t45_dr_kisla": t("1946.8.1"), "t45_dr_dogu": t("1947.1.1"), "t45_koltuk": "always = no\n",   # atama Bakanlar Kurulu penceresinde
 }
 BOSKEN_GIZLI = "t45_koltuk t45_defter t45_dosya t45_kr_toprak t45_kr_kasa t45_kr_soz t45_kultur t45_ic t45_ilk t45_duzen".split()
 KAPI = {}   # karar: ek görünürlük

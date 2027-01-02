@@ -114,11 +114,12 @@ merdiven("kultur", [
  ("sahne", "Turneye Çıkan Orkestra", "Atina, Kahire, Viyana. Programda Erkin'in Köçekçe'si, bir de zeybek. Viyana'da bir adam ikincisini tekrar istedi, notası yoktu.", 60, 240, "", itibar(11) + bati(3), ""),
  ("burs", "Şam'dan Gelen Öğrenci", "Yüz burs: Bağdat'tan, Kâbil'den, Karaçi'den, Trablus'tan. Yurtta dört dil konuşuluyor, kavga tek dilde: çay mı kahve mi.", 65, 300, borc(2), itibar(12) + varsa("IRQ", opinyon("IRQ", "t45_yardim")) + varsa("SYR", opinyon("SYR", "t45_yardim")) + varsa("AFG", opinyon("AFG", "t45_yardim")), "has_country_flag = t45_d_universite"),
  ("film", "Altyazılı", "Bir Türk filmi yabancı bir salonda, altında onların harfleri. Susulan yerde altyazı da sustu. Salon anladı.", 80, 330, "", itibar(14) + bati(3) + ist(0.03), kosul("kurum", 40) + "NOT = { has_idea = t45_sansur }")])
+KASA_KARAR = []
 for k, ad, acik, bedel, etki, sart, tek in [
  ("borc_al", "Bir Kredi Daha", "Faiz satırı küçük puntoyla yazılmış. Bakan gözlüğünü evde unutmuş.", 15, borc(13) + gecim(-10) + bina(343, "infrastructure"), kosul("borc", 78, False) + kosul("bati", 30), 240),
  ("borc_ode", "Krom ve Tütün Gemisi", "Gemi dolu gitti. Dönüşte ambarda bir makbuz, kahvede kahve yok.", 40, borc(-9) + gecim(4), kosul("borc", 15), 200),
  ("kemer", "Resmî Arabaları Sat", "On dört müdür otobüse bindi. Şoförler otobüste de önde oturdu.", 45, borc(-5) + kurum(1) + gecim(-1), kosul("borc", 25), 365)]:
-    karar("t45_duzen", "t45_dz_" + k, ad, acik, bedel, etki, "", sart, tekrar=tek, ai=1)
+    KASA_KARAR.append(("t45_dz_" + k, ad, acik, bedel, etki, sart, tek))   # icerik/baris.py Hazine kartına koyar
 
 # ---------------------------------------------------------------- Kabuk, borç, yer
 O("t45.401", "Bastonun Ucu", "Yeni Cumhurbaşkanı trenden indi. Partiler üstü olması beklenen makamda, elinde üstünde parti arması olan bastonu, kalabalığa sırayla gösteriyor: şuraya fabrika, buraya köprü, sana kredi. Her işaretten sonra alkış. Yaşlı bir köylü bastonun ucunu takip etti; en son kendisine döndü, telaşlandı.\\n\\nAkşam kompartımanda Başbakan gazeteleri okuyor. İnsanlar onu sahiden seviyor. Kendini liberal biliyor, altında da sahiden imzalar var: af, ithalat serbestisi, ezan. Bir muharrir fabrikanın yerini sormuş. Kenarına not düştü: “Kim bu?”", [

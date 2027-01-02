@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Üretilen betiği küçük bir yorumlayıcıyla oynatır: aylık döngü, takvim olayları, kararlar ve ana dertler.
 Oyunun yerine geçmez (odak, savaş, ittifak yok; bilmediği koşulu yanlış sayar). Amacı: iyi oynayanla ihmal edenin ayrıldığını görmek.
-python3 arac/oynat.py [tohum sayısı]"""
+python3 arac/oynat.py [tohum sayısı] [oyuncu tipi 0-3]"""
 import random, re, sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -29,6 +29,7 @@ KARAR = {k: v for _, _, kat in oku("common/decisions/t45_kararlar.txt") for k, _
 KATEGORI = {k: v for k, _, v in oku("common/decisions/categories/t45_kategoriler.txt")}
 BASLIK = {k: al(KATEGORI.get(a, []), "visible", []) for a, _, kat in oku("common/decisions/t45_kararlar.txt") for k, _, v in kat}
 BAS = date(1945, 6, 7)
+KANUN = "undisturbed_isolation isolation civilian_economy low_economic_mobilisation partial_economic_mobilisation war_economy tot_economic_mobilisation".split()
 def gun(s): y, a, g = (list(map(int, s.split("."))) + [1, 1])[:3]; return date(y, a, g)
 class D:
     def __init__(s, tohum):
@@ -36,10 +37,12 @@ class D:
         s.pop = dict(democratic=.14, neutrality=.74, fascism=.06, communism=.06); s.ist = .51; s.gov = "neutrality"; s.kuy = []; s.gor = []; s.yapilan = {}; s.odak = {}  # odak: bittiği gün
         T = "".join(f.read_text("utf-8-sig") for f in (M / "history").rglob("*.txt")) + "".join(f.read_text("utf-8-sig") for f in (M / "common/bookmarks").glob("*.txt")) + "".join(f.read_text("utf-8-sig") for f in (M / "common/scripted_effects").glob("*.txt") if "t45_dogu = " in f.read_text("utf-8-sig"))
         for a, b in re.findall(r"set_variable = \{ (t45_\w+) = ([\d.]+) \}", T): s.v[a] = float(b)
-        s.e(ETKI["t45_surec_kur"])
-        for i in "t45_silah_altinda t45_milli_sef t45_karneli_yillar".split(): s.i[i] = None
+        for i in "t45_silah_altinda t45_milli_sef t45_karneli_yillar war_economy".split(): s.i[i] = None
+        s.v["t45_bg_yol"] = 1.; s.f["t45_bg_tmv"] = None; s.e(ETKI["t45_surec_kur"]); s.e(ETKI["t45_baris_hesap"])
         for l in re.findall(r"country_event = \{ id = (t45\.\d+) days = (\d+) \}", str((M / "common/scripted_effects/t45_dunya.txt").read_text())): s.kuy.append((BAS + timedelta(int(l[1])), l[0]))
     def say(s, x):
+        if x == "num_of_civilian_factories": return float(int(s.fab * .7))
+        if x == "deployed_army_manpower_k": return 600.
         try: return float(x)
         except ValueError: return s.v.get(x.replace("TUR.", ""), 0.)
     def k(s, a, hep=True):
@@ -88,6 +91,7 @@ class D:
                 else: s.f[al(v, "flag")] = s.t + timedelta(int(al(v, "days", 99999)))
             elif k == "clr_country_flag": s.f.pop(v, None)
             elif k == "set_global_flag" and isinstance(v, str): s.g.add(v)
+            elif k == "add_ideas" and v in KANUN: [s.i.pop(x, None) for x in KANUN]; s.i[v] = None
             elif k == "add_ideas": [s.i.setdefault(x, None) for x in ([v] if isinstance(v, str) else [z[2] for z in v])]
             elif k == "remove_ideas": s.i.pop(v, None)
             elif k == "add_timed_idea": s.i[al(v, "idea")] = s.t + timedelta(int(al(v, "days")))
@@ -123,8 +127,9 @@ def iyi(s, i, O):
         t = str(o); d = lambda v: sum(map(float, re.findall(rf"'{v}'\), \('value', '=', '([-\d.]+)'", t)))
         return d("t45_kurum") + .5 * d("t45_west") + .4 * d("t45_itibar") - d("t45_hard") - .8 * d("t45_soviet") - d("t45_subay") - .6 * d("t45_borc") - d("t45_dogu") - d("t45_azinlik") + .1 * ai(o)
     return max(O, key=puan)
-SIRA_IYI = ("t45_sh_jandarma t45_sh_yolvergisi t45_sh_ezan t45_dz_hakim t45_dz_seker t45_dz_memur t45_sb_mufettis t45_sb_surgun t45_sb_varlik t45_cz_kooperatif t45_dz_yol t45_sb_hastane t45_dz_universite t45_sb_ihracat t45_sb_vakif "
+SIRA_IYI = ("t45_bg_tmv t45_bg_terhis t45_bg_gevset t45_i_karneye_son t45_sh_jandarma t45_sh_yolvergisi t45_sh_ezan t45_dz_hakim t45_dz_seker t45_dz_memur t45_sb_mufettis t45_sb_surgun t45_sb_varlik t45_cz_kooperatif t45_dz_yol t45_sb_hastane t45_dz_universite t45_sb_ihracat t45_sb_vakif "
             "t45_cz_atlantik t45_dz_plan t45_cz_esit t45_cz_yurttas t45_dz_sendika t45_cz_maas t45_sb_kibris t45_sb_atolye t45_cz_pazar t45_cz_kanun t45_dz_yuksek t45_sb_silo t45_dz_borc_ode").split()
+SANDIK = "t45_sh_jandarma t45_sh_yolvergisi t45_sh_ezan".split()
 def oyna(tohum, sec, kararlar, son=date(1962, 2, 1), her_gun=None):
     s = D(tohum); bek = []; iz = {}
     while s.t < son:
@@ -135,11 +140,11 @@ def oyna(tohum, sec, kararlar, son=date(1962, 2, 1), her_gun=None):
             if x[1] in OLAY: s.olay(x[1], sec)
         if s.t.day == 1:
             s.e(ETKI["t45_aylik"]); s.pp = min(1000, s.pp + 42); s.fab += .12
-            if s.t == date(1946, 2, 1): s.i.pop("t45_silah_altinda", 0); s.i["t45_yarim_terhis"] = s.t + timedelta(500); s.v["t45_hard"] -= 6
+            if s.t == date(1946, 2, 1) and "t45_silah_altinda" in s.i: s.e(ETKI["t45_terhis_kademe"]); s.v["t45_hard"] -= 2   # odaktaki "Ne Kadar Terhis?" olayının tarihî seçeneği
             if s.t == date(1947, 1, 1): s.i.pop("t45_karneli_yillar", 0)
             for f_, d_ in (("t45_karneli_yillar", .003), ("t45_hileli_sandik", .012)):
                 if f_ in s.i: s.pop["democratic"] += d_; s.pop["neutrality"] -= d_
-            if s.t.month == 1: iz[s.t.year] = {k[4:]: round(s.v.get(k, 0)) for k in "t45_soviet t45_west t45_hard t45_borc t45_kurum t45_subay t45_dogu t45_azinlik t45_dpguc".split()} | dict(dem=round(s.pop["democratic"], 2), gov=s.gov[:3], rej=round(s.bop, 2), pp=round(s.pp), fab=round(s.fab))
+            if s.t.month == 1: iz[s.t.year] = {k[4:]: round(s.v.get(k, 0)) for k in "t45_soviet t45_west t45_hard t45_borc t45_bg_acik t45_bg_ordu t45_kurum t45_subay t45_dogu t45_azinlik t45_dpguc".split()} | dict(dem=round(s.pop["democratic"], 2), gov=s.gov[:3], rej=round(s.bop, 2), pp=round(s.pp), fab=round(s.fab))
         if s.t > BAS: s.e(ETKI.get("t45_gunluk", [])); s.e(ETKI.get("t45_ir_gunluk", [])); s.e(ETKI.get("t45_sc_gunluk", [])); s.e(ETKI.get("t45_mk_gunluk", []))
         if her_gun: her_gun(s)
         for k in kararlar:
@@ -153,10 +158,11 @@ def oyna(tohum, sec, kararlar, son=date(1962, 2, 1), her_gun=None):
     return s, iz
 if __name__ == "__main__":
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 20
-    for ad, sec, kr in (("İHMAL (tarihî seçenek, karar yok)", tarihi, []), ("İYİ HALK PARTİSİ, dörtler içeride", lambda s, i, O: O[0] if i == "t45.530" else iyi(s, i, O), SIRA_IYI), ("İYİ HALK PARTİSİ, DP serbest", iyi, SIRA_IYI), ("YALNIZ SANDIK HESABI", tarihi, SIRA_IYI[:3])):
+    for no, (ad, sec, kr) in enumerate((("İHMAL (tarihî seçenek, karar yok)", tarihi, []), ("İYİ HALK PARTİSİ, dörtler içeride", lambda s, i, O: O[0] if i == "t45.530" else iyi(s, i, O), SIRA_IYI), ("İYİ HALK PARTİSİ, DP serbest", iyi, SIRA_IYI), ("YALNIZ SANDIK HESABI", tarihi, SANDIK))):
+        if len(sys.argv) > 2 and int(sys.argv[2]) != no: continue   # tek oyuncu tipi: dördü ayrı süreçte koşulabilsin
         R = [oyna(i, sec, kr) for i in range(N)]; print("\n==", ad)
         for y in (1946, 1948, 1950, 1952, 1955, 1958, 1961): print(y, R[0][1][y])
         var = lambda i: sum(any(g[1] == i for g in s.gor) for s, _ in R) * 100 // N
-        print("biten dert %:", {d: sum(f"t45_bitti_{d}" in s.f for s, _ in R) * 100 // N for d in "moskova ekmek doviz hurriyet kisla dogu azinlik".split()})
+        print("biten dert %:", {d: sum(f"t45_bitti_{d}" in s.f for s, _ in R) * 100 // N for d in "moskova ekmek doviz hurriyet kisla dogu azinlik baris".split()}, [str(t) for t, i in R[0][0].gor if i in ("t45.8020", "t45.8021")], [(str(t)[:7], i[4:]) for t, i in R[0][0].gor if i[:5] == "t45.8" and len(i) == 8])
         print("ilk oyunda bitiş:", [(str(t), i) for t, i in R[0][0].gor if i in {f"t45.{n}" for n in range(500, 507)}])
         print("gelen olay %:", {n: var(f"t45.{n}") for n in (9, 540, 12, 530, 531, 15, 532, 533, 534, 21, 541, 351, 542, 175, 543, 407, 486, 411, 545, 415, 548, 416, 552, 553, 520, 521, 522, 60, 62, 70, 150, 151, 560, 561, *range(455, 463))})

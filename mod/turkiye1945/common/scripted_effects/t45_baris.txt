@@ -1,0 +1,541 @@
+# Savaştan barışa: icerik/baris.py ve baris_hesap.py üretir
+t45_baris_hesap = {
+	if = {
+		limit = {
+			check_variable = { var = t45_bg_yol value = 1 compare = less_than }
+		}
+		set_variable = { t45_bg_yol = 1 }
+	}
+	# Ordu: üç hâl, artı oyuncunun başlangıca göre büyüttüğü ya da küçülttüğü gerçek ordu
+	set_variable = { t45_bg_ordu = 300 }
+	if = {
+		limit = {
+			has_idea = t45_silah_altinda
+		}
+		set_variable = { t45_bg_ordu = 530 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_yarim_terhis
+		}
+		set_variable = { t45_bg_ordu = 400 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bg_izin
+			has_idea = t45_yarim_terhis
+		}
+		add_to_variable = { var = t45_bg_ordu value = -50 }
+	}
+	if = {
+		limit = {
+			date > 1951.1.1
+		}
+		add_to_variable = { var = t45_bg_ordu value = 30 }
+	}
+	if = {
+		limit = {
+			date > 1954.1.1
+		}
+		add_to_variable = { var = t45_bg_ordu value = 30 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_truman_yardimi
+		}
+		add_to_variable = { var = t45_bg_ordu value = -40 }
+	}
+	if = {
+		limit = {
+			is_in_faction_with = USA
+		}
+		add_to_variable = { var = t45_bg_ordu value = -20 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bg_olcu
+		}
+		set_variable = { t45_bg_ara = deployed_army_manpower_k }
+		subtract_from_variable = { var = t45_bg_ara value = t45_bg_ayag }
+		multiply_variable = { var = t45_bg_ara value = 0.6 }
+		clamp_variable = { var = t45_bg_ara min = -60 max = 200 }
+		add_to_variable = { var = t45_bg_ordu value = t45_bg_ara }
+	}
+	round_variable = t45_bg_ordu
+	set_variable = { t45_bg_gunluk = 640 }
+	if = {
+		limit = {
+			date > 1948.1.1
+		}
+		add_to_variable = { var = t45_bg_gunluk value = 30 }
+	}
+	if = {
+		limit = {
+			date > 1950.1.1
+		}
+		add_to_variable = { var = t45_bg_gunluk value = 30 }
+	}
+	if = {
+		limit = {
+			date > 1952.1.1
+		}
+		add_to_variable = { var = t45_bg_gunluk value = 35 }
+	}
+	if = {
+		limit = {
+			date > 1954.1.1
+		}
+		add_to_variable = { var = t45_bg_gunluk value = 35 }
+	}
+	if = {
+		limit = {
+			date > 1956.1.1
+		}
+		add_to_variable = { var = t45_bg_gunluk value = 35 }
+	}
+	if = {
+		limit = {
+			date > 1958.1.1
+		}
+		add_to_variable = { var = t45_bg_gunluk value = 35 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bg_kemer
+		}
+		add_to_variable = { var = t45_bg_gunluk value = -40 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bg_soz
+		}
+		add_to_variable = { var = t45_bg_gunluk value = 25 }
+	}
+	set_variable = { t45_bg_faiz = t45_borc }
+	multiply_variable = { var = t45_bg_faiz value = 1.5 }
+	round_variable = t45_bg_faiz
+	set_variable = { t45_bg_gider = t45_bg_ordu }
+	add_to_variable = { var = t45_bg_gider value = t45_bg_gunluk }
+	add_to_variable = { var = t45_bg_gider value = t45_bg_faiz }
+	set_variable = { t45_bg_gelir = 940 }
+	if = {
+		limit = {
+			has_country_flag = t45_bg_tmv
+		}
+		add_to_variable = { var = t45_bg_gelir value = 80 }
+	}
+	if = {
+		limit = {
+			has_idea = t45_yarim_terhis
+		}
+		add_to_variable = { var = t45_bg_gelir value = 20 }
+	}
+	if = {
+		limit = {
+			NOT = { has_idea = t45_silah_altinda }
+			NOT = { has_idea = t45_yarim_terhis }
+		}
+		add_to_variable = { var = t45_bg_gelir value = 50 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ihracat
+		}
+		add_to_variable = { var = t45_bg_gelir value = 35 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ithalat_acik
+		}
+		add_to_variable = { var = t45_bg_gelir value = 20 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ithalat_makine
+		}
+		add_to_variable = { var = t45_bg_gelir value = 10 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bg_kazanc
+		}
+		add_to_variable = { var = t45_bg_gelir value = 60 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bg_altin
+		}
+		add_to_variable = { var = t45_bg_gelir value = 60 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_yolvergisi_kalkti
+		}
+		add_to_variable = { var = t45_bg_gelir value = -15 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_idea = war_economy
+				has_idea = tot_economic_mobilisation
+			}
+		}
+		add_to_variable = { var = t45_bg_gelir value = -40 }
+	}
+	if = {
+		limit = {
+			has_idea = partial_economic_mobilisation
+		}
+		add_to_variable = { var = t45_bg_gelir value = -20 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_hard value = 60 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_bg_gelir value = -30 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_kurum value = 45 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_bg_gelir value = 25 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_bg_olcu
+		}
+		set_variable = { t45_bg_ara = num_of_civilian_factories }
+		subtract_from_variable = { var = t45_bg_ara value = t45_bg_baca }
+		multiply_variable = { var = t45_bg_ara value = 8 }
+		clamp_variable = { var = t45_bg_ara min = -80 max = 200 }
+		add_to_variable = { var = t45_bg_gelir value = t45_bg_ara }
+	}
+	round_variable = t45_bg_gelir
+	set_variable = { t45_bg_acik = t45_bg_gider }
+	subtract_from_variable = { var = t45_bg_acik value = t45_bg_gelir }
+	set_variable = { t45_bg_fazla = 0 }
+	subtract_from_variable = { var = t45_bg_fazla value = t45_bg_acik }
+	# Tahvil tasarrufu fabrikadan çeker; fazla veren Hazine inşaatı hızlandırır
+	set_variable = { t45_bg_yapi = 0 }
+	if = {
+		limit = {
+			check_variable = { t45_bg_yol = 1 }
+			check_variable = { var = t45_bg_acik value = 1 compare = greater_than_or_equals }
+		}
+		set_variable = { t45_bg_yapi = t45_bg_acik }
+		multiply_variable = { var = t45_bg_yapi value = -0.0006 }
+		clamp_variable = { var = t45_bg_yapi min = -0.2 max = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_bg_acik value = 0 compare = less_than }
+		}
+		set_variable = { t45_bg_yapi = t45_bg_acik }
+		multiply_variable = { var = t45_bg_yapi value = -0.0006 }
+		clamp_variable = { var = t45_bg_yapi min = 0 max = 0.08 }
+	}
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = t45_baris_dm } }
+		}
+		add_dynamic_modifier = { modifier = t45_baris_dm }
+	}
+	force_update_dynamic_modifier = yes
+}
+# Ordu bir basamak iner: silah altında, yarım terhis, barış kadrosu
+t45_terhis_kademe = {
+	custom_effect_tooltip = t45_bg_kademe_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				has_idea = t45_silah_altinda
+			}
+			remove_ideas = t45_silah_altinda
+			add_ideas = t45_yarim_terhis
+			set_country_flag = { flag = t45_bg_issiz days = 240 value = 1 }
+			set_country_flag = { flag = t45_bg_kura days = 365 value = 1 }
+			set_country_flag = t45_bg_terhis_oldu
+			if = {
+				limit = {
+					check_variable = { var = t45_ay value = 5 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 8 compare = less_than_or_equals }
+				}
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+			}
+			if = {
+				limit = {
+					NOT = {
+						OR = {
+							has_country_flag = t45_talep_kapandi
+							has_country_flag = t45_sovyet_anlasma
+							has_country_flag = t45_mm_sukunet
+							is_in_faction_with = USA
+						}
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { var = t45_soviet value = 60 compare = greater_than_or_equals }
+					}
+					add_to_variable = { var = t45_soviet value = 4 }
+					clamp_variable = { var = t45_soviet min = 0 max = 100 }
+					else = {
+						if = {
+							limit = {
+								check_variable = { var = t45_soviet value = 35 compare = greater_than_or_equals }
+							}
+							add_to_variable = { var = t45_soviet value = 2 }
+							clamp_variable = { var = t45_soviet min = 0 max = 100 }
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = t45_gz_zayif
+					}
+					add_to_variable = { var = t45_soviet value = 1 }
+					clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				}
+				if = {
+					limit = {
+						has_country_flag = t45_gz_hazir
+					}
+					add_to_variable = { var = t45_soviet value = -1 }
+					clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						has_idea = t45_yarim_terhis
+					}
+					if = {
+						limit = {
+							OR = {
+								has_country_flag = t45_bg_kura
+								date < 1946.9.1
+							}
+						}
+						set_country_flag = { flag = t45_bg_izin days = 365 value = 1 }
+						add_to_variable = { var = t45_hard value = -1 }
+						clamp_variable = { var = t45_hard min = 0 max = 100 }
+						else = {
+							remove_ideas = t45_yarim_terhis
+							add_ideas = t45_terhis
+							set_country_flag = { flag = t45_bg_issiz days = 240 value = 1 }
+							set_country_flag = { flag = t45_bg_kura days = 365 value = 1 }
+							set_country_flag = t45_bg_terhis_oldu
+							if = {
+								limit = {
+									check_variable = { var = t45_ay value = 5 compare = greater_than_or_equals }
+									check_variable = { var = t45_ay value = 8 compare = less_than_or_equals }
+								}
+								add_to_variable = { var = t45_hard value = -2 }
+								clamp_variable = { var = t45_hard min = 0 max = 100 }
+							}
+							if = {
+								limit = {
+									NOT = {
+										OR = {
+											has_country_flag = t45_talep_kapandi
+											has_country_flag = t45_sovyet_anlasma
+											has_country_flag = t45_mm_sukunet
+											is_in_faction_with = USA
+										}
+									}
+								}
+								if = {
+									limit = {
+										check_variable = { var = t45_soviet value = 60 compare = greater_than_or_equals }
+									}
+									add_to_variable = { var = t45_soviet value = 4 }
+									clamp_variable = { var = t45_soviet min = 0 max = 100 }
+									else = {
+										if = {
+											limit = {
+												check_variable = { var = t45_soviet value = 35 compare = greater_than_or_equals }
+											}
+											add_to_variable = { var = t45_soviet value = 2 }
+											clamp_variable = { var = t45_soviet min = 0 max = 100 }
+										}
+									}
+								}
+								if = {
+									limit = {
+										has_country_flag = t45_gz_zayif
+									}
+									add_to_variable = { var = t45_soviet value = 1 }
+									clamp_variable = { var = t45_soviet min = 0 max = 100 }
+								}
+								if = {
+									limit = {
+										has_country_flag = t45_gz_hazir
+									}
+									add_to_variable = { var = t45_soviet value = -1 }
+									clamp_variable = { var = t45_soviet min = 0 max = 100 }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		t45_gecim_yansit = yes
+		t45_baris_hesap = yes
+	}
+}
+# Kademesiz terhis: bütün kışla birden
+t45_terhis_tam = {
+	custom_effect_tooltip = t45_bg_tam_tt
+	hidden_effect = {
+		if = { limit = { has_idea = t45_silah_altinda } remove_ideas = t45_silah_altinda }
+		remove_ideas = t45_yarim_terhis
+		add_ideas = t45_terhis
+		set_country_flag = { flag = t45_bg_issiz days = 240 value = 1 }
+		set_country_flag = { flag = t45_bg_kura days = 365 value = 1 }
+		set_country_flag = t45_bg_terhis_oldu
+		if = {
+			limit = {
+				check_variable = { var = t45_ay value = 5 compare = greater_than_or_equals }
+				check_variable = { var = t45_ay value = 8 compare = less_than_or_equals }
+			}
+			add_to_variable = { var = t45_hard value = -2 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+		}
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_talep_kapandi
+						has_country_flag = t45_sovyet_anlasma
+						has_country_flag = t45_mm_sukunet
+						is_in_faction_with = USA
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var = t45_soviet value = 60 compare = greater_than_or_equals }
+				}
+				add_to_variable = { var = t45_soviet value = 4 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				else = {
+					if = {
+						limit = {
+							check_variable = { var = t45_soviet value = 35 compare = greater_than_or_equals }
+						}
+						add_to_variable = { var = t45_soviet value = 2 }
+						clamp_variable = { var = t45_soviet min = 0 max = 100 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = t45_gz_zayif
+				}
+				add_to_variable = { var = t45_soviet value = 1 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+			}
+			if = {
+				limit = {
+					has_country_flag = t45_gz_hazir
+				}
+				add_to_variable = { var = t45_soviet value = -1 }
+				clamp_variable = { var = t45_soviet min = 0 max = 100 }
+			}
+		}
+		t45_gecim_yansit = yes
+		t45_baris_hesap = yes
+	}
+}
+t45_celp_kademe = {
+	custom_effect_tooltip = t45_bg_celp_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				has_idea = t45_yarim_terhis
+			}
+			remove_ideas = t45_yarim_terhis
+			add_ideas = t45_silah_altinda
+			clr_country_flag = t45_bg_izin
+			add_to_variable = { var = t45_soviet value = -3 }
+			clamp_variable = { var = t45_soviet min = 0 max = 100 }
+			else = {
+				if = {
+					limit = {
+						NOT = { has_idea = t45_silah_altinda }
+					}
+					if = { limit = { has_idea = t45_terhis } remove_ideas = t45_terhis }
+					add_ideas = t45_yarim_terhis
+					add_to_variable = { var = t45_soviet value = -3 }
+					clamp_variable = { var = t45_soviet min = 0 max = 100 }
+				}
+			}
+		}
+		t45_gecim_yansit = yes
+		t45_baris_hesap = yes
+	}
+}
+# İktisat kanunu birer basamak iner ya da çıkar
+t45_bg_kanun_in = {
+	if = {
+		limit = {
+			OR = {
+				has_idea = war_economy
+				has_idea = tot_economic_mobilisation
+			}
+		}
+		add_ideas = partial_economic_mobilisation
+		else = {
+			if = {
+				limit = {
+					has_idea = partial_economic_mobilisation
+				}
+				add_ideas = low_economic_mobilisation
+				else = {
+					if = {
+						limit = {
+							has_idea = low_economic_mobilisation
+						}
+						add_ideas = civilian_economy
+					}
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		t45_baris_hesap = yes
+	}
+}
+t45_bg_kanun_cik = {
+	if = {
+		limit = {
+			OR = {
+				has_idea = civilian_economy
+				has_idea = undisturbed_isolation
+				has_idea = isolation
+			}
+		}
+		add_ideas = low_economic_mobilisation
+		else = {
+			if = {
+				limit = {
+					has_idea = low_economic_mobilisation
+				}
+				add_ideas = partial_economic_mobilisation
+				else = {
+					if = {
+						limit = {
+							has_idea = partial_economic_mobilisation
+						}
+						add_ideas = war_economy
+					}
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		t45_baris_hesap = yes
+	}
+}

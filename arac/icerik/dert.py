@@ -8,6 +8,7 @@ import dsl
 from dsl import *
 from icerik.toprak_oy import TOPRAK_DP, DEGIL_COK
 from icerik.secim_oy import SECIM_DP
+from icerik.baris_hesap import GEC, DOV, GUC
 from icerik.temel import BARIS, _DEM, _TEK, _NKOM, _NFAS, _BAR, _b, _nb
 from icerik.odaklar import iktidar, parti
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT, SOVY
@@ -50,12 +51,12 @@ DERT = {  # ad, değişken, yüksek mi kötü, eşik, ek koşul (metin, koşul),
     ("date > 1947.6.1\n", -1, "Moskova'nın başı başka yerde"), (vu("t45_west", 50), -0.7, "Batı'nın güveni"), (vu("t45_west", 75), -0.8, "Batı'nın tam güveni"), ("is_in_faction_with = USA\n", -2, "Atlantik Paktı"), (_b("t45_sovyet_anlasma"), -2, "Moskova'yla anlaşma"),
     ("has_idea = t45_silah_altinda\n", -0.6, "Silah altındaki kuşak"), ("has_global_flag = t45_sscb_dagildi\n", -4, "Karşında artık o devlet yok")], False),
  "ekmek": ("Ekmek ve Toprak", "t45_hard", True, 20, "", "", "Karne, kira, öküz, tapu. Köylünün toprağı az, şehirlinin ekmeği pahalı.", [
-    ("has_idea = t45_silah_altinda\n", 1.2, "Tarlanın erkeği kışlada"), ("has_idea = t45_yarim_terhis\n", 0.5, "Terhis yarım kaldı"), ("has_idea = t45_karneli_yillar\n", 0.3, "Karne sürüyor"),
+    *GEC,
     ("date > 1954.6.1\n" + _nb("t45_silo"), 0.5, "Ambarsız kuraklık: 1954'ten sonra"), (vu("t45_borc", 50), 0.3, "Borçla alınan mal pahalı"), (_b("t45_kolay_fiyat"), 0.4, "Fiyat polisi malı karaborsaya itti"),
-    (YOLV, 0.2, "Yol vergisi: ödeyemeyen yolda çalışıyor"), ("NOT = {\n" + gir(GEVSEK) + "\n}\n", 1, "Topraksız köylü, iki ailenin bir öküzü"), ("date > 1950.1.1\n" + _nb("t45_cozum_ekmek"), 0.5, "Köyden şehre göç: kira, su, yol"), ("", -0.7, "Barış"), ("date > 1947.1.1\n", -0.3, "Ticaret açılıyor"), ("date > 1948.7.4\n", -0.4, "Dış yardım yılları"), (GEVSEK, -0.3, "Toprak işleyenin"), ("has_idea = t45_bolluk\n", -0.5, "İyi yağmur")], False),
+    (YOLV, 0.2, "Yol vergisi: ödeyemeyen yolda çalışıyor"), ("NOT = {\n" + gir(GEVSEK) + "\n}\n", 1, "Topraksız köylü, iki ailenin bir öküzü"), ("date > 1950.1.1\n" + _nb("t45_cozum_ekmek"), 0.5, "Köyden şehre göç: kira, su, yol"), (GEVSEK, -0.3, "Toprak işleyenin"), ("has_idea = t45_bolluk\n", -0.5, "İyi yağmur")], False),
  "doviz": ("Fabrika ve Döviz", "t45_borc", True, 35, "42'den çok fabrika", "num_of_factories > 42\n", "Çiviyi dışarıdan alan ülke. Borçsuz ama fabrikasız da olunur, fabrikalı ama borçlu da. Dert, ikisini birden çözmek.", [
     ("has_idea = t45_marshall\n", 0.2, "Yardımın küçük puntolu satırı"), ("has_idea = t45_bolluk\n", 0.7, "Dolu vitrin, boşalan kasa"), (_b("t45_kolay_para"), 0.5, "Matbaada basılan para"), ("num_of_factories < 31\n", 0.15, "Çivi bile ithal"),
-    ("num_of_factories > 42\n", -0.2, "Kendi malını yapan atölyeler"), (_b("t45_ihracat"), -0.3, "Krom, tütün, dokuma satılıyor"), ("has_idea = t45_istikrar_programi\n", -1, "Kemer sıkma")], False),
+    ("num_of_factories > 42\n", -0.2, "Kendi malını yapan atölyeler"), (_b("t45_ihracat"), -0.3, "Krom, tütün, dokuma satılıyor"), ("has_idea = t45_istikrar_programi\n", -1, "Kemer sıkma"), *DOV], False),
  "hurriyet": ("Hürriyet ve Kurumlar", "t45_kurum", False, 70, "sansür ve Kabuk Demokrasi yok", "NOT = { has_idea = t45_sansur }\nNOT = { has_idea = t45_kabuk }\n", "Seçim yapmak bir gündür. Kaybedenin eve dönebilmesi kurumdur. Bu dertte yüksek sayı iyidir.", [
     ("has_idea = t45_sansur\n", 0.2, "Sansür"), ("has_idea = t45_kabuk\n", 0.1, "Kabuk Demokrasi"), (rj("<", -0.7), 0.15, "Demir yumruk"), (_b("t45_cunta"), 0.4, "Kışladan yönetim"), ("date > 1954.8.1\n" + vu("t45_kolay", 3), 0.15, "Üst üste seçilen Kolay Yollar"),
     (_TEK + "date > 1946.2.1\n" + _nb("t45_dp_kuruldu"), 0.2, "Karşında parti yok, kimse seni düzeltmiyor"), (vu("t45_kurum", 45) + _nb("t45_cozum_hurriyet"), 0.3, "Freni sevmeyen iktidar: 45'ten sonra direnç"), (vu("t45_kurum", 70) + _nb("t45_bitti_hurriyet"), 0.3, "70'ten sonra her basamak daha dik"), ("NOT = { has_idea = t45_kabuk }\n" + rj(">", -0.15), -0.15, "Alışan kurumlar"), (_b("t45_cozum_hurriyet"), -0.3, "Kurulan çözüm işliyor")], False),
@@ -110,7 +111,7 @@ ACIK_AGIZ, KISIK_AGIZ = "NOT = {\n\tOR = {\n" + gir(_KISIK, 2) + "\n\t}\n}\n", "
 DPS = [("", 10, "Yirmi yıllık iktidarın yorgunluğu"), (JAN + _nb("t45_jandarma_kayit"), 10, "Jandarma dayağı"), (JAN + _b("t45_jandarma_kayit"), 5, "Jandarma: dayağın artık kaydı var"), (YOLV, 10, "Yol vergisi"), (vu("t45_hard", 50), 15, "Pahalılık"), (vu("t45_hard", 30) + va("t45_hard", 50), 8, "Azalan pahalılık"),
        ("has_idea = t45_hileli_sandik\n", 18, "1946'nın sandığı"), ("has_idea = t45_sansur\n", 8, "Kapatılan gazete"), (rj("<", -0.3), 12, "Tek parti düzeni"), ("has_idea = t45_karneli_yillar\n", 6, "Karne"), (_nb("t45_ezan_serbest"), 7, "Ezan"),
        (ACIK_AGIZ + "has_stability > 0.8\n", -12, "Sakin memleket: kahvede siyaset değil hasat konuşuluyor"), (ACIK_AGIZ + "has_stability > 0.65\nNOT = { has_stability > 0.8 }\n", -7, "Düzen oturuyor"), (KISIK_AGIZ + "has_stability > 0.65\n", -7, "Sessiz memleket: kimse şikâyet etmiyor, çünkü soran yok"), ("has_stability < 0.35\n", 8, "Huzursuz memleket"),
-       *TOPRAK_DP, *SECIM_DP, ("date > 1950.6.1\n", 8, "Yıpranma: beşinci yıl"), ("date > 1954.6.1\n", 10, "Yıpranma: dokuzuncu yıl"), ("date > 1958.6.1\n", 10, "Yıpranma: on üçüncü yıl"), ("date > 1955.1.1\nhas_country_flag = t45_jandarma_cekildi\n", 12, "Çözülen dert unutulur: genç seçmen jandarma dayağını bilmiyor"),
+       *TOPRAK_DP, *GUC, *SECIM_DP, ("date > 1950.6.1\n", 8, "Yıpranma: beşinci yıl"), ("date > 1954.6.1\n", 10, "Yıpranma: dokuzuncu yıl"), ("date > 1958.6.1\n", 10, "Yıpranma: on üçüncü yıl"), ("date > 1955.1.1\nhas_country_flag = t45_jandarma_cekildi\n", 12, "Çözülen dert unutulur: genç seçmen jandarma dayağını bilmiyor"),
        (_b("t45_sehir_acik") + _nb("t45_bitti_sehir") + vu("t45_sehir", 50), 9, "Şehrin kenarında su bekleyenler"), (_b("t45_bitti_sehir"), -6, "Tapusunu alan mahalle"),
        (_b("t45_d_memur"), -8, "Partisiz memur"), (_b(CZ("ekmek")) + DEGIL_COK, -10, "Köyde çözülen toprak işi"), (_b("t45_dort_iceride"), -6, "Dördü de hâlâ senin partinde"), (_b(B("dogu")), -4, "Doğu'nun güveni")]
 # Talepler bir açılış derdidir: çözülmezse de sonsuza kadar sürmez, rafa kalkar; ama rafa kalkan dert ödül vermez

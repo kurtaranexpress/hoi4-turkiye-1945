@@ -16,6 +16,15 @@ t45_masada_secim = {
 t45_masada_moskova = {
 	has_country_flag = t45_mm_acik
 }
+t45_masada_baris = {
+	has_country_flag = t45_baris_acik
+	NOT = { has_country_flag = t45_bitti_baris }
+	NOT = { has_country_flag = t45_baris_gec }
+	OR = {
+		has_idea = t45_silah_altinda
+		t45_bg_kararda = yes
+	}
+}
 t45_kriz = {
 	OR = {
 		has_war = yes
@@ -34,6 +43,7 @@ t45_masa_yer = {
 				t45_masada_toprak = yes
 				t45_masada_secim = yes
 				t45_masada_moskova = yes
+				t45_masada_baris = yes
 			}
 		}
 		AND = {
@@ -44,6 +54,7 @@ t45_masa_yer = {
 					t45_masada_toprak = yes
 					t45_masada_secim = yes
 					t45_masada_moskova = yes
+					t45_masada_baris = yes
 				}
 			}
 		}

@@ -79,11 +79,11 @@ YARA = """if = {
 hidden_effect = { country_event = { id = t45.170 days = 300 } }
 """
 I = [
- ("bugday", "Ofis Buğdayı Piyasaya", "Toprak Mahsulleri Ofisi'nin ambarları açılıyor.", 50, gecim(-7), "", "", 180),
+ ("bugday", "Ofis Buğdayı Piyasaya", "Toprak Mahsulleri Ofisi'nin ambarları açılıyor.", 50, gecim(-5), "", "", 180),
  ("komur", "Zonguldak'tan Kömür Treni", "Ankara'nın sobalarına, hastanelere, fırınlara.", 35, gecim(-4), "", "", 180),
  ("af", "Basın Affı", "Kapatılan gazetelerin mühürleri sökülüyor.", 60, rejim(0.08) + bati(4) + fikir_sil("t45_sansur"), "", "", 365),
  ("sikiyonetim", "Sıkıyönetimi Uzat", "Altı ay daha. Hep altı ay daha.", 25, rejim(-0.1) + bati(-4) + fikir_ekle("t45_sansur") + ist(0.03), "NOT = { has_idea = t45_sansur }", "", 365),
- ("altin", "Merkez Bankası Altını", "Savaştan biriken iki yüz küsur ton. Birazını boz.", 30, gecim(-8) + bati(-2) + ist(-0.02), "", "", 540),
+ ("altin", "Merkez Bankası Altını", "Savaştan biriken iki yüz küsur ton. Birazını boz. Hazine'ye bir yıllığına nefes, çarşıya biraz mal.", 30, gecim(-4) + bati(-2) + ist(-0.02) + "custom_effect_tooltip = t45_bg_altin_tt\nhidden_effect = {\n\tset_country_flag = { flag = t45_bg_altin days = 365 value = 1 }\n\tt45_baris_hesap = yes\n}\n", "", "", 540),
  ("karneye_son", "Karneye Son", "Son karne defteri bir müzeye.", 70, fikir_sil("t45_karneli_yillar") + ist(0.04) + gecim(-3), "has_idea = t45_karneli_yillar", kosul("gecim", 45, False), 0),
  ("dis_gucler", "Suçu Dışarıda Ara", "Radyo her akşam aynı cümleyi kuruyor: arkasında dış güçler var. Bir süre işe yarıyor.", 15, ist(0.06) + pp(20) + "country_event = { id = t45.47 days = 200 }\n", "", "", 365),
  ("takas", "Romanya'yla Takas", "Pamuk ver, petrol al. Moskova bilecek.", 30, gecim(-4) + sov(-2) + bati(-2), "", "", 300),
@@ -91,7 +91,7 @@ I = [
  ("jest_vasington", "Washington'a Jest: Solu Topla", "Büyükelçilik listeyi istemedi. İstemesine de gerek kalmadı.", 40, bati(9) + pop("communism", -0.04) + rejim(-0.06) + YARA, "NOT = { has_government = communism }\nNOT = { has_country_flag = t45_yol_sosyalist }", "", 0),
  ("subay_lojman", "Subay Lojmanları", "Ankara'da ve Erzurum'da sıra sıra taş ev. Anahtarı bir yüzbaşının eşi teslim alıyor.", 60, subay(-14) + gecim(3), "", "", 365),
 ]
-for k, a, d, b, e, g, ko, t in I: karar("t45_ic", "t45_i_" + k, a, d, b, e, g, ko, tekrar=t, bir_kez=(t == 0), ai=3)
+for k, a, d, b, e, g, ko, t in I: karar("t45_baris" if k in ("bugday", "altin", "karneye_son") else "t45_ic", "t45_i_" + k, a, d, b, e, g, ko, tekrar=t, bir_kez=(t == 0), ai=3)
 
 # --- Kültür
 C = [

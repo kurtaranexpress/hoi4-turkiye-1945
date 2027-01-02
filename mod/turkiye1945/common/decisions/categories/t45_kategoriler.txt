@@ -38,7 +38,10 @@ t45_dr_doviz = {
 	priority = 178
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
-	visible = { date > 1946.5.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_doviz } }
+	visible = { OR = {
+	has_country_flag = t45_bg_eylul
+	date > 1947.1.1
+} has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_doviz } }
 }
 t45_dr_hurriyet = {
 	icon = t45_dert_hurriyet
@@ -484,6 +487,13 @@ t45_ysk_kursu_1 = {
 	visible_when_empty = yes
 	allowed = { original_tag = TUR }
 	visible = { has_global_flag = t45_active NOT = { has_government = communism } NOT = { has_government = fascism } has_country_flag = t45_yol_turan NOT = { has_country_flag = t45_cunta } has_country_flag = t45_ys_kursu_1 NOT = { has_country_flag = t45_ys_kursu_1_g } has_country_flag = t45_ys_kursu_1_b }
+}
+t45_baris = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
 }
 t45_partiler = {
 	icon = t45_sandik

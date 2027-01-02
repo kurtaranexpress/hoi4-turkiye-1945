@@ -100,7 +100,7 @@ O("t45.16", "7 Ağustos: Sovyet Notası", "Moskova Boğazlar için beş maddelik
     "t": "Nota karşısında uyanan devletin önünde iki yıllık bir Türkçü uyarısı duruyordu.",
     "s": "Moskova'nın her notası Türkiye'de bir sendikanın kapısına kilit oldu."})
 O("t45.17", "7 Eylül Kararları", "Hükümet ilk büyük devalüasyonu ilan etti. Dolar 131 kuruştan 280 kuruşa çıktı, ithalat serbestleşti. Resmî gerekçe ihracattı, uluslararası kuruluşlara katılma hazırlığı da sayıldı.", [
-    ("Acı ilaç.", gecim(8) + bati(6), 12), ("İthalatı açma, yalnızca kuru düzelt.", gecim(4) + bati(2) + pp(-25), 5), ("Devalüasyon yok.", bati(-6) + gecim(2) + pp(40), 2)], P + "industry")
+    ("Acı ilaç.", bayrak("t45_bg_eylul") + bayrak("t45_ithalat_acik") + gecim(6) + bati(6), 12), ("İthalatı açma, yalnızca kuru düzelt.", bayrak("t45_bg_eylul") + gecim(4) + bati(2) + pp(-25), 5), ("Devalüasyon yok.", bayrak("t45_bg_eylul") + bati(-6) + gecim(2) + pp(40), 2)], P + "industry")
 O("t45.18", "Markopaşa", "Sabahattin Ali, Aziz Nesin, Rıfat Ilgaz ve çizer Mustafa Uykusuz'un haftalık mizah gazetesi altı bin basılıp altıncı sayısında yetmiş bini buldu. Kapatıldıkça adı değişiyor: Malumpaşa, Merhumpaşa, Alibaba. Künyesinde şu yazıyor: “Yazarları hapishanede olmadığı zamanlarda çıkar.”", [
     ("Gülmek serbest.", bayrak("t45_markopasa") + rejim(0.06) + ist(0.02) + pp(-25), 5), ("Topla.", bayrak("t45_markopasa") + rejim(-0.06) + pop("communism", 0.02), 10)], E_ + "journalists_speech")
 DPYOK = "NOT = { has_country_flag = t45_dp_kuruldu }\n"   # Demokrat Parti'nin hiç kurulmadığı ülke
@@ -217,8 +217,8 @@ O("t45.36", "Şafak 04.30", "Ankara'da iki bölük yola çıktı. Harbiye'nin ı
     ("Atsız'ı Çankaya'ya çıkarın, kışla kışlada kalsın.", iktidar("fascism", "atsiz_l", False) + fikir_sil("t45_milli_sef") + ist(-0.2) + bati(-15) + rejim(-0.2), 3, "fascism > 0.35\nhas_country_flag = t45_kislada_ant"),
     ("Geri dönün. Böyle kazanılan vatan kalmaz.", ulku(-20) + rejim(0.05), 2)], P + "turkish_soldiers")
 O("t45.37", "Ne Kadar Terhis?", "Kışlalarda yarım milyonun çok üstünde asker var. Hazine her ay kanıyor, köy çift sürecek el bekliyor, sınırın öbür yanında Kızıl Ordu.", [
-    ("Kademeli. Önce yaşlı tertipler.", fikir_sil("t45_silah_altinda") + fikir_ekle("t45_yarim_terhis") + gecim(-6) + sov(3), 14),
-    ("Hepsi evine.", fikir_sil("t45_silah_altinda") + fikir_ekle("t45_terhis") + gecim(-14) + sov(10) + ist(0.06), 4, "NOT = { " + kosul("sov", 60).strip() + " }"),
+    ("Kademeli. Önce yaşlı tertipler.", "t45_terhis_kademe = yes\n" + gecim(-2), 14),
+    ("Hepsi evine.", "t45_terhis_tam = yes\n" + gecim(-4) + sov(4) + ist(0.04), 4, "NOT = { " + kosul("sov", 60).strip() + " }"),
     ("Kimse. Sınır bekleyecek.", gecim(4) + sov(-4) + sd(0.04), 4)], P + "turkish_soldiers")
 
 # ============ KOMŞULAR ============
@@ -290,7 +290,7 @@ O("t45.70", "Şeker Kaç Lira?", "Şeker, kömür, gazyağı. Vitrinde var, cept
 O("t45.71", "Boş Tencere", "İzmir'de tütün işçisi, Adana'da ırgat, Zonguldak'ta madenci aynı hafta iş bıraktı. Grev yasak. Bunu onlar da biliyor.", [
     ("Masaya otur.", gecim(-12) + pp(-80) + rejim(0.06) + ist(0.03), 10), ("Jandarmayı gönder.", gecim(-3) + ist(-0.1) + rejim(-0.1) + pop("communism", 0.06) + bati(-3), 6), ("Ekmeği karneyle değil, bedavaya dağıt.", gecim(-16) + pp(-120) + ist(0.02), 3)], E_ + "generic_strike")
 O("t45.72", "Dördüncü Yılında Bir Er", "Erzurum'dan bir mektup, sansür damgalı: “Anam, tarla ne oldu, öküz öldü mü? Bize bu sene de gideceksin dediler, gitmedik.”", [
-    ("Terhisi hızlandır.", fikir_sil("t45_silah_altinda") + fikir_ekle("t45_yarim_terhis") + gecim(-5) + sov(4), 10), ("Maaşa zam, sofraya et.", gecim(3) + ist(0.04) + pp(-30), 6), ("Mektubu gönderme.", ist(-0.05) + rejim(-0.03), 2)], P + "turkish_soldiers")
+    ("Terhisi hızlandır.", "t45_terhis_kademe = yes\n" + gecim(-2), 10), ("Maaşa zam, sofraya et.", gecim(3) + ist(0.04) + pp(-30), 6), ("Mektubu gönderme.", ist(-0.05) + rejim(-0.03), 2)], P + "turkish_soldiers")
 
 # ============ ÜLKÜLER: AÇILIŞ, ENGELLER, VARIŞ ============
 AC = [("Ülkü: Aydınlanma Cumhuriyeti", "Bir öğretmen Hasanoğlan'da taş taşıyor, akşam aynı taşın üstüne çıkıp Gogol oynuyor. Bu ülke bir gün böyle olabilir mi? Ağa buna gülüyor. Vekil buna bakmıyor. Öğretmen ertesi sabah yine taş taşıyor.", "Taşı birlikte taşıyacağız."),

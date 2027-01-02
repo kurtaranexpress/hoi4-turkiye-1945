@@ -768,144 +768,6 @@ t45_duzen = {
 		ai_will_do = { factor = 3 }
 	}
 
-	t45_dz_borc_al = {
-		icon = generic_decision
-		cost = 15
-		fire_only_once = no
-		available = {
-			custom_trigger_tooltip = { tooltip = t45_borc_alt78_tt check_variable = { var = t45_borc value = 78 compare = less_than } }
-			custom_trigger_tooltip = { tooltip = t45_bati_ust30_tt check_variable = { var = t45_west value = 30 compare = greater_than_or_equals } }
-		}
-		days_re_enable = 240
-		visible = {
-			date > 1946.9.7
-			check_variable = { var = t45_borc value = 78 compare = less_than }
-			check_variable = { var = t45_west value = 30 compare = greater_than_or_equals }
-		}
-		complete_effect = {
-			hidden_effect = {
-				set_variable = { t45_yeni_is = 16 }
-				set_variable = { t45_yeni_gun = 11 }
-				t45_is_ekle = yes
-			}
-			if = {
-				limit = { NOT = { has_country_flag = t45_sb_5675 } }
-				custom_effect_tooltip = t45_sonuc_gelir
-			}
-			hidden_effect = {
-				set_country_flag = t45_sb_5675
-				country_event = { id = t45.5675 days = 11 }
-			}
-			custom_effect_tooltip = t45_borc_p13_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_borc value = 13 }
-				clamp_variable = { var = t45_borc min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-			custom_effect_tooltip = t45_gecim_m10_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -10 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-			343 = {
-				if = {
-					limit = { is_owned_by = TUR }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-		}
-		ai_will_do = { factor = 1 }
-	}
-
-	t45_dz_borc_ode = {
-		icon = generic_decision
-		cost = 40
-		fire_only_once = no
-		available = {
-			custom_trigger_tooltip = { tooltip = t45_borc_ust15_tt check_variable = { var = t45_borc value = 15 compare = greater_than_or_equals } }
-		}
-		days_re_enable = 200
-		visible = {
-			check_variable = { var = t45_borc value = 15 compare = greater_than_or_equals }
-		}
-		complete_effect = {
-			hidden_effect = {
-				set_variable = { t45_yeni_is = 17 }
-				set_variable = { t45_yeni_gun = 11 }
-				t45_is_ekle = yes
-			}
-			if = {
-				limit = { NOT = { has_country_flag = t45_sb_5680 } }
-				custom_effect_tooltip = t45_sonuc_gelir
-			}
-			hidden_effect = {
-				set_country_flag = t45_sb_5680
-				country_event = { id = t45.5680 days = 11 }
-			}
-			custom_effect_tooltip = t45_borc_m9_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_borc value = -9 }
-				clamp_variable = { var = t45_borc min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-			custom_effect_tooltip = t45_gecim_p4_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_hard value = 4 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-		}
-		ai_will_do = { factor = 1 }
-	}
-
-	t45_dz_kemer = {
-		icon = generic_decision
-		cost = 45
-		fire_only_once = no
-		available = {
-			custom_trigger_tooltip = { tooltip = t45_borc_ust25_tt check_variable = { var = t45_borc value = 25 compare = greater_than_or_equals } }
-		}
-		days_re_enable = 365
-		visible = {
-			check_variable = { var = t45_borc value = 40 compare = greater_than_or_equals }
-		}
-		complete_effect = {
-			hidden_effect = {
-				set_variable = { t45_yeni_is = 18 }
-				set_variable = { t45_yeni_gun = 11 }
-				t45_is_ekle = yes
-			}
-			if = {
-				limit = { NOT = { has_country_flag = t45_sb_5685 } }
-				custom_effect_tooltip = t45_sonuc_gelir
-			}
-			hidden_effect = {
-				set_country_flag = t45_sb_5685
-				country_event = { id = t45.5685 days = 11 }
-			}
-			custom_effect_tooltip = t45_borc_m5_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_borc value = -5 }
-				clamp_variable = { var = t45_borc min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-			custom_effect_tooltip = t45_kurum_p1_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_kurum value = 1 }
-				clamp_variable = { var = t45_kurum min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-			custom_effect_tooltip = t45_gecim_m1_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -1 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-		}
-		ai_will_do = { factor = 1 }
-	}
-
 	t45_kolay_gazete = {
 		icon = generic_decision
 		cost = 0
@@ -916,7 +778,7 @@ t45_duzen = {
 		days_re_enable = 240
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 19 }
+				set_variable = { t45_yeni_is = 16 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -956,7 +818,7 @@ t45_duzen = {
 		days_re_enable = 400
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 20 }
+				set_variable = { t45_yeni_is = 17 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -996,7 +858,7 @@ t45_duzen = {
 		days_re_enable = 300
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 21 }
+				set_variable = { t45_yeni_is = 18 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -1570,7 +1432,7 @@ t45_kuzey = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 22 }
+				set_variable = { t45_yeni_is = 19 }
 				set_variable = { t45_yeni_gun = 20 }
 				t45_is_ekle = yes
 			}
@@ -1606,7 +1468,7 @@ t45_kuzey = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 23 }
+				set_variable = { t45_yeni_is = 20 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -1659,7 +1521,7 @@ t45_kuzey = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 24 }
+				set_variable = { t45_yeni_is = 21 }
 				set_variable = { t45_yeni_gun = 5 }
 				t45_is_ekle = yes
 			}
@@ -1689,7 +1551,7 @@ t45_kuzey = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 25 }
+				set_variable = { t45_yeni_is = 22 }
 				set_variable = { t45_yeni_gun = 13 }
 				t45_is_ekle = yes
 			}
@@ -1735,7 +1597,7 @@ t45_kuzey = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 26 }
+				set_variable = { t45_yeni_is = 23 }
 				set_variable = { t45_yeni_gun = 13 }
 				t45_is_ekle = yes
 			}
@@ -1791,7 +1653,7 @@ t45_kuzey = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 27 }
+				set_variable = { t45_yeni_is = 24 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -1873,7 +1735,7 @@ t45_kuzey = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 28 }
+				set_variable = { t45_yeni_is = 25 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -1925,7 +1787,7 @@ t45_dr_moskova = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 29 }
+				set_variable = { t45_yeni_is = 26 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -1968,7 +1830,7 @@ t45_dr_moskova = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 30 }
+				set_variable = { t45_yeni_is = 27 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -2013,7 +1875,7 @@ t45_dr_moskova = {
 		days_remove = 210
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 31 }
+				set_variable = { t45_yeni_is = 28 }
 				set_variable = { t45_yeni_gun = 210 }
 				t45_is_ekle = yes
 			}
@@ -2078,7 +1940,7 @@ t45_dr_moskova = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 32 }
+				set_variable = { t45_yeni_is = 29 }
 				set_variable = { t45_yeni_gun = 18 }
 				t45_is_ekle = yes
 			}
@@ -2112,7 +1974,7 @@ t45_dr_ekmek = {
 		days_remove = 144
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 33 }
+				set_variable = { t45_yeni_is = 30 }
 				set_variable = { t45_yeni_gun = 144 }
 				t45_is_ekle = yes
 			}
@@ -2162,7 +2024,7 @@ t45_dr_ekmek = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 34 }
+				set_variable = { t45_yeni_is = 31 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -2211,7 +2073,7 @@ t45_dr_ekmek = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 35 }
+				set_variable = { t45_yeni_is = 32 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -2252,7 +2114,7 @@ t45_dr_ekmek = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 36 }
+				set_variable = { t45_yeni_is = 33 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -2310,7 +2172,7 @@ t45_dr_ekmek = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 37 }
+				set_variable = { t45_yeni_is = 34 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -2348,7 +2210,7 @@ t45_dr_doviz = {
 		days_remove = 162
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 38 }
+				set_variable = { t45_yeni_is = 35 }
 				set_variable = { t45_yeni_gun = 162 }
 				t45_is_ekle = yes
 			}
@@ -2391,7 +2253,7 @@ t45_dr_doviz = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 39 }
+				set_variable = { t45_yeni_is = 36 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -2448,7 +2310,7 @@ t45_dr_doviz = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 40 }
+				set_variable = { t45_yeni_is = 37 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -2498,7 +2360,7 @@ t45_dr_doviz = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 41 }
+				set_variable = { t45_yeni_is = 38 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -2563,7 +2425,7 @@ t45_dr_doviz = {
 		days_remove = 450
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 42 }
+				set_variable = { t45_yeni_is = 39 }
 				set_variable = { t45_yeni_gun = 450 }
 				t45_is_ekle = yes
 			}
@@ -2628,7 +2490,7 @@ t45_dr_doviz = {
 		days_remove = 400
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 43 }
+				set_variable = { t45_yeni_is = 40 }
 				set_variable = { t45_yeni_gun = 400 }
 				t45_is_ekle = yes
 			}
@@ -2689,7 +2551,7 @@ t45_dr_hurriyet = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 44 }
+				set_variable = { t45_yeni_is = 41 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -2731,7 +2593,7 @@ t45_dr_hurriyet = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 45 }
+				set_variable = { t45_yeni_is = 42 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -2776,7 +2638,7 @@ t45_dr_hurriyet = {
 		days_remove = 480
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 46 }
+				set_variable = { t45_yeni_is = 43 }
 				set_variable = { t45_yeni_gun = 480 }
 				t45_is_ekle = yes
 			}
@@ -2826,7 +2688,7 @@ t45_dr_kisla = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 47 }
+				set_variable = { t45_yeni_is = 44 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -2861,7 +2723,7 @@ t45_dr_kisla = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 48 }
+				set_variable = { t45_yeni_is = 45 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -2906,7 +2768,7 @@ t45_dr_kisla = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 49 }
+				set_variable = { t45_yeni_is = 46 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -2955,7 +2817,7 @@ t45_dr_kisla = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 50 }
+				set_variable = { t45_yeni_is = 47 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -2999,7 +2861,7 @@ t45_dr_dogu = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 51 }
+				set_variable = { t45_yeni_is = 48 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -3038,7 +2900,7 @@ t45_dr_dogu = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 52 }
+				set_variable = { t45_yeni_is = 49 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -3086,7 +2948,7 @@ t45_dr_dogu = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 53 }
+				set_variable = { t45_yeni_is = 50 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -3137,7 +2999,7 @@ t45_dr_dogu = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 54 }
+				set_variable = { t45_yeni_is = 51 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -3199,7 +3061,7 @@ t45_dr_dogu = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 55 }
+				set_variable = { t45_yeni_is = 52 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -3255,7 +3117,7 @@ t45_dr_dogu = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 56 }
+				set_variable = { t45_yeni_is = 53 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -3311,7 +3173,7 @@ t45_dr_dogu = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 57 }
+				set_variable = { t45_yeni_is = 54 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -3376,7 +3238,7 @@ t45_dr_dogu = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 58 }
+				set_variable = { t45_yeni_is = 55 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -3425,7 +3287,7 @@ t45_dr_azinlik = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 59 }
+				set_variable = { t45_yeni_is = 56 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -3477,7 +3339,7 @@ t45_dr_azinlik = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 60 }
+				set_variable = { t45_yeni_is = 57 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -3526,7 +3388,7 @@ t45_dr_azinlik = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 61 }
+				set_variable = { t45_yeni_is = 58 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -3579,7 +3441,7 @@ t45_dr_azinlik = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 62 }
+				set_variable = { t45_yeni_is = 59 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -3625,7 +3487,7 @@ t45_dr_azinlik = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 63 }
+				set_variable = { t45_yeni_is = 60 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -3677,7 +3539,7 @@ t45_dr_azinlik = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 64 }
+				set_variable = { t45_yeni_is = 61 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -3733,7 +3595,7 @@ t45_dr_azinlik = {
 		days_remove = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 65 }
+				set_variable = { t45_yeni_is = 62 }
 				set_variable = { t45_yeni_gun = 365 }
 				t45_is_ekle = yes
 			}
@@ -3799,7 +3661,7 @@ t45_sandik = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 66 }
+				set_variable = { t45_yeni_is = 63 }
 				set_variable = { t45_yeni_gun = 12 }
 				t45_is_ekle = yes
 			}
@@ -3844,7 +3706,7 @@ t45_sandik = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 67 }
+				set_variable = { t45_yeni_is = 64 }
 				set_variable = { t45_yeni_gun = 12 }
 				t45_is_ekle = yes
 			}
@@ -3888,7 +3750,7 @@ t45_sandik = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 68 }
+				set_variable = { t45_yeni_is = 65 }
 				set_variable = { t45_yeni_gun = 10 }
 				t45_is_ekle = yes
 			}
@@ -3929,7 +3791,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 69 }
+				set_variable = { t45_yeni_is = 66 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -3959,7 +3821,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 70 }
+				set_variable = { t45_yeni_is = 67 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -3989,7 +3851,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 71 }
+				set_variable = { t45_yeni_is = 68 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4020,7 +3882,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 72 }
+				set_variable = { t45_yeni_is = 69 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4049,7 +3911,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 73 }
+				set_variable = { t45_yeni_is = 70 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4079,7 +3941,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 74 }
+				set_variable = { t45_yeni_is = 71 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4110,7 +3972,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 75 }
+				set_variable = { t45_yeni_is = 72 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4138,7 +4000,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 76 }
+				set_variable = { t45_yeni_is = 73 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4167,7 +4029,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 77 }
+				set_variable = { t45_yeni_is = 74 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4195,7 +4057,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 78 }
+				set_variable = { t45_yeni_is = 75 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4226,7 +4088,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 79 }
+				set_variable = { t45_yeni_is = 76 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4257,7 +4119,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 80 }
+				set_variable = { t45_yeni_is = 77 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4286,7 +4148,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 81 }
+				set_variable = { t45_yeni_is = 78 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4314,7 +4176,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 82 }
+				set_variable = { t45_yeni_is = 79 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4343,7 +4205,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 83 }
+				set_variable = { t45_yeni_is = 80 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4374,7 +4236,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 84 }
+				set_variable = { t45_yeni_is = 81 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4402,7 +4264,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 85 }
+				set_variable = { t45_yeni_is = 82 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4436,7 +4298,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 86 }
+				set_variable = { t45_yeni_is = 83 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4470,7 +4332,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 87 }
+				set_variable = { t45_yeni_is = 84 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4502,7 +4364,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 88 }
+				set_variable = { t45_yeni_is = 85 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4529,7 +4391,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 89 }
+				set_variable = { t45_yeni_is = 86 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4559,7 +4421,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 90 }
+				set_variable = { t45_yeni_is = 87 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4589,7 +4451,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 91 }
+				set_variable = { t45_yeni_is = 88 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4622,7 +4484,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 92 }
+				set_variable = { t45_yeni_is = 89 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4652,7 +4514,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 93 }
+				set_variable = { t45_yeni_is = 90 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -4682,7 +4544,7 @@ t45_dosya = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 94 }
+				set_variable = { t45_yeni_is = 91 }
 				set_variable = { t45_yeni_gun = 6 }
 				t45_is_ekle = yes
 			}
@@ -6074,7 +5936,7 @@ t45_ilk = {
 		days_remove = 12
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 95 }
+				set_variable = { t45_yeni_is = 92 }
 				set_variable = { t45_yeni_gun = 12 }
 				t45_is_ekle = yes
 			}
@@ -6097,7 +5959,7 @@ t45_ilk = {
 		days_remove = 21
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 96 }
+				set_variable = { t45_yeni_is = 93 }
 				set_variable = { t45_yeni_gun = 21 }
 				t45_is_ekle = yes
 			}
@@ -6121,7 +5983,7 @@ t45_ilk = {
 		days_remove = 35
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 97 }
+				set_variable = { t45_yeni_is = 94 }
 				set_variable = { t45_yeni_gun = 35 }
 				t45_is_ekle = yes
 			}
@@ -6144,7 +6006,7 @@ t45_ilk = {
 		days_remove = 24
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 98 }
+				set_variable = { t45_yeni_is = 95 }
 				set_variable = { t45_yeni_gun = 24 }
 				t45_is_ekle = yes
 			}
@@ -6167,7 +6029,7 @@ t45_ilk = {
 		days_remove = 18
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 99 }
+				set_variable = { t45_yeni_is = 96 }
 				set_variable = { t45_yeni_gun = 18 }
 				t45_is_ekle = yes
 			}
@@ -6190,7 +6052,7 @@ t45_ilk = {
 		days_remove = 9
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 100 }
+				set_variable = { t45_yeni_is = 97 }
 				set_variable = { t45_yeni_gun = 9 }
 				t45_is_ekle = yes
 			}
@@ -6214,7 +6076,7 @@ t45_ilk = {
 		days_remove = 30
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 101 }
+				set_variable = { t45_yeni_is = 98 }
 				set_variable = { t45_yeni_gun = 30 }
 				t45_is_ekle = yes
 			}
@@ -6238,7 +6100,7 @@ t45_ilk = {
 		days_remove = 21
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 102 }
+				set_variable = { t45_yeni_is = 99 }
 				set_variable = { t45_yeni_gun = 21 }
 				t45_is_ekle = yes
 			}
@@ -6261,7 +6123,7 @@ t45_refah = {
 		days_remove = 219
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 103 }
+				set_variable = { t45_yeni_is = 100 }
 				set_variable = { t45_yeni_gun = 219 }
 				t45_is_ekle = yes
 			}
@@ -6314,7 +6176,7 @@ t45_refah = {
 		days_remove = 219
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 104 }
+				set_variable = { t45_yeni_is = 101 }
 				set_variable = { t45_yeni_gun = 219 }
 				t45_is_ekle = yes
 			}
@@ -6367,7 +6229,7 @@ t45_refah = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 105 }
+				set_variable = { t45_yeni_is = 102 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -6401,7 +6263,7 @@ t45_refah = {
 		days_remove = 270
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 106 }
+				set_variable = { t45_yeni_is = 103 }
 				set_variable = { t45_yeni_gun = 270 }
 				t45_is_ekle = yes
 			}
@@ -6468,7 +6330,7 @@ t45_refah = {
 		days_remove = 162
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 107 }
+				set_variable = { t45_yeni_is = 104 }
 				set_variable = { t45_yeni_gun = 162 }
 				t45_is_ekle = yes
 			}
@@ -6513,7 +6375,7 @@ t45_refah = {
 		days_re_enable = 240
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 108 }
+				set_variable = { t45_yeni_is = 105 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -6546,7 +6408,7 @@ t45_refah = {
 		days_re_enable = 360
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 109 }
+				set_variable = { t45_yeni_is = 106 }
 				set_variable = { t45_yeni_gun = 300 }
 				t45_is_ekle = yes
 			}
@@ -6583,7 +6445,7 @@ t45_dr_sehir = {
 		days_remove = 144
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 110 }
+				set_variable = { t45_yeni_is = 107 }
 				set_variable = { t45_yeni_gun = 144 }
 				t45_is_ekle = yes
 			}
@@ -6631,7 +6493,7 @@ t45_dr_sehir = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 111 }
+				set_variable = { t45_yeni_is = 108 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -6674,7 +6536,7 @@ t45_dr_sehir = {
 		days_remove = 90
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 112 }
+				set_variable = { t45_yeni_is = 109 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -6720,7 +6582,7 @@ t45_dr_sehir = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 113 }
+				set_variable = { t45_yeni_is = 110 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -6764,7 +6626,7 @@ t45_dr_sehir = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 114 }
+				set_variable = { t45_yeni_is = 111 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -6815,7 +6677,7 @@ t45_dr_sehir = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 115 }
+				set_variable = { t45_yeni_is = 112 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -6867,7 +6729,7 @@ t45_dr_sehir = {
 		days_remove = 600
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 116 }
+				set_variable = { t45_yeni_is = 113 }
 				set_variable = { t45_yeni_gun = 600 }
 				t45_is_ekle = yes
 			}
@@ -6918,7 +6780,7 @@ t45_dr_ixyalniz = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 117 }
+				set_variable = { t45_yeni_is = 114 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -6954,7 +6816,7 @@ t45_dr_ixyalniz = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 118 }
+				set_variable = { t45_yeni_is = 115 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -6995,7 +6857,7 @@ t45_dr_ixyalniz = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 119 }
+				set_variable = { t45_yeni_is = 116 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7063,7 +6925,7 @@ t45_dr_ixyalniz = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 120 }
+				set_variable = { t45_yeni_is = 117 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -7117,7 +6979,7 @@ t45_dr_ixyalniz = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 121 }
+				set_variable = { t45_yeni_is = 118 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -7161,7 +7023,7 @@ t45_dr_ixkazanan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 122 }
+				set_variable = { t45_yeni_is = 119 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7202,7 +7064,7 @@ t45_dr_ixkazanan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 123 }
+				set_variable = { t45_yeni_is = 120 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7236,7 +7098,7 @@ t45_dr_ixkazanan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 124 }
+				set_variable = { t45_yeni_is = 121 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7304,7 +7166,7 @@ t45_dr_ixkazanan = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 125 }
+				set_variable = { t45_yeni_is = 122 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -7359,7 +7221,7 @@ t45_dr_ixkazanan = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 126 }
+				set_variable = { t45_yeni_is = 123 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -7400,7 +7262,7 @@ t45_dr_ixkapali = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 127 }
+				set_variable = { t45_yeni_is = 124 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7441,7 +7303,7 @@ t45_dr_ixkapali = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 128 }
+				set_variable = { t45_yeni_is = 125 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7477,7 +7339,7 @@ t45_dr_ixkapali = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 129 }
+				set_variable = { t45_yeni_is = 126 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7548,7 +7410,7 @@ t45_dr_ixkapali = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 130 }
+				set_variable = { t45_yeni_is = 127 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -7608,7 +7470,7 @@ t45_dr_ixkapali = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 131 }
+				set_variable = { t45_yeni_is = 128 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -7652,7 +7514,7 @@ t45_dr_ixdemirag = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 132 }
+				set_variable = { t45_yeni_is = 129 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7693,7 +7555,7 @@ t45_dr_ixdemirag = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 133 }
+				set_variable = { t45_yeni_is = 130 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7729,7 +7591,7 @@ t45_dr_ixdemirag = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 134 }
+				set_variable = { t45_yeni_is = 131 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7800,7 +7662,7 @@ t45_dr_ixdemirag = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 135 }
+				set_variable = { t45_yeni_is = 132 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -7865,7 +7727,7 @@ t45_dr_ixdemirag = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 136 }
+				set_variable = { t45_yeni_is = 133 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -7928,7 +7790,7 @@ t45_dr_ixmillet = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 137 }
+				set_variable = { t45_yeni_is = 134 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7963,7 +7825,7 @@ t45_dr_ixmillet = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 138 }
+				set_variable = { t45_yeni_is = 135 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -7994,7 +7856,7 @@ t45_dr_ixmillet = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 139 }
+				set_variable = { t45_yeni_is = 136 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8064,7 +7926,7 @@ t45_dr_ixmillet = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 140 }
+				set_variable = { t45_yeni_is = 137 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -8114,7 +7976,7 @@ t45_dr_ixmillet = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 141 }
+				set_variable = { t45_yeni_is = 138 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -8160,7 +8022,7 @@ t45_dr_ixbdogu = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 142 }
+				set_variable = { t45_yeni_is = 139 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8201,7 +8063,7 @@ t45_dr_ixbdogu = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 143 }
+				set_variable = { t45_yeni_is = 140 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8249,7 +8111,7 @@ t45_dr_ixbdogu = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 144 }
+				set_variable = { t45_yeni_is = 141 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8322,7 +8184,7 @@ t45_dr_ixbdogu = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 145 }
+				set_variable = { t45_yeni_is = 142 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -8388,7 +8250,7 @@ t45_dr_ixbdogu = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 146 }
+				set_variable = { t45_yeni_is = 143 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -8438,7 +8300,7 @@ t45_dr_ixbasyuce = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 147 }
+				set_variable = { t45_yeni_is = 144 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8473,7 +8335,7 @@ t45_dr_ixbasyuce = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 148 }
+				set_variable = { t45_yeni_is = 145 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8516,7 +8378,7 @@ t45_dr_ixbasyuce = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 149 }
+				set_variable = { t45_yeni_is = 146 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8593,7 +8455,7 @@ t45_dr_ixbasyuce = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 150 }
+				set_variable = { t45_yeni_is = 147 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -8651,7 +8513,7 @@ t45_dr_ixbasyuce = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 151 }
+				set_variable = { t45_yeni_is = 148 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -8698,7 +8560,7 @@ t45_dr_ixturan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 152 }
+				set_variable = { t45_yeni_is = 149 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8745,7 +8607,7 @@ t45_dr_ixturan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 153 }
+				set_variable = { t45_yeni_is = 150 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8787,7 +8649,7 @@ t45_dr_ixturan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 154 }
+				set_variable = { t45_yeni_is = 151 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -8864,7 +8726,7 @@ t45_dr_ixturan = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 155 }
+				set_variable = { t45_yeni_is = 152 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -8927,7 +8789,7 @@ t45_dr_ixturan = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 156 }
+				set_variable = { t45_yeni_is = 153 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -8988,7 +8850,7 @@ t45_dr_ixsosyalist = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 157 }
+				set_variable = { t45_yeni_is = 154 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9029,7 +8891,7 @@ t45_dr_ixsosyalist = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 158 }
+				set_variable = { t45_yeni_is = 155 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9060,7 +8922,7 @@ t45_dr_ixsosyalist = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 159 }
+				set_variable = { t45_yeni_is = 156 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9128,7 +8990,7 @@ t45_dr_ixsosyalist = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 160 }
+				set_variable = { t45_yeni_is = 157 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -9190,7 +9052,7 @@ t45_dr_ixsosyalist = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 161 }
+				set_variable = { t45_yeni_is = 158 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -9259,7 +9121,7 @@ t45_dr_ixuniforma = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 162 }
+				set_variable = { t45_yeni_is = 159 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9299,7 +9161,7 @@ t45_dr_ixuniforma = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 163 }
+				set_variable = { t45_yeni_is = 160 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9340,7 +9202,7 @@ t45_dr_ixuniforma = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 164 }
+				set_variable = { t45_yeni_is = 161 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9409,7 +9271,7 @@ t45_dr_ixuniforma = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 165 }
+				set_variable = { t45_yeni_is = 162 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -9472,7 +9334,7 @@ t45_dr_ixuniforma = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 166 }
+				set_variable = { t45_yeni_is = 163 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -9516,7 +9378,7 @@ t45_dr_ixhanedan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 167 }
+				set_variable = { t45_yeni_is = 164 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9557,7 +9419,7 @@ t45_dr_ixhanedan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 168 }
+				set_variable = { t45_yeni_is = 165 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9593,7 +9455,7 @@ t45_dr_ixhanedan = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 169 }
+				set_variable = { t45_yeni_is = 166 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9666,7 +9528,7 @@ t45_dr_ixhanedan = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 170 }
+				set_variable = { t45_yeni_is = 167 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -9715,7 +9577,7 @@ t45_dr_ixhanedan = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 171 }
+				set_variable = { t45_yeni_is = 168 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -9767,7 +9629,7 @@ t45_dr_ixyetim = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 172 }
+				set_variable = { t45_yeni_is = 169 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9802,7 +9664,7 @@ t45_dr_ixyetim = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 173 }
+				set_variable = { t45_yeni_is = 170 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9843,7 +9705,7 @@ t45_dr_ixyetim = {
 		days_remove = 108
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 174 }
+				set_variable = { t45_yeni_is = 171 }
 				set_variable = { t45_yeni_gun = 108 }
 				t45_is_ekle = yes
 			}
@@ -9911,7 +9773,7 @@ t45_dr_ixyetim = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 175 }
+				set_variable = { t45_yeni_is = 172 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -9961,7 +9823,7 @@ t45_dr_ixyetim = {
 		days_remove = 540
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 176 }
+				set_variable = { t45_yeni_is = 173 }
 				set_variable = { t45_yeni_gun = 540 }
 				t45_is_ekle = yes
 			}
@@ -10020,7 +9882,7 @@ t45_kusatma_kat = {
 		days_re_enable = 500
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 177 }
+				set_variable = { t45_yeni_is = 174 }
 				set_variable = { t45_yeni_gun = 120 }
 				t45_is_ekle = yes
 			}
@@ -10059,7 +9921,7 @@ t45_kusatma_kat = {
 		days_re_enable = 500
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 178 }
+				set_variable = { t45_yeni_is = 175 }
 				set_variable = { t45_yeni_gun = 120 }
 				t45_is_ekle = yes
 			}
@@ -10096,7 +9958,7 @@ t45_kusatma_kat = {
 		days_re_enable = 500
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 179 }
+				set_variable = { t45_yeni_is = 176 }
 				set_variable = { t45_yeni_gun = 120 }
 				t45_is_ekle = yes
 			}
@@ -10143,7 +10005,7 @@ t45_ysk_sosyalist_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 180 }
+				set_variable = { t45_yeni_is = 177 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10195,7 +10057,7 @@ t45_ysk_sosyalist_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 181 }
+				set_variable = { t45_yeni_is = 178 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10241,7 +10103,7 @@ t45_ysk_sosyalist_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 182 }
+				set_variable = { t45_yeni_is = 179 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -10288,7 +10150,7 @@ t45_ysk_sosyalist_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 183 }
+				set_variable = { t45_yeni_is = 180 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10334,7 +10196,7 @@ t45_ysk_sosyalist_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 184 }
+				set_variable = { t45_yeni_is = 181 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10380,7 +10242,7 @@ t45_ysk_sosyalist_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 185 }
+				set_variable = { t45_yeni_is = 182 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -10433,7 +10295,7 @@ t45_ysk_sosyalist_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 186 }
+				set_variable = { t45_yeni_is = 183 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10485,7 +10347,7 @@ t45_ysk_sosyalist_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 187 }
+				set_variable = { t45_yeni_is = 184 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10537,7 +10399,7 @@ t45_ysk_sosyalist_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 188 }
+				set_variable = { t45_yeni_is = 185 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -10584,7 +10446,7 @@ t45_ysk_sosyalist_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 189 }
+				set_variable = { t45_yeni_is = 186 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10636,7 +10498,7 @@ t45_ysk_sosyalist_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 190 }
+				set_variable = { t45_yeni_is = 187 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10694,7 +10556,7 @@ t45_ysk_sosyalist_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 191 }
+				set_variable = { t45_yeni_is = 188 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -10741,7 +10603,7 @@ t45_ysk_turan_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 192 }
+				set_variable = { t45_yeni_is = 189 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10788,7 +10650,7 @@ t45_ysk_turan_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 193 }
+				set_variable = { t45_yeni_is = 190 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10836,7 +10698,7 @@ t45_ysk_turan_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 194 }
+				set_variable = { t45_yeni_is = 191 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -10888,7 +10750,7 @@ t45_ysk_turan_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 195 }
+				set_variable = { t45_yeni_is = 192 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10940,7 +10802,7 @@ t45_ysk_turan_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 196 }
+				set_variable = { t45_yeni_is = 193 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -10998,7 +10860,7 @@ t45_ysk_turan_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 197 }
+				set_variable = { t45_yeni_is = 194 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -11050,7 +10912,7 @@ t45_ysk_turan_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 198 }
+				set_variable = { t45_yeni_is = 195 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11097,7 +10959,7 @@ t45_ysk_turan_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 199 }
+				set_variable = { t45_yeni_is = 196 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11155,7 +11017,7 @@ t45_ysk_turan_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 200 }
+				set_variable = { t45_yeni_is = 197 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -11214,7 +11076,7 @@ t45_ysk_turan_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 201 }
+				set_variable = { t45_yeni_is = 198 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11266,7 +11128,7 @@ t45_ysk_turan_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 202 }
+				set_variable = { t45_yeni_is = 199 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11318,7 +11180,7 @@ t45_ysk_turan_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 203 }
+				set_variable = { t45_yeni_is = 200 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -11366,7 +11228,7 @@ t45_ysk_basyuce_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 204 }
+				set_variable = { t45_yeni_is = 201 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11420,7 +11282,7 @@ t45_ysk_basyuce_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 205 }
+				set_variable = { t45_yeni_is = 202 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11474,7 +11336,7 @@ t45_ysk_basyuce_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 206 }
+				set_variable = { t45_yeni_is = 203 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -11523,7 +11385,7 @@ t45_ysk_basyuce_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 207 }
+				set_variable = { t45_yeni_is = 204 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11577,7 +11439,7 @@ t45_ysk_basyuce_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 208 }
+				set_variable = { t45_yeni_is = 205 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11621,7 +11483,7 @@ t45_ysk_basyuce_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 209 }
+				set_variable = { t45_yeni_is = 206 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -11670,7 +11532,7 @@ t45_ysk_basyuce_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 210 }
+				set_variable = { t45_yeni_is = 207 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11719,7 +11581,7 @@ t45_ysk_basyuce_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 211 }
+				set_variable = { t45_yeni_is = 208 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11773,7 +11635,7 @@ t45_ysk_basyuce_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 212 }
+				set_variable = { t45_yeni_is = 209 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -11821,7 +11683,7 @@ t45_ysk_basyuce_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 213 }
+				set_variable = { t45_yeni_is = 210 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11868,7 +11730,7 @@ t45_ysk_basyuce_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 214 }
+				set_variable = { t45_yeni_is = 211 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -11921,7 +11783,7 @@ t45_ysk_basyuce_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 215 }
+				set_variable = { t45_yeni_is = 212 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -11973,7 +11835,7 @@ t45_ysk_enver_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 216 }
+				set_variable = { t45_yeni_is = 213 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12019,7 +11881,7 @@ t45_ysk_enver_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 217 }
+				set_variable = { t45_yeni_is = 214 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12071,7 +11933,7 @@ t45_ysk_enver_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 218 }
+				set_variable = { t45_yeni_is = 215 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -12123,7 +11985,7 @@ t45_ysk_enver_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 219 }
+				set_variable = { t45_yeni_is = 216 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12177,7 +12039,7 @@ t45_ysk_enver_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 220 }
+				set_variable = { t45_yeni_is = 217 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12231,7 +12093,7 @@ t45_ysk_enver_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 221 }
+				set_variable = { t45_yeni_is = 218 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -12285,7 +12147,7 @@ t45_ysk_enver_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 222 }
+				set_variable = { t45_yeni_is = 219 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12332,7 +12194,7 @@ t45_ysk_enver_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 223 }
+				set_variable = { t45_yeni_is = 220 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12386,7 +12248,7 @@ t45_ysk_enver_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 224 }
+				set_variable = { t45_yeni_is = 221 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -12434,7 +12296,7 @@ t45_ysk_enver_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 225 }
+				set_variable = { t45_yeni_is = 222 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12482,7 +12344,7 @@ t45_ysk_enver_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 226 }
+				set_variable = { t45_yeni_is = 223 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12530,7 +12392,7 @@ t45_ysk_enver_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 227 }
+				set_variable = { t45_yeni_is = 224 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -12586,7 +12448,7 @@ t45_ysk_devlet_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 228 }
+				set_variable = { t45_yeni_is = 225 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12641,7 +12503,7 @@ t45_ysk_devlet_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 229 }
+				set_variable = { t45_yeni_is = 226 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12691,7 +12553,7 @@ t45_ysk_devlet_0 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 230 }
+				set_variable = { t45_yeni_is = 227 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -12736,7 +12598,7 @@ t45_ysk_devlet_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 231 }
+				set_variable = { t45_yeni_is = 228 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12791,7 +12653,7 @@ t45_ysk_devlet_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 232 }
+				set_variable = { t45_yeni_is = 229 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12847,7 +12709,7 @@ t45_ysk_devlet_1 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 233 }
+				set_variable = { t45_yeni_is = 230 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -12892,7 +12754,7 @@ t45_ysk_devlet_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 234 }
+				set_variable = { t45_yeni_is = 231 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -12947,7 +12809,7 @@ t45_ysk_devlet_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 235 }
+				set_variable = { t45_yeni_is = 232 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13002,7 +12864,7 @@ t45_ysk_devlet_2 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 236 }
+				set_variable = { t45_yeni_is = 233 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -13057,7 +12919,7 @@ t45_ysk_devlet_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 237 }
+				set_variable = { t45_yeni_is = 234 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13107,7 +12969,7 @@ t45_ysk_devlet_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 238 }
+				set_variable = { t45_yeni_is = 235 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13157,7 +13019,7 @@ t45_ysk_devlet_3 = {
 		days_re_enable = 320
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 239 }
+				set_variable = { t45_yeni_is = 236 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -13209,7 +13071,7 @@ t45_ysk_hanedan_0 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 240 }
+				set_variable = { t45_yeni_is = 237 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13261,7 +13123,7 @@ t45_ysk_hanedan_0 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 241 }
+				set_variable = { t45_yeni_is = 238 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13309,7 +13171,7 @@ t45_ysk_hanedan_0 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 242 }
+				set_variable = { t45_yeni_is = 239 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -13367,7 +13229,7 @@ t45_ysk_hanedan_1 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 243 }
+				set_variable = { t45_yeni_is = 240 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13414,7 +13276,7 @@ t45_ysk_hanedan_1 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 244 }
+				set_variable = { t45_yeni_is = 241 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13474,7 +13336,7 @@ t45_ysk_hanedan_1 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 245 }
+				set_variable = { t45_yeni_is = 242 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -13522,7 +13384,7 @@ t45_ysk_hanedan_2 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 246 }
+				set_variable = { t45_yeni_is = 243 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13569,7 +13431,7 @@ t45_ysk_hanedan_2 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 247 }
+				set_variable = { t45_yeni_is = 244 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13616,7 +13478,7 @@ t45_ysk_hanedan_2 = {
 		days_re_enable = 390
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 248 }
+				set_variable = { t45_yeni_is = 245 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -13661,7 +13523,7 @@ t45_ysk_aydinlanma_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 249 }
+				set_variable = { t45_yeni_is = 246 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13710,7 +13572,7 @@ t45_ysk_aydinlanma_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 250 }
+				set_variable = { t45_yeni_is = 247 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13753,7 +13615,7 @@ t45_ysk_aydinlanma_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 251 }
+				set_variable = { t45_yeni_is = 248 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -13802,7 +13664,7 @@ t45_ysk_aydinlanma_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 252 }
+				set_variable = { t45_yeni_is = 249 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13852,7 +13714,7 @@ t45_ysk_aydinlanma_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 253 }
+				set_variable = { t45_yeni_is = 250 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13907,7 +13769,7 @@ t45_ysk_aydinlanma_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 254 }
+				set_variable = { t45_yeni_is = 251 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -13955,7 +13817,7 @@ t45_ysk_demokrat_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 255 }
+				set_variable = { t45_yeni_is = 252 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -13997,7 +13859,7 @@ t45_ysk_demokrat_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 256 }
+				set_variable = { t45_yeni_is = 253 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14040,7 +13902,7 @@ t45_ysk_demokrat_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 257 }
+				set_variable = { t45_yeni_is = 254 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -14083,7 +13945,7 @@ t45_ysk_demokrat_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 258 }
+				set_variable = { t45_yeni_is = 255 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14131,7 +13993,7 @@ t45_ysk_demokrat_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 259 }
+				set_variable = { t45_yeni_is = 256 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14173,7 +14035,7 @@ t45_ysk_demokrat_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 260 }
+				set_variable = { t45_yeni_is = 257 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -14218,7 +14080,7 @@ t45_ysk_demirag_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 261 }
+				set_variable = { t45_yeni_is = 258 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14257,7 +14119,7 @@ t45_ysk_demirag_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 262 }
+				set_variable = { t45_yeni_is = 259 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14303,7 +14165,7 @@ t45_ysk_demirag_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 263 }
+				set_variable = { t45_yeni_is = 260 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -14348,7 +14210,7 @@ t45_ysk_demirag_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 264 }
+				set_variable = { t45_yeni_is = 261 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14388,7 +14250,7 @@ t45_ysk_demirag_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 265 }
+				set_variable = { t45_yeni_is = 262 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14433,7 +14295,7 @@ t45_ysk_demirag_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 266 }
+				set_variable = { t45_yeni_is = 263 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -14479,7 +14341,7 @@ t45_ysk_senato_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 267 }
+				set_variable = { t45_yeni_is = 264 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14519,7 +14381,7 @@ t45_ysk_senato_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 268 }
+				set_variable = { t45_yeni_is = 265 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14560,7 +14422,7 @@ t45_ysk_senato_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 269 }
+				set_variable = { t45_yeni_is = 266 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -14606,7 +14468,7 @@ t45_ysk_senato_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 270 }
+				set_variable = { t45_yeni_is = 267 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14646,7 +14508,7 @@ t45_ysk_senato_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 271 }
+				set_variable = { t45_yeni_is = 268 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14682,7 +14544,7 @@ t45_ysk_senato_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 272 }
+				set_variable = { t45_yeni_is = 269 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -14725,7 +14587,7 @@ t45_ysk_vicdan_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 273 }
+				set_variable = { t45_yeni_is = 270 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14768,7 +14630,7 @@ t45_ysk_vicdan_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 274 }
+				set_variable = { t45_yeni_is = 271 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14806,7 +14668,7 @@ t45_ysk_vicdan_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 275 }
+				set_variable = { t45_yeni_is = 272 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -14855,7 +14717,7 @@ t45_ysk_vicdan_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 276 }
+				set_variable = { t45_yeni_is = 273 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14904,7 +14766,7 @@ t45_ysk_vicdan_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 277 }
+				set_variable = { t45_yeni_is = 274 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -14947,7 +14809,7 @@ t45_ysk_vicdan_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 278 }
+				set_variable = { t45_yeni_is = 275 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -14996,7 +14858,7 @@ t45_ysk_karabekir_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 279 }
+				set_variable = { t45_yeni_is = 276 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -15051,7 +14913,7 @@ t45_ysk_karabekir_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 280 }
+				set_variable = { t45_yeni_is = 277 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -15101,7 +14963,7 @@ t45_ysk_karabekir_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 281 }
+				set_variable = { t45_yeni_is = 278 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -15140,7 +15002,7 @@ t45_ysk_karabekir_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 282 }
+				set_variable = { t45_yeni_is = 279 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -15189,7 +15051,7 @@ t45_ysk_karabekir_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 283 }
+				set_variable = { t45_yeni_is = 280 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -15244,7 +15106,7 @@ t45_ysk_karabekir_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 284 }
+				set_variable = { t45_yeni_is = 281 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -15286,7 +15148,7 @@ t45_ysk_kursu_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 285 }
+				set_variable = { t45_yeni_is = 282 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -15327,7 +15189,7 @@ t45_ysk_kursu_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 286 }
+				set_variable = { t45_yeni_is = 283 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -15374,7 +15236,7 @@ t45_ysk_kursu_0 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 287 }
+				set_variable = { t45_yeni_is = 284 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -15421,7 +15283,7 @@ t45_ysk_kursu_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 288 }
+				set_variable = { t45_yeni_is = 285 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -15468,7 +15330,7 @@ t45_ysk_kursu_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 289 }
+				set_variable = { t45_yeni_is = 286 }
 				set_variable = { t45_yeni_gun = 90 }
 				t45_is_ekle = yes
 			}
@@ -15515,7 +15377,7 @@ t45_ysk_kursu_1 = {
 		days_re_enable = 420
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 290 }
+				set_variable = { t45_yeni_is = 287 }
 				set_variable = { t45_yeni_gun = 45 }
 				t45_is_ekle = yes
 			}
@@ -15542,6 +15404,476 @@ t45_ysk_kursu_1 = {
 			}
 		}
 		ai_will_do = { factor = 1 }
+	}
+}
+t45_baris = {
+	t45_bg_terhis = {
+		icon = generic_decision
+		cost = 35
+		fire_only_once = no
+		visible = {
+			OR = {
+				has_idea = t45_silah_altinda
+				AND = {
+					has_idea = t45_yarim_terhis
+					date > 1946.9.1
+					NOT = { has_country_flag = t45_bg_kura }
+				}
+			}
+			date > 1945.10.1
+		}
+		available = {
+			NOT = { has_war = yes }
+			NOT = { custom_trigger_tooltip = { tooltip = t45_sov_ust70_tt check_variable = { var = t45_soviet value = 70 compare = greater_than_or_equals } } }
+			custom_trigger_tooltip = {
+				tooltip = t45_bg_iki_tt
+				OR = {
+					has_idea = t45_silah_altinda
+					OR = {
+						has_country_flag = t45_talep_kapandi
+						has_country_flag = t45_sovyet_anlasma
+						has_country_flag = t45_mm_sukunet
+						is_in_faction_with = USA
+					}
+					check_variable = { t45_soviet < 40 }
+				}
+			}
+		}
+		days_re_enable = 365
+		complete_effect = {
+			t45_terhis_kademe = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	t45_bg_celp = {
+		icon = generic_decision
+		cost = 25
+		fire_only_once = no
+		visible = {
+			NOT = { has_idea = t45_silah_altinda }
+			OR = {
+				check_variable = { var = t45_soviet value = 50 compare = greater_than_or_equals }
+				has_war = yes
+			}
+		}
+		days_re_enable = 200
+		complete_effect = {
+			t45_celp_kademe = yes
+			add_stability = -0.03
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_bg_gevset = {
+		icon = generic_decision
+		cost = 35
+		fire_only_once = no
+		visible = {
+			NOT = {
+				OR = {
+					has_idea = civilian_economy
+					has_idea = undisturbed_isolation
+					has_idea = isolation
+				}
+			}
+			has_country_flag = t45_baris_acik
+		}
+		available = {
+			NOT = { has_war = yes }
+		}
+		days_re_enable = 240
+		complete_effect = {
+			custom_effect_tooltip = t45_bg_kanun_in_tt
+			t45_bg_kanun_in = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	t45_bg_siki = {
+		icon = generic_decision
+		cost = 35
+		fire_only_once = no
+		visible = {
+			NOT = {
+				OR = {
+					has_idea = war_economy
+					has_idea = tot_economic_mobilisation
+				}
+			}
+		}
+		days_re_enable = 240
+		complete_effect = {
+			custom_effect_tooltip = t45_bg_kanun_cik_tt
+			t45_bg_kanun_cik = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_bg_tahvil = {
+		icon = generic_decision
+		cost = 20
+		fire_only_once = no
+		visible = {
+			check_variable = { var = t45_bg_acik value = 40 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_bg_usul }
+			NOT = { check_variable = { t45_bg_yol = 1 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = t45_bg_yol1_tt
+			hidden_effect = {
+				set_variable = { t45_bg_yol = 1 }
+				set_country_flag = { flag = t45_bg_usul days = 180 value = 1 }
+				set_country_flag = { flag = t45_bg_usul_yeni days = 45 value = 1 }
+				t45_baris_hesap = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	t45_bg_dis = {
+		icon = generic_decision
+		cost = 20
+		fire_only_once = no
+		visible = {
+			check_variable = { var = t45_bg_acik value = 40 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_bg_usul }
+			NOT = { check_variable = { t45_bg_yol = 2 } }
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_borc_alt75_tt check_variable = { var = t45_borc value = 75 compare = less_than } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = t45_bg_yol2_tt
+			hidden_effect = {
+				set_variable = { t45_bg_yol = 2 }
+				set_country_flag = { flag = t45_bg_usul days = 180 value = 1 }
+				set_country_flag = { flag = t45_bg_usul_yeni days = 45 value = 1 }
+				t45_baris_hesap = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_bg_matbaa = {
+		icon = generic_decision
+		cost = 5
+		fire_only_once = no
+		visible = {
+			check_variable = { var = t45_bg_acik value = 40 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_bg_usul }
+			NOT = { check_variable = { t45_bg_yol = 3 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = t45_bg_yol3_tt
+			hidden_effect = {
+				set_variable = { t45_bg_yol = 3 }
+				set_country_flag = { flag = t45_bg_usul days = 180 value = 1 }
+				set_country_flag = { flag = t45_bg_usul_yeni days = 45 value = 1 }
+				t45_baris_hesap = yes
+			}
+			add_political_power = 15
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	t45_bg_tmv = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = yes
+		visible = {
+			has_country_flag = t45_bg_tmv
+			date > 1946.3.1
+		}
+		complete_effect = {
+			clr_country_flag = t45_bg_tmv
+			hidden_effect = {
+				t45_baris_hesap = yes
+			}
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_bg_kisinti = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = no
+		visible = {
+			check_variable = { var = t45_bg_acik value = 60 compare = greater_than_or_equals }
+		}
+		days_re_enable = 540
+		complete_effect = {
+			custom_effect_tooltip = t45_bg_kemer_tt
+			hidden_effect = {
+				set_country_flag = { flag = t45_bg_kemer days = 365 value = 1 }
+				t45_baris_hesap = yes
+			}
+			add_stability = -0.01
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	t45_dz_borc_al = {
+		icon = generic_decision
+		cost = 15
+		fire_only_once = no
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_borc_alt78_tt check_variable = { var = t45_borc value = 78 compare = less_than } }
+			custom_trigger_tooltip = { tooltip = t45_bati_ust30_tt check_variable = { var = t45_west value = 30 compare = greater_than_or_equals } }
+		}
+		days_re_enable = 240
+		visible = {
+			date > 1946.9.7
+			check_variable = { var = t45_borc value = 78 compare = less_than }
+			check_variable = { var = t45_west value = 30 compare = greater_than_or_equals }
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 288 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5675 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5675
+				country_event = { id = t45.5675 days = 11 }
+			}
+			custom_effect_tooltip = t45_borc_p13_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 13 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_m10_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -10 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			343 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	t45_dz_borc_ode = {
+		icon = generic_decision
+		cost = 40
+		fire_only_once = no
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_borc_ust15_tt check_variable = { var = t45_borc value = 15 compare = greater_than_or_equals } }
+		}
+		days_re_enable = 200
+		visible = {
+			check_variable = { var = t45_borc value = 15 compare = greater_than_or_equals }
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 289 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5680 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5680
+				country_event = { id = t45.5680 days = 11 }
+			}
+			custom_effect_tooltip = t45_borc_m9_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = -9 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_p4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = 4 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	t45_dz_kemer = {
+		icon = generic_decision
+		cost = 45
+		fire_only_once = no
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_borc_ust25_tt check_variable = { var = t45_borc value = 25 compare = greater_than_or_equals } }
+		}
+		days_re_enable = 365
+		visible = {
+			check_variable = { var = t45_borc value = 40 compare = greater_than_or_equals }
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 290 }
+				set_variable = { t45_yeni_gun = 11 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5685 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5685
+				country_event = { id = t45.5685 days = 11 }
+			}
+			custom_effect_tooltip = t45_borc_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = -5 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_kurum_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_kurum value = 1 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_gecim_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -1 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	t45_i_bugday = {
+		icon = generic_decision
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		visible = {
+			check_variable = { var = t45_hard value = 45 compare = greater_than_or_equals }
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 291 }
+				set_variable = { t45_yeni_gun = 12 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2870 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2870
+				country_event = { id = t45.2870 days = 12 }
+			}
+			custom_effect_tooltip = t45_gecim_m5_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -5 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_i_altin = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 540
+		visible = {
+			date > 1946.1.1
+			OR = {
+				AND = {
+					check_variable = { var = t45_ay value = 3 compare = greater_than_or_equals }
+					check_variable = { var = t45_ay value = 5 compare = less_than_or_equals }
+				}
+			}
+			check_variable = { var = t45_hard value = 40 compare = greater_than_or_equals }
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 292 }
+				set_variable = { t45_yeni_gun = 13 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2885 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2885
+				country_event = { id = t45.2885 days = 13 }
+			}
+			custom_effect_tooltip = t45_gecim_m4_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -4 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_bati_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_west value = -2 }
+				clamp_variable = { var = t45_west min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			add_stability = -0.02
+			custom_effect_tooltip = t45_bg_altin_tt
+			hidden_effect = {
+				set_country_flag = { flag = t45_bg_altin days = 365 value = 1 }
+				t45_baris_hesap = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	t45_i_karneye_son = {
+		icon = generic_decision
+		cost = 70
+		fire_only_once = yes
+		visible = {
+			has_idea = t45_karneli_yillar
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = t45_gecim_alt45_tt check_variable = { var = t45_hard value = 45 compare = less_than } }
+		}
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { t45_yeni_is = 293 }
+				set_variable = { t45_yeni_gun = 10 }
+				t45_is_ekle = yes
+			}
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_5500 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_5500
+				country_event = { id = t45.5500 days = 10 }
+			}
+			if = { limit = { has_idea = t45_karneli_yillar } remove_ideas = t45_karneli_yillar }
+			add_stability = 0.04
+			custom_effect_tooltip = t45_gecim_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -3 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		ai_will_do = { factor = 3 }
 	}
 }
 t45_partiler = {
@@ -15677,7 +16009,7 @@ t45_kr_toprak = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 291 }
+				set_variable = { t45_yeni_is = 294 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -15781,7 +16113,7 @@ t45_kr_toprak = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 292 }
+				set_variable = { t45_yeni_is = 295 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -15884,7 +16216,7 @@ t45_kr_toprak = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 293 }
+				set_variable = { t45_yeni_is = 296 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -15989,7 +16321,7 @@ t45_kr_kasa = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 294 }
+				set_variable = { t45_yeni_is = 297 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -16113,7 +16445,7 @@ t45_kr_kasa = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 295 }
+				set_variable = { t45_yeni_is = 298 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -16230,7 +16562,7 @@ t45_kr_kasa = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 296 }
+				set_variable = { t45_yeni_is = 299 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -16335,7 +16667,7 @@ t45_kr_soz = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 297 }
+				set_variable = { t45_yeni_is = 300 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -16468,7 +16800,7 @@ t45_kr_soz = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 298 }
+				set_variable = { t45_yeni_is = 301 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -16568,7 +16900,7 @@ t45_kr_soz = {
 		days_remove = 180
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 299 }
+				set_variable = { t45_yeni_is = 302 }
 				set_variable = { t45_yeni_gun = 180 }
 				t45_is_ekle = yes
 			}
@@ -16720,7 +17052,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 300 }
+				set_variable = { t45_yeni_is = 303 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -16759,7 +17091,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 301 }
+				set_variable = { t45_yeni_is = 304 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -16803,7 +17135,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 302 }
+				set_variable = { t45_yeni_is = 305 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -16843,7 +17175,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 303 }
+				set_variable = { t45_yeni_is = 306 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -16877,7 +17209,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 304 }
+				set_variable = { t45_yeni_is = 307 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -16914,7 +17246,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 305 }
+				set_variable = { t45_yeni_is = 308 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -16953,7 +17285,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 306 }
+				set_variable = { t45_yeni_is = 309 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -16991,7 +17323,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 307 }
+				set_variable = { t45_yeni_is = 310 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17030,7 +17362,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 308 }
+				set_variable = { t45_yeni_is = 311 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17070,7 +17402,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 309 }
+				set_variable = { t45_yeni_is = 312 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17106,7 +17438,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 310 }
+				set_variable = { t45_yeni_is = 313 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17149,7 +17481,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 311 }
+				set_variable = { t45_yeni_is = 314 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17192,7 +17524,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 312 }
+				set_variable = { t45_yeni_is = 315 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17230,7 +17562,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 313 }
+				set_variable = { t45_yeni_is = 316 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17269,7 +17601,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 314 }
+				set_variable = { t45_yeni_is = 317 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17314,7 +17646,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 315 }
+				set_variable = { t45_yeni_is = 318 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17348,7 +17680,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 316 }
+				set_variable = { t45_yeni_is = 319 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17385,7 +17717,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 317 }
+				set_variable = { t45_yeni_is = 320 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17425,7 +17757,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 318 }
+				set_variable = { t45_yeni_is = 321 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17459,7 +17791,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 319 }
+				set_variable = { t45_yeni_is = 322 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17498,7 +17830,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 320 }
+				set_variable = { t45_yeni_is = 323 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17537,7 +17869,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 321 }
+				set_variable = { t45_yeni_is = 324 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17571,7 +17903,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 322 }
+				set_variable = { t45_yeni_is = 325 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17611,7 +17943,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 323 }
+				set_variable = { t45_yeni_is = 326 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17651,7 +17983,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 324 }
+				set_variable = { t45_yeni_is = 327 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17686,7 +18018,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 325 }
+				set_variable = { t45_yeni_is = 328 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17725,7 +18057,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 326 }
+				set_variable = { t45_yeni_is = 329 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17771,7 +18103,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 327 }
+				set_variable = { t45_yeni_is = 330 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17805,7 +18137,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 328 }
+				set_variable = { t45_yeni_is = 331 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17844,7 +18176,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 329 }
+				set_variable = { t45_yeni_is = 332 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17887,7 +18219,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 330 }
+				set_variable = { t45_yeni_is = 333 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17927,7 +18259,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 331 }
+				set_variable = { t45_yeni_is = 334 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -17961,7 +18293,7 @@ t45_ulku_kat = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 332 }
+				set_variable = { t45_yeni_is = 335 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18065,7 +18397,7 @@ t45_komsular = {
 		days_re_enable = 240
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 333 }
+				set_variable = { t45_yeni_is = 336 }
 				set_variable = { t45_yeni_gun = 13 }
 				t45_is_ekle = yes
 			}
@@ -18113,7 +18445,7 @@ t45_komsular = {
 		days_re_enable = 240
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 334 }
+				set_variable = { t45_yeni_is = 337 }
 				set_variable = { t45_yeni_gun = 12 }
 				t45_is_ekle = yes
 			}
@@ -18158,7 +18490,7 @@ t45_komsular = {
 		days_re_enable = 240
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 335 }
+				set_variable = { t45_yeni_is = 338 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18197,7 +18529,7 @@ t45_komsular = {
 		days_re_enable = 150
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 336 }
+				set_variable = { t45_yeni_is = 339 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18239,7 +18571,7 @@ t45_komsular = {
 		days_re_enable = 300
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 337 }
+				set_variable = { t45_yeni_is = 340 }
 				set_variable = { t45_yeni_gun = 12 }
 				t45_is_ekle = yes
 			}
@@ -18300,7 +18632,7 @@ t45_komsular = {
 		days_re_enable = 300
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 338 }
+				set_variable = { t45_yeni_is = 341 }
 				set_variable = { t45_yeni_gun = 12 }
 				t45_is_ekle = yes
 			}
@@ -18339,7 +18671,7 @@ t45_komsular = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 339 }
+				set_variable = { t45_yeni_is = 342 }
 				set_variable = { t45_yeni_gun = 12 }
 				t45_is_ekle = yes
 			}
@@ -18389,7 +18721,7 @@ t45_komsular = {
 		days_re_enable = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 340 }
+				set_variable = { t45_yeni_is = 343 }
 				set_variable = { t45_yeni_gun = 13 }
 				t45_is_ekle = yes
 			}
@@ -18433,7 +18765,7 @@ t45_komsular = {
 		days_re_enable = 200
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 341 }
+				set_variable = { t45_yeni_is = 344 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18482,7 +18814,7 @@ t45_komsular = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 342 }
+				set_variable = { t45_yeni_is = 345 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18536,7 +18868,7 @@ t45_komsular = {
 		days_re_enable = 300
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 343 }
+				set_variable = { t45_yeni_is = 346 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18585,7 +18917,7 @@ t45_komsular = {
 		days_re_enable = 200
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 344 }
+				set_variable = { t45_yeni_is = 347 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18634,7 +18966,7 @@ t45_komsular = {
 		days_re_enable = 200
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 345 }
+				set_variable = { t45_yeni_is = 348 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18687,7 +19019,7 @@ t45_komsular = {
 		days_re_enable = 300
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 346 }
+				set_variable = { t45_yeni_is = 349 }
 				set_variable = { t45_yeni_gun = 12 }
 				t45_is_ekle = yes
 			}
@@ -18734,7 +19066,7 @@ t45_komsular = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 347 }
+				set_variable = { t45_yeni_is = 350 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18767,7 +19099,7 @@ t45_komsular = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 348 }
+				set_variable = { t45_yeni_is = 351 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18809,7 +19141,7 @@ t45_komsular = {
 		days_re_enable = 200
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 349 }
+				set_variable = { t45_yeni_is = 352 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18845,38 +19177,6 @@ t45_komsular = {
 	}
 }
 t45_ic = {
-	t45_i_bugday = {
-		icon = generic_decision
-		cost = 50
-		fire_only_once = no
-		days_re_enable = 180
-		visible = {
-			check_variable = { var = t45_hard value = 45 compare = greater_than_or_equals }
-		}
-		complete_effect = {
-			hidden_effect = {
-				set_variable = { t45_yeni_is = 350 }
-				set_variable = { t45_yeni_gun = 12 }
-				t45_is_ekle = yes
-			}
-			if = {
-				limit = { NOT = { has_country_flag = t45_sb_2870 } }
-				custom_effect_tooltip = t45_sonuc_gelir
-			}
-			hidden_effect = {
-				set_country_flag = t45_sb_2870
-				country_event = { id = t45.2870 days = 12 }
-			}
-			custom_effect_tooltip = t45_gecim_m7_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -7 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-		}
-		ai_will_do = { factor = 3 }
-	}
-
 	t45_i_komur = {
 		icon = generic_decision
 		cost = 35
@@ -18896,7 +19196,7 @@ t45_ic = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 351 }
+				set_variable = { t45_yeni_is = 353 }
 				set_variable = { t45_yeni_gun = 10 }
 				t45_is_ekle = yes
 			}
@@ -18934,7 +19234,7 @@ t45_ic = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 352 }
+				set_variable = { t45_yeni_is = 354 }
 				set_variable = { t45_yeni_gun = 15 }
 				t45_is_ekle = yes
 			}
@@ -18974,7 +19274,7 @@ t45_ic = {
 		days_re_enable = 365
 		complete_effect = {
 			hidden_effect = {
-				set_variable = { t45_yeni_is = 353 }
+				set_variable = { t45_yeni_is = 355 }
 				set_variable = { t45_yeni_gun = 11 }
 				t45_is_ekle = yes
 			}
@@ -18998,88 +19298,6 @@ t45_ic = {
 				limit = { has_idea = t45_moral_2 }
 				modify_timed_idea = { idea = t45_moral_2 days = 120 }
 				else = { add_timed_idea = { idea = t45_moral_2 days = 120 } }
-			}
-		}
-		ai_will_do = { factor = 3 }
-	}
-
-	t45_i_altin = {
-		icon = generic_decision
-		cost = 30
-		fire_only_once = no
-		days_re_enable = 540
-		visible = {
-			date > 1946.1.1
-			OR = {
-				AND = {
-					check_variable = { var = t45_ay value = 3 compare = greater_than_or_equals }
-					check_variable = { var = t45_ay value = 5 compare = less_than_or_equals }
-				}
-			}
-			check_variable = { var = t45_hard value = 40 compare = greater_than_or_equals }
-		}
-		complete_effect = {
-			hidden_effect = {
-				set_variable = { t45_yeni_is = 354 }
-				set_variable = { t45_yeni_gun = 13 }
-				t45_is_ekle = yes
-			}
-			if = {
-				limit = { NOT = { has_country_flag = t45_sb_2885 } }
-				custom_effect_tooltip = t45_sonuc_gelir
-			}
-			hidden_effect = {
-				set_country_flag = t45_sb_2885
-				country_event = { id = t45.2885 days = 13 }
-			}
-			custom_effect_tooltip = t45_gecim_m8_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -8 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-			custom_effect_tooltip = t45_bati_m2_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_west value = -2 }
-				clamp_variable = { var = t45_west min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-			add_stability = -0.02
-		}
-		ai_will_do = { factor = 3 }
-	}
-
-	t45_i_karneye_son = {
-		icon = generic_decision
-		cost = 70
-		fire_only_once = yes
-		visible = {
-			has_idea = t45_karneli_yillar
-		}
-		available = {
-			custom_trigger_tooltip = { tooltip = t45_gecim_alt45_tt check_variable = { var = t45_hard value = 45 compare = less_than } }
-		}
-		complete_effect = {
-			hidden_effect = {
-				set_variable = { t45_yeni_is = 355 }
-				set_variable = { t45_yeni_gun = 10 }
-				t45_is_ekle = yes
-			}
-			if = {
-				limit = { NOT = { has_country_flag = t45_sb_5500 } }
-				custom_effect_tooltip = t45_sonuc_gelir
-			}
-			hidden_effect = {
-				set_country_flag = t45_sb_5500
-				country_event = { id = t45.5500 days = 10 }
-			}
-			if = { limit = { has_idea = t45_karneli_yillar } remove_ideas = t45_karneli_yillar }
-			add_stability = 0.04
-			custom_effect_tooltip = t45_gecim_m3_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -3 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
-				t45_gecim_yansit = yes
 			}
 		}
 		ai_will_do = { factor = 3 }

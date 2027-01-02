@@ -1,0 +1,9 @@
+# Açık büyük ve kapanışı hâlâ konuşuluyor
+t45_bg_kararda = {
+	check_variable = { var = t45_bg_acik value = 120 compare = greater_than_or_equals }
+}
+# Matbaa en az bir ay çalıştıysa
+t45_bg_matbaa_surer = {
+	check_variable = { var = t45_hard value = 30 compare = greater_than_or_equals }
+	NOT = { has_country_flag = t45_bg_usul_yeni }
+}
