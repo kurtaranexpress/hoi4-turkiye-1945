@@ -56,6 +56,12 @@ def almanya_tarihi(kaynak_dosya):
     t, n = re.subn(r"\tadd_named_threat = \{[^}]*1939_bookmark_threat[^}]*\}\n", "", t)
     assert n == 1, "GER tarih dosyası değişmiş"
     return t
+def turkiye_tarihi(kaynak_dosya):
+    """Ülke seçme ekranındaki sıradaki seçim, oyunun 1939 kaydından hesaplanıp Şubat 1944 çıkıyordu. Son seçim 28 Şubat 1943, süre dört yıl."""
+    t = open(kaynak_dosya, encoding="utf-8-sig").read()
+    t, n = re.subn(r'last_election = "19\d\d\.\d+\.\d+"\n(\s*election_frequency = \d+\n)?', 'last_election = "1943.2.28"\n\telection_frequency = 48\n', t)
+    assert n == 2, "TUR tarih dosyası değişmiş"
+    return t
 def metin():
     v = json.load(open(B))
     return "\n".join(["# Ana oyunun olayları bu senaryoda kapalıdır. arac/ana_olaylar.py üretir."] +

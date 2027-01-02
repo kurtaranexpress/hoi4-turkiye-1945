@@ -1,10 +1,10 @@
 """Karar sonuç olayları: bir karar alındıktan bir süre sonra ne olduğunu anlatan kısa olaylar.
 
 Her kararın gizli bir dağıtıcısı var (t45.28x0, 28x5). Dağıtıcı, o kararın henüz görülmemiş ve koşulu tutan sonuçlarından birini
-rastgele seçer; hepsi görüldüyse ya da "bos" payı çıkarsa susar. Ortak t45_ara doluysa 12 gün sonra yeniden dener.
+rastgele seçer; hepsi görüldüyse ya da "bos" payı çıkarsa susar. O gün başka olay geldiyse iki gün bekler, ortak t45_ara aralığına bakmaz.
 Kararın kendi ipucu metnine dokunulmaz: sürpriz sonuç olayındadır. Sonuçların çoğu anlatıdır; sayısal etki kararınkini geçmez.
 Gerçek kişili sonuçlar kaynaklı olgudur (arastirma/27, 28). Adsız kişili sahneler kurgudur, sonunda KUR etiketi ve notta "Gerçek olan" yazar.
-Bağlama (kararın complete_effect'ine country_event satırı) mod işinde yapılır; liste dosyanın sonundaki BAGLA sözlüğünde.
+Bağlamayı dsl._sonuc_bagla yapar: karar hangi dosyada olursa olsun BAGLA sözlüğünden bulunur. Yazılan gün sayısı 0,6 ile çarpılır.
 Kimlikler 2800-2899. 2840-2869 derleme gezisine (t45_c_plak) ayrıldı, türkü listesi gelince dolacak.
 """
 import dsl
@@ -22,18 +22,18 @@ def tarih(a, b): return f"date > {a}\ndate < {b}\n"
 
 def sonuc(karar_, dagitici, gun, liste, bos=0):
     """liste: (no, ağırlık, koşul, başlık, metin, seçenekler, resim, not, kurgu mu)"""
-    BAGLA[karar_] = (f"t45.{dagitici}", gun)
+    BAGLA[karar_] = (f"t45.{dagitici}", max(10, round(gun * 0.6)))   # oyuncu kararı unutmadan sonucu görsün
     dallar, acik = [], []
     for no, w, ko, ad, metin, sec, resim, not_, kur in liste:
         assert len(sec) <= 3, no
         O(f"t45.{no}", ad, metin + (KUR if kur else ""), sec, resim, {"n": not_})
         f = f"has_country_flag = t45_sn_{no}"
         engel = f"OR = {{\n\t{f}\n" + (f"\tNOT = {{\n\t\tAND = {{\n{gir(ko, 3)}\n\t\t}}\n\t}}\n" if ko else "") + "}"
-        dallar.append(f"{w} = {{\n\tmodifier = {{\n\t\tfactor = 0\n{gir(engel, 2)}\n\t}}\n\tset_country_flag = t45_sn_{no}\n{gir(ARA)}\n\tcountry_event = {{ id = t45.{no} }}\n}}")
+        dallar.append(f"{w} = {{\n\tmodifier = {{\n\t\tfactor = 0\n{gir(engel, 2)}\n\t}}\n\tset_country_flag = t45_sn_{no}\n\tcountry_event = {{ id = t45.{no} }}\n}}")
         acik.append(f"AND = {{\n\tNOT = {{ {f} }}\n{gir(ko) if ko else ''}\n}}")
     if bos: dallar.append(f"{bos} = {{ }}")
     ic = f"if = {{\n\tlimit = {{\n\t\tOR = {{\n{gir(chr(10).join(acik), 3)}\n\t\t}}\n\t}}\n\trandom_list = {{\n{gir(chr(10).join(dallar), 2)}\n\t}}\n}}"
-    govde = f"if = {{\n\tlimit = {{ has_country_flag = t45_ara }}\n\tcountry_event = {{ id = t45.{dagitici} days = 12 }}\n\telse = {{\n{gir(ic, 2)}\n\t}}\n}}"
+    govde = f"if = {{\n\tlimit = {{ has_country_flag = t45_bugun }}\n\tcountry_event = {{ id = t45.{dagitici} days = 2 }}\n\telse = {{\n{gir(ic, 2)}\n\t}}\n}}"
     dsl.OLAY.append((f"t45.{dagitici}", f"country_event = {{\n\tid = t45.{dagitici}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n{gir(govde, 2)}\n\t}}\n}}\n"))
 
 
@@ -176,4 +176,149 @@ sonuc("t45_c_plak", 2840, 40, [
  (2850, 15, "", "Yarım Saat",
   "Sarısözen'in Pertek'ten anlattığı: iki sesli söylemeleriyle bilinen ustalar makinenin başında hep tek sesli çaldı. Heyet karışmadı, yarım saat bekledi. Ustalar coşunca ikinci ses kendiliğinden geldi. Plağa o girdi.",
   _T, YAZI, "Pertek gezisi 1944 yazındadır; Sarısözen bunu Ülkü dergisinde yazdı. " + ELCI, False),
+])
+
+# ================================================================ 1945-46'da ekrana gelen kararlar (kimlik 5500-5799)
+# Hepsi adsız kişili kurgu sahne; notta neyin gerçek olduğu yazar. Kısa aralık: 15-25 gün.
+ASKER, DIS = P + "turkish_soldiers", P + "inonu_diplomacy"
+
+sonuc("t45_i_karneye_son", 5500, 15, [
+ (5501, 30, "", "Alışkanlık",
+  "Karnenin kalktığı haftanın pazartesisi. Fırında yaşlı bir kadın sırası gelince yine karnesini uzattı. Fırıncı almadı, ekmeği verdi. Kadın karneyi katladı, mendiline sardı, koynuna koydu. Arkasındaki sordu: niye atmıyorsun? Kadın cevap vermedi.",
+  [("Saklasın. Bir daha lazım olmasın.", "", 6), ("Eski karneler toplansın, biri müzeye.", ist(0.01) + pp(-5), 5)], MEYDAN,
+  "Gerçek olan: ekmek 1942 başından itibaren büyük şehirlerde karneyle dağıtıldı; karne savaştan sonra kaldırıldı. Sahne kurgudur.", True),
+ (5502, 30, "", "Öğleye Kalmadan",
+  "Karne kalktı, sınır da kalktı. İlk hafta fırınlar öğleye kalmadan boşaldı: alan iki günlük aldı, yarın yine bulamam diye. Belediye zabıtası bir fırının önünde sıra tutuyor. Fırıncı un istiyor, Ofis sabır.",
+  [("Fırınlara bir ay ek un.", gecim(-1) + borc(1), 7), ("Bir hafta sonra herkes alışır.", "", 5)], MEYDAN,
+  "Gerçek olan: savaş yıllarında ekmek istihkakı kişi başına gramla belirleniyordu; ağır işçiye fazla, çocuğa az verilirdi. Sahne kurgudur.", True),
+])
+
+sonuc("t45_n_vasington", 5505, 18, [
+ (5506, 30, "", "Kaç Mil?",
+  "Yemek iyi geçti. Tatlıdan sonra senatörlerden biri sordu: Kars, Moskova'ya kaç mil? Kimse hemen bilemedi. Kâtip ertesi sabah bir harita aldı, mesafeyi cetvelle ölçtü, kartın arkasına yazıp senatörün bürosuna bıraktı. Cevap gelmedi ama kart geri de dönmedi.",
+  [("Her senatöre bir harita ve iki sayfa.", bati(1) + pp(-5), 7), ("Bir yemek yeter. Üstüne gitme.", "", 5)], DIS,
+  "Gerçek olan: Mart 1947'deki Truman Doktrini'ne kadar Washington'da Türkiye'ye yardım kesinleşmiş değildi; Kongre'yi ikna etmek ayrıca bir iş oldu. Yemek ve senatör kurgudur.", True),
+ (5507, 30, "", "On İki Kuver",
+  "Yemeğin faturası Hariciye'ye geldi: üç senatör, on iki kuver, dolarla. Muhasebeci kâğıdı iki kez çevirdi. Temsil ödeneğinde bu kadar döviz yok; fark elçiliğin kira parasından düşülecek.",
+  [("Ödenek artırılsın. Dost sofrada kazanılır.", borc(1) + bati(1), 6), ("Bir dahaki yemek çay olsun.", "", 6)], YAZI,
+  "Gerçek olan: savaş sonrasında döviz harcamaları sıkı izne bağlıydı; dış temsilciliklerin ödenekleri dardı. Fatura kurgudur.", True),
+])
+
+sonuc("t45_n_batitrakya", 5510, 20, [
+ (5511, 30, "", "Gümülcine'den Mektup",
+  "Kitaplar vardı. Öğretmen teşekkür ediyor, sonra asıl derdini yazıyor: kasabanın yarısı çocuğunu yeni harfli kitapla okutmak istiyor, yarısı eski harfle. İki okul, iki heyet, iki ayrı bayram namazı. Kitap sandığı şimdilik muhtarın evinde, açılmadan duruyor.",
+  [("Yeni harfli kitap gitmeye devam etsin.", ist(0.01) + pp(-5), 7), ("Hangisini isterlerse onu yolla.", "", 5)], YAZI,
+  "Gerçek olan: Batı Trakya Türkleri arasında yeni harfleri savunanlarla eski yazıyı sürdürmek isteyenler uzun yıllar iki ayrı kanat oldu; azınlık okullarında ikisi de kullanıldı. Mektup kurgudur.", True),
+])
+
+sonuc("t45_n_londra_elci", 5515, 20, [
+ (5516, 30, "", "Listenin Öbür Yarısı",
+  "Kurmaylar 1939 ittifakının ekini açtı: verilecek malzemenin listesi. Türk subayı gelenleri işaretledi, sayfanın yarısı boş kaldı. İngiliz albay özür diledi; kendi ordusunun da aynı listeyi beklediğini söyledi. Çayı bile karneyle içiyorlar.",
+  [("Kalanı yine de yazıyla iste.", bati(1), 6), ("Londra'nın cebi boş. Yüzünü Washington'a dön.", bati(1) + sov(1), 6)], DIS,
+  "Gerçek olan: Türkiye, İngiltere ve Fransa ile 19 Ekim 1939'da ittifak imzaladı. İngiltere Şubat 1947'de Türkiye ve Yunanistan'a yardımı sürdüremeyeceğini Washington'a bildirdi. Görüşme kurgudur.", True),
+])
+
+sonuc("t45_n_moskova_elci", 5520, 22, [
+ (5521, 30, "NOT = { has_war_with = SOV }\ncountry_exists = SOV\n", "Bekleme Odası",
+  "Elçi üç gün bekletildi. Dördüncü gün kabul edildi; karşısındaki memur şeker ve tütün listesini okudu, başını salladı, ticaret için bir kâğıt uzattı. Toprak sözü edilmedi. Geri alındığı da söylenmedi. Kapıdan çıkarken duvardaki haritaya baktı: sınır çizgisi kurşun kalemle çizilmişti.",
+  [("Ticaret ticarettir. İmzala.", gecim(-1), 6), ("Talep geri alınmadan imza yok.", bati(1), 6)], DIS,
+  "Gerçek olan: Moskova 1925 dostluk antlaşmasını Mart 1945'te feshetti; toprak ve üs taleplerinden ancak 30 Mayıs 1953'te resmen vazgeçti. Sahne kurgudur.", True),
+])
+
+sonuc("t45_i_takas", 5525, 20, [
+ (5526, 30, "", "Tartı Farkı",
+  "Pamuk Köstence'ye vardı, petrol geldi. Limanda tartıldı: on iki varilde bir eksik. Romen memur omuz silkti, gözüyle yanındaki adamı gösterdi. Adam Romen değildi, bir şey de söylemedi; yalnız sayıları kendi defterine geçirdi.",
+  [("Eksik kadar pamuk bir sonraki gemiden düşülsün.", "", 6), ("Ses çıkarma. Petrol petroldür.", gecim(-1) + sov(-1), 5), ("Takas burada bitsin.", gecim(1) + bati(1), 3)], SANAYI,
+  "Gerçek olan: Romanya 1944'ten sonra Sovyet denetimine girdi; petrolü 1945'te kurulan Sovyet-Romen ortak şirketine bağlandı. Liman sahnesi kurgudur.", True),
+])
+
+sonuc("t45_i_sikiyonetim", 5530, 18, [
+ (5531, 30, "", "İki Perde",
+  "İstanbul'da bir tiyatro yeni oyununu açtı. Afişte üç perde yazıyor, sahnede iki perde oynandı: ortadaki, komutanlığın yazısıyla çıkarılmış. Seyirci tam bilet ödedi. Arada fuayede herkes eksik perdede ne olduğunu birbirine anlattı; her anlatan başka bir şey anlattı.",
+  [("Komutanlık sahneye karışmasın.", rejim(0.01) + pp(-5), 6), ("Komutan bilir.", "", 5)], YAZI,
+  "Gerçek olan: İstanbul ve çevre illerde sıkıyönetim Kasım 1940'ta ilan edildi, altışar ay uzatılarak Aralık 1947'ye kadar sürdü; komutanlık gazete ve yayın kapatabiliyordu. Oyun kurgudur.", True),
+])
+
+sonuc("t45_sh_jandarma", 5535, 20, [
+ (5536, 30, "", "Sayı Arttı",
+  "Vali telaşlı bir rapor yolladı: jandarma köyden çekileli şikâyet üç katına çıkmış, asayiş bozuluyormuş. Savcının notu kenarda duruyor: şikâyet artmadı, yazılmaya başlandı. Eskiden dayak yiyen karakola gidemezdi, çünkü karakol dayağı atandı.",
+  [("Savcı haklı. Kayıt sürsün.", kurum(1), 7), ("Sayı gazeteye verilmesin.", pp(5), 4)], ASKER,
+  "Gerçek olan: köylünün jandarma ve tahsildar baskısından şikâyeti 1946 seçiminde muhalefetin en çok işlediği konulardandı. Rapor kurgudur.", True),
+])
+
+sonuc("t45_sh_yolvergisi", 5540, 20, [
+ (5541, 30, "", "Yarım Köprü",
+  "Vergi kalktı, il özel idaresinin yol parası da onunla birlikte. Derenin üstündeki köprü yarıda kaldı: bir ayağı dikili, öbürü çizili. Karşı köyün muhtarı geldi; imeceyle bitiririz diyor, yalnız çimento ve bir usta istiyor. Mühendis imeceyle köprü olmaz diyor.",
+  [("Çimento ve usta gitsin, köy bitirsin.", gecim(-1) + pp(-5), 7), ("Köprü bütçeye girsin, sırasını beklesin.", borc(1), 5)], SANAYI,
+  "Gerçek olan: 1929 tarihli Şose ve Köprüler Kanunu her erkeğe yol vergisi yüklüyordu; ödeyemeyen yolda bedenen çalışırdı. Vergi 1952'de kaldırıldı. Köprü kurgudur.", True),
+])
+
+sonuc("t45_sh_ezan", 5545, 15, [
+ (5546, 30, "", "İki Minare",
+  "Kasabada iki cami var. Yasağın kalktığı gün birinin müezzini Arapça okudu, öbürününki Türkçe; on sekiz yıldır öyle okuyordu, başka türlüsünü unutmuştu. Cemaat iki avluya bölündü. Kaymakam telefon etti: hangisi doğru?",
+  [("İkisi de serbest. Kaymakam karışmasın.", rejim(0.01), 7), ("Müftülük tek bir usul bildirsin.", kurum(-1), 4)], MEYDAN,
+  "Gerçek olan: tarihte 16 Haziran 1950 tarihli kanun Arapça ezan yasağını kaldırdı, Türkçe ezanı yasaklamadı; yine de Türkçe okuyan kalmadı. Kasaba kurgudur.", True),
+])
+
+sonuc("t45_k_radyo", 5550, 22, [
+ (5551, 30, "country_exists = SOV\n", "Hışırtı",
+  "Yayın üçüncü haftasında. Kars'taki dinleme istasyonu bildiriyor: akşam haberlerinin dalgasında bir hışırtı başladı, her gece aynı saatte, türkülerde kesiliyor. Mühendis kulaklığı çıkardı: bizi dinlemeselerdi bastırmaya uğraşmazlardı.",
+  [("Dalga boyunu her hafta değiştir.", borc(1), 6), ("Türküleri uzat, haberi kısalt.", "", 6)], YAZI,
+  "Gerçek olan: Sovyetler Birliği 1948'den itibaren yabancı radyoların kendi dillerindeki yayınlarını parazitle bastırdı. Ankara Radyosu'nun kısa dalga vericisi 1938'de açılmıştı. Yayın ve istasyon kurgudur.", True),
+])
+
+sonuc("t45_k_enstitu", 5555, 22, [
+ (5556, 30, "country_exists = SOV\n", "Listedeki Ad",
+  "Sovyet elçiliğinden bir yazı geldi. Enstitüde çalışan agronomun adı var; “savaş suçlusu” deniyor, iadesi isteniyor. Agronom o sabah her zamanki gibi geldi, tohum kataloğunu çevirmeye devam etti. Yazıdan haberi yok. Müdür kâğıdı çekmeceye koydu, çekmeceyi kilitlemedi.",
+  [("Verilmez. Yazıya cevap da verilmez.", sov(1) + bati(1), 7), ("Verilmez, ama enstitüden uzak bir işe alınsın.", "", 5)], YAZI,
+  "Gerçek olan: Moskova savaştan sonra yurt dışındaki Sovyet vatandaşlarının geri verilmesini istedi; Ağustos 1945'te Türkiye'ye sığınmış 195 Sovyet askeri sınırda teslim edildi. Enstitü ve agronom kurgudur.", True),
+])
+
+sonuc("t45_n_yunan_bugday", 5560, 20, [
+ (5561, 30, "country_exists = GRE\n", "Pire Rıhtımı",
+  "Vapur boşaltıldı. Kaptanın raporu kısa: çuvalların hepsi hükümetin deposuna gitti. Rıhtımda bir papaz ile bir öğretmen bekliyordu; dağ köylerinden gelmişler, ellerinde köylerin listesi var. Depo memuru listeyi aldı, bir yere koydu.",
+  [("Bir dahaki sefer Kızılhaç dağıtsın.", ist(0.01) + bati(-1), 7), ("Dağıtım Atina'nın işi.", bati(1), 5)], SANAYI,
+  "Gerçek olan: Kurtuluş vapuru 1941-42'de işgal altındaki Yunanistan'a Kızılay'ın yardımını taşıdı, dağıtımı Kızılhaç yaptı; gemi Şubat 1942'de Marmara'da battı. Rıhtım sahnesi kurgudur.", True),
+])
+
+sonuc("t45_i_subay_lojman", 5565, 20, [
+ (5566, 30, "", "Anahtar Sırası",
+  "Evler bitti, anahtar listesi çıktı. Kırk daire, yüz altmış dilekçe. Kıdeme göre gidilirse üsteğmenlere hiç sıra gelmiyor; onlar da kirada oturan, ay sonunu getiremeyenler. Komutan listeyi astı, bir saat sonra indirdi.",
+  [("Çocuğu olana ve kirada oturana önce.", subay(-1), 7), ("Kıdem kıdemdir.", subay(1), 4), ("Kura çekilsin.", "", 5)], ASKER,
+  "Gerçek olan: 1950'lerde subay maaşlarının pahalılık karşısında erimesi ve konut sıkıntısı, genç subaylardaki hoşnutsuzluğun kaynakları arasında sayılır. Liste kurgudur.", True),
+])
+
+sonuc("t45_n_tahran", 5570, 18, [
+ (5571, 30, "country_exists = PER\n", "Koridor",
+  "Oylamadan sonra koridorda İran delegesi Türk delegesinin elini iki eliyle sıktı. Sovyet delegesi yanlarından geçti, ikisine de bakmadı. Akşamki resepsiyonda Türk delegesinin masasına konan kartta ülkenin adı yanlış yazılmıştı; düzelttirmedi.",
+  [("Ertesi gün Sovyet delegesine selamı biz verelim.", sov(-1), 5), ("Bakmasın. Biz yerimizi seçtik.", "", 7)], DIS,
+  "Gerçek olan: İran, Sovyet askerlerinin çekilmemesini Ocak 1946'da Güvenlik Konseyi'ne götürdü; bu, konseyin önüne gelen ilk meselelerdendi. Koridor sahnesi kurgudur.", True),
+])
+
+sonuc("t45_n_sofya", 5575, 20, [
+ (5576, 30, "country_exists = BUL\n", "Kapıdaki Kuyruk",
+  "Konsolosluğun kapısında her sabah kuyruk var: ellerinde dilekçe, Türkiye'ye göç için. Karşı kaldırımda bir adam duruyor, kuyruğun fotoğrafını çekiyor. Ertesi gün kuyruk yarıya indi. Dilekçeler artık geceleyin, kapının altından atılıyor.",
+  [("Dilekçeler kapının altından da kabul.", ist(0.01), 7), ("Fotoğraf çeken için Sofya'ya nota.", sov(1) + pp(5), 5)], DIS,
+  "Gerçek olan: Bulgaristan'da Türk azınlık okulları 1946'da devletleştirildi; 1950-51'de yaklaşık yüz elli bin Türk Türkiye'ye göç etti. Kuyruk sahnesi kurgudur.", True),
+])
+
+sonuc("t45_c_besiktas_hurkus", 5580, 20, [
+ (5581, 30, "", "Pistin Ucu",
+  "Borç kapandı, haciz kâğıdı kapıdan söküldü. Uçak bir pazar sabahı pistten kalktı. Vecihi Hürkuş'un hikâyesini meydandaki herkes biliyor: 1925'te kendi yaptığı uçakla izinsiz uçtu diye ceza almış, 1930'daki uçağına uçuş belgesini ancak Prag'da alabilmişti. Bu sefer kimse belge sormadı.",
+  [("Genç pilotlar onun yanında yetişsin.", "air_experience = 3\n", 7), ("Uçsun, yeter.", "", 5)], SENLIK,
+  "Gerçek olan: Hürkuş'un 1925 ve 1930'da başına gelenler yukarıdaki gibidir; 1954'te kendi hava yolu şirketini kurdu, şirket borç içinde kapandı. Pist sahnesi kurgudur.", True),
+])
+
+sonuc("t45_n_bagdat", 5585, 22, [
+ (5586, 30, "country_exists = IRQ\n", "İki Defter",
+  "Dicle'nin kıyısına ölçüm direği dikildi. İlk sabah Türk mühendis ile Iraklı mühendis aynı çizgiye baktı, defterlerine ayrı sayılar yazdı: biri metreyle, öteki kademle. Öğlene kadar hangisinin doğru olduğunu tartıştılar. Nehir o arada bir karış daha yükseldi.",
+  [("Tek defter, iki imza.", kurum(1), 7), ("Herkes kendi defterini tutsun.", "", 4)], SANAYI,
+  "Gerçek olan: 29 Mart 1946 Türkiye-Irak antlaşmasının ekindeki protokol, Dicle ve Fırat üzerinde ölçüm istasyonları kurulmasını ve verilerin Irak'a bildirilmesini öngörüyordu. Mühendisler kurgudur.", True),
+])
+
+sonuc("t45_n_sam_hatay", 5590, 20, [
+ (5591, 30, "country_exists = SYR\n", "Hediye",
+  "Kamyonlar geçiyor. Halepli bir şoför Antakya'da çay içtiği kahvecinin oğluna bir okul haritası bıraktı; Şam baskısı, renkli. Çocuk haritayı okula götürdü. Öğretmen baktı: Antakya, haritada sınırın öbür yanında. Gümrük müdürü soruyor: bundan sonra kamyonlarda harita da aranacak mı?",
+  [("Aranmasın. Anlaşma bunun için sessizdi.", "", 7), ("Aransın, el konsun.", sd(0.01) + bati(-1), 4)], YAZI,
+  "Gerçek olan: Suriye, Hatay'ın 1939'da Türkiye'ye katılmasını tanımadı; resmî haritaları ili uzun yıllar kendi sınırları içinde gösterdi. Şoför ve harita kurgudur.", True),
 ])
