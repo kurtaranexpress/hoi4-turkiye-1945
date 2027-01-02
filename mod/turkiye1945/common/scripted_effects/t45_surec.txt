@@ -11194,6 +11194,187 @@ t45_surec_ay = {
 			country_event = { id = t45.6728 days = 1 random_days = 6 }
 		}
 	}
+	if = {
+		limit = {
+			date > 1961.1.5
+			date < 1961.3.1
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_mc_6729 }
+		}
+		random = {
+			chance = 75
+			set_country_flag = t45_mc_6729
+			if = {
+		limit = { date < 1947.1.1 }
+		set_country_flag = { flag = t45_ara days = 16 value = 1 }
+		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+	}
+			country_event = { id = t45.6729 days = 1 random_days = 6 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1961.2.15
+			date < 1961.4.10
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			OR = {
+				has_country_flag = t45_ir_tapu
+				has_country_flag = t45_toprak_tuttu
+			}
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_mc_6730 }
+		}
+		random = {
+			chance = 75
+			set_country_flag = t45_mc_6730
+			if = {
+		limit = { date < 1947.1.1 }
+		set_country_flag = { flag = t45_ara days = 16 value = 1 }
+		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+	}
+			country_event = { id = t45.6730 days = 1 random_days = 6 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1961.3.20
+			date < 1961.5.15
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_mc_6731 }
+		}
+		random = {
+			chance = 75
+			set_country_flag = t45_mc_6731
+			if = {
+		limit = { date < 1947.1.1 }
+		set_country_flag = { flag = t45_ara days = 16 value = 1 }
+		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+	}
+			country_event = { id = t45.6731 days = 1 random_days = 6 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1961.5.1
+			date < 1961.6.15
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_mc_6732 }
+		}
+		random = {
+			chance = 75
+			set_country_flag = t45_mc_6732
+			if = {
+		limit = { date < 1947.1.1 }
+		set_country_flag = { flag = t45_ara days = 16 value = 1 }
+		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+	}
+			country_event = { id = t45.6732 days = 1 random_days = 6 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1961.6.25
+			date < 1961.8.20
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_mc_6733 }
+		}
+		random = {
+			chance = 75
+			set_country_flag = t45_mc_6733
+			if = {
+		limit = { date < 1947.1.1 }
+		set_country_flag = { flag = t45_ara days = 16 value = 1 }
+		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+	}
+			country_event = { id = t45.6733 days = 1 random_days = 6 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1961.8.25
+			date < 1961.10.10
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_mc_6734 }
+		}
+		random = {
+			chance = 75
+			set_country_flag = t45_mc_6734
+			if = {
+		limit = { date < 1947.1.1 }
+		set_country_flag = { flag = t45_ara days = 16 value = 1 }
+		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+	}
+			country_event = { id = t45.6734 days = 1 random_days = 6 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1961.10.1
+			date < 1961.11.20
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			check_variable = { var = t45_sehir value = 20 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_mc_6735 }
+		}
+		random = {
+			chance = 75
+			set_country_flag = t45_mc_6735
+			if = {
+		limit = { date < 1947.1.1 }
+		set_country_flag = { flag = t45_ara days = 16 value = 1 }
+		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+	}
+			country_event = { id = t45.6735 days = 1 random_days = 6 }
+		}
+	}
+	if = {
+		limit = {
+			date > 1961.11.10
+			date < 1961.12.31
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ara }
+			NOT = { has_country_flag = t45_mc_6736 }
+		}
+		random = {
+			chance = 75
+			set_country_flag = t45_mc_6736
+			if = {
+		limit = { date < 1947.1.1 }
+		set_country_flag = { flag = t45_ara days = 16 value = 1 }
+		else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+	}
+			country_event = { id = t45.6736 days = 1 random_days = 6 }
+		}
+	}
 	set_variable = { t45_bitti_say = 0 }
 	if = {
 		limit = {
