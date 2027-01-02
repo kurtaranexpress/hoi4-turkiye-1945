@@ -1,10 +1,12 @@
 """Bakanların işi: koltukta kimin oturduğu, memleketin her gün önüne gelen işlerin nasıl bittiğini belirler.
 
-Üç parça vardır, üçü de Bakanlar Kurulu penceresindedir (icerik/kabine.py, icerik/bakan_pencere.py):
-- Öncelik: her koltuğun üç işi var, oyuncu birini seçer. Bakan o işe yatkınsa hızlı, değilse ağır yürütür. İş ilerler, dolunca bir eser bırakır.
-- Dosya: bakanın masasına süreli bir iş düşer. Bakan kendi huyuna uyan yolu seçer ve tam yapar. Oyuncu tersini emrederse siyasi güç öder, iş yarım olur, araları açılır.
-  Süre dolarsa bakan oyuncuya sormadan kendi bildiğini yapar, iş yarım kalır. Önceliği oyuncu seçmediyse bakan kendi seçer ve yarı hızla yürütür.
-- Arası: bakanla oyuncunun ilişkisi. İyiyse istemediği emri de tam yapar; koparsa bakan çekilir, koltuk boş kalır.
+Ekran bir görev listesi değil, yetki devridir (koordinatör kararı, 2027-01-02): hiç açılmasa da memleket yürür, kimin oturduğu fark eder.
+Dört parça, hepsi Bakanlar Kurulu penceresindedir (icerik/kabine.py, icerik/bakan_pencere.py):
+- Öncelik: her koltuğun üç işi var, oyuncu birini seçer. Bakan yatkınsa hızlı, değilse ağır yürütür; dolunca bir eser bırakır. Oyuncu seçmezse bakan kendi seçer, yarı hızla yürütür.
+- Küçük iş (kucuk=True): bakan kendi huyuna göre kapatır, olay çıkmaz. Oyuncu pencerede ne yaptığını okur.
+- Dosya: yalnız gerçek bir tercihte ya da iki bakan çekişince masaya düşer, seyrek gelir. Oyuncu bakmazsa bakan kendi bildiğini yapar; araları açık değilse işi tam yapar.
+  Tersini emretmek siyasi güç ister, iş yarım olur, araları açılır. Dosyanın tarafı olan öteki bakan da sonuca göre yakınlaşır ya da küser.
+- Arası: iyiyse bakan istemediği emri de tam yapar; koparsa çekilir, koltuk boş kalır.
 Başka dosyalar dosya(...) ile yeni iş tanımlar, dosya_ac(ad) ile bir olayın seçeneğinden masaya koyar, t45_huy_<huy> = yes ile bakanın huyuna bakar.
 Kimlikler 7200-7399: 7200-7204 düzen, 7210-7369 dosya sonuçları (her dosyaya iki), 7370-7387 eserler. Sahneler kurgudur, kişi adı metne yazılmaz.
 """
@@ -22,7 +24,9 @@ S = list(KOLTUK); V = "t45_mk_"
 from icerik.tanidik import KUR as KURGU
 EMIR, YON_BEDEL = 25, 15          # istemediği işi emretmenin ve önceliği değiştirmenin siyasi güç bedeli
 SURE = 40                         # dosyanın masada durduğu gün
-ARALIK = (("1947.1.1", 28), ("1950.6.1", 42), ("1970.1.1", 60))   # iki dosya arasındaki en az gün
+ARALIK = (("1947.1.1", 75), ("1950.6.1", 110), ("1970.1.1", 150))   # iki dosya arasındaki en az gün
+KUCUK = (("1947.1.1", 35), ("1950.6.1", 50), ("1970.1.1", 70))      # bakanların kendi kapattığı iki iş arasındaki gün
+GUVEN = 45                        # araları bunun üstündeyse bakan, kendisine bırakılan dosyayı tam kapatır
 DONER = 1300                      # aynı dosya bu kadar gün sonra yeniden gelebilir
 HIZ = (3, 5, 8)                    # ayda ilerleme: ayak sürüyen, görevini yapan, canla başla çalışan
 KAT = (0.4, 1, 1.5)               # aylık etkinin çarpanı
@@ -40,21 +44,23 @@ def _parca(t):
         m = re.fullmatch(r"([a-z]+)(?:\.(\w+))?([+-]\d+)", p); assert m, p
         yield m[1], m[2], int(m[3])
 def _iyi(t, n): return (n > 0) != (dsl.GOSTERGE[t][2] if t in dsl.GOSTERGE else t == "subay")
+def _yari(a, n): return 0 if a in ("fab", "yol") else (1 if n > 0 else -1) * (abs(n) // 2 if a == "gecim" else max(1, abs(n) // 2))
 def etki(t, yarim=False):
     """yarim: kazancın yarısı gelir, bedelin tamamı kalır."""
     r = ""
     for a, b, n in _parca(t):
         if yarim and _iyi(a, n):
-            if a in ("fab", "yol"): continue
-            n = (1 if n > 0 else -1) * (abs(n) // 2 if a == "gecim" else max(1, abs(n) // 2))
+            n = _yari(a, n)
             if not n: continue
         r += (dsl._g(a, n) if a in dsl.GOSTERGE else pp(n) if a == "pp" else ist(n / 100) if a == "ist" else sd(n / 100) if a == "sd" else subay(n) if a == "subay" else bk(b, n) if a == "bk" else kr(b, n) if a == "kr"
               else f"army_experience = {n}\n" if a == "xp" else bina(int(b), "industrial_complex", n) if a == "fab" else bina(int(b), "infrastructure", n))
     return r
-def yazi(t):
+def yazi(t, yarim=False):
     """Aynı etkinin pencere ipucundaki hâli."""
     r = []
     for a, b, n in _parca(t):
+        if yarim and _iyi(a, n): n = _yari(a, n)
+        if not n: continue
         c = "G" if _iyi(a, n) else "R"
         if a == "subay": r.append(f"Kışlada huzursuzluk §{c}{'artar' if n > 0 else 'azalır'}§!"); continue
         ad = (dsl.GOSTERGE[a][1] if a in dsl.GOSTERGE else KOM[b][1] + " Bakışı" if a == "bk" else KAD[b] if a == "kr" else {"pp": "Siyasi güç", "ist": "İstikrar", "sd": "Savaş desteği", "xp": "Kara deneyimi", "fab": "Sivil fabrika", "yol": "Altyapı"}[a])
@@ -129,12 +135,15 @@ _KOMSU = lambda c: "".join(ise(f"country_exists = {KOM[k][0]}\n", art(f"t45_bk_{
 
 # ---------------------------------------------------------------- Dosyalar
 DOS = []; DNO = {}
-def dosya(s, ad, baslik, metin_, a, b, a_diyen, kosul="", resim=YAZ):
+def dosya(s, ad, baslik, metin_, a, b, a_diyen, kosul="", resim=YAZ, taraf=None, kucuk=False):
     """a, b: (düğme yazısı, etki, sonuç metni, yarım kalınca eklenen cümle). a_diyen: a yolunu seçecek adayların numaraları; öteki adaylar b'yi seçer.
-    kosul: dosyanın kendiliğinden masaya düşmesi için; 'always = no' verilirse yalnız dosya_ac ile gelir."""
+    kosul: dosyanın kendiliğinden masaya düşmesi için; 'always = no' verilirse yalnız dosya_ac ile gelir.
+    taraf: (koltuk, 1/2) dosyada o yolu isteyen öteki bakan. kucuk: bakan kendi kapatır, masaya düşmez, olayı yoktur."""
+    assert not taraf or taraf[0] != s, ad
     assert ad not in DNO and len(metin_) <= 400 and max(len(a[0]), len(b[0])) <= 38, ad
     i = DNO[ad] = len(DOS) + 1; no = 7210 + 2 * (i - 1); assert no < 7369
-    DOS.append((i, s, ad, baslik, metin_, a, b, a_diyen, kosul))
+    DOS.append((i, s, ad, baslik, metin_, a, b, a_diyen, kosul, taraf, kucuk))
+    if kucuk: return
     bas = f"§Y[Root.GetT45MkAd_{s}]§!, {KOLTUK[s][0]}. [Root.GetT45MkNasil_{s}]\\n\\n"
     for q, x in enumerate((a, b)):
         ya = es(f"{V}yarim_{s}", 1)
@@ -154,7 +163,7 @@ for s in S:
 # ---------------------------------------------------------------- Düzen olayları
 def kap(): return "".join(f"clr_country_flag = {f}\n" for f in ("t45_di_acik", "t45_pr_acik", "t45_cb_pano", "t45_ir_acik"))
 def pencere_ac(i=None): return "hidden_effect = {\n" + gir((ata("t45_kb_sec", i) if i else "") + kap() + f"set_country_flag = t45_kb_acik\nclr_country_flag = {V}aday\nt45_kb_doldur = yes") + "\n}\n"
-O("t45.7200", "Kurulun İlk Dosyası", "Bakanlar Kurulu'nda altı koltuk var. Her bakanın masasında bir önceliği olur, arada bir de süresi kısa bir dosya düşer.\\n\\nBakanlar aynı dosyayı aynı biçimde kapatmaz. Kendi istediği yolu onaylarsan işi tam yapar. Tersini emredersen yarım yapar, aranız da açılır. Hiç bakmazsan süre dolunca kendi bildiğini yapar, iş yine yarım kalır.\\n\\nİlk dosya Millî Eğitim'de bekliyor. Kurul toplansın mı?",
+O("t45.7200", "Kurulun İlk Dosyası", "Bakanlar Kurulu'nda altı koltuk var. Her bakanın masasında bir önceliği olur, gündelik işleri de kendi yürütür. Ekranı açmasan da bakanlık çalışır.\\n\\nSeyrek de olsa senin sözünü bekleyen bir dosya gelir, çoğunda iki bakan ayrı şey ister. Bakmazsan bakan kendi bildiğini yapar. Aynı işi kimse aynı biçimde kapatmaz, koltukta kimin oturduğu bu yüzden önemlidir.\\n\\nİlk dosya Millî Eğitim'de bekliyor. Kurul toplansın mı?",
   [("Toplansın. Dosyayı göreyim.", f"{V}ac_kitap_listesi = yes\n" + pencere_ac(4), 5), ("Bakan kendi halletsin.", f"hidden_effect = {{ {V}ac_kitap_listesi = yes }}\n" + pp(5), 4)], MEC)
 IST = f"{V}ist"
 O("t45.7201", "Masadaki Zarf", "§Y[Root.GetT45MkIst]§!\\n\\nZarfın içinde tek sayfa var: görevden affını istiyor. Gerekçe yazmamış. Özel kalem, son aylarda kaç dosyanın onun istemediği gibi kapandığını kenara kurşun kalemle not etmiş.\\n\\nKoltuk boşalırsa adayını sen bulacaksın. Bulana kadar işler vekâletle, yarım yürür." + KURGU,
@@ -169,20 +178,25 @@ def bitir():
     sl = ""
     def secim(ad, satir, son): return f"defined_text = {{\n\tname = {ad}\n" + "".join(f"\ttext = {{\n\t\ttrigger = {{\n{gir(k, 3)}\n\t\t}}\n\t\tlocalization_key = {a}\n\t}}\n" for k, a in satir) + f"\ttext = {{ localization_key = {son} }}\n}}\n"
     loc(V + "vekil", "Vekâleten")
-    N1, N2, N3 = loc(V + "nasil1", "Kararı birlikte verdiniz."), loc(V + "nasil2", "Dosya masada beklerken süre doldu, bakan kendi bildiği gibi kapattı."), loc(V + "nasil3", "İstemedi, senin emrinle yaptı.")
+    N1, N2, N3 = loc(V + "nasil1", "Kararı birlikte verdiniz."), loc(V + "nasil2", "Söz sende değildi, bakan kendi bildiği gibi kapattı."), loc(V + "nasil3", "İstemedi, senin emrinle yaptı.")
     ef = {}
     for s in S:
         kl, dos, gun, ara = f"t45_kl_{s}", f"{V}dos_{s}", f"{V}gun_{s}", f"{V}ara_{s}"
         sl += secim(f"GetT45MkAd_{s}", [(es(kl, a[0]), k_ad(s, a[0])) for a in ADAY[s]], V + "vekil")
         sl += secim(f"GetT45MkNasil_{s}", [(es(f"{V}nasil_{s}", 1), N1), (es(f"{V}nasil_{s}", 2), N2)], N3)
-        D = [d for d in DOS if d[1] == s]
+        D = [d for d in DOS if d[1] == s and not d[10]]
         # kapat: t45_mk_x (1/2) ve nasil_<s> hazır gelir
         ef[f"{V}kapat_{s}"] = (ata(f"{V}yarim_{s}", 0)
             + ise(es(f"{V}nasil_{s}", 3), f"add_political_power = -{EMIR}\n" + ise(va(ara, 70), ata(f"{V}yarim_{s}", 1)) + art(ara, -15)) + ise(es(f"{V}nasil_{s}", 1), art(ara, 5))
-            + ise(veya(es(kl, 0), es(f"{V}nasil_{s}", 2)), ata(f"{V}yarim_{s}", 1)) + f"clamp_variable = {{ var = {ara} min = 0 max = 100 }}\n"
+            + ise(veya(es(kl, 0), ve(es(f"{V}nasil_{s}", 2), va(ara, GUVEN))), ata(f"{V}yarim_{s}", 1)) + f"clamp_variable = {{ var = {ara} min = 0 max = 100 }}\n"
+            + "".join(ise(es(dos, d[0]) + degil(es(f"{V}nasil_{s}", 2)) + vu(f"t45_kl_{d[9][0]}", 1), ise(es(V + "x", d[9][1]), art(f"{V}ara_{d[9][0]}", 3), art(f"{V}ara_{d[9][0]}", -8)) + f"clamp_variable = {{ var = {V}ara_{d[9][0]} min = 0 max = 100 }}\n") for d in D if d[9])
             + ata(V + "k", dos) + ata(dos, 0) + ata(gun, 0)
             + "".join(ise(es(V + "k", d[0]), ise(es(V + "x", 1), f"country_event = {{ id = t45.{7208 + 2 * d[0]} }}", f"country_event = {{ id = t45.{7209 + 2 * d[0]} }}")) for d in D))
         ef[f"{V}birak_{s}"] = ata(V + "x", 2) + "".join(ise(es(dos, d[0]) + f"{V}egi_{d[0]} = yes\n", ata(V + "x", 1)) for d in D) + ata(f"{V}nasil_{s}", 2) + f"{V}kapat_{s} = yes\n"
+        for d in [d for d in DOS if d[1] == s and d[10]]:
+            TET[f"{V}egi_{d[0]}"] = veya(*(es(kl, n) for n in d[7])) if d[7] else "always = no\n"
+            def yap(q): return ata(f"{V}sonq_{s}", q) + ise(va(ara, GUVEN), ata(f"{V}sony_{s}", 1) + etki(d[4 + q][1], True), ata(f"{V}sony_{s}", 0) + etki(d[4 + q][1]))
+            ef[f"{V}yap_{d[0]}"] = f"set_country_flag = {{ flag = {V}d{d[0]} days = {DONER} value = 1 }}\n" + ata(f"{V}son_{s}", d[0]) + ise(f"{V}egi_{d[0]} = yes\n", yap(1), yap(2))
         for d in D:
             TET[f"{V}egi_{d[0]}"] = veya(*(es(kl, n) for n in d[7])) if d[7] else "always = no\n"
             koy = ata(dos, d[0]) + ata(gun, SURE) + f"set_country_flag = {{ flag = {V}d{d[0]} days = {DONER} value = 1 }}\n"
@@ -206,7 +220,7 @@ def bitir():
         ay += ic
     ef[V + "ay"] = ay
     ef[V + "say_et"] = ata(V + "say", 0) + "".join(ise(vu(f"{V}dos_{s}", 1), art(V + "say", 1)) for s in S)
-    kur = "".join(ata(f"{V}{a}_{s}", n) for s in S for a, n in (("dos", 0), ("gun", 0), ("yon", 0), ("ara", 50), ("nasil", 1), ("yarim", 0), ("bos", 0)))
+    kur = "".join(ata(f"{V}{a}_{s}", n) for s in S for a, n in (("dos", 0), ("gun", 0), ("yon", 0), ("ara", 50), ("nasil", 1), ("yarim", 0), ("bos", 0), ("son", 0), ("sonq", 0), ("sony", 0)))
     kur += "".join(ata(f"{V}il_{s}_{j}", 0) for s in S for j in (1, 2, 3)) + "".join(ata(f"{V}kim_{s}", f"t45_kl_{s}") for s in S) + ata(V + "say", 0)
     kur += bayrak(V + "kuruldu") + f"set_country_flag = {{ flag = {V}ay_b days = 30 value = 1 }}\nset_country_flag = {{ flag = {V}cek_b days = 45 value = 1 }}\ncountry_event = {{ id = t45.7200 days = 9 }}\n"
     gun_ = ""
@@ -220,22 +234,24 @@ def bitir():
         for a in reversed(ADAY[s]): ada = ise(f"t45_atanir_{s}_{a[0]} = yes\n" + degil(es(f"{V}eski_{s}", a[0])), f"t45_ata_{s}_{a[0]} = yes\n", ada)
         gun_ += ise(es(kl, 0), art(f"{V}bos_{s}", 1) + ise(vu(f"{V}bos_{s}", 60), ada + ata(IST, i) + "country_event = { id = t45.7202 }\n"))
     gun_ += ise(_nb(V + "ay_b"), f"set_country_flag = {{ flag = {V}ay_b days = 30 value = 1 }}\n{V}ay = yes\n")
-    L = "1 = { }\n"
-    for d in DOS:
-        if "always = no" in d[8]: continue
-        L += f"10 = {{\n\tmodifier = {{\n\t\tfactor = 0\n\t\tNOT = {{\n\t\t\tAND = {{\n{gir(es(f'{V}dos_{d[1]}', 0) + _nb(f'{V}d{d[0]}') + d[8], 4)}\n\t\t\t}}\n\t\t}}\n\t}}\n\t{V}koy_{d[0]} = yes\n}}\n"
-    say = ""
-    for t, n in reversed(ARALIK): say = ise(f"date < {t}\n", f"set_country_flag = {{ flag = {V}cek_b days = {n} value = 1 }}\n", say)
-    gun_ += ise(_nb(V + "cek_b") + va(V + "say", 2), say + "random_list = {\n" + gir(L) + "\n}\n") + V + "say_et = yes\n"
+    def sec(dd, kos, ne):
+        """Koşulu tutan işlerden birini eşit olasılıkla seçer."""
+        return "random_list = {\n" + gir("1 = { }\n" + "".join(f"10 = {{\n\tmodifier = {{\n\t\tfactor = 0\n\t\tNOT = {{\n\t\t\tAND = {{\n{gir(kos(d) + _nb(f'{V}d{d[0]}') + d[8], 4)}\n\t\t\t}}\n\t\t}}\n\t}}\n\t{V}{ne}_{d[0]} = yes\n}}\n" for d in dd if "always = no" not in d[8])) + "\n}\n"
+    def bekle(b, ar):
+        r = ""
+        for t, n in reversed(ar): r = ise(f"date < {t}\n", f"set_country_flag = {{ flag = {V}{b} days = {n} value = 1 }}\n", r)
+        return r
+    gun_ += ise(_nb(V + "cek_b") + va(V + "say", 1), bekle("cek_b", ARALIK) + sec([d for d in DOS if not d[10]], lambda d: es(f"{V}dos_{d[1]}", 0), "koy")) + V + "say_et = yes\n"
+    gun_ += ise(_nb(V + "kuc_b"), bekle("kuc_b", KUCUK) + sec([d for d in DOS if d[10]], lambda d: vu(f"t45_kl_{d[1]}", 1), "yap"))
     bosalt = "".join(ata(f"{V}dos_{s}", 0) for s in S) + ata(V + "say", 0)
     ef[V + "gunluk"] = ise(_nb(V + "kuruldu"), kur) + ise(ACIK, gun_, bosalt)
     # Pencerenin okuduğu değerler: seçili koltuğun hâli
     gor = ""
     for i, s in enumerate(S, 1):
         kl = f"t45_kl_{s}"
-        ic = "".join(ata(f"{V}g_{a}", f"{V}{a}_{s}") for a in ("dos", "gun", "yon", "ara")) + ata(V + "g_kod", 0) + ata(V + "g_egi", 2) + "".join(ata(f"{V}g_u{j}", 1) + ata(f"{V}g_i{j}", f"{V}il_{s}_{j}") for j in (1, 2, 3))
+        ic = "".join(ata(f"{V}g_{a}", f"{V}{a}_{s}") for a in ("dos", "gun", "yon", "ara", "son", "sonq", "sony")) + ata(V + "g_kod", 0) + ata(V + "g_egi", 2) + "".join(ata(f"{V}g_u{j}", 1) + ata(f"{V}g_i{j}", f"{V}il_{s}_{j}") for j in (1, 2, 3))
         ic += "".join(ise(es(kl, a[0]), ata(V + "g_kod", 10 * i + a[0]) + "".join(ata(f"{V}g_u{j}", uyum(s, j, a[0])) for j in (1, 2, 3) if uyum(s, j, a[0]) != 1)) for a in ADAY[s])
-        ic += "".join(ise(es(V + "g_dos", d[0]) + f"{V}egi_{d[0]} = yes\n", ata(V + "g_egi", 1)) for d in DOS if d[1] == s) + ise(es(kl, 0), ata(V + "g_egi", 0))
+        ic += "".join(ise(es(V + "g_dos", d[0]) + f"{V}egi_{d[0]} = yes\n", ata(V + "g_egi", 1)) for d in DOS if d[1] == s and not d[10]) + ise(es(kl, 0), ata(V + "g_egi", 0))
         ic += ata(V + "g_il", 0) + "".join(ise(es(V + "g_yon", j), ata(V + "g_il", f"{V}g_i{j}")) for j in (1, 2, 3))
         gor += ise(es("t45_kb_sec", i), ic)
     ef[V + "gor"] = gor

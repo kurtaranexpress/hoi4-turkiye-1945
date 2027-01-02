@@ -35,7 +35,7 @@ def pen(im, ad, s, x0, y0, tet, kirp=None):
             sat, cur = [[]], ren; gen = 0
             for par in re.findall(r"§.|\n|[^\s§]+ ?|\s", t):
                 if par[0] == "§": cur = ren if par[1] == "!" else RENK.get(par[1], ren); continue
-                g = ft.getlength(par)
+                g = ft.getlength(par) if par != "\n" else 0
                 if par == "\n" or gen + g > w + 4: sat.append([]); gen = 0
                 if par != "\n": sat[-1].append((par, cur)); gen += g
             mh = int(al(v, "maxHeight"))
@@ -48,10 +48,10 @@ def pen(im, ad, s, x0, y0, tet, kirp=None):
             if im_: sp = metin(s, im_.strip('"'))
             if sp not in SP: print("sprite yok", sp); continue
             r = Image.open(M / SP[sp]).convert("RGBA"); z = float(al(v, "scale", 1)); r = r.resize((round(r.width * z), round(r.height * z))); im.alpha_composite(r, (x, y))
-def main(out, sec=2, aday=False, gun=30, bos=False):
+def main(out, sec=2, aday=False, gun=30, bos=False, masa=True):
     s = D(3); e0 = None
     from datetime import timedelta
-    while (s.t - oynat.BAS).days < gun or not s.v.get("t45_mk_dos_" + "bas dis ic egitim tarim kurmay".split()[sec - 1]):
+    while (s.t - oynat.BAS).days < gun or masa and not s.v.get("t45_mk_dos_" + "bas dis ic egitim tarim kurmay".split()[sec - 1]):
         s.t += timedelta(1); s.f = {k: v for k, v in s.f.items() if v is None or v > s.t}; s.e(ETKI["t45_mk_gunluk"]); s.kuy = []
         if (s.t - oynat.BAS).days > 900: break
     if bos: s.v["t45_kl_" + "bas dis ic egitim tarim kurmay".split()[sec - 1]] = 0

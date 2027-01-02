@@ -30,7 +30,7 @@ def dugme(w, h, t):
 if __name__ == "__main__":
     im = kagit(PW, PH, 0, 61); d = ImageDraw.Draw(im); kenar(d, PW, PH)
     for y in (Y_ONC, Y_DOS): d.line((30, y, PW - 31, y), fill=CIZGI)
-    yazi(im, "ÖNCELİĞİ", 30, Y_ONC - 1, 12, SOLUK, 7); yazi(im, "MASASINDAKİ DOSYA", 30, Y_DOS - 1, 12, SOLUK, 7)
+    yazi(im, "ÖNCELİĞİ", 30, Y_ONC - 1, 12, SOLUK, 7); yazi(im, "MASASI", 30, Y_DOS - 1, 12, SOLUK, 7)
     isle.dds(im, HEDEF / "sayfa.dds"); sayfa = im
     isle.dds(dugme(YON_EN, YON_BOY, 62), HEDEF / "yon.dds"); isle.dds(dugme(KAR_EN, KAR_BOY, 63), HEDEF / "karar.dds"); isle.dds(dugme(150, 26, 64), HEDEF / "gecis.dds")
     isle.dds(Image.new("RGBA", (YON_EN, 4), KIRMIZI + (255,)), HEDEF / "secili.dds")

@@ -43,13 +43,18 @@ for n in range(1, 11):
     tet += blok(f"t45_mk_kd_{n}_visible", vu(G + "il", 10 * n))
 # dosya
 DD = lambda d: es(G + "dos", d[0])
-ic += metin("t45_mk_d_bas", secim("DBas", [(DD(d), L(f"d{d[0]}_b", d[3])) for d in DOS] + [("", L("d_yok", "Masasında dosya yok."))]), 30, Y_DOS + 22, 540, "left", "t45_m18")
+MASA, KUCUK = [d for d in DOS if not d[10]], [d for d in DOS if d[10]]
+SD = lambda d, q=0: va(G + "dos", 1) + es(G + "son", d[0]) + (es(G + "sonq", q) if q else "")   # masa boşsa bakanın kendi kapattığı son iş
+ic += metin("t45_mk_d_bas", secim("DBas", [(DD(d), L(f"d{d[0]}_b", d[3])) for d in MASA] + [(SD(d), L(f"d{d[0]}_b", "Kendi kapattı: " + d[3])) for d in KUCUK] + [("", L("d_yok", "Masasında senin sözünü bekleyen iş yok."))]), 30, Y_DOS + 22, 540, "left", "t45_m18")
 ic += metin("t45_mk_d_gun", secim("DGun", [(va(G + "dos", 1), "t45_kb_bos"), (va(G + "gun", 11), L("g1", f"§R[?{G}gun|0] gün içinde karar ver§!")), ("", L("g2", f"[?{G}gun|0] gün içinde karar ver"))]), 470, Y_DOS + 22, 300, "right", "t45_g16")
-ic += gm(metin("t45_mk_d_met", secim("DMet", [(DD(d), L(f"d{d[0]}_m", d[4])) for d in DOS]), 30, Y_DOS + 46, 740, "left", "t45_m16"))
+ic += gm(metin("t45_mk_d_met", secim("DMet", [(DD(d), L(f"d{d[0]}_m", d[4])) for d in MASA] + [(SD(d, q), L(f"d{d[0]}_m{q}", f"{d[4]}\\n§YKararı: {d[4 + q][0]}.§! {d[4 + q][2]}")) for d in KUCUK for q in (1, 2)]), 30, Y_DOS + 46, 740, "left", "t45_m16"))
+# dosyanın tarafı olan öteki bakan; masa boşsa kapanan işin etkisi
+ic += metin("t45_mk_d_taraf", secim("Taraf", [(DD(d) + vu(f"t45_kl_{d[9][0]}", 1), L(f"d{d[0]}_t", f"§Y{KOLTUK[d[9][0]][0]}§!, [GetT45MkAd_{d[9][0]}] de söz istiyor: “{d[4 + d[9][1]][0]}.”")) for d in MASA if d[9]]), 30, Y_KARAR - 26, 740, "left", "t45_m16")
+ic += metin("t45_mk_d_sonuc", secim("Sonuc", [(SD(d, q) + es(G + "sony", y), L(f"d{d[0]}_s{q}{y}", ("Aranız açık, işi yarım bıraktı. " if y else "") + "Sonucu: " + yazi(d[4 + q][1], bool(y)).replace("\\n", ", "))) for d in KUCUK for q in (1, 2) for y in (0, 1)]), 30, Y_KARAR + 7, 740, "left", "t45_m16")
 for q, x in ((1, 30), (2, 408)):
     ist, bos = es(G + "egi", q), es(G + "egi", 0)
-    ic += dugme(f"t45_mk_k_{q}", "GFX_t45_bakan_karar", x, Y_KARAR, L(f"kip{q}", secim(f"KIp{q}", [(DD(d), L(f"d{d[0]}_i{q}", f"§Y{d[4 + q][0]}§!\\n\\nTam yapılırsa:\\n{yazi(d[4 + q][1])}\\n\\n§gYarım kalırsa yararın yarısı gelir, bedeli aynı kalır.§!")) for d in DOS])))
-    ic += metin(f"t45_mk_ky_{q}", secim(f"K{q}", [(DD(d), L(f"d{d[0]}_k{q}", d[4 + q][0])) for d in DOS]), x, Y_KARAR + 7, KAR_EN, "center", "t45_m16")
+    ic += dugme(f"t45_mk_k_{q}", "GFX_t45_bakan_karar", x, Y_KARAR, L(f"kip{q}", secim(f"KIp{q}", [(DD(d), L(f"d{d[0]}_i{q}", f"§Y{d[4 + q][0]}§!\\n\\nTam yapılırsa:\\n{yazi(d[4 + q][1])}\\n\\n§gYarım kalırsa yararın yarısı gelir, bedeli aynı kalır.§!")) for d in MASA])))
+    ic += metin(f"t45_mk_ky_{q}", secim(f"K{q}", [(DD(d), L(f"d{d[0]}_k{q}", d[4 + q][0])) for d in MASA]), x, Y_KARAR + 7, KAR_EN, "center", "t45_m16")
     ic += metin(f"t45_mk_ka_{q}", secim(f"KAlt{q}", [(va(G + "dos", 1), "t45_kb_bos"), (bos, L("k_bos", "Koltuk boş: bedelsiz, iş yarım kalır.")), (ist, L("k_ist", "§GBakan da bunu istiyor:§! bedelsiz, tam.")), (vu(G + "ara", 70), L("k_soz", f"Bakan istemiyor: {EMIR} siyasi güç, yine de tam.")), ("", L("k_zor", f"§RBakan istemiyor:§! {EMIR} siyasi güç, yarım, aranız açılır."))]), x, Y_KARAR + 35, KAR_EN, "center", "t45_g16")
     for e in (f"t45_mk_k_{q}", f"t45_mk_ky_{q}"): tet += blok(e + "_visible", vu(G + "dos", 1))
     tet += blok(f"t45_mk_k_{q}_click_enabled", blok("custom_trigger_tooltip", f"tooltip = {L('t_emir', f'Bakanın istemediği iş için en az {EMIR} siyasi güç')}\n" + veya(ist, bos, f"has_political_power > {EMIR - 0.01}\n")))
@@ -62,7 +67,7 @@ yaz("interface/t45_bakan.gfx", blok("spriteTypes", "".join(sprite(f.stem, f.stem
 # Aday satırında: masadaki dosya varsa adayın ne yapacağı, yoksa yürüyen önceliğe yatkınlığı
 ka = lambda ks: veya(*(f"check_variable = {{ t45_ka = {k} }}\n" for k in ks))
 eg = []
-for d in DOS:
+for d in MASA:
     i = S.index(d[1]) + 1; A = [10 * i + n for n in d[7]]
     for q, ks in ((1, A), (2, [10 * i + a[0] for a in ADAY[d[1]] if 10 * i + a[0] not in A])):
         if ks: eg.append((DD(d) + ka(ks), L(f"d{d[0]}_e{q}", f"Dosyada: {d[4 + q][0]}")))
