@@ -112,7 +112,7 @@ U = {
     "t45_e2254_d": "Bir Ankara gazetesinin şehir fıkrasından, Şubat 1946:" + P +
                    "“Kömür kartla veriliyor, odun tanıdıkla bulunuyor. Yenişehir'de bir apartmanda üç aile kışı tek sobanın başında geçiriyor: bir memur, bir subay, bir terzi. Soba memurun, odun subayın, battaniye terzinin. Kira üçe bölünmüyor, ısı bölünüyor. Belediyeye sorduk: tahsis ne zaman artacak? Cevap bekliyoruz.”" + K,
     # --- ana çizgi: şifre özeti, zabıt, emniyet özeti, nota dökümü, tebliğ, basın bülteni, program
-    "t45_e1_d": "HARİCİYE VEKÂLETİ. Moskova Büyükelçiliği'nden gelen şifrenin özeti. Çok gizli." + P +
+    "t45_e1_d": "HARİCİYE VEKÂLETİ. Moskova Büyükelçiliği'nden gelen şifrenin özeti." + P +
                 "Büyükelçi Selim Sarper, Hariciye Komiseri Molotov'la görüştü. Konu: Moskova'nın 19 Mart'ta yenilemeyeceğini bildirdiği dostluk antlaşmasının yerine ne konacağı." + P +
                 "Molotov'un öne sürdükleri:" + S +
                 "1. Sınır. 1921'de çizilirken Sovyetler zayıftı; o günün haksızlığı düzeltilmeli. Kars ile Ardahan." + S +
