@@ -473,3 +473,231 @@ _tek("t45_sb_muhur", 5775, "On Üçüncü Ad",
      "Mühür kazındı. Ad, on iki köyün hiçbiri değil: mahalleli kavgayı bitirmek için oradaki tek çınarın adını koydu. İlk muhtar seçimine dört aday girdi, dördü de ayrı köyden. Kazanan ilk iş mührü boynuna astı. İkinci iş, çınarın dibine bir sıra koydurdu; kaybeden üç aday şimdi orada oturuyor.",
      [("Sıraya bir de çeşme.", gecim(1), 6), ("Mahalle kendi işini görüyor. Karışma.", "", 6)], MEYDAN,
      "şehir ve kasabalarda mahalle muhtarlığı 1933'te kaldırıldı, 1944'te yeniden kuruldu.")
+
+
+# ---- Kolay yollar, yol kararları ve kalan dış işler (5800-5999; dağıtıcı çift, sonuç tek)
+_tek("t45_kolay_gazete", 5800, "Boş Sütun",
+     "Kapatılan gazetenin mürettibi başka bir gazetede iş buldu. İlk gece alışkanlıkla eski başlığı dizdi, fark etti, söktü. Sabah yeni gazete bir sütunu boş çıkardı; sebebini yazmadı. Bayide o sayı öğlene kalmadı. Boş sütunu kesip saklayan varmış.",
+     [("Boş sütun yasak değil. Bırak.", "", 6), ("Boş sütun da yazıdır. Uyarın.", kurum(-1), 3)], YAZI,
+     "1954 ve 1956'da basın kanunları ağırlaştırıldı; 1950'lerin sonunda çok sayıda gazete kapatıldı, yüzlerce gazeteci yargılandı.")
+_tek("t45_kolay_yargic", 5802, "Veda Çayı",
+     "Emekli edilen hâkime adliyede veda çayı verildi. Gelen azdı; gelenler de kapıya yakın oturdu. Hâkim cübbesini kalem müdürüne bıraktı: “Yerime gelen uzun boyluysa kısaltmasın, sıradaki için dursun.” Yerine gelen genç, ilk dosyasında eski hâkimin kenar notunu buldu. Notu silmedi.",
+     [("Not dosyada kalsın.", "", 6), ("Dosyalar temizlensin.", kurum(-1), 3)], YAZI,
+     "1954'te çıkan kanun, yirmi beş yılını dolduran hâkimin hükümetçe emekli edilmesine yol açtı; 1956'da birçok hâkim böyle emekli edildi.")
+_tek("t45_kolay_bagis", 5804, "Temel Taşı",
+     "Temeli atılan ilçelerden birinde kaymakam taşın etrafına tel çektirdi, keçiler girmesin diye. Bir yıl geçti. Taşın yanına biri bir tabela dikmiş: “Fabrika”. Bir ok da çizmiş, aşağıyı gösteriyor. Ankara'dan geçen bir mebus tabelayı gördü, durdu, fotoğraf çektirmedi.",
+     [("O ilçeninki gerçekten yapılsın.", gecim(1) + borc(1), 5), ("Tabela kaldırılsın.", "", 5)], SANAYI,
+     "1950'lerde fabrikaların yeri çoğu kez seçim hesabıyla seçildi; temeli atılıp yıllarca bitmeyenler muhalefetin başlıca konusu oldu.")
+_tek("t45_ky_us", 5806, "Bir Mil Öte",
+     "Üssün çevresine şamandıra dizildi. Balıkçılar bir mil öteye çekildi, balık çekilmedi; en iyi avlak şamandıraların içinde kaldı. Bir gece bir kayık içeri girdi, ağını attı, sabaha karşı çıktı. Nöbetçi gördü, rapor yazmadı; sabah karavanasında taze lüfer vardı. Şimdi komutanlık bir izin usulü soruyor.",
+     [("İzin kâğıdı olsun, balık serbest.", "", 5), ("Usul yok. Şamandıra şamandıradır.", sov(1), 4)], MEYDAN,
+     "Sovyetler Birliği Ağustos 1946 notasında Boğazlar'ın Türkiye ile ortak savunulmasını istedi; Ankara reddetti.")
+_tek("t45_ky_fiyatx", 5808, "Tezgâhın Altı",
+     "Terazinin başındaki memur bir ay sonra bakkalın müşterisi oldu. Etiketteki fiyatı ödüyor, poşeti tezgâhın altından alıyor. Karısı bunu bilmiyor, yalnız şekerin bu ay yettiğini görüyor. Müfettiş memurun raporlarını okudu: hepsi kusursuz. Bu kadar kusursuzluk onu düşündürdü.",
+     [("Memurların maaşına bakın.", gecim(1), 5), ("Memurun başına bir memur daha.", "", 4)], MEYDAN,
+     "1940 tarihli Millî Korunma Kanunu 1956'da ağırlaştırıldı; fiyatlar kâğıt üstünde düştü, mal tezgâh altına indi.")
+_tek("t45_ky_parax", 5810, "Yeni Banknot",
+     "Maaş günü veznedar desteyi saydı; banknotlar o kadar yeniydi ki birbirine yapışıyordu. Memur parayı aldı, doğruca bakkala gitti: borcunu kapatacak. Bakkal defteri açtı, kalemle bir şeyler ekledi. “Dün yazdığım fiyat,” dedi, “dündü.” Memur bu cümleyi dairede anlattı. Şimdi herkes maaşı öğleden önce harcıyor.",
+     [("Matbaa bir süre dinlensin.", gecim(1), 5), ("Maaşlar ay başında, erken verilsin.", "", 4)], YAZI,
+     "1950'lerde para hızla çoğaldı, fiyatlar katlandı; 1958'de lira resmen devalüe edildi.")
+_tek("t45_ky_pasax", 5812, "Kantinde",
+     "Yüzbaşı gazeteyi katladı, ama atmadı. Ertesi ay aynı sayfada bir ilan daha çıktı; onu da katladı. Dolabında şimdi küçük bir deste var, en üstte kendi bordrosu. Bölük komutanı desteyi gördü. Bir şey demedi. Akşam kendi dolabını açtı, o da katlamaya başladı.",
+     [("Bordrolara bakılsın.", subay(-1), 6), ("Dolaplar aransın.", subay(1), 3)], MEYDAN,
+     "27 Mayıs'tan sonra, Ağustos 1960'ta iki yüzü aşkın general ve binlerce subay topluca emekli edildi.")
+_tek("t45_ky_dogux", 5814, "Havlamayan Köpekler",
+     "Müfettişin raporunu Ankara'da bir ihtiyar memur okudu. Gençliğinde o köylerde nüfus yazmıştı. Kenara bir not düştü: “Köpek havlamıyorsa ya sürü gitmiştir ya çoban.” Dosya bir üst kata çıktı. Üst katta notu okudular, kimin yazdığını sordular. Memur emekliliğine üç ay kaldığını söyledi.",
+     [("Memur oraya gitsin, saysın.", kurum(1), 6), ("Not dosyadan çıksın.", "", 4)], YAZI,
+     "Doğu illerinin bir kısmı uzun yıllar yabancılara kapalı bölge sayıldı; oradan gelen haber çoğu kez yalnız resmî rapordu.")
+_tek("t45_ky_mitingx", 5816, "Terzi",
+     "Terzi ertesi gün hatibe provaya gelmesini söyledi. Prova sırasında konuştu: oğlu mitingden eve bir taşla dönmüş, nereden aldığını söylemiyor. Yan dükkân bir Rum kunduracının; otuz yıllık komşu. Kunduracı o gün kepengi erken indirdi. Terzi iğneyi ağzından çıkardı: “Paçayı kısaltayım mı?”",
+     [("Bir dahaki miting salonda olsun.", ist(0.01), 6), ("Kısaltsın. Miting de sürsün.", sd(0.01), 4)], MEYDAN,
+     "1954-55'te “Kıbrıs Türktür” mitingleri büyüdü; 6-7 Eylül 1955 gecesi İstanbul'da Rumların ev ve dükkânları yağmalandı.")
+_tek("t45_ky_tapux", 5818, "Öbür Tepe",
+     "Öbür tepedekiler de heyet yolladı. Sözün kendilerine de verildiğini söylüyorlar; tanık olarak meydandaki alkışı gösterdiler. Belediye reisi haritaya baktı: üçüncü tepe de boş. Tapu müdürü sessiz. Masasında şehrin haritası var; kenarına kurşun kalemle yeni bir pafta numarası yazmış, sonra silmiş.",
+     [("Söz o meydan içindi. Burada biter.", pp(-10), 5), ("Üçüncü tepeye önce yol ve su.", borc(1), 5)], MEYDAN,
+     "1948, 1953 ve 1966'da gecekondu afları çıktı. Her af, bir sonrakini bekleyen yeni mahalleler doğurdu.")
+
+_tek("t45_k_gecit", 5820, "Cevap",
+     "Yakalananlardan biri geri geldi; karşı taraf onu bırakmış. Cebinde bir mektup var, bize değil: Kars'ta bir kadına, elli yıl önce ayrıldığı kardeşinden. Adam mektubu açmamış. İstihbarat açmak istiyor. Kadın seksenine yakın, okuma bilmiyor; mektubu birinin ona okuması gerekecek.",
+     [("Açmadan verin. Torunu okusun.", "", 6), ("Önce biz okuyalım.", "", 5)], YAZI,
+     "Türk-Sovyet sınırı soğuk savaş boyunca neredeyse bütünüyle kapalıydı; Arpaçay'ın iki yakasındaki akrabalar onlarca yıl görüşemedi.")
+_tek("t45_k_dikis", 5822, "Liste",
+     "Liste gitti. Bir hafta sonra sınırda iki kaçakçı yakalandı, üçüncüsü yakalanmadı. Yakalanmayan, listeyi daktilo eden kâtibin bacanağıymış. Kâtip bunu kendisi söyledi, sorulmadan. “Adını yazdım,” dedi, “bir harfini yanlış yazmışım.” Daktilonun o harfi gerçekten biraz bozuk.",
+     [("Daktilo tamire, kâtip yerinde.", "", 6), ("Kâtip başka daireye.", kurum(1), 4)], YAZI,
+     "Sovyetler Birliği 1991'de dağıldı. Türkiye yeni cumhuriyetleri ilk tanıyan ülkelerden oldu.")
+_tek("t45_u_karabekir_cirak", 5824, "İki Çırak",
+     "Demirci iki çırak istemişti, ikisini de aldı. Biri körüğü çekiyor, öteki defter tutuyor: okulda hesap öğrenmiş. Bir ay sonra demirci kimin ne kadar borcu olduğunu ilk kez biliyordu. Sevinmedi; borçluların yarısı akrabaydı. Çırağı okula geri yollamak istiyor.",
+     [("Defter kalsın. Usta da kursa gelsin.", gecim(1), 6), ("Çırak örsün başına, defter rafa.", "", 4)], SANAYI,
+     "Kâzım Karabekir Doğu'da savaş yetimlerini topladı, onlar için sanat okulları ve atölyeler açtı.")
+_tek("t45_u_karabekir_yurt", 5826, "Sökülen Demirler",
+     "Pencere demirleri söküldü, hurdacıya satılacaktı. Yurdun marangoz ustası istedi: çocuklara karyola yapacak. Yaptı. Müfettiş geldi, karyolalara baktı, demiri tanıdı; aynı kışlada askerlik yapmış. “Bunlar dışarı bakmayı engellerdi,” dedi. Bir çocuk karyolanın başına ismini kazımış.",
+     [("İsimler kalsın.", "", 7), ("Demirbaşa isim yazılmaz.", "", 3)], MEYDAN,
+     "Karabekir'in Doğu'da topladığı binlerce yetim, Sarıkamış, Erzurum ve çevresindeki okullarda büyüdü.")
+_tek("t45_u_karabekir_doksan_bir", 5828, "Yerdeki Harita",
+     "Ders bitti, harita yerde kaldı. Çocuklardan biri ayakkabısını çıkarıp üstünde yürüdü, sınırın öbür yanına geçti, geri döndü. Öğretmen kızmadı. Sordu: “Orada ne gördün?” Çocuk düşündü: “Dedemin köyü oradaymış. Haritada yazmıyor.” Öğretmen kalemi çocuğa verdi.",
+     [("Yazsın. Harita sınıfta kalsın.", sd(0.01), 6), ("Harita duvara. Kalem öğretmene.", "", 4)], MEYDAN,
+     "Kars 1878'den 1918'e Rus idaresinde kaldı; bugünkü sınır 1921'de Moskova ve Kars antlaşmalarıyla çizildi.")
+_tek("t45_u_senato_kahve", 5830, "İki Çerçeve",
+     "Çerçeveci hatasını düzeltmeyi teklif etti: büyüğü kesecek. Kahveci istemedi, küçüğe paspartu yaptırdı. Şimdi iki resim aynı boyda, biri biraz daha uzakta duruyor gibi. Müşteriler hangisinin uzakta olduğu konusunda anlaşamıyor. Kahveci memnun: tartışan müşteri çay içiyor.",
+     [("Kahveciye dokunmayın.", "", 7), ("Resimler arasına bir de saat asılsın.", "", 4)], MEYDAN,
+     "İnönü 1938'de “Millî Şef” unvanını aldı, resmi paralara ve pullara kondu; 1950'den sonra kaldırıldı.")
+_tek("t45_u_senato_hukuk", 5832, "On Üçüncü Nüsha",
+     "Daktilo on iki nüsha çıkardı. Sabah on üçüncü bir nüsha bir gazetenin masasındaydı. On iki kişi birbirine bakmadı; herkes kendi nüshasını cebinden çıkarıp gösterdi. Karbon kâğıdı sayıldı: bir yaprak fazla kullanılmış. Daktilocu kız on altı yaşında, ev sahibinin yeğeni; gazeteyi hiç okumazmış.",
+     [("Madem çıktı, hepsi yayımlansın.", kurum(1), 6), ("Bir dahaki gece daktilo yok.", "", 4)], YAZI,
+     "Cumhuriyet Senatosu 1961 Anayasası'yla kuruldu, 1980'e kadar çalıştı. Ondan önce Meclis tek kamaralıydı.")
+_tek("t45_u_senato_bahce", 5834, "Domates",
+     "Ziyaretten bir hafta sonra Ankara'ya bir sandık geldi: domates. İçinde not yok. Sandık Meclis lokantasına verildi, aşçı salata yaptı. Yiyenler kimin gönderdiğini öğrenince iki gruba ayrıldı: bir daha alanlar ve tabağı itenler. Garson sayıyı tuttu. Kimse sormadı, o da söylemedi.",
+     [("Garsona sor.", "", 5), ("Sandığa teşekkür yaz, sayıyı sorma.", "", 6)], MEYDAN,
+     "Mareşal Fevzi Çakmak 1944'te emekli edildi, Erenköy'deki evinde yaşadı; 1946'da muhalefet listesinden mebus seçildi, 1950'de öldü.")
+_tek("t45_u_enver_adas_mektubu", 5836, "Kırk İki Cevap",
+     "Kırk iki mektuptan otuz birine cevap geldi. Çoğu kısa: adını babası koymuş, 1915'te. Biri uzun: adını 1923'te değiştirmek istemiş, nüfus memuru “ne gerek var” demiş. Biri yalnız bir fotoğraf yollamış; arkasında Sarıkamış yazıyor, önünde kimse yok, yalnız kar.",
+     [("Fotoğrafı sakla. Cevap yazma.", "", 6), ("Otuz birine de davetiye.", pp(10), 4)], YAZI,
+     "Enver Paşa 1922'de bugünkü Tacikistan'da çarpışırken öldü; naaşı 1996'da İstanbul'a getirildi.")
+_tek("t45_u_enver_mulakat", 5838, "Satranç",
+     "Evde satranç turnuvası yapıldı. Finale bir Kazanlı terzi ile bir Dağıstanlı eski subay kaldı. Oyun dört saat sürdü; seyirciler dört dilde akıl verdi, ikisi de dinlemedi. Terzi kazandı. Subay tahtayı topladı, sonra duvara baktı: “Buraya bir harita lazım,” dedi. Oda sustu.",
+     [("Duvara bir ayna asın.", "", 6), ("Harita asılsın. Küçük olsun.", sov(1) + sd(0.01), 3)], MEYDAN,
+     "Kafkasya'dan, Kırım'dan ve Türkistan'dan gelen sürgünler İstanbul ve Ankara'da dernekler kurdu, dergiler çıkardı.")
+_tek("t45_u_enver_tezgah", 5840, "Şikâyet Dilekçesi",
+     "Komşuların dilekçesi belediyeye vardı. İmzalayanların arasında fabrikanın gece bekçisi de var; gündüz uyuyamıyormuş. Ustabaşı bekçiyi çağırdı. Bekçi haklıydı, bunu ikisi de biliyordu. Sonra bir şey daha söyledi: geceleri barut deposunun kapısı açık kalıyormuş, vardiya acele ettiği için.",
+     [("Gece vardiyası dursun, depo sayılsın.", "", 6), ("Kapıya ikinci bekçi. İş sürsün.", sd(0.01), 4)], SANAYI,
+     "Nuri Killigil'in Sütlüce'deki silah fabrikası 2 Mart 1949'da havaya uçtu; kendisi de içindeydi.")
+_tek("t45_u_hanedan_mevlit", 5842, "Ayakkabılar",
+     "Mevlit bitti, ayakkabılar karıştı. Polis kendi ayakkabısını bulamadı; yerinde bir çift eski, iyi dikilmiş iskarpin kalmıştı. Giydi, karakola döndü. Komiser iskarpinlere baktı, içindeki damgayı okudu: saray kunduracısı, 1910. Raporda mevlide kaç kişinin geldiği yazıyor. Ayakkabı yazmıyor.",
+     [("İskarpin sahibine geri gitsin.", "", 6), ("Sahibi kimmiş, o da rapora girsin.", "", 4)], MEYDAN,
+     "Osmanlı hanedanı Mart 1924'te sürgün edildi. Kadın üyelere 1952'de, erkeklere 1974'te dönüş izni verildi.")
+_tek("t45_u_hanedan_kahire", 5844, "Sofradaki Yer",
+     "Yemekte protokol sorunu çıktı: misafir ev sahibinin sağına mı oturacak, karşısına mı? Sağı, eşit demek. Karşısı, misafir demek. Saray nazırı kartı iki kez değiştirdi. Sonunda masayı yuvarlak kurdular. Ev sahibi yemek boyunca güldü; kahvede bir soru sordu: “Sizin orada ordu kime bakar?”",
+     [("“Millete.” Kısa cevap.", "", 6), ("Cevap verme, kahveyi öv.", "", 5)], SENLIK,
+     "Mısır Kralı Faruk Temmuz 1952'de subayların darbesiyle tahttan indirildi; ertesi yıl krallık kaldırıldı.")
+_tek("t45_u_hanedan_hatira", 5846, "Aynı Sokak",
+     "Defterler toplandı. Beş dilde yazılmış beş sayfa aynı sokağı anlatıyor; fırının yeri beşinde de aynı, adı beşinde de başka. Yalnız bir ayrıntı tutmuyor: sokaktaki yangın. Üçü 1912 diyor, ikisi 1918. Derleyen memur tarihi sordu. Beş ihtiyar bir odada toplandı, akşama kadar konuştu. İki yangın varmış.",
+     [("İkisi de yazılsın.", kurum(1), 7), ("Defter tek dilde basılsın.", "", 3)], YAZI,
+     "İstanbul'un Rum nüfusu 6-7 Eylül 1955'ten sonra hızla azaldı; eski mahallelerin hafızası büyük ölçüde gidenlerle gitti.")
+_tek("t45_u_aydinlanma_gezici_kitaplik", 5848, "İkinci Eşek",
+     "İkinci eşek geldi. Köylerden biri kitap istemedi; ağa istememiş. Kütüphaneci eşeği köyün çeşmesine bağladı, bir saat bekledi, döndü. Ertesi hafta yine bağladı. Üçüncü hafta heybeden bir kitap eksilmişti. Dördüncü hafta kitap yerindeydi, arasında bir kuru yaprak, yirmi üçüncü sayfada.",
+     [("Eşek her hafta o çeşmeye uğrasın.", "", 7), ("Ağayla konuşun, usulünce.", "", 4)], YAZI,
+     "Ürgüp'te kütüphaneci Mustafa Güzelgöz 1940'larda kitapları eşek sırtında köylere taşıdı.")
+_tek("t45_u_aydinlanma_egitmen", 5850, "Çavuşun Sınıfı",
+     "Eğitmen sınıfı bölük gibi dizdi. Çocuklar sayı saymayı sıra olmaktan, harfi yoklamadan öğrendi. Müfettiş beğenmedi: çocuk asker değil. Köylü beğendi: çocuklar ilk kez sessiz. Eğitmen ikisini de dinledi. Ertesi gün sıraları halka yaptı, kendisi ortaya oturdu. Nerede duracağını bilemedi, ayağa kalktı.",
+     [("Eğitmenlere bir yaz kursu daha.", kurum(1), 6), ("Köylü memnunsa dokunmayın.", "", 5)], MEYDAN,
+     "eğitmen kursları 1936'da açıldı: askerliğini çavuş olarak yapmış köylüler kısa bir kurstan sonra köylerinde ilk üç sınıfı okuttu.")
+_tek("t45_u_aydinlanma_butce", 5852, "Kesilen Kalem",
+     "Bütçeden kesilen kalemin adı belli oldu: bir alayın yeni kışlık kaputları. Alay komutanı itiraz etmedi. Bir yazı yazdı, enstitüye: talebeler dikiş biliyor mu? Biliyorlarmış. Kumaşı ordu verdi, enstitü dikti. Kaputlar biraz bol oldu; talebeler ölçüyü kendi öğretmenlerinden almış.",
+     [("Bu iş her yıl yapılsın.", subay(-1), 6), ("Bir kerelik. Terzi terzidir.", "", 4)], SANAYI,
+     "Köy Enstitüleri 1940'ta kuruldu; talebeler okullarının binasını, tarlasını, atölyesini kendileri yaptı. Enstitüler 1954'te öğretmen okuluna çevrildi.")
+_tek("t45_u_demokrat_miting", 5854, "Kamyonun Sahibi",
+     "Kürsü olan kamyonun sahibi bir nakliyeciydi. Mitingden sonra iki resmî daire onunla sözleşmesini yenilemedi. Nakliyeci şikâyet etmedi; kamyonun kasasına, konuşmacının durduğu yere, küçük bir pirinç levha çaktırdı. Üstünde yalnız tarih var. Şimdi yük alan herkes levhayı soruyor.",
+     [("Sözleşmeler yenilensin.", kurum(1), 6), ("Levhaya karışmayın, sözleşmeye de.", "", 4)], MEYDAN,
+     "Demokrat Parti 7 Ocak 1946'da kuruldu. İlk yıllarında toplantı yeri bulmakta, salon kiralamakta güçlük çekti.")
+_tek("t45_u_demokrat_sandik_gonullusu", 5856, "İki Kişi",
+     "Bir köyde okuma yazma bilen iki kişi bulunamadı; bir kişi vardı, o da imamdı. İkincisini komşu köyden getirdiler: on dört yaşında bir kız, ilkokulu bitirmiş. Sayım gecesi tutanağı o yazdı, imam okudu. Sonuç kimseyi memnun etmedi. Tutanağa kimse itiraz edemedi.",
+     [("Kıza bir teşekkür yazısı.", kurum(1), 7), ("Yaş sınırı konsun.", "", 3)], MEYDAN,
+     "1946 seçiminde oy açık verildi, gizli sayıldı. 1950'de gizli oy, açık sayım ve yargı denetimi geldi.")
+_tek("t45_u_demokrat_muhalefete_soz", 5858, "Yarım Saat",
+     "İlk yarım saati dinlemek gerçekten zordu. İkincisinde muhalefet sözcüsü bir rakam yanlış okudu; ertesi gün özür diledi, doğrusunu söyledi. Radyo idaresine mektup yağdı. Çoğu rakamla ilgili değil: dinleyiciler bir radyoda ilk kez birinin “yanılmışım” dediğini duymuş.",
+     [("Bakanlar da denesin.", kurum(1), 6), ("Güzel. Yarım saat yeter.", "", 5)], YAZI,
+     "1950'lerde muhalefet radyodan yararlanamamaktan yakındı; 1958'den sonra “Vatan Cephesi”ne katılanların adları radyodan okundu.")
+_tek("t45_u_mukaddes_sohbet", 5860, "Arka Oda",
+     "Arka odaya bir gün yanlış adam girdi: kitapçıya borcunu ödemeye gelen bir lise fizik öğretmeni. Çay verdiler, oturdu. Konu kaderdi. Öğretmen bir süre dinledi, sonra tahta istedi; tahta yoktu, paket kâğıdına çizdi. Tartışma sabaha kadar sürdü. Kitapçı kâğıdı sakladı, borcu sildi.",
+     [("Öğretmen yine gelsin.", kurum(1), 6), ("Arka oda arka odadır. Kapı kapansın.", "", 4)], YAZI,
+     "1925'te kapatılan “Sebilürreşad” 1948'de yeniden çıktı; çok partili yıllarda dinî yayınlar hızla çoğaldı.")
+_tek("t45_u_mukaddes_vakif", 5862, "Kazan",
+     "Aşevi açıldı. İlk gün yüz kişi bekleniyordu, üç yüz kişi geldi. Aşçı çorbaya su kattı, yetti. İkinci gün gelenlerin arasında bir adam vardı; ceketi iyi, ayakkabısı eski. Sıraya girdi, çorbasını içti, çıkarken kapıdaki kutuya bir zarf bıraktı. İçinde bir ayın eti kadar para, bir de not: “Emekli memur.”",
+     [("Kutunun hesabı açık tutulsun.", kurum(1), 6), ("Kim olduğu araştırılmasın.", "", 6)], MEYDAN,
+     "Osmanlı'dan kalan vakıfların çoğu 1924'te kurulan Vakıflar Umum Müdürlüğü'ne bağlandı; imaretlerin pek azı açık kaldı.")
+_tek("t45_u_mukaddes_hocayla_profesor", 5864, "Aynı Soru",
+     "Soru şuydu: yağmur duasına çıkılır mı? Hoca, çıkılır dedi, ama kuyu da kazılır. Fizikçi, kuyu kazılır dedi, ama duaya çıkan köylü kuyuyu daha iyi kazıyormuş; bunu bir barajda görmüş. Salon alkışlamak için birinin yanılmasını bekliyordu. İkisi de yanılmadı. Çıkarken paltolarını karıştırdılar.",
+     [("Bu konuşma basılsın.", kurum(1), 6), ("Güzel bir geceymiş. Yeter.", "", 5)], YAZI,
+     "Ahmet Hamdi Akseki 1947'de Diyanet İşleri Başkanı oldu; din görevlisi yetiştirecek okulların programı için yıllarca uğraştı.")
+_tek("t45_u_turan_nutuk", 5866, "Sessizlik",
+     "Törende konuşma yapılmadı. Bir dakikalık sessizlik istenmişti, üç dakika sürdü; kimse bitirmeye cesaret edemedi. Sonunda bir simitçi bağırdı, herkes rahatladı. Polis raporu kısa: “Kimse bir şey demedi.” Amir raporu geri yolladı: ne demediklerini soruyor.",
+     [("Rapor böyle kalsın.", "", 6), ("Seneye törene izin yok.", "", 4)], MEYDAN,
+     "3 Mayıs 1944'te Ankara'da Nihal Atsız davası sırasında gençler yürüdü; ardından Irkçılık-Turancılık davası açıldı, sanıklar 1947'de beraat etti.")
+_tek("t45_u_turan_mulakat", 5868, "Meslek Hanesi",
+     "Dernek gelenlere iş arıyor. Kayıt defterinde meslek hanesi var. Bir Kırımlı “öğretmen” yazdırdı; diploması yok, okulu da yok artık. Bir Kazanlı “matbaacı”; makinesi orada kaldı. Kâtip ikisine de aynı işi buldu: bir un deposunda hamallık. Öğretmen akşamları deponun bekçisine okuma öğretiyor.",
+     [("Diplomasına bakmadan imtihan edin.", gecim(1), 6), ("İş iştir. Şimdilik depo.", "", 4)], MEYDAN,
+     "Kırım Tatarları Mayıs 1944'te topluca sürüldü. Türkiye'ye ulaşabilenlerin çoğu savaş sonunda Avrupa'daki kamplardan geldi.")
+_tek("t45_u_turan_dag_talimi", 5870, "Kar Körlüğü",
+     "Dönüşte gençlerden ikisinin gözü kar yanığıydı. Köyde bir kadın onlara çay demledi, gözlerine patates bastı. Nereden geldiklerini sordu; “dağdan” dediler. Ne aradıklarını sordu. Bunu kendi aralarında da konuşmamışlardı. Kadın güldü: “Benim oğlan da bir şey arıyordu. Almanya'da bulmuş, fabrikada.”",
+     [("Seneye gözlükle çıksınlar.", "", 6), ("Talim bitti. Gençlere iş bulun.", gecim(1), 4)], MEYDAN,
+     "1944 davasının sanıkları arasında genç subaylar da vardı; biri üsteğmen Alparslan Türkeş'ti.")
+_tek("t45_u_sosyalist_bildiri", 5872, "Duvar",
+     "Bildirilerin çoğu sabaha kadar söküldü. Biri kaldı: bir tütün deposunun duvarında, yüksekte. Belediye işçisi merdiven getirdi, çıktı, okudu, indi. Amirine yetişemediğini söyledi. Merdiven üç metre, bildiri iki buçukta. Amir kendisi çıktı. O da indi. Bildiri hâlâ orada; yağmur bekleniyor.",
+     [("Yağmur halletsin.", "", 6), ("Duvarı boyayın.", "", 4)], MEYDAN,
+     "1946'da kurulan iki sosyalist parti ve bağlı sendikalar aynı yılın aralık ayında sıkıyönetimce kapatıldı.")
+_tek("t45_u_sosyalist_sandik", 5874, "Fazla Kişi",
+     "Kasadaki fazla kişinin kim olduğu anlaşıldı: bir polis. Aidatını düzenli ödüyor, toplantıda az konuşuyor. Anlaşılınca çıkarılmasını isteyenler oldu. Veznedar defteri açtı: adamın verdiği para üç mahpus ailesinin bir aylık kirasını tutuyor. “Devlet ilk kez bize aidat ödüyor,” dedi.",
+     [("Kalsın. Makbuzunu da alsın.", "", 6), ("Çıkarın. Para iade.", "", 4)], MEYDAN,
+     "1951 tevkifatında 167 kişi komünist parti üyeliğinden yargılandı; ailelerine yardım toplamak da soruşturma konusu oldu.")
+_tek("t45_u_sosyalist_bagimsiz", 5876, "İki Cevap",
+     "Mektuba Moskova cevap vermedi. Cevap iki başka yerden geldi. Belgrad'dan kısa bir tebrik. Ankara Emniyeti'nden bir çağrı: mektubu kimin yazdığını değil, niye açık yazdığını soruyorlar. Yazan düşündü. “Kapalı yazsaydım,” dedi, “yine siz okuyacaktınız. Zahmet olmasın istedim.”",
+     [("Tutanağa aynen geçsin.", kurum(1), 6), ("Belgrad'a teşekkür yazılsın.", sov(1), 4)], YAZI,
+     "Yugoslavya 1948'de Moskova'yla yollarını ayırdı; “kendi yolundan sosyalizm” o günden sonra Doğu Avrupa'da cezalandırılan bir suç oldu.")
+_tek("t45_u_demirag_ucus_gosterisi", 5878, "Alçak Uçuş",
+     "Talebelerden biri fazla alçaktan geçti; bir kadının şapkası uçtu, kalabalık güldü. Sivil havacılık memuru gülmedi, rapor yazdı. Şapkanın sahibi bir gazete patronunun karısıymış. Ertesi gün gazete gösteriyi birinci sayfadan verdi, fotoğrafta şapka havada. Altyazı: “Türk göklerinde ilk kaza.”",
+     [("Talebeye ceza, okula teşekkür.", "", 6), ("Gösteriler izne bağlansın.", "", 4)], SENLIK,
+     "Nuri Demirağ 1940'larda Yeşilköy'de kendi parasıyla bir uçuş okulu ve pist yaptırdı; bugünkü havalimanı o arazidedir.")
+_tek("t45_u_demirag_ortaklik", 5880, "Hisse Senedi",
+     "Hisseler satıldı. Sivaslı bir kasap üç tane aldı, senetleri dükkâna astı, terazinin yanına. İlk genel kurula geldi, söz istedi: fabrikanın bu yıl ne kazandığını soruyor. Yönetim anlatmaya başladı. Kasap sözünü kesti: “Kilosunu söyleyin.” Salon güldü. Muhasebeci gülmedi; hesabı yapmaya başladı.",
+     [("Bilanço herkesin anlayacağı dille.", gecim(1), 6), ("Kasap da yönetime girsin.", "", 5)], SANAYI,
+     "Nuri Demirağ 1945'te çok partili dönemin ilk muhalefet partisini, Millî Kalkınma Partisi'ni kurdu; devletçiliğe karşı özel girişimi savundu.")
+_tek("t45_u_demirag_dogulu_talebe", 5882, "Türkçe Kursu",
+     "Kursun ilk ayı bitti. Tahranlı talebe Türkçeyi İstanbul ağzıyla konuşuyor, Bağdatlı Anadolu ağzıyla: biri Beyoğlu'nda kalıyor, öteki hocanın köylüsünün yanında. İkisi birbirini düzeltiyor. Hoca hangisinin doğru olduğunu söylemedi. Sınavda ikisi de aynı kelimeyi yanlış yazdı; hocadan öğrenmişler.",
+     [("Seneye iki katı talebe.", itibar(1) + borc(1), 5), ("Bu kadarı yeter, iyi okusunlar.", "", 5)], YAZI,
+     "Millî Kalkınma Partisi'nin programında Doğu ülkeleriyle bir birlik düşüncesi de vardı; parti sandıkta hiç varlık gösteremedi.")
+_tek("t45_u_devlet_teftis", 5884, "Habersiz",
+     "Müfettiş kasabaya habersiz geldi. Otelde yer yoktu: bütün odalar, bir gün önce gelen başka bir müfettişin maiyetine ayrılmış. O da habersiz gelmiş. İkisi kahvede karşılaştı, birbirini teftiş etti. Kaymakam iki rapor birden alacak. Kasabada bunu herkes biliyor, bir kaymakam bilmiyor.",
+     [("İki rapor da gelsin, karşılaştırılsın.", kurum(1), 6), ("Teftişlerin bir takvimi olsun.", "", 4)], YAZI,
+     "umumî müfettişlikler 1927'den başlayarak kuruldu; müfettiş birkaç ilin valisinin üstünde, geniş yetkili bir memurdu.")
+_tek("t45_u_devlet_gecit", 5886, "Yağmur",
+     "Yağmur yağdı. Kıta bozulmadı. Tribün bozuldu: protokol şemsiye açtı, arkadakiler göremedi. Bir ilkokul öğretmeni talebelerini şemsiyesiz tuttu, çocuklar titredi, geçit bitene kadar kımıldamadı. Akşam üçü ateşlendi. Vali öğretmene takdirname yazdı. Hekim de bir yazı yazdı; o başka bir dosyada.",
+     [("İki yazı aynı dosyaya girsin.", "", 6), ("Takdirname gitsin.", sd(0.01), 4)], MEYDAN,
+     "Cumhuriyet'in onuncu yılı 29 Ekim 1933'te bütün yurtta büyük geçit törenleriyle kutlandı; sonraki bayramlar o ölçüyle anıldı.")
+_tek("t45_u_devlet_sanayi_hamlesi", 5888, "Makas",
+     "Kurdele kesildi, makas kayboldu. Gümüş bir makastı, demirbaşa kayıtlı. Üç gün arandı. Dördüncü gün fabrikanın terzihanesinde bulundu: bir kadın işçi onunla kumaş kesiyordu. “İyi kesiyor,” dedi. Müdür makası geri aldı. Ertesi gün terzihanenin üretimi düştü.",
+     [("Terzihaneye iyi makas alınsın.", gecim(1), 6), ("Gümüş makas terzihanede kalsın.", "", 5)], SANAYI,
+     "Birinci Beş Yıllık Sanayi Planı 1934'te başladı: Kayseri ve Nazilli bez fabrikaları, ardından 1939'da Karabük demir çelik açıldı.")
+_tek("t45_n_yunan_silah", 5890, "Mavzerin Kundağı",
+     "Mavzerler gitti. Birkaç ay sonra biri geri geldi: Epir'de bir dağ köyünde bulunmuş, kundağına eski yazıyla bir ad kazınmış. Yunan subayı merak edip yollamış. Harbiye'de bir emekli albay yazıyı okudu. Ad, Yanya'da 1913'te esir düşen bir erin adı. Tüfek o gün de oradaymış.",
+     [("Tüfek müzeye, hikâyesiyle.", itibar(1), 6), ("Öteki tüfeklerin kundağı kazınsın.", "", 3)], MEYDAN,
+     "Yunan iç savaşı 1946'dan 1949'a sürdü. Mart 1947'de Truman, Yunanistan ve Türkiye için Kongre'den 400 milyon dolar istedi.")
+_tek("t45_n_abadan", 5892, "Battaniye",
+     "Ağrı'daki jandarma komutanı bir rapor yazdı: geceleri geçen kamyonların yükü “üzüm” diye beyan ediliyor, üzüm kokmuyor. Gümrük memuru battaniyeli bir motoru yokladı, elini sildi. İngiliz konsolosu aynı hafta Erzurum'a geldi; şehri geziyor, en çok garajları.",
+     [("Konsolosa rehber verin, uzun gezsin.", "", 6), ("Kamyonlar bir süre dursun.", bati(1), 4)], SANAYI,
+     "İran 1951'de petrolünü millîleştirdi; İngiltere ambargo koydu, İran petrolünü alan gemilere el koydurdu.")
+_tek("t45_n_musaddik_ziyaret", 5894, "İki Saat",
+     "Konuşma bitti. Zabıt kâtipleri iki saatin yarısını yazabildi; gerisinde ihtiyar adam ağlıyordu, ağlamanın zaptı tutulmaz. Tercüman bir cümleyi çevirmedi. Sorulunca söyledi: “Sizin petrolünüz yok, buna şükredin.” Salonda bunu duyan iki kişi birbirine baktı. İkisi de jeolog.",
+     [("Cümle zapta geçsin.", "", 6), ("Jeologlar bir rapor yazsın.", gecim(1), 5)], MEYDAN,
+     "Musaddık Ağustos 1953'te darbeyle devrildi. Türkiye o yıllarda Londra ve Washington'ın yanında durdu.")
+_tek("t45_n_balkan_kurmay", 5896, "Üç Kalem",
+     "Üç subay haritaya üç ayrı renk kalemle çizdi. Akşam haritayı katlayıp kasaya koydular; anahtarı kim tutacak? Kurayı Yugoslav kazandı. Sabah harita yerindeydi, yalnız Makedonya'nın üstünde silgi izi vardı. Üçü de kendi çizgisinin silindiğini söyledi. Üçü de haklıydı.",
+     [("O bölge haritada boş kalsın.", "", 6), ("Üç anahtar, üç kilit.", "", 5)], MEYDAN,
+     "Türkiye, Yunanistan ve Yugoslavya Şubat 1953'te Ankara'da dostluk antlaşması, 1954'te Bled'de ittifak imzaladı; Kıbrıs yüzünden işlemedi.")
+_tek("t45_n_tebriz_radyo", 5898, "İstek Mektubu",
+     "Tebriz'den radyoya bir mektup geldi; bir ayda, üç ülke dolaşarak. Yazan bir kadın. Bir türkü istiyor; adını bilmiyor, iki dizesini yazmış. Arşivde yok. Spiker dizeleri yayında okudu, bileni sordu. Kars'tan bir çoban yazdı: türkü onların köyünün. Kadının da o köyden olduğu anlaşıldı.",
+     [("Çoban radyoya gelsin, söylesin.", "", 7), ("Mektuplar yayında okunmasın.", "", 3)], SENLIK,
+     "Tebriz'de Aralık 1945'te Sovyet desteğiyle kurulan Azerbaycan Millî Hükümeti bir yıl yaşadı; Aralık 1946'da İran ordusu şehre girdi.")
+_tek("t45_n_gocmen_evi", 5900, "Badana",
+     "Evler beyaz badanalıydı. İlk bahar geçti; her ev başka renge boyandı. Mavi, Rodop köylerinin rengi. Sarı, Deliorman'ın. İskân memuru şikâyetçi: plan bozuldu. Muhtar başka şeyden şikâyetçi: renkler ayrı sokaklarda toplanıyor, çocuklar kendi renginin sokağında oynuyor.",
+     [("Okul tek renk, ortada olsun.", gecim(1), 6), ("Yeniden beyaza boyansın.", "", 3)], MEYDAN,
+     "1950-51'de Bulgaristan'dan yüz elli bini aşkın Türk göç etti; çoğu Trakya, Bursa ve Eskişehir çevresine yerleştirildi.")
+_tek("t45_n_kibris_yatistir", 5902, "Kitap Sandığı",
+     "Lefkoşa'ya giden sandıktan ders kitapları çıktı. Bir de kimsenin koymadığını söylediği bir şey: geçen yılın Ankara gazeteleri, kitapların arasına dolgu diye sıkıştırılmış. Öğretmenler kitapları dağıttı. Gazeteleri de dağıttılar. Şimdi adadan mektup geliyor: o gazetelerde yazan miting ne zaman?",
+     [("Cevap: miting yok, öğretmen var.", "", 6), ("Sandıklar bundan sonra talaşla dolsun.", "", 5)], YAZI,
+     "Ocak 1950'de Kıbrıs'ta kilisenin düzenlediği oylamada Rumların yüzde doksan altısı Yunanistan'a bağlanmayı istedi.")
+_tek("t45_n_ege_kapisi", 5904, "Hemşire",
+     "Yaralılardan ikisi iyileşti, biri öldü. Hemşire kaldı. Kasabanın tek ebesi olmuş; dili yok, eli var. İlk doğurttuğu çocuğa annesi onun adını koydu. Kaymakam nüfus kâğıdını imzalarken durdu: ad Yunanca. Jandarma kadının dosyasını soruyor. Dosya yok; kayıkla gelenin dosyası olmaz.",
+     [("Ad yazılsın. Ebe de kalsın.", "", 6), ("Dosya açılsın, sınıra bildirilsin.", bati(1), 4)], MEYDAN,
+     "Yunan iç savaşı 1949'da bitti; yenilen taraftan on binlerce kişi, çocuklar da içinde, sınırları aşıp başka ülkelere dağıldı.")
+_tek("t45_i_tektip", 5906, "Koalisyon",
+     "Yüzbaşının dilekçesi reddedildi. “Koalisyon” hurdaya ayrıldı, Kırıkkale'ye yola çıktı. Kendi gücüyle gitti; yolda bozulan iki yeni kamyonu da çekti. Fabrikada ustalar onu sökmeye kıyamadı, avluya park etti. Şimdi avluda vinç yerine kullanılıyor. Demirbaş defterinde adı yok, yakıt fişinde var.",
+     [("Deftere yazılsın: çekici.", "", 7), ("Karar karardır. Sökülsün.", "", 3)], SANAYI,
+     "1948'den sonra Amerikan yardımıyla ordunun araçları yenilendi; ondan önce elde savaş yıllarında toplanmış çok sayıda marka vardı.")
+_tek("t45_c_markopasa_iade", 5908, "Burun",
+     "Gazete çıktı. Kapakta yine sen varsın; burun bu kez daha büyük, altında teşekkür yazıyor. Bayiler öğlene kadar sattı. Bir bakan kapağı masana koydu, bir şey demeden bekledi. Özel kalemde genç bir memur aynı sayıyı çekmecesine saklamış. Çekmece tam kapanmıyor.",
+     [("Bir abonelik yazdırın. Resmî.", kurum(1), 6), ("Çekmeceyi görmedin.", "", 5)], YAZI,
+     "“Markopaşa” Kasım 1946'da çıktı; Sabahattin Ali, Aziz Nesin ve Rıfat Ilgaz yazıyordu. Kapatıldıkça ad değiştirdi, yazarları hapse girdi.")
+_tek("t45_c_fetih", 5910, "Sur Ustası",
+     "Surların onarımı için usta arandı. Taşı eski usulle yontmayı bilen tek kişi Samatyalı bir Rum ustaydı; babası da dedesi de sur tamircisiymiş. İşi aldı. Komisyonda biri itiraz etti: fethin yıldönümünde suru Rum usta mı onaracak? Usta duymuş. “Sur benim de,” demiş, “içinde oturuyorum.”",
+     [("Usta işine baksın.", itibar(1), 7), ("Yanına bir de çırak verin, öğrensin.", "", 5)], MEYDAN,
+     "fethin beş yüzüncü yılı 29 Mayıs 1953'te İstanbul'da kutlandı; Yunanistan'la dostluk yıllarıydı, hükümet töreni büyütmedi.")

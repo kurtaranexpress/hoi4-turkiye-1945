@@ -281,6 +281,24 @@ S = {
  5180: "Madde nasıl geçecek?", 5210: "Belge okunacak mı?", 5213: "Boş kasanın hesabı nasıl verilecek?", 5240: "Dosyaya dokunulacak mı?", 5243: "Uçak nasıl satılacak?",
  5270: "Tıkanıklık nasıl açılacak?", 5273: "Adayı kim seçecek?", 5300: "Yurt kimin olacak?", 5303: "Kapıda hangi yönetmelik geçecek?", 5330: "Bütçede önce kim gelecek?",
  5333: "Karşıdan gelenler geri verilecek mi?", 5360: "Sözlükteki madde nasıl yazılacak?", 5363: "Tutulan hocalar ne olacak?",
+ # tanidik, kurgu
+ 2200: "Bu yılın kazalarını kim ödeyecek?", 2201: "Peçetedeki iki rakamdan hangisi önce gelecek?", 2202: "Beş dilekçeye ne cevap verilecek?", 2203: "Kasadakiyle ne yapılacak?",
+ 2204: "Bu kata devlet nasıl bakacak?", 2205: "Çan kimin için çalacak?", 2206: "İmam nasıl yetiştirilecek?", 2210: "Defterlerden çıkan sayı ne olacak?",
+ 2211: "Bu okullar nasıl büyüyecek?", 2212: "Listedekileri kim ayıracak?", 2215: "Grev kanuna yazılacak mı?", 2216: "Düşünenle suç işleyen ayrılacak mı?",
+ 2217: "Beş yüzüncü yıl nasıl kutlanacak?", 2219: "Defterler nasıl saklanacak?", 2220: "Azalan muhalefete ne kadar söz kalacak?", 2222: "Uçaklar kalkacak mı?",
+ 2223: "Cenazeye devletten ne gidecek?", 2224: "Notlardan ne çıkarılacak?", 2225: "Ayrılanların istediği hak verilecek mi?", 2226: "İlmihale kâğıt bulunacak mı?",
+ 2228: "Anayasaya hangi kelime girecek?", 2229: "Gazeteler mahkemeyi yazabilecek mi?", 2400: "Harman izni verilecek mi?", 2401: "Defterdeki fazlalık ne olacak?",
+ 2402: "Suç memurda mı, usulde mi?", 2405: "Pazar tatili geri gelecek mi?", 2407: "Ezanı hangisi okuyacak?", 2409: "Tarla kimde kalacak?", 2410: "O cümle yazılacak mı?",
+ 2411: "Seçime gözlemci gidecek mi?", 2413: "Köye kapı açılacak mı?", 2415: "Kütüphaneci mektubu yazsın mı?", 2416: "Rehindeki tapu için ne yapılacak?",
+ # karsilasma, yasam2, sonuc
+ 2133: "Tezgâh ne olacak?", 2136: "Grup kimi dinleyecek?", 2138: "İki dergi de çıkacak mı?", 2139: "Vizeler verilecek mi?", 2140: "Mitinge izin çıkacak mı?",
+ 2142: "Genelkurmay kime bağlanacak?", 2143: "Bu davada hükümet ne düşünüyor?", 2151: "Ortak liste yasaklanacak mı?", 2152: "Verilen söz tutulacak mı?",
+ 2153: "Dosyaya bir suç adı yazılacak mı?", 2155: "Hoca kürsüsüne dönecek mi?", 2156: "Kitap okula girecek mi?", 2157: "Paket kabul edilecek mi?",
+ 2160: "Fabrikaya izin ve döviz verilecek mi?", 2159: "Ocağa ne verilecek?", 2162: "Üç rapordan hangisi uygulanacak?",
+ 2100: "Kitaba devletin cevabı ne olacak?", 2101: "Valiye nasıl bir işaret verilecek?", 2106: "Gelen defterler ne olacak?", 2120: "Heyet kabul edilecek mi?",
+ 2121: "Yarınki konuşmaya izin verilecek mi?", 2122: "İl nasıl geri verilecek?",
+ 2802: "Süre uzatılacak mı?", 2833: "Derece geri alınacak mı?", 2871: "Eksik ve küflü buğday ne olacak?", 2876: "“Tartı farkı”na ne denecek?", 2877: "Nöbet uzayacak mı?",
+ 2886: "Altın satışı sürecek mi?",
 }
 
 
