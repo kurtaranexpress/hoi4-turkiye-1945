@@ -337,8 +337,25 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 		construction1 = 1
 		construction2 = 1
 		excavation1 = 1
+		tech_engineers = 1
+		tech_field_hospital = 1
+		tech_signal_company = 1
+		artillery1 = 1
+		interwar_antitank = 1
+		antitank1 = 1
+		antiair1 = 1
+		improved_light_tank = 1
+		fighter1 = 1
+		CAS1 = 1
+		naval_bomber1 = 1
+		tactical_bomber1 = 1
+		basic_destroyer = 1
+		basic_submarine = 1
+		fuel_silos = 1
+		excavation2 = 1
 		popup = no
 	}
+	t45_ilim_kur = yes
 """ + "\n".join(f'\t{e} = {{ create_unit = {{ division = "division_template = \\"Piyade Tümeni\\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = {n} }} }}' for e, n in BIRLIK.items()) + "\n}\n")
 
 # İlk gün: ağaçlar, kadro, olay takvimi
