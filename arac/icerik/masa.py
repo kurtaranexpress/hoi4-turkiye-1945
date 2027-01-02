@@ -16,6 +16,7 @@ def _b(f): return f"has_country_flag = {f}\n"
 def _e(v, n): return f"check_variable = {{ {v} = {n} }}\n"
 kaydet("toprak", _b("t45_ir_basladi") + _e("t45_ir_asama", 1))   # oylamaya gün sayılıyor; beklemedeki ve sahadaki kanun sayılmaz
 kaydet("secim", _b("t45_sc_basladi") + "OR = {\n" + gir(_e("t45_sc_asama", 1) + _e("t45_sc_asama", 4) + "AND = {\n" + gir(_e("t45_sc_asama", 3) + "check_variable = { var = t45_sc_gun value = 60 compare = less_than }") + "\n}") + "\n}\n")
+kaydet("moskova", _b("t45_mm_acik"))   # karşılıklı notalar sürerken (cevre.py)
 
 def uygula():
     satir = "".join(f"t45_masada_{a} = yes\n" for a in KAYIT)

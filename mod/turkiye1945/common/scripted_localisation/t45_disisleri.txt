@@ -649,7 +649,8 @@ defined_text = {
 	text = {
 		trigger = {
 			country_exists = PER
-			check_variable = { var = t45_itibar value = 60 compare = greater_than_or_equals }
+			has_country_flag = t45_hat_duyuldu
+			has_global_flag = t45_iran_bunalimi
 		}
 		localization_key = t45_di_Sper5_0
 	}
@@ -662,9 +663,49 @@ defined_text = {
 	text = {
 		trigger = {
 			country_exists = PER
-			has_country_flag = t45_cunta
+			has_country_flag = t45_tebriz_yasiyor
+			country_exists = AZR
 		}
 		localization_key = t45_di_Sper6_0
+	}
+	text = {
+		localization_key = t45_di_bos
+	}
+}
+defined_text = {
+	name = GetT45DiSper7
+	text = {
+		trigger = {
+			country_exists = PER
+			has_country_flag = t45_hat_kapandi
+		}
+		localization_key = t45_di_Sper7_0
+	}
+	text = {
+		localization_key = t45_di_bos
+	}
+}
+defined_text = {
+	name = GetT45DiSper8
+	text = {
+		trigger = {
+			country_exists = PER
+			check_variable = { var = t45_itibar value = 60 compare = greater_than_or_equals }
+		}
+		localization_key = t45_di_Sper8_0
+	}
+	text = {
+		localization_key = t45_di_bos
+	}
+}
+defined_text = {
+	name = GetT45DiSper9
+	text = {
+		trigger = {
+			country_exists = PER
+			has_country_flag = t45_cunta
+		}
+		localization_key = t45_di_Sper9_0
 	}
 	text = {
 		localization_key = t45_di_bos

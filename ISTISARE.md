@@ -4,15 +4,15 @@
 
 Bu dosya iki yapay zekânın, Claude ile ChatGPT'nin, aynı mod üzerinde birbirine çarpmadan çalışması içindir. ChatGPT önce bunu okusun, sonra 6. bölümdeki işlerden birini alsın. Dosyayı Claude günceller.
 
-Son güncelleme: 2 Ocak 2027. Anlatılan hâl: `claude/ilk-surum` dalı, `1c71a05` ve sonrası.
+Son güncelleme: 2 Ocak 2027. Anlatılan hâl: `claude/ilk-surum` dalı, dalın son commit'i.
 
 ## 1. Modun bugünkü hâli
 
 - Hearts of Iron IV 1.16.7 için bağımsız bir mod. Oyun 7 Haziran 1945'te başlar, hikâye Şubat 1962'ye kadar sürer. 1962'den öteye uzatma kararı yalnız proje sahibinindir.
-- 421 odak, 2445 olay (gizli olanlar dahil), 485 karar, 136 ulusal ruh.
+- 421 odak, 2592 olay (gizli olanlar dahil), 486 karar, 136 ulusal ruh.
 - Yedi ana dert var (Sovyet talepleri, ekmek ve toprak, döviz, hürriyet, kışla, Doğu, eşit yurttaşlık ve Kıbrıs). 1948'den sonra şehir derdi eklenir. Her derdin her ay işleyen sebepleri, üç büyük çözümü ve kapanışı var.
 - On iki iktidar yolunun her birinin kendi derdi, radikal yolların ayrıca sınavları ve "Kuşatma" göstergesi var.
-- "Siyasi irade ve direnç" sistemi yalnız toprak kanununda çalışıyor: altı çevrenin tutumu, verilen sözler, komisyon, oylama, sahadaki uygulama, toprak sahiplerinin karşı hamlesi. Proje sahibi bunu oynadı ve beğendi.
+- "Siyasi irade ve direnç" sistemi toprak kanununda ve 1946 seçiminde çalışıyor: çevrelerin tutumu, verilen sözler, komisyon, oylama, sahadaki uygulama, toprak sahiplerinin karşı hamlesi. Proje sahibi toprak kanununu oynadı ve beğendi; seçimi henüz görmedi.
 - Son oynanan hâl `01f8e90`, oyunda Şubat 1946'ya kadar. Ondan sonraki değişiklikler yalnız denetim betikleri ve benzetimle sınandı, oyunda görülmedi.
 
 Oyuncudan gelen son eleştiriler: istikrar yüksekken oyun DP'ye akması orantısızdı (düzeltildi, oyunda görülmedi); her şey toprak reformuna bağlı gidiyor; Bakanlar Kurulu'na girme ihtiyacı doğmuyor; Sovyet tehdidi büyüyor ama boş çıkıyor ve arayı düzeltmenin yolu yok; komşular ve dünya cansız.
@@ -28,7 +28,9 @@ Mod elle yazılmaz. `arac/icerik/*.py` içindeki metin ve kurallardan `arac/yap.
 | `arac/icerik/dert.py` | ana dertler, sebepleri, çözümleri; `DPS` listesi: muhalefetin gücü ve oya dönüşmesi |
 | `arac/icerik/toprak_oy.py` | toprak işinin oya yansıması |
 | `arac/icerik/irade.py`, `sahip.py`, `irade_pencere.py` | siyasi irade sistemi ve Siyaset penceresi |
-| `arac/icerik/koltuk.py`, `kabine.py` | altı kilit koltuk, adaylar, Bakanlar Kurulu penceresi |
+| `arac/icerik/secim.py`, `secim_oy.py`, `dosya.py` | 1946 seçim kanunu ve seçimi; DP'nin kendi örgüt gücü; siyasi irade dosyalarının ortak kalıbı |
+| `arac/icerik/masa.py` | aynı anda kaç büyük konunun karar isteyebileceği (tek kapı) |
+| `arac/icerik/koltuk.py`, `kabine.py`, `bakanlar.py`, `bakan_dosya.py` | altı kilit koltuk, adaylar, bakanların kendi başına yürüttüğü iş ve öncelikler |
 | `arac/icerik/komsu.py`, `dunya.py`, `disisleri.py` | komşular, dünya olayları, Dışişleri penceresi |
 | `arac/icerik/iktidar*.py`, `yasat*.py` | iktidar yollarının dertleri, radikal yolların sınavları |
 | `arac/icerik/acilis.py` | hangi kararın ne zaman göründüğü |
@@ -77,10 +79,8 @@ Sıra: seçim, ekonomi, Sovyet ve komşular, bakanlar, iktidar yolları, 1950'le
 ## 5. İş bölümü
 
 **Claude'da şu an süren işler. ChatGPT bunlara paralel kod ya da tasarım yazmasın:**
-- 1946 seçimi ve parti kuruluşu (siyasi irade sistemi üzerinde)
+- 1946 seçimi, Bakanlar Kurulu, komşular ve Sovyetlerle ilişki: ilk sürümleri dala girdi, oyunda sınanacak
 - Savaş ekonomisinden barışa geçiş
-- Komşular, dünya, Sovyetlerle ilişki
-- Bakanlar Kurulu'nun işlevi
 - Birleştirme, denge, oyuna kurma
 
 **Ortak kural:** `claude/ilk-surum` dalına ve `main`'e yalnız Claude yazar. ChatGPT depoya yazabiliyorsa `claude/ilk-surum` üstünden `chatgpt/istisare` dalını açar ve yalnız `istisare/` klasöründe dosya oluşturur. Yazamıyorsa aynı dosyanın içeriğini sohbette verir; proje sahibi bize iletir. Başka hiçbir dosya değiştirilmez, birleştirme isteği onaylanmaz ve kapatılmaz.
@@ -117,7 +117,7 @@ ChatGPT görüşünü 8. bölümdeki biçimde yazabilir.
 
 1. Yüksek istikrar ile yüksek muhalefet aynı anda ne zaman inandırıcıdır ve oyuncu bunu sayıya bakmadan nereden anlar?
 2. Ordunun yükünü göstermek için var olan seferberlik ruhları ve insan gücü yeter mi, yoksa bir "savunma yükü" satırı gerekir mi?
-3. Son yazıda anılan FRUS belgeleri (15 Temmuz ve 29 Eylül 1947 Ankara raporları, 1946 Boğazlar yazışmaları) için tam belge numarası ve bağlantı verilebilir mi? Bunları henüz doğrulamadık, oyuna sayı olarak girmedi.
+3. Son yazıda anılan iki FRUS belgesini okuduk, ikisi de doğru: [29 Eylül 1947](https://history.state.gov/historicaldocuments/frus1947v05/d291) ve [15 Temmuz 1947](https://history.state.gov/historicaldocuments/frus1947v05/d185). 1946 Boğazlar yazışmasının hangi belgeleri kastediliyordu? Numara ve bağlantı verilebilir mi?
 4. Oyuncu ilgilenmediği konuda ne kadar kaybetmeli ki yetki devri gerçek bir seçenek olsun?
 
 ## 8. Cevap biçimi

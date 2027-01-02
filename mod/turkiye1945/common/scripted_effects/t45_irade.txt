@@ -573,6 +573,7 @@ t45_ir_sozler_gun = {
 		}
 		if = {
 			limit = {
+				check_variable = { var = t45_kl_tarim value = 1 compare = greater_than_or_equals }
 				NOT = {
 					AND = {
 						OR = {
@@ -749,6 +750,7 @@ t45_ir_sozler_gun = {
 t45_ir_kabine = {
 	if = {
 		limit = {
+			check_variable = { var = t45_kl_tarim value = 1 compare = greater_than_or_equals }
 			NOT = { check_variable = { t45_ir_bakan = t45_kl_tarim } }
 		}
 		set_variable = { t45_ir_bakan = t45_kl_tarim }
@@ -853,6 +855,12 @@ t45_ir_saha_ay = {
 			}
 		}
 		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_mk_yon_tarim = 1 }
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
 	}
 	if = {
 		limit = {
