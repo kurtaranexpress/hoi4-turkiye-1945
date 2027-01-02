@@ -54,7 +54,7 @@ AK = {
     "koy": ("Topraksız köylü", "Ankara'da sözcüsü yok. Bekliyor.", 0, 45)}
 A_ = list(AK)
 # Son sebep: oyuncu bir aktörün neden değiştiğini sonradan okuyabilsin
-SEB = ["Tasarıyı bu hâliyle tartıyor.", "Tavizi not etti.", "Metinden eksileni saydı.", "Para hesabını beğendi.", "Köye ayrılan krediyi duydu.", "Grup kararıyla sıraya girdi.", "İhraç tehdidini unutmuyor.",
+SEB = ["Tasarıyı bu hâliyle tartıyor.", "Tavizi not etti.", "Metinden eksileni saydı.", "Para hesabını beğendi.", "Köye ayrılan krediyi duydu.", "Grup kararıyla sıraya girdi.", "Aday listesi tehdidini unutmuyor.",
        "Raporu kendi yazdı.", "Raporu karşı tarafın yazdığını biliyor.", "Ortak rapora adını koydu.", "Kürsüde konuştu.", "Tutulan sözü not etti.", "Tutulmayan sözü not etti.", "Kabine değişikliğini okudu.",
        "Bağış teklifi geri çevrildi.", "Kanunun bekletilmesine sevindi.", "Kanunun bekletilmesine kırıldı.", "On yedinci maddenin işletildiğini gördü.", "Aylardır tarlada bir şey değişmedi.",
        "Tarlada ekip gördü.", "Kapısına müfettiş geldi.", "Komisyonda yerini aldı.", "Komisyona alınmadı.", "İsteği geri çevrildi.", "Söz aldı, bekliyor.", "Tahvilin fiyatına bakıyor.", "Tarlaya jandarma geldi.", "Hürriyet bahsinde karşılık buldu."]
@@ -195,7 +195,7 @@ loc("t45_ir_hazirlik_tt", "§YToprak kanunu:§! ölçecek ve dağıtacak teşkil
 loc("t45_ir_kanun_var_tt", "Toprak kanunu Meclis'ten geçti ve on yedinci madde metinde duruyor"); loc("t45_ir_kanun_tt", "Toprak kanunu Meclis'ten geçti")
 
 # ================================================================ 1. Devralınan dosya
-O("t45.7000", "Masada Bulduğun Tasarı", "Çiftçiye toprak dağıtılması hakkındaki tasarı 14 Mayıs'tan beri kürsüde. 1 Haziran'da on yedinci madde 321 imzalı bir önergeyle yeniden yazıldı. Birinci görüşme 5 Haziran'da bitti, son oylama 11 Haziran'a kondu.\\n\\nMadde kısa: ortakçının, kiracının, tarım işçisinin sürdüğü arazi, sahibine elli dönümden az olmayan bir pay bırakılarak ona verilebilir. Kürsüde en sert itiraz Adana ve Ege'den geldi. Bu metni sen yazmadın, ama oylama senin dönemine düşüyor. Takvim nasıl işleyecek?", [
+O("t45.7000", "Masada Bulduğun Tasarı", "Çiftçiye toprak dağıtılması hakkındaki tasarı 14 Mayıs'tan beri kürsüde. On yedinci madde 321 imzalı bir önergeyle yeniden yazıldı, hükümet de arkasında durdu; 4 Haziran'da kabul edildi. Birinci görüşme ertesi gün bitti, son oylama 11 Haziran'a kondu.\\n\\nMadde kısa: ortakçının, kiracının, tarım işçisinin sürdüğü arazi, sahibine elli dönümden az olmayan bir pay bırakılarak ona verilebilir. Kürsüde en sert itiraz Adana ve Ege'den geldi. Bu metni sen yazmadın, ama oylama senin dönemine düşüyor. Takvim nasıl işleyecek?", [
     ("Tasarı bu hâliyle, 11 Haziran'da oylansın. (Tarihî)", gizli(bayrak(V + "tarihi")) + TARIHI_GUN, 12),
     ("İtiraz edilen maddelere bir daha bakılsın.", takvim(30) + tut(aga=(10, 1), kadro=(-8, 2)), 4),
     ("Görüşme ertelensin, önce mutabakat.", gizli(bayrak(V + "ertelendi") + kur_("asama", 2)) + tut(aga=(20, 15), muh=(8, 15), kadro=(-15, 16), koy=(-18, 16)) + pp(25), 3)], R("meclis2"), {
@@ -213,12 +213,12 @@ O("t45.7011", "Tazminat ve Kredi", "Tasarıya göre alınan toprağın bedeli yi
     ("Köylüye tohum ve öküz kredisi sözü ver.", HAMLE + soz(3) + tut(koy=(20, 4), kadro=(12, 4), tic=(-5, 4)), 6, OLUR(3)),
     ("Bankalar tahvili teminat sayacak, söz ver.", HAMLE + soz(7) + tut(tic=(30, 24), aga=(10, 3)), 5, OLUR(7)), VAZ(2)], R("ziraatb"), {
     "n": "Meclis son anda tahvilin ilk bin lirasının peşin ödenmesini kabul etti. Kanun kredi de vaat ediyordu. 1947-50 arasında toprak alanların küçük bir bölümü kredi alabildi; aile başına ortalama iki yüz lira kadardı."})
-O("t45.7012", "Parti Disiplini", "Herkes aynı partiden. Grupta karar alırsın, kimse ayağa kalkıp hayır demez; en fazla o gün hasta olur. Genel Sekreterlik iki taslak hazırladı: biri grup kararı, öteki gelmeyenlerin adını isteyen bir yazı.\\n\\nYazının altına not düşülmüş: bu yazı gittikten sonra illerden gelen raporlarda herkes kanunu destekliyor görünür. Disiplin nereye kadar?", [
+O("t45.7012", "Parti Disiplini", "Herkes aynı partiden. Grupta karar alırsın, kimse ayağa kalkıp hayır demez; en fazla o gün hasta olur. Genel Sekreterlik iki taslak hazırladı: biri grup kararı, öteki gelmeyenlerin adını Divan'a isteyen bir yazı. Aday listesini de Divan yapıyor.\\n\\nYazının altına not düşülmüş: bu yazı gittikten sonra illerden gelen raporlarda herkes kanunu destekliyor görünür. Disiplin nereye kadar?", [
     ("Grup kararı alınsın.", HAMLE + ipucu("dis1", "Oylamaya katılım §Gartar§!.") + gizli(ek("disiplin", 0.10)) + tut(tes=(12, 5), muh=(-15, 5), aga=(-6, 5)) + haber(-15), 6),
-    ("Gelmeyen partiden çıkarılsın.", HAMLE + ipucu("dis2", "Oylamaya katılım §Gçok artar§!.") + gizli(ek("disiplin", 0.28) + bayrak(V + "zor")) + tut(tes=(5, 6), muh=(-35, 6), aga=(-20, 6)) + haber(-35) + rejim(-0.03) + gizli(ek("devir", 8)), 2),
+    ("Gelmeyenin adı bir sonraki aday listesine yazılmasın.", HAMLE + ipucu("dis2", "Oylamaya katılım §Gçok artar§!.") + gizli(ek("disiplin", 0.28) + bayrak(V + "zor")) + tut(tes=(5, 6), muh=(-35, 6), aga=(-20, 6)) + haber(-35) + rejim(-0.03) + gizli(ek("devir", 8)), 2),
     ("Takrir grupta reddedilmeyecek, söz ver.", HAMLE + soz(6) + tut(muh=(35, 24), tes=(-12, 23)), 4, "date < 1945.6.11\n" + OLUR(6)),
     VAZ(3)], R("meclis28"), {
-    "n": "Disiplin salonu doldurur, ikna etmez. Tek parti yıllarında Ankara'nın en zor bulduğu şey itaat değil, doğru haberdi."})
+    "n": "Gerçekte tasarının metni parti grubuna hiç getirilmedi; Kemalettin Kamu bundan 4 Haziran'da kürsüden yakındı. Hayır demenin bedeli ise biliniyordu: aday listesini Parti Divanı belirlerdi."})
 O("t45.7013", "Komisyona Geri", "Tasarı geçici komisyona dönerse takvim en az üç hafta uzar. Raporu kimin yazacağı, kaç madde değişeceğinden önemli: komisyon masaya hangi rakamların konacağını da seçer.\\n\\nElde otuz yedi ilin anketi var; altmış bir bin aile büsbütün topraksız görünüyor. Ankete itiraz eden de var, onu kürsüde okumak isteyen de. Raporu kim yazsın?", [
     ("Bakanlığın adamları yazsın.", HAMLE + takvim(24) + gizli(ise(va(V + "kapsam", 3), ek("kapsam", 1))) + ipucu("rk", "Kanunun kapsamı daralmışsa bir basamak §Ggenişler§!.") + tut(kadro=(22, 7), koy=(6, 9), aga=(-18, 8)), 4),
     ("Toprak sahibi mebuslar yazsın.", HAMLE + takvim(24) + gizli(ise(vu(V + "kapsam", 2), ek("kapsam", -1))) + ipucu("ra", "Kanunun kapsamı bir basamak §Rdaralır§!.") + tut(aga=(38, 7), tic=(6, 9), kadro=(-22, 8), koy=(-15, 8)), 3),
@@ -294,8 +294,8 @@ O("t45.7050", "Kimin Komisyonu", "Köye gidecek komisyon üç kişiden fazla olm
     "n": "Toprak komisyonlarının raporu hâlâ arşivdedir: kaç köye gidildiği, kaç günde dönüldüğü, hangi köyde ekibin kimin evinde kaldığı."})
 O("t45.7051", "Müfettişin Yolu", f"Defterde iş yürüyor görünüyor. Valilerin yazıları birbirine benziyor, hatta iki ilin yazısında aynı cümle var.\\n\\nMüfettiş gönderirsen gerçeği öğrenirsin; öğrendiğin şey hoşuna gitmeyebilir, kapısı çalınan da bunu unutmaz. Kim gitsin?", [
     ("Maliye müfettişleri, habersiz.", SHAMLE + haber(35) + pp(-40) + ipucu("defter", "Deftere gerçek sayı yazılır.") + gizli(f"set_variable = {{ {V}defter = {V}yer }}\n" + ise(vu(V + "devir", 15) + bir(7023), bayrak(V + "o7023") + olay("t45.7023", 20))) + tut(aga=(-12, 20), tes=(-10, 20), kadro=(-4, 20)), 6),
-    ("Milletvekilleri, kendi bölgelerine.", SHAMLE + haber(12) + pp(-10) + tut(tes=(8, 21), aga=(6, 21)), 5), VAZ(6)], R("ankgar"), {
-    "n": "Teftiş heyeti tek parti devletinin en iyi işleyen organıydı. Zayıf yanı, gittiği yere haber vererek gitmesiydi."})
+    ("Parti müfettişleri, kendi illeri dışına.", SHAMLE + haber(12) + pp(-10) + tut(tes=(8, 21), aga=(6, 21)), 5), VAZ(6)], R("ankgar"), {
+    "n": "Parti müfettişleri başka illerin mebuslarından seçilirdi, emir verme yetkileri yoktu. Raporlarında yol, doktor, tohum şikâyeti doğru, siyaset kısmı çoğu zaman iyimserdi."})
 E_["kredi_ver"] = bayrak(V + "kredi") + _ol(ek("shamle", 1) + ses(koy=(18, 4), kadro=(6, 4)) + "t45_ir_gor = yes\n")
 E_["tahvil_ver"] = bayrak(V + "tahvil") + _ol(ek("shamle", 1) + ses(tic=(15, 25), aga=(8, 25)) + "t45_ir_gor = yes\n")
 
