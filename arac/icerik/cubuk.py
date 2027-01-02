@@ -117,17 +117,18 @@ def ust_cubuk():
     for ad, x, y in (("land", -9000, -9000), ("navy", -9000, -9000), ("air", -9000, -9000), ("nukes", 20, 58)):
         t, n = re.subn(r'(containerWindowType\s*=\s*\{\s*name\s*=\s*"%s"\s*position\s*=\s*)\{[^}]*\}' % ad, lambda m: f"{m[1]}{{ x = {x} y = {y} }}", t)
         assert n == 1, f"topbar.gui içinde {ad} kutusu bulunamadı"
-    yaz("interface/topbar.gui", t)
+    import sys; sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gorsel")); import sekme
+    yaz("interface/topbar.gui", sekme.ust_cubuk(t))  # düğmeler yazılı sekmelere döner, sırası değişir
 
 
 ust_cubuk()
 satirlar = "".join(dugme(f"t45_cubuk_satir_{i}", "GFX_t45_cubuk_satir", 10, 10 + 28 * i, "t45_cubuk_satir_ipucu") + resim(f"t45_cubuk_satir_simge_{i}", f"GFX_t45_cubuk_{i}", 14, 13 + 28 * i)
-                   + metin(f"t45_cubuk_satir_ad_{i}", f"t45_cubuk_ad_{i}", 40, 14 + 28 * i, 168, "left") + resim(f"t45_cubuk_tik_{i}", "GFX_t45_cubuk_tik", 214, 13 + 28 * i) for i in N)
+                   + metin(f"t45_cubuk_satir_ad_{i}", f"t45_cubuk_ad_{i}", 40, 14 + 28 * i, 168, "left", "t45_m18") + resim(f"t45_cubuk_tik_{i}", "GFX_t45_cubuk_tik", 214, 13 + 28 * i) for i in N)
 yaz("interface/t45_cubuk.gui", blok("guiTypes",
     pencere("t45_cubuk_pencere", X, Y, 5 * GEN, 37, dugme("t45_cubuk_arti", "GFX_t45_cubuk_arti", 0, 5, "t45_cubuk_arti_ipucu")
             + blok("gridboxtype", f'name = "t45_cubuk_liste"\n{yer(0, 0)}size = {{ width = {5 * GEN} height = 37 }}\nslotsize = {{ width = {GEN} height = 19 }}\nmax_slots_horizontal = 5\nadd_horizontal = yes\nformat = "UPPER_LEFT"'))
-    + pencere("t45_cubuk_kutu", 0, 0, GEN, 19, dugme("t45_cubuk_zemin", "GFX_t45_cubuk_kutu", 0, 0, "t45_cubuk_ipucu") + resim("t45_cubuk_simge", "GFX_t45_cubuk_k1", 4, 1) + metin("t45_cubuk_sayi", "[GetT45CubukDeger]", 22, 1, 32, "center", "hoi_16mbs"))
-    + pencere("t45_cubuk_pano", X, 84, 250, 382, resim("t45_cubuk_pano_zemin", "GFX_t45_cubuk_pano", 0, 0).replace("alwaystransparent = yes", "alwaystransparent = no") + metin("t45_cubuk_pano_baslik", "t45_cubuk_baslik", 12, 10, 190, "left")
+    + pencere("t45_cubuk_kutu", 0, 0, GEN, 19, dugme("t45_cubuk_zemin", "GFX_t45_cubuk_kutu", 0, 0, "t45_cubuk_ipucu") + resim("t45_cubuk_simge", "GFX_t45_cubuk_k1", 4, 1) + metin("t45_cubuk_sayi", "[GetT45CubukDeger]", 22, 1, 32, "center", "t45_g16"))
+    + pencere("t45_cubuk_pano", X, 84, 250, 382, resim("t45_cubuk_pano_zemin", "GFX_t45_cubuk_pano", 0, 0).replace("alwaystransparent = yes", "alwaystransparent = no") + metin("t45_cubuk_pano_baslik", "t45_cubuk_baslik", 12, 10, 190, "left", "t45_m18")
               + dugme("t45_cubuk_kapat", "GFX_t45_cubuk_kapat", 214, 7, "CLOSE") + satirlar)))
 def sprite(ad, dosya, dug=False): return blok("spriteType", f'name = "GFX_t45_cubuk_{ad}"\ntexturefile = "gfx/interface/cubuk/t45/{dosya}.dds"' + ('\neffectFile = "gfx/FX/buttonstate.lua"' if dug else ""))
 yaz("interface/t45_cubuk.gfx", blok("spriteTypes", "".join(sprite(i, f"gosterge_{i}") for i in N) + "".join(sprite(f"k{i}", f"kucuk_{i}") for i in N) + sprite("tik", "tik") + sprite("pano", "pano") + "".join(sprite(a, a, True) for a in ("kutu", "satir", "arti", "kapat"))))

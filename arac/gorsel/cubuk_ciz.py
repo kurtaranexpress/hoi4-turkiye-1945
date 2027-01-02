@@ -92,9 +92,14 @@ def kaydet(im, ad): isle.dds(im, HEDEF / f"{ad}.dds")
 if __name__ == "__main__":
     for i, f in enumerate((sovyet, bati, gecim, kurum, borc, kultur, dogu, yurttas, ulku, catlak, sehir, sandik), 1):
         im, d = tuval(20, 20); f(d); kaydet(im.resize((20, 20), Image.LANCZOS), f"gosterge_{i}"); kaydet(im.resize((16, 16), Image.LANCZOS), f"kucuk_{i}")
-    im, d = tuval(20, 20); cizgi(d, (150, 220, 120), 2.6, (4, 10.5), (8.5, 15), (16.5, 5)); kaydet(im.resize((20, 20), Image.LANCZOS), "tik")
-    kaydet(zemin(57, 18), "kutu"); kaydet(zemin(230, 26), "satir"); kaydet(zemin(250, 382, (28, 21, 20), (16, 12, 12), baslik=32, kose=True), "pano")
-    im = zemin(26, 26); d = ImageDraw.Draw(im); d.rectangle((12, 6, 13, 19), fill=KREM); d.rectangle((6, 12, 19, 13), fill=KREM); kaydet(im, "arti")
-    im = zemin(26, 26); d = ImageDraw.Draw(im)
-    for u in (0, 1): d.line((7 + u, 7, 18 + u, 18), fill=KREM); d.line((18 + u, 7, 7 + u, 18), fill=KREM)
+    # Sade görünüm: krem kâğıt kutular, mürekkep çizgi. Yazılar t45_g16 ve t45_m18 ile koyu yazılır (icerik/kabine.py).
+    from kabine_ciz import kagit, MUREKKEP, KIRMIZI
+    SOLUK = (138, 118, 92)
+    im = kagit(57, 18, tohum=21); d = ImageDraw.Draw(im); d.rectangle((0, 0, 56, 17), outline=(30, 18, 10, 255)); kaydet(im, "kutu")
+    im = Image.new("RGBA", (230, 26), (0, 0, 0, 0)); ImageDraw.Draw(im).line((0, 25, 229, 25), fill=SOLUK + (130,)); kaydet(im, "satir")
+    im = kagit(250, 382, kenar=2, tohum=22); d = ImageDraw.Draw(im); d.line((12, 33, 237, 33), fill=MUREKKEP + (255,)); d.line((12, 35, 237, 35), fill=KIRMIZI + (255,)); kaydet(im, "pano")
+    im, d = tuval(20, 20); cizgi(d, (35, 117, 63), 2.6, (4, 10.5), (8.5, 15), (16.5, 5)); kaydet(im.resize((20, 20), Image.LANCZOS), "tik")
+    im = kagit(26, 26, kenar=1, tohum=23); d = ImageDraw.Draw(im); d.rectangle((12, 6, 13, 19), fill=MUREKKEP); d.rectangle((6, 12, 19, 13), fill=MUREKKEP); kaydet(im, "arti")
+    im = Image.new("RGBA", (26, 26), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for u in (0, 1): d.line((7 + u, 7, 18 + u, 18), fill=MUREKKEP + (255,)); d.line((18 + u, 7, 7 + u, 18), fill=MUREKKEP + (255,))
     kaydet(im, "kapat")

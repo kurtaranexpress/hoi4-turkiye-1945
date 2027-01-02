@@ -1,12 +1,12 @@
 guiTypes = {
 	containerWindowType = {
 		name = "t45_kb_dugme_pencere"
-		position = { x = 798 y = 3 }
-		size = { width = 34 height = 36 }
+		position = { x = 220 y = 43 }
+		size = { width = 138 height = 36 }
 		orientation = UPPER_LEFT
 		buttonType = {
 			name = "t45_kb_dugme"
-			spriteType = "GFX_t45_kabine_dugme"
+			spriteType = "GFX_t45_sekme_kabine"
 			position = { x = 0 y = 0 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_dugme_ipucu"
@@ -16,9 +16,10 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "t45_kb_pencere"
-		position = { x = 552 y = 84 }
-		size = { width = 780 height = 634 }
+		position = { x = 368 y = 132 }
+		size = { width = 800 height = 304 }
 		orientation = UPPER_LEFT
+	clipping = no
 		iconType = {
 			name = "t45_kb_zemin"
 			spriteType = "GFX_t45_kabine_pencere"
@@ -26,21 +27,10 @@ guiTypes = {
 			orientation = "UPPER_LEFT"
 			alwaystransparent = no
 		}
-		instantTextBoxType = {
-			name = "t45_kb_baslik_yazi"
-			position = { x = 14 y = 8 }
-			font = "hoi_24header"
-			text = "t45_kb_baslik"
-			format = left
-			maxWidth = 600
-			maxHeight = 30
-			fixedsize = yes
-			alwaystransparent = yes
-		}
 		buttonType = {
 			name = "t45_kb_kapat"
-			spriteType = "GFX_t45_cubuk_kapat"
-			position = { x = 744 y = 9 }
+			spriteType = "GFX_t45_kabine_kapat"
+			position = { x = 744 y = 34 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "CLOSE"
 			clicksound = click_default
@@ -49,277 +39,277 @@ guiTypes = {
 		buttonType = {
 			name = "t45_kb_koltuk_1"
 			spriteType = "GFX_t45_kabine_koltuk"
-			position = { x = 12 y = 42 }
+			position = { x = 30 y = 76 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_koltuk_ipucu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		iconType = {
-			name = "t45_kb_secili_1"
-			spriteType = "GFX_t45_kabine_secili"
-			position = { x = 12 y = 42 }
+			name = "t45_kb_portre_bas"
+			spriteType = "GFX_t45_kabine_bos"
+			position = { x = 30 y = 76 }
 			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_koltuk_ad_1"
-			position = { x = 16 y = 46 }
-			font = "hoi_16mbs"
+			position = { x = 30 y = 205 }
+			font = "t45_s16"
 			text = "t45_kb_koltuk_bas"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "t45_kb_portre_bas"
-			spriteType = "GFX_t45_kabine_bos"
-			position = { x = 49 y = 65 }
-			orientation = "UPPER_LEFT"
-			alwaystransparent = yes
-		}
 		instantTextBoxType = {
 			name = "t45_kb_oturan_1"
-			position = { x = 16 y = 130 }
-			font = "hoi_16mbs"
+			position = { x = 30 y = 222 }
+			font = "t45_m16"
 			text = "[GetT45KbOturan_bas]"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 36
 			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_kb_secili_1"
+			spriteType = "GFX_t45_kabine_secili"
+			position = { x = 30 y = 262 }
+			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "t45_kb_koltuk_2"
 			spriteType = "GFX_t45_kabine_koltuk"
-			position = { x = 138 y = 42 }
+			position = { x = 158 y = 76 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_koltuk_ipucu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		iconType = {
-			name = "t45_kb_secili_2"
-			spriteType = "GFX_t45_kabine_secili"
-			position = { x = 138 y = 42 }
+			name = "t45_kb_portre_dis"
+			spriteType = "GFX_t45_kabine_bos"
+			position = { x = 158 y = 76 }
 			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_koltuk_ad_2"
-			position = { x = 142 y = 46 }
-			font = "hoi_16mbs"
+			position = { x = 158 y = 205 }
+			font = "t45_s16"
 			text = "t45_kb_koltuk_dis"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "t45_kb_portre_dis"
-			spriteType = "GFX_t45_kabine_bos"
-			position = { x = 175 y = 65 }
-			orientation = "UPPER_LEFT"
-			alwaystransparent = yes
-		}
 		instantTextBoxType = {
 			name = "t45_kb_oturan_2"
-			position = { x = 142 y = 130 }
-			font = "hoi_16mbs"
+			position = { x = 158 y = 222 }
+			font = "t45_m16"
 			text = "[GetT45KbOturan_dis]"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 36
 			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_kb_secili_2"
+			spriteType = "GFX_t45_kabine_secili"
+			position = { x = 158 y = 262 }
+			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "t45_kb_koltuk_3"
 			spriteType = "GFX_t45_kabine_koltuk"
-			position = { x = 264 y = 42 }
+			position = { x = 286 y = 76 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_koltuk_ipucu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		iconType = {
-			name = "t45_kb_secili_3"
-			spriteType = "GFX_t45_kabine_secili"
-			position = { x = 264 y = 42 }
+			name = "t45_kb_portre_ic"
+			spriteType = "GFX_t45_kabine_bos"
+			position = { x = 286 y = 76 }
 			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_koltuk_ad_3"
-			position = { x = 268 y = 46 }
-			font = "hoi_16mbs"
+			position = { x = 286 y = 205 }
+			font = "t45_s16"
 			text = "t45_kb_koltuk_ic"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "t45_kb_portre_ic"
-			spriteType = "GFX_t45_kabine_bos"
-			position = { x = 301 y = 65 }
-			orientation = "UPPER_LEFT"
-			alwaystransparent = yes
-		}
 		instantTextBoxType = {
 			name = "t45_kb_oturan_3"
-			position = { x = 268 y = 130 }
-			font = "hoi_16mbs"
+			position = { x = 286 y = 222 }
+			font = "t45_m16"
 			text = "[GetT45KbOturan_ic]"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 36
 			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_kb_secili_3"
+			spriteType = "GFX_t45_kabine_secili"
+			position = { x = 286 y = 262 }
+			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "t45_kb_koltuk_4"
 			spriteType = "GFX_t45_kabine_koltuk"
-			position = { x = 390 y = 42 }
+			position = { x = 414 y = 76 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_koltuk_ipucu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		iconType = {
-			name = "t45_kb_secili_4"
-			spriteType = "GFX_t45_kabine_secili"
-			position = { x = 390 y = 42 }
+			name = "t45_kb_portre_egitim"
+			spriteType = "GFX_t45_kabine_bos"
+			position = { x = 414 y = 76 }
 			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_koltuk_ad_4"
-			position = { x = 394 y = 46 }
-			font = "hoi_16mbs"
+			position = { x = 414 y = 205 }
+			font = "t45_s16"
 			text = "t45_kb_koltuk_egitim"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "t45_kb_portre_egitim"
-			spriteType = "GFX_t45_kabine_bos"
-			position = { x = 427 y = 65 }
-			orientation = "UPPER_LEFT"
-			alwaystransparent = yes
-		}
 		instantTextBoxType = {
 			name = "t45_kb_oturan_4"
-			position = { x = 394 y = 130 }
-			font = "hoi_16mbs"
+			position = { x = 414 y = 222 }
+			font = "t45_m16"
 			text = "[GetT45KbOturan_egitim]"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 36
 			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_kb_secili_4"
+			spriteType = "GFX_t45_kabine_secili"
+			position = { x = 414 y = 262 }
+			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "t45_kb_koltuk_5"
 			spriteType = "GFX_t45_kabine_koltuk"
-			position = { x = 516 y = 42 }
+			position = { x = 542 y = 76 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_koltuk_ipucu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		iconType = {
-			name = "t45_kb_secili_5"
-			spriteType = "GFX_t45_kabine_secili"
-			position = { x = 516 y = 42 }
+			name = "t45_kb_portre_tarim"
+			spriteType = "GFX_t45_kabine_bos"
+			position = { x = 542 y = 76 }
 			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_koltuk_ad_5"
-			position = { x = 520 y = 46 }
-			font = "hoi_16mbs"
+			position = { x = 542 y = 205 }
+			font = "t45_s16"
 			text = "t45_kb_koltuk_tarim"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "t45_kb_portre_tarim"
-			spriteType = "GFX_t45_kabine_bos"
-			position = { x = 553 y = 65 }
-			orientation = "UPPER_LEFT"
-			alwaystransparent = yes
-		}
 		instantTextBoxType = {
 			name = "t45_kb_oturan_5"
-			position = { x = 520 y = 130 }
-			font = "hoi_16mbs"
+			position = { x = 542 y = 222 }
+			font = "t45_m16"
 			text = "[GetT45KbOturan_tarim]"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 36
 			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_kb_secili_5"
+			spriteType = "GFX_t45_kabine_secili"
+			position = { x = 542 y = 262 }
+			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "t45_kb_koltuk_6"
 			spriteType = "GFX_t45_kabine_koltuk"
-			position = { x = 642 y = 42 }
+			position = { x = 670 y = 76 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_koltuk_ipucu"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 		iconType = {
-			name = "t45_kb_secili_6"
-			spriteType = "GFX_t45_kabine_secili"
-			position = { x = 642 y = 42 }
+			name = "t45_kb_portre_kurmay"
+			spriteType = "GFX_t45_kabine_bos"
+			position = { x = 670 y = 76 }
 			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_koltuk_ad_6"
-			position = { x = 646 y = 46 }
-			font = "hoi_16mbs"
+			position = { x = 670 y = 205 }
+			font = "t45_s16"
 			text = "t45_kb_koltuk_kurmay"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		iconType = {
-			name = "t45_kb_portre_kurmay"
-			spriteType = "GFX_t45_kabine_bos"
-			position = { x = 679 y = 65 }
-			orientation = "UPPER_LEFT"
-			alwaystransparent = yes
-		}
 		instantTextBoxType = {
 			name = "t45_kb_oturan_6"
-			position = { x = 646 y = 130 }
-			font = "hoi_16mbs"
+			position = { x = 670 y = 222 }
+			font = "t45_m16"
 			text = "[GetT45KbOturan_kurmay]"
-			format = center
-			maxWidth = 114
+			format = left
+			maxWidth = 124
 			maxHeight = 36
 			fixedsize = yes
 			alwaystransparent = yes
 		}
+		iconType = {
+			name = "t45_kb_secili_6"
+			spriteType = "GFX_t45_kabine_secili"
+			position = { x = 670 y = 262 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
 		instantTextBoxType = {
 			name = "t45_kb_adaylar_yazi"
-			position = { x = 14 y = 176 }
-			font = "hoi_18mbs"
+			position = { x = 30 y = 274 }
+			font = "t45_m16"
 			text = "t45_kb_adaylar"
 			format = left
 			maxWidth = 700
@@ -329,20 +319,20 @@ guiTypes = {
 		}
 		gridboxtype = {
 			name = "t45_kb_liste"
-			position = { x = 12 y = 202 }
-			size = { width = 756 height = 420 }
-			slotsize = { width = 756 height = 70 }
+			position = { x = 0 y = 304 }
+			size = { width = 800 height = 420 }
+			slotsize = { width = 800 height = 60 }
 			max_slots_horizontal = 1
 			add_horizontal = no
 			format = "UPPER_LEFT"
 		}
 		instantTextBoxType = {
 			name = "t45_kb_yok"
-			position = { x = 14 y = 284 }
-			font = "hoi_18mbs"
+			position = { x = 330 y = 274 }
+			font = "t45_s16"
 			text = "t45_kb_yok"
-			format = left
-			maxWidth = 740
+			format = right
+			maxWidth = 440
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
@@ -351,8 +341,9 @@ guiTypes = {
 	containerWindowType = {
 		name = "t45_kb_satir"
 		position = { x = 0 y = 0 }
-		size = { width = 756 height = 70 }
+		size = { width = 800 height = 60 }
 		orientation = UPPER_LEFT
+	clipping = no
 		buttonType = {
 			name = "t45_kb_satir_zemin"
 			spriteType = "GFX_t45_kabine_satir"
@@ -365,39 +356,40 @@ guiTypes = {
 		iconType = {
 			name = "t45_kb_portre"
 			spriteType = "GFX_t45_kabine_bos"
-			position = { x = 4 y = 2 }
+			position = { x = 30 y = 2 }
 			orientation = "UPPER_LEFT"
-			alwaystransparent = yes
+			scale = 0.44
+		alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_ad"
-			position = { x = 62 y = 5 }
-			font = "hoi_18mbs"
+			position = { x = 88 y = 3 }
+			font = "t45_m18"
 			text = "[GetT45KbAd]"
 			format = left
-			maxWidth = 540
+			maxWidth = 500
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_guc"
-			position = { x = 62 y = 26 }
-			font = "hoi_16mbs"
+			position = { x = 88 y = 23 }
+			font = "t45_m16"
 			text = "[GetT45KbGuc]"
 			format = left
-			maxWidth = 550
+			maxWidth = 505
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_zaaf"
-			position = { x = 62 y = 45 }
-			font = "hoi_16mbs"
+			position = { x = 88 y = 39 }
+			font = "t45_m16"
 			text = "[GetT45KbZaaf]"
 			format = left
-			maxWidth = 550
+			maxWidth = 505
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
@@ -405,7 +397,7 @@ guiTypes = {
 		buttonType = {
 			name = "t45_kb_ata"
 			spriteType = "GFX_t45_kabine_ata"
-			position = { x = 616 y = 19 }
+			position = { x = 600 y = 13 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_ata_ipucu"
 			clicksound = click_default
@@ -413,24 +405,20 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "t45_kb_ata_yazi"
-			position = { x = 618 y = 26 }
-			font = "hoi_16mbs"
+			position = { x = 600 y = 21 }
+			font = "t45_m16"
 			text = "[GetT45KbBedel]"
 			format = center
-			maxWidth = 128
+			maxWidth = 170
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
 		}
-		instantTextBoxType = {
+		iconType = {
 			name = "t45_kb_gorevde"
-			position = { x = 618 y = 26 }
-			font = "hoi_18mbs"
-			text = "t45_kb_gorevde"
-			format = center
-			maxWidth = 128
-			maxHeight = 22
-			fixedsize = yes
+			spriteType = "GFX_t45_kabine_gorevde"
+			position = { x = 626 y = 6 }
+			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 	}

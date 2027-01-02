@@ -137,7 +137,7 @@ for y, a in dosya.items():
         if t and k and ("effect" in " ".join(map(str, t)) or "completion_reward" in t or "option" in t or "available" in t or "limit" in t) and isinstance(k, str):
             if not re.fullmatch(r"\d+|[A-Z]{3}|t45_\w+", k) and k not in bil: hata(y, "bilinmeyen anahtar", k, "<", "/".join(map(str, t[-3:])))
 for f, y in bayrakH.items():
-    if f not in bayrakS: hata("hiç verilmeyen bayrak", f, y)
+    if f not in bayrakS and "/00_" not in str(y) and "/TUR_" not in str(y): hata("hiç verilmeyen bayrak", f, y)   # oyundan üretilen kategori dosyaları oyunun kendi bayraklarını sorar
 for f in bayrakS - set(bayrakH):
     if not f.startswith("t45_rol_"): hata("verilip hiç okunmayan bayrak", f)
 # Her durumda en az bir geçerli seçenek var mı? Koşul atomlarının bütün birleşimleri denenir.

@@ -154,7 +154,7 @@ def ana_oyun():
         yaz("common/decisions/categories/" + f, "\n".join(s for _, L in cik for s in L))
 
 EKRAN = {
-    "DECISIONVIEW_TITLE": "Olaylar ve Kararlar", "DECISIONSVIEW_EVENT_HEADER": "Olaylar", "CATEGORY_COLLAPSE_DESC": "Kapatmak için §Gtıkla§!", "CATEGORY_EXPAND_DESC": "Açmak için §Gtıkla§!",
+    "CATEGORY_COLLAPSE_DESC": "Kapatmak için §Gtıkla§!", "CATEGORY_EXPAND_DESC": "Açmak için §Gtıkla§!",
     "DECISION_KEEP_NOTIFIED": "§HHaber ver§!\\n\\nBu karar alınabilir olunca haber §Rgelmesin§! diye §Gtıkla§!.\\n", "DECISION_NOT_KEEP_NOTIFIED": "§HHaber ver§!\\n\\nBu karar alınabilir olunca haber §Ggelsin§! diye §Gtıkla§!.\\n",
     "TAKE_DECISION_HEADER": "§HKararı al§!\\n\\n", "DECISION_COST_DESC": "Bedeli: £pol_power $VAL|H0$ siyasi güç", "DECISION_COST_NOT_ENOUGH": "Bedeli: £pol_power $VAL|HR0$ siyasi güç", "ON_MAP_DECISION_NAME_DEFAULT": "Haritadaki kararları göster.",
     "CLICK_TO_TOGGLE_ALL_CATEGORY_DECISION_TRACKING": "Bu başlıktaki bütün kararların haberini açıp kapatmak için §Gtıkla§!.", "POPUP_NEWS": "Haber penceresi", "POPUP_EVENTS": "Olay penceresi", "POPUP_MINOR_EVENTS": "Küçük olaylar",
