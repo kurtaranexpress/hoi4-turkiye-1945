@@ -15967,13 +15967,20 @@ t45_ic = {
 			check_variable = { var = t45_hard value = 45 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2870 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2870
+				country_event = { id = t45.2870 days = 12 }
+			}
 			custom_effect_tooltip = t45_gecim_m7_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_hard value = -7 }
 				clamp_variable = { var = t45_hard min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			hidden_effect = { country_event = { id = t45.2870 days = 20 } }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -15996,13 +16003,20 @@ t45_ic = {
 			}
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2875 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2875
+				country_event = { id = t45.2875 days = 10 }
+			}
 			custom_effect_tooltip = t45_gecim_m4_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_hard value = -4 }
 				clamp_variable = { var = t45_hard min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			hidden_effect = { country_event = { id = t45.2875 days = 15 } }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -16022,6 +16036,14 @@ t45_ic = {
 			}
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2880 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2880
+				country_event = { id = t45.2880 days = 15 }
+			}
 			add_power_balance_value = { id = t45_rejim value = 0.08 }
 			custom_effect_tooltip = t45_bati_p4_tt
 			hidden_effect = {
@@ -16030,7 +16052,6 @@ t45_ic = {
 				t45_gecim_yansit = yes
 			}
 			if = { limit = { has_idea = t45_sansur } remove_ideas = t45_sansur }
-			hidden_effect = { country_event = { id = t45.2880 days = 25 } }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -16083,6 +16104,14 @@ t45_ic = {
 			check_variable = { var = t45_hard value = 40 compare = greater_than_or_equals }
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2885 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2885
+				country_event = { id = t45.2885 days = 13 }
+			}
 			custom_effect_tooltip = t45_gecim_m8_tt
 			hidden_effect = {
 				add_to_variable = { var = t45_hard value = -8 }
@@ -16096,7 +16125,6 @@ t45_ic = {
 				t45_gecim_yansit = yes
 			}
 			add_stability = -0.02
-			hidden_effect = { country_event = { id = t45.2885 days = 21 } }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -16325,12 +16353,19 @@ t45_kultur = {
 		}
 		complete_effect = {
 			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2830 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2830
+				country_event = { id = t45.2830 days = 24 }
+			}
+			if = {
 				limit = { has_idea = t45_moral_1 }
 				modify_timed_idea = { idea = t45_moral_1 days = 120 }
 				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
 			}
 			add_political_power = 5
-			hidden_effect = { country_event = { id = t45.2830 days = 40 } }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -16351,11 +16386,18 @@ t45_kultur = {
 		}
 		complete_effect = {
 			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2800 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2800
+				country_event = { id = t45.2800 days = 27 }
+			}
+			if = {
 				limit = { has_idea = t45_moral_2 }
 				modify_timed_idea = { idea = t45_moral_2 days = 120 }
 				else = { add_timed_idea = { idea = t45_moral_2 days = 120 } }
 			}
-			hidden_effect = { country_event = { id = t45.2800 days = 45 } }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -16376,6 +16418,14 @@ t45_kultur = {
 		}
 		complete_effect = {
 			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2840 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2840
+				country_event = { id = t45.2840 days = 24 }
+			}
+			if = {
 				limit = { has_idea = t45_moral_1 }
 				modify_timed_idea = { idea = t45_moral_1 days = 120 }
 				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
@@ -16386,7 +16436,6 @@ t45_kultur = {
 				clamp_variable = { var = t45_ulku min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			hidden_effect = { country_event = { id = t45.2840 days = 40 } }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -16406,13 +16455,20 @@ t45_kultur = {
 			}
 		}
 		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2805 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2805
+				country_event = { id = t45.2805 days = 15 }
+			}
 			add_war_support = 0.02
 			if = {
 				limit = { has_idea = t45_moral_1 }
 				modify_timed_idea = { idea = t45_moral_1 days = 120 }
 				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
 			}
-			hidden_effect = { country_event = { id = t45.2805 days = 25 } }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -16477,12 +16533,19 @@ t45_kultur = {
 		}
 		complete_effect = {
 			if = {
+				limit = { NOT = { has_country_flag = t45_sb_2835 } }
+				custom_effect_tooltip = t45_sonuc_gelir
+			}
+			hidden_effect = {
+				set_country_flag = t45_sb_2835
+				country_event = { id = t45.2835 days = 18 }
+			}
+			if = {
 				limit = { has_idea = t45_moral_1 }
 				modify_timed_idea = { idea = t45_moral_1 days = 120 }
 				else = { add_timed_idea = { idea = t45_moral_1 days = 120 } }
 			}
 			add_tech_bonus = { name = t45_tercume bonus = 0.15 uses = 1 category = industry }
-			hidden_effect = { country_event = { id = t45.2835 days = 30 } }
 		}
 		ai_will_do = { factor = 2 }
 	}

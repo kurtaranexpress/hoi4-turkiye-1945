@@ -37,7 +37,7 @@ def gez(a, ust=()):
         if isinstance(v, list): yield from gez(v, ust + (k,))
 dosya = {}
 for p in sorted(MOD.rglob("*.txt")):
-    if p.name == "GER - Germany.txt": continue  # ana oyunun dosyası, yalnız bir satırı çıkarıldı
+    if p.name in ("GER - Germany.txt", "TUR - Turkey.txt"): continue  # ana oyunun dosyası, yalnız bir satırı çıkarıldı
     b = p.read_bytes()
     if b[:3] == b"\xef\xbb\xbf": hata(p.name, "BOM olmamalı")
     dosya[str(p.relative_to(MOD))] = ayristir(belirtec(b.decode()), p.name)

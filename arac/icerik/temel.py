@@ -20,6 +20,8 @@ yaz("common/decisions/TUR.txt", ana_olaylar.karar_metin())
 yaz("common/decisions/PRU.txt", ana_olaylar.peru_metin())
 import os
 _GER = os.path.join(os.environ.get("HOI4_KAYNAK", ""), "history/countries/GER - Germany.txt")
+_TUR = os.path.join(os.environ.get("HOI4_KAYNAK", ""), "history/countries/TUR - Turkey.txt")
+if os.path.exists(_TUR): yaz("history/countries/TUR - Turkey.txt", ana_olaylar.turkiye_tarihi(_TUR))
 if os.path.exists(_GER): yaz("history/countries/GER - Germany.txt", ana_olaylar.almanya_tarihi(_GER))
 else: print("UYARI: oyun klasörü yok, Almanya'nın tarih dosyası yenilenmedi; dünya gerilimi 40 puan yüksek açılır")
 loc("t45_gerilim", "Paylaşılamayan Avrupa")
@@ -625,8 +627,8 @@ ARA = "if = {\n\tlimit = { date < 1947.1.1 }\n\tset_country_flag = { flag = t45_
 def _takvim_no(o):
     n = int(o.split(".")[1])
     if n in KUCUK:
-        OLAY.append((f"t45.{n + 1000}", f"country_event = {{\n\tid = t45.{n + 1000}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(SART.get(n, '') + _nb('t45_ara'), 4)}\n\t\t\t}}\n"
-                         f"\t\t\trandom = {{\n\t\t\t\tchance = 60\n\t\t\t\t{ARA.strip()}\n\t\t\t\tcountry_event = {{ id = {o} }}\n\t\t\t}}\n\t\t}}\n\t}}\n}}\n"))
+        OLAY.append((f"t45.{n + 1000}", f"country_event = {{\n\tid = t45.{n + 1000}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(SART.get(n, '') + _nb('t45_ara') + _nb(f't45_kc_{n}'), 4)}\n\t\t\t}}\n"
+                         f"\t\t\trandom = {{\n\t\t\t\tchance = 60\n\t\t\t\t{ARA.strip()}\n\t\t\t\tset_country_flag = t45_kc_{n}\n\t\t\t\tcountry_event = {{ id = {o} }}\n\t\t\t}}\n\t\t}}\n\t}}\n}}\n"))
         return f"t45.{n + 1000}"
     if n not in SART and n not in SEBEP: return o
     perde(f"t45.{n + 1000}", o, SART.get(n, ""), *((SEBEP[n][0], f"t45.{SEBEP[n][1]}") if n in SEBEP else ()))
@@ -682,6 +684,10 @@ on_actions = {
 				}
 				t45_dunyayi_kur = yes
 				t45_ilk_gun = yes
+			}
+			if = {
+				limit = { has_global_flag = t45_active original_tag = TUR }
+				t45_gunluk = yes
 			}
 		}
 	}

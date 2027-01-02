@@ -10,6 +10,7 @@ Olaylar ortak t45_ara aralığına ve kendi t45_byn_ara aralığına (1950'ye ka
 Kimlikler 2500-2799. icerik.milli'den önce içe aktarılır.
 """
 import dsl
+import re
 from dsl import *
 from icerik.temel import _b, _nb, _TEK, _DEM, _NKOM, _NFAS, NU_, ARA
 from icerik.olaylar import O, P
@@ -33,6 +34,16 @@ SANSURSUZ = "NOT = { has_idea = t45_sansur }\n"
 BYN_ARA = "if = {\n\tlimit = { date < 1950.1.1 }\n\tset_country_flag = { flag = t45_byn_ara days = 90 value = 1 }\n\telse = { set_country_flag = { flag = t45_byn_ara days = 50 value = 1 } }\n}\n"
 ADAY = []   # (no, koşul, gün, ağırlık): uygun olanlar arasından kura çekilir, listedeki ilk olan kazanmaz
 MANSET = []   # (sıra no, metin)
+BASKI = []    # gazetenin baskı denetimleri: on iki günde en çok bir yeni manşet (nabiz.py her gün çağırır)
+AYLAR = {a: i + 1 for i, a in enumerate("Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split())}
+
+
+def _taze(son, metin):
+    """Metni belli bir ayın haberiyse pencere o aydan iki ay sonra kapanır: gazete eski haber basmaz."""
+    m = re.match(r"(?:\d+ )?(" + "|".join(AYLAR) + r") (19\d\d)", metin)
+    if not m: return son
+    a = int(m[2]) * 12 + AYLAR[m[1]] - 1 + 3
+    return min(son, f"{a // 12}.{a % 12 + 1}.1", key=lambda t: tuple(map(int, t.split("."))))
 
 
 def _pencere(bas, son): return f"date > {bas}\ndate < {son}\n"
@@ -50,11 +61,12 @@ def beyanat(no, ad, yer, bas, son, kosul_, giris, alinti, baglam, secenek, kayna
 def manset(bas, son, kosul_, metin):
     """Olay açmayan gazete satırı. metin tek paragraf: tarih ve yer, sonra birebir söz ya da haber."""
     n = len(MANSET) + 1
-    loc(f"t45_ms_{n}", "\\n\\n§Y•§! " + metin)
+    loc(f"t45_ms_{n}", "\\n\\n§Y-§! " + metin)
     MANSET.append(n)
-    k = _pencere(bas, son) + kosul_ + _nb("t45_ms_ay") + _nb(f"t45_ms_g{n}")
-    S_M.append(f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n\tset_country_flag = t45_ms_g{n}\n\tset_country_flag = {{ flag = t45_ms_ay days = 25 value = 1 }}\n"
-               f"\tset_variable = {{ t45_ms3 = t45_ms2 }}\n\tset_variable = {{ t45_ms2 = t45_ms1 }}\n\tset_variable = {{ t45_ms1 = {n} }}\n}}")
+    k = _pencere(bas, _taze(son, metin)) + kosul_ + _nb("t45_ms_ay") + _nb(f"t45_ms_g{n}")
+    BASKI.append(f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n\tset_country_flag = t45_ms_g{n}\n\tset_country_flag = {{ flag = t45_ms_ay days = 12 value = 1 }}\n"
+               f"\tset_variable = {{ t45_ms3 = t45_ms2 }}\n\tset_variable = {{ t45_mg3 = t45_mg2 }}\n\tset_variable = {{ t45_ms2 = t45_ms1 }}\n\tset_variable = {{ t45_mg2 = t45_mg1 }}\n"
+               f"\tset_variable = {{ t45_ms1 = {n} }}\n\tset_variable = {{ t45_mg1 = 0 }}\n}}")
 
 
 def bitir():
@@ -64,15 +76,32 @@ def bitir():
                     f"\tcountry_event = {{ id = t45.{no} days = {g or 1} random_days = {3 if g else 8} }}\n}}" for no, k, g, w in ADAY)
     S_M.append(f"if = {{\n\tlimit = {{\n{gir(_nb('t45_ara') + _nb('t45_byn_ara'), 2)}\n\t\tOR = {{\n{gir(acik, 3)}\n\t\t}}\n\t}}\n{gir(ARA)}\n{gir(BYN_ARA)}\n\trandom_list = {{\n{gir(dal, 2)}\n\t}}\n}}")
     if not MANSET: return
-    loc("t45_ms_bos", "")
+    loc("t45_ms_bos", ""); loc("t45_ms_yok", "\\n\\nBu günlerde kayda değer manşet yok.")
+    # Ayda bir yaşlanır, iki ayı dolan düşer. Baskı kendi etkisindedir, aylık denetimde değil.
+    for i in (1, 2, 3): S_M.append(f"add_to_variable = {{ t45_mg{i} = 1 }}\nif = {{\n\tlimit = {{ check_variable = {{ var = t45_mg{i} value = 2 compare = greater_than_or_equals }} }}\n\tset_variable = {{ t45_ms{i} = 0 }}\n}}")
+    yaz("common/scripted_effects/t45_gazete.txt", "t45_gazete_bas = {\n" + gir("\n".join(BASKI)) + "\n}\n")
     kategori("t45_gazete", "Günün Gazetesi", "Ankara'ya gelen gazetelerin son manşetleri. Okumak için durman gerekmez; cevap gerektiren söz ayrıca önüne gelir."
              "[Root.GetT45Manset1][Root.GetT45Manset2][Root.GetT45Manset3]", "generic_political_actions", 40)
     s = ""
     for i in (1, 2, 3):
         s += f"defined_text = {{\n\tname = GetT45Manset{i}\n" + "".join(
-            f"\ttext = {{\n\t\ttrigger = {{ check_variable = {{ t45_ms{i} = {n} }} }}\n\t\tlocalization_key = t45_ms_{n}\n\t}}\n" for n in MANSET) + "\ttext = { localization_key = t45_ms_bos }\n}\n"
+            f"\ttext = {{\n\t\ttrigger = {{ check_variable = {{ t45_ms{i} = {n} }} }}\n\t\tlocalization_key = t45_ms_{n}\n\t}}\n" for n in MANSET) + ("\ttext = {\n\t\ttrigger = { NOT = { check_variable = { t45_ms2 > 0 } } NOT = { check_variable = { t45_ms3 > 0 } } }\n\t\tlocalization_key = t45_ms_yok\n\t}\n" if i == 1 else "") + "\ttext = { localization_key = t45_ms_bos }\n}\n"
     yaz("common/scripted_localisation/t45_beyanat.txt", s)
 
+
+# Haberler: söz değil, herkesçe bilinen olay. 1945-46'da derlemeden gelen manşet az olduğu için buradadır.
+for _b1, _s1, _m in [
+ ("1945.6.27", "1945.8.1", "26 Haziran 1945, San Francisco. Elli ülke Birleşmiş Milletler Antlaşması'nı imzaladı. Türkiye imzalayanlar arasında."),
+ ("1945.7.18", "1945.8.5", "17 Temmuz 1945, Potsdam. Truman, Stalin ve Churchill yıkılmış Berlin'in yanı başında masaya oturdu."),
+ ("1945.7.27", "1945.9.1", "26 Temmuz 1945, Londra. Sandıklar açıldı: savaşı kazanan Churchill seçimi kaybetti. Yeni başbakan Clement Attlee."),
+ ("1945.8.7", "1945.9.10", "6 Ağustos 1945, Hiroşima. Bir uçak, bir bomba, bir şehir. Gazeteler “atom” kelimesini açıklamaya çalışıyor."),
+ ("1945.8.16", "1945.10.1", "15 Ağustos 1945, Tokyo. Japon İmparatoru radyodan teslim kararını okudu. Halkı onun sesini ilk kez duydu."),
+ ("1945.9.3", "1945.11.1", "2 Eylül 1945, Tokyo Körfezi. Teslim belgesi Missouri zırhlısının güvertesinde imzalandı. İkinci Dünya Harbi bitti."),
+ ("1945.10.25", "1945.12.15", "24 Ekim 1945. Birleşmiş Milletler Antlaşması yürürlüğe girdi."),
+ ("1945.11.21", "1946.1.15", "20 Kasım 1945, Nürnberg. Nazi yöneticileri hâkim karşısında. Davayı dört devletin savcıları yürütüyor."),
+ ("1946.1.11", "1946.3.1", "10 Ocak 1946, Londra. Birleşmiş Milletler Genel Kurulu ilk kez toplandı. Elli bir ülkenin sandalyesi var."),
+ ("1946.3.6", "1946.5.1", "5 Mart 1946, Fulton. Churchill bir üniversite salonunda konuştu: Avrupa'nın ortasına bir “demir perde” indi."),
+]: manset(_b1, _s1, "", _m)
 
 # ---------------------------------------------------------------- beyanatlar (derleme geldikçe buraya eklenir)
 # Parti 01 (arastirma/beyanat/24-beyanat-01). Atlananlar: B1-02, B1-06, B1-11, B1-48 modda zaten olay; B1-55 rivayet.
