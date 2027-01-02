@@ -1425,4 +1425,132 @@ manset("1960.3.1", "1961.3.1", HER, "1960. Ömer Asım Aksoy, Ataç üzerine: �
 manset("1960.11.19", "1961.4.1", _NKOM + _NFAS, "19 Kasım 1960, The Press. Gezgin Imogen Tallents iki ciple, kızıl toz içinde Ankara'dan Hitit başkentine gitti: yollar o kadar kötü ki otomobil işe yaramıyor. Bir cümlesi daha: Türkiye bir tezatlar ülkesidir.")
 
 
+# ================================================================ Parti 08 (arastirma/beyanat/24-beyanat-08): boş kalan aylar, 1955-56, 1957-58, 1960-61
+# 1960-61 sözleri cunta olsa da olmasa da gelir (HER2). Atlananlar: B8-14 [R]; B8-01, 02 olay 2760'ın bağlamında; B8-27, 37 bağlamda.
+HER2 = _NKOM + _NFAS
+DAR = HER + "OR = {\n\tcheck_variable = { t45_hard > 34 }\n\tcheck_variable = { t45_borc > 29 }\n}\n"
+AKBABA = "Saygılı, Konar, Akbaba dergisi ve 1950'ler, Akademik Tarih ve Düşünce Dergisi 8/2"
+ASCI = "E. Aşcı, Akis Dergisine Göre Üniversite Gençliğinin Meseleleri (1954-1967)"
+GENEL = "M. G. Genel, Almanya'ya Giden İlk Türk İşçi Göçünün Türk Basınındaki İzdüşümü"
+SARAC = "M. H. Koçak, A. Çelik, Saraçhane Mitingi, Çalışma ve Toplum 2016/49"
+BOY = "A. Boy, Kıbrıs Olaylarının 1958 Yılında Basına Yansımaları, Turkish Studies 13/16"
+
+beyanat(2760, "Elli Yıl, Beş Yıl", "dis", "1955.10.24", "1956.3.15", DAR,
+        "24 Ekim 1955, Time. Yazının başlığı “Dardaki Dost”. Kahvenin neredeyse bulunmadığını, bir işçinin bir çift ayakkabı için üç gün çalıştığını, fabrikaların boya ve yün bulamadığı için kapandığını yazıyor. Adı verilmeyen bir Amerikalı yetkili Ankara için şunu söylemiş:",
+        "Elli yılın ilerlemesini beş yıla sıkıştırmaya çalıştılar.", "",
+        [("Haklı. Yatırımlar sıraya konsun.", borc(-2) + gecim(1) + pp(-25), 6),
+         ("Elli yıl bekleyecek vaktimiz yok.", borc(2) + pp(10), 6)], "A Friend in Trouble, Time, 24 Ekim 1955", ceviri=True)
+beyanat(2761, "Sabah Şerifleriniz", "gazete", "1955.12.8", "1956.4.15", DAR + SANSURSUZ,
+        "8 Aralık 1955, Akbaba. Yusuf Ziya Ortaç'ın başyazısının adı “Sabah Şerifleriniz Hayır Olsun!”. Okura soruyor:",
+        "Gözlerinizi açınca ne gördünüz? Altın doksan altı kağıt!... Zeytin dört yüz elli kuruş!..", "",
+        [("Mizahçı haklı çıkmasın: narh ve denetim.", gecim(-2) + kurum(-1) + pp(-15), 6),
+         ("Gülmek serbest. Fiyat da.", gecim(1), 5)], AKBABA)
+beyanat(2762, "Yirmi Lira Kitaba", "gazete", "1956.1.1", "1956.8.1", HER,
+        "Ocak 1956, Akis. Dergi öğrenci yurtlarını gezdi. Burslu öğrencinin parasının Ankara'da yirmi, İstanbul'da yirmi beş lirası yurda gidiyor; yemek çıkınca kitaba yirmi lira kalıyor. Yurtlar için yazılan cümle:",
+        "Havalandırılmamış, temizlenmemiş, silinmemiş, bir nizama konulmamış yurtların bugünkü hali", "",
+        [("Yurt yapımına ödenek.", borc(2) + ist(0.01) + pp(-15), 7),
+         ("Burs artsın, yurdu öğrenci seçsin.", borc(1) + pp(-10), 5),
+         ("Sırası değil.", "", 3)], ASCI)
+beyanat(2763, "Şam'da Bir Başlık", "dis", "1957.11.30", "1958.3.15", HER + "country_exists = SYR\n" + _nb("t45_suriye_ticareti"),
+        "30 Kasım 1957, Şam. Filistin'in taksiminin yıldönümü; okullar tatil, meydanda miting var. Barada gazetesinin başlığı:",
+        "Hatayımız’dan acı hatıralar, İskenderun ve Filistin’in geri alınması bize kuvvet bahşeder", "",
+        [("Şam'a nota.", sov(1) + itibar(-1) + pp(10), 5),
+         ("Gazete başlığına nota verilmez.", itibar(1), 7)], "Korkmaz, Türkiye-Suriye ilişkileri üzerine makale")
+beyanat(2764, "Münazara", "kongre", "1958.1.1", "1958.7.1", HER + SANSURSUZ,
+        "Ankara Üniversitesi'nde münazara var; salonu hukuk öğrencileri kazandı. Tezlerinden bir cümle gazetelere geçti:",
+        "Göklerde güdümlü mermilerin dolaştığı bir devirde, 1957 yılının son günlerinde biz hâlâ düşünmeyen kafaların acısını çeken bir milletiz.",
+        "Bir cümle daha: “Türkiye, Yul Bryner için kafasını kazıtan veya saçlarını Audrey Hepburn'a benzetmeye çalışan bir gençlik istemiyor.”",
+        [("Gençler konuşsun. Salon açık kalsın.", rejim(0.01) + kurum(1), 7),
+         ("Rektörlük münazara konularını görsün.", rejim(-0.02) + kurum(-2) + pp(5), 3)], ASCI)
+beyanat(2765, "İnsafına Bırakmak", "basin", "1958.1.28", "1958.5.1", HER + KIBRIS,
+        "Ocak 1958 sonu, Ankara. Kıbrıs'ta İngiliz askeriyle çatışmada yedi Kıbrıslı Türk öldü. Meclis'te iki taraf da üç dakika ayakta sustu. Dr. Fazıl Küçük Ankara'da; Time'a göre şunu söyledi:",
+        "Kıbrıs Türklerini Yunan hükümetinin insafına bırakmak, ölümleri demek olur.", "",
+        [("Londra'ya sert nota, Ada'ya yardım.", bati(-2) + sd(0.02) + pp(-10), 7),
+         ("Yas tutulur, masa devrilmez.", bati(1) + sd(-0.01), 5)], "Cyprus: Worst Yet, Time, 10 Şubat 1958", ceviri=True)
+beyanat(2766, "Şafak", "dis", "1958.2.10", "1958.5.15", HER + "country_exists = EGY\ncountry_exists = IRQ\n",
+        "Şubat 1958, Kahire. Mısır ile Suriye tek devlet oldu: Birleşik Arap Cumhuriyeti. Cemal Abdünnâsır Meclis'te konuştu:",
+        "Bugün yeni ve şanlı bir şafağı yaşıyoruz; birliğimizin şafağı nihayet söktü.",
+        "Bağdat'tan Nuri Said'in cevabı: “Ülkelerden biri silinince buna birlik denmez.” Ankara'da Akis'in başlığı: “İki iken bir oldu”.",
+        [("Yeni devlet tanınsın. Komşu komşudur.", itibar(2) + bati(-1), 7),
+         ("Bağdat'la birlikte dur, tanımayı geciktir.", bati(2) + sov(2) + itibar(-1), 5)], "The Middle East: Sunrise in Cairo, Time, 17 Şubat 1958; M. Kasapsaraçoğlu, DEÜ SBE Dergisi 22/3", ceviri=True)
+beyanat(2767, "Uykularından Uyandıkları Vakit", "beyanname", "1958.4.2", "1958.7.1", HER + KIBRIS,
+        "2 Nisan 1958, Kıbrıs. EOKA'nın kuruluş yıldönümünde Ada'da Grivas imzalı bir mektup dağıtıldı. Cumhuriyet'in aktardığı cümle:",
+        "Uykularından uyandıkları vakit çok geç olacak",
+        "Üç hafta sonra aynı gazetenin başlığı: “Kıbrıs’ın Taksimine Doğru Mühim Bir Adım Atılıyor”. Ada'da ayrı Türk belediyeleri kuruluyor.",
+        [("Belediyelere para ve memur gönder.", borc(1) + sd(0.01) + bati(-1), 7),
+         ("Londra'yla konuş: önce silahlar sussun.", bati(2) + pp(-10), 5)], BOY, gun=4)
+beyanat(2768, "Beş Romancı", "kitap", "1960.2.1", "1961.6.1", HER2 + SANSURSUZ,
+        "Beş romancı bir masada köy romanını tartıştı; konuşma kitap oldu. Fakir Baykurt: ‘Adeta köy romanı yazmaya mahkûmum. İstesem de şehir romanı yazamam.’ Orhan Kemal: ‘Ben ilk önce “köy romanı” diye bir şey okumadım.’ Talip Apaydın: ‘Her köyü yaşayan, köy romancısı değildir.’ Kemal Tahir işi başa aldı: ‘Roman, cemiyetin umumî değişmelerinden çıkmış. Ondan evvel roman yok.’ Son sözü Mahmut Makal söyledi:",
+        "Köyü yaşamış olmak şart değil, iyi niyetli bir insan olmak şart.", "",
+        [("Kitap köy okullarının kitaplığına girsin.", ist(0.01) + pp(-10), 6),
+         ("Roman romancının işi.", "", 6)], "Beş Romancı Tartışıyor, Düşün Yayınevi, 1960; aktaran D. Hızlan, Hürriyet, 15 Ekim 2020")
+beyanat(2769, "Léopoldville", "dis", "1960.6.30", "1960.10.15", HER2,
+        "30 Haziran 1960, Léopoldville. Belçika Kongosu bağımsız oldu. Törende Başbakan Patrice Lumumba, Belçika Kralı'nın önünde konuştu:",
+        "Siyah adamın özgürlük içinde çalışınca neler yapabileceğini dünyaya göstereceğiz.",
+        "İstediği barışı da tarif etti: “Tüfeklerin ve süngülerin barışı değil, insanların yüreğinden gelen barış.”",
+        [("Yeni devleti hemen tanı, elçi gönder.", itibar(2) + bati(-1), 7),
+         ("Brüksel ne diyorsa o: bekle.", bati(1) + itibar(-1), 4)], "Lumumba'nın 30 Haziran 1960 konuşması", ceviri=True, gun=3)
+beyanat(2770, "Milletler Ailesi", "dis", "1960.8.16", "1960.11.15", HER2 + _b("t45_kibris_formul") + "country_exists = USA\n",
+        "16 Ağustos 1960. Kıbrıs Cumhuriyeti ilan edildi. Amerikan Başkanı Eisenhower, Cumhurbaşkanı Makarios'a bir mesaj yolladı; Cumhurbaşkanı Yardımcısı Küçük'ün payını da andı:",
+        "Bağımsız ve demokratik Kıbrıs Cumhuriyeti'ne milletler ailesine hoş geldin diyoruz.", "",
+        [("Lefkoşa'ya ilk büyükelçi hemen gitsin.", itibar(1) + bati(1) + pp(-10), 7),
+         ("Kutla, ama Ada'daki alayın kışlasını da bitir.", sd(0.01) + borc(1), 6)], "Eisenhower'ın Makarios'a mesajı, 16 Ağustos 1960, The American Presidency Project", ceviri=True, gun=3)
+beyanat(2771, "Ayda Üç Yüz", "gazete", "1960.10.25", "1961.6.1", HER2,
+        "25 Ekim 1960, Cumhuriyet. Pasaport işleri yüzünden ayda ancak yüz kırk kişinin gidebildiği yazılıyor. Haberin başlığı:",
+        "Batı Almanya ayda 300 Türk işçisi istiyor",
+        "Birkaç ay sonra Milliyet'in başlığı: “Türk İşçisi Almanya’da ARANIYOR, FAKAT….”",
+        [("Pasaport kolaylaşsın, gitmek isteyen gitsin.", gecim(-2) + kurum(1) + pp(-10), 7),
+         ("Devlet eliyle, anlaşmayla, sırayla.", gecim(-1) + kurum(2) + pp(-20), 6),
+         ("Usta işçi lazım. Kapı dar kalsın.", gecim(1), 3)], GENEL)
+beyanat(2772, "Kırk Sekiz Yıl Sonra", "dis", "1960.12.2", "1961.9.1", HER2,
+        "2 Aralık 1960, The Spectator. Yaşlı İngiliz gezgin M. Philips Price, kırk sekiz yıl önce at sırtında geçtiği Erzincan, Gümüşhane ve Trabzon yolunu bu kez köy otobüsüyle gitti. Otobüs bir günde üç kez bozuldu. Köylülerin gübreyi tarlaya vermek yerine yaktığını yazıyor; nüfus için de şunu:",
+        "Bu iş on yıl içinde ele alınmazsa sonu kıtlık olur.",
+        "Bir cümlesi de kendine: “Herkes çok nazikti ama bana Merihli gibi bakıyorlardı.”",
+        [("Doğu'ya kömür ve gübre: tezek tarlaya dönsün.", borc(2) + gecim(-2) + pp(-20), 7),
+         ("Gezgin yazar, köylü bilir.", "", 4)], "M. Philips Price, The Spectator, 2 Aralık 1960", ceviri=True)
+beyanat(2773, "Sorma", "radyo", "1961.1.20", "1961.4.15", HER2 + "country_exists = USA\n",
+        "20 Ocak 1961, Washington. Amerika'nın yeni başkanı John F. Kennedy göreve başladı. Konuşmasından bir cümle bütün ajanslarda:",
+        "Ülken senin için ne yapabilir diye sorma; sen ülken için ne yapabilirsin, onu sor.", "",
+        [("Yeni başkana tebrik; yardım dosyası da yenilensin.", bati(2) + itibar(-1), 7),
+         ("Tebrik yeter.", bati(1), 5)], "Kennedy'nin göreve başlama konuşması, 20 Ocak 1961", ceviri=True, gun=2)
+beyanat(2774, "Bugün Değilse", "kongre", "1961.3.25", "1961.8.15", HER2 + _nb("t45_grev_erken"),
+        "25 Mart 1961, İstanbul. İşçiler bir salonda toplandı; konu grev hakkı. Sendikacı Mustafa Şahin kürsüde, sözleri alkışlandı:",
+        "Haklarımızı bugün tahakkuk ettiremezsek bir daha asla ettiremeyiz", "",
+        [("Sendikacılar Ankara'ya çağrılsın.", kurum(2) + pp(-15), 7),
+         ("Toplantı serbest, söz yok.", "", 5)], SARAC, gun=2)
+beyanat(2775, "Binbaşı Gagarin", "dis", "1961.4.12", "1961.7.1", HER2 + "country_exists = SOV\n",
+        "12 Nisan 1961, Moskova. TASS ajansı bir uçuşu duyurdu; bu kez uydunun içinde bir insan var:",
+        "Vostok'un pilotu Sovyet vatandaşı Binbaşı Yuri Alekseyeviç Gagarin'dir.",
+        "Amerikalı astronot Virgil Grissom haberi duyunca şunu söyledi: “İlk biz olamadığımız için üzgünüm elbette.”",
+        [("Moskova'ya tebrik telgrafı.", sov(-2) + itibar(1), 6),
+         ("Üniversitelere fizik ve makine kürsüsü.", borc(2) + ist(0.01) + pp(-15), 6),
+         ("Gökyüzü onların olsun.", "", 3)], "TASS bildirisi ve o günkü ajans haberleri, BTA dosyası", ceviri=True, gun=2)
+beyanat(2776, "Berlin", "radyo", "1961.7.25", "1961.10.15", HER2 + "country_exists = USA\ncountry_exists = SOV\n",
+        "25 Temmuz 1961. Berlin yüzünden Moskova ile Washington karşı karşıya. Kennedy televizyonda konuştu. Amerika'nın şehirden nasıl çıkarılamayacağını iki kelimeyle söyledi:",
+        "Berlin'den, ne yavaş yavaş ne de zorla", "",
+        [("Müttefikin yanındayız: bildiri yayımlansın.", bati(2) + sov(2), 7),
+         ("Berlin uzak. Ordu alarma geçmesin.", bati(-1) + sov(-1), 5)], "FRUS 1961-63, XIV, belge 81. Kaynakta yalnız bu parça tırnak içindedir", ceviri=True, gun=3)
+beyanat(2777, "İzin Yok", "gazete", "1961.8.9", "1962.1.1", HER2,
+        "1961 yazı. Almanya'ya gitmek isteyenlerin kuyruğu uzuyor; gazeteler iki yandan yazıyor. Haziranda Akşam'ın başlığı “Almanya siyaset yapan işçi almıyor” idi. 9 Ağustos'ta aynı gazete:",
+        "Türk sanayisinin muhtaç olduğu işçiye izin yok", "",
+        [("Kalifiye işçi kalsın, vasıfsız gidebilir.", gecim(-1) + kurum(1), 7),
+         ("Kimseye yasak yok.", gecim(-2) + borc(-1) + pp(-10), 5)], GENEL)
+beyanat(2778, "İlk Yıldönümü", "dis", "1961.8.26", "1961.12.15", HER2 + _b("t45_kibris_formul"),
+        "26 Ağustos 1961. Kıbrıs Cumhuriyeti bir yaşında; resmî kutlama yapılmadı. Yeni Zelanda'da çıkan The Press uzaktan şunu yazdı:",
+        "Bağımsızlık anlaşması Rumlarla Türkler arasındaki husumeti keskinleştirdi.", "",
+        [("Garantör olarak iki toplumu Ankara'ya çağır.", itibar(2) + bati(1) + pp(-15), 6),
+         ("Ada'daki Türk toplumuna bütçe desteği.", borc(1) + sd(0.01), 6)], PRESS, ceviri=True)
+
+manset("1955.12.8", "1956.3.1", HER + SANSURSUZ, "8 Aralık 1955, Akbaba'da bir karikatürün yazısı: “Bir Mebus, Ayda 4000 Lira İle Yaşayamadığını Söyledi. İmdaaat!.. Ölüyoruuum!”")
+manset("1955.12.29", "1956.3.1", HER, "29 Aralık 1955, Akbaba. Karikatürde Noel Baba yeni apartmanlara bakıyor: “O Kadar Çok Yapmışlar ki, Hangisine Gireceğimi Şaşırdım!”")
+manset("1957.12.16", "1958.3.1", NATO + "country_exists = USA\n", "16 Aralık 1957, Paris. NATO'da ilk kez hükümet başkanları toplandı. Eisenhower açış konuşmasında: bu toplantı NATO tarihinde eşsizdir.")
+manset("1958.1.9", "1958.6.1", HER, "9 Ocak 1958, Akbaba. Yusuf Ziya Ortaç, “İstanbul Köyü” yazısında: “Vapura, tramvaya, tünele bile saygıyla binen o efendiler neslini, şimdi Beyoğlu kaldırımlarında matrak geçenler tanımaz”")
+manset("1960.12.2", "1961.5.1", HER2, "2 Aralık 1960, The Spectator. M. Philips Price Doğu'dan yazıyor: köylüler hayvan gübresini toprağa vereceklerine yakacak diye yakıyorlar.")
+manset("1961.6.20", "1961.9.1", HER2, "20 Haziran 1961, Akşam'ın başlığı: “Almanya siyaset yapan işçi almıyor”")
+manset("1961.10.30", "1962.2.1", HER2, "30 Ekim 1961, Demokrat İzmir'de bir ilan: “ALMANYA’DA çalışmak isteyenlere malûmat verilir, yol gösterilir.”")
+manset("1961.12.16", "1962.3.1", HER2, "16 Aralık 1961, Milliyet'in başlığı: “İş aramak için Almanya’ya giden Türkler Güç durumda”")
+manset("1961.12.31", "1962.3.1", HER2 + _nb("t45_grev_erken"), "31 Aralık 1961, Saraçhane. Eski sendikacı Üzeyir Kuran, “Üzeyir Baba”: “Güneş yere düşebilir fakat işçi artık bu memlekette ezilmeyecektir”")
+manset("1961.12.31", "1962.3.1", HER2 + _nb("t45_grev_erken"), "31 Aralık 1961, Saraçhane. Maden-İş başkanı Kemal Türkler: “En mühim hürriyet iktisadi hürriyettir.” Bahir Ersoy: “Biz iktisadi ve ekonomik grev istiyoruz, siyasi grevi reddediyoruz.”")
+
+
 bitir()
