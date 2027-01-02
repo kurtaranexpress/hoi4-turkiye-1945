@@ -34,12 +34,12 @@ kurgu(2400, "Harman İzni", "has_idea = t45_silah_altinda\n" + HARMAN,
        ("İzin yok. Orak bekler, hudut beklemez.", gecim(1) + sov(-1) + pp(10), 4)], ASKER,
       "Gerçek olan: savaş yıllarında bir milyona yakın asker silah altında tutuldu, çoğu köylüydü; tarladaki işgücü açığı tahıl üretimini düşürdü. Köy ve dilekçe kurgudur.", 60)
 
-kurgu(2401, "Karne Memurunun Defteri", "has_idea = t45_karneli_yillar\n" + var_ust("t45_hard", 45) + "date < 1947.6.1\n",
+kurgu(2401, "Karne Memurunun Defteri", "has_idea = t45_karneli_yillar\n" + var_ust("t45_hard", 45) + "date < 1946.9.1\n",
       "Mahallenin karne memuru defterini getirdi, kapattı, yeniden açtı. Kayıtlı nüfus dört yüz on, dağıtılan karne dört yüz otuz sekiz. Aradaki yirmi sekiz kişinin bir kısmı askerde, bir kısmı mezarlıkta; karneleri ise fırında. Memur kimseyi ele vermiyor. Yalnız şunu söylüyor: “Fazla ekmeği yiyenler aç olanlardı efendim. Ama hepsi değil.”",
       [("Defteri temizle, fazlasını kes.", kurum(2) + gecim(1) + pp(-10), 6),
        ("Görmedik say. Kış bitsin.", gecim(-1) + kurum(-1) + sonra(2402, 240), 8),
        ("Dağıtımı mahalle okulunun öğretmenine ver.", kurum(1) + pp(-5), 6)], YAZI,
-      "Gerçek olan: büyük şehirlerde ekmek 1942'den 1946'ya dek karneyle dağıtıldı; karne usulsüzlüğü dönemin sık duyulan şikâyetlerindendi. Mahalle, memur ve sayılar kurgudur.")
+      "Gerçek olan: büyük şehirlerde ekmek 1942'den Eylül 1946'ya dek karneyle dağıtıldı; sahte ve fazla karne davaları mahkemeye düştü. Mahalle, memur ve sayılar kurgudur.")
 
 kurgu(2402, "Defterin İkinci Sayfası", None,
       "Aylar önce görmezden gelinen karne defteri bir gazetenin eline geçti. Haber küçük, başlık büyük: ölüler ekmek alıyor. Muhabir mezarlıkta karne sahibi aramış, bulmuş da. Mahallede kimse şaşırmadı. Şaşıran, mahalleyi o güne dek gazeteden izleyenler oldu.",
@@ -63,18 +63,18 @@ kurgu(2404, "Tayini Çıkan Öğretmen", None,
       "Bu sahne, öğretmeni başka ilçeye gönderme kararının yankısıdır. Gerçek olan: muhalefet köy ve kasabada çoğu zaman böyle tek tek insanların çevresinde örgütlendi. Öğretmen kurgudur.")
 
 kurgu(2405, "Üç Saatlik Fazla", var_ust("t45_hard", 50) + _NKOM + "date > 1945.9.1\ndate < 1947.6.1\n",
-      "Dokuma fabrikasında düdük hâlâ savaş saatinde çalıyor: günde on bir saat, hafta tatili yok. Kanun savaş için çıkmıştı; savaş bitti, kanun duruyor. Ustabaşı Rıza kırk işçi adına konuşmaya geldi, kasketi elinde. İstediği zam değil: “Pazarımızı geri verin. Çocuklar babalarını gündüz gözüyle görsün.” Müdür hesap yaptı: pazar giderse basma azalır.",
-      [("Hafta tatili geri gelsin.", gecim(-2) + ist(0.01) + borc(1), 8),
+      "Dokuma fabrikasında düdük hâlâ savaş saatinde çalıyor: günde on bir saat, pazar tatili yok. Kanun savaş için çıkmıştı; savaş bitti, kanun duruyor. Ustabaşı Rıza kırk işçi adına konuşmaya geldi, kasketi elinde. İstediği zam değil: “Pazarımızı geri verin. Çocuklar babalarını gündüz gözüyle görsün.” Müdür hesap yaptı: pazar giderse basma azalır.",
+      [("Pazar tatili geri gelsin.", gecim(-2) + ist(0.01) + borc(1), 8),
        ("Tatil yok, ama fazla saate fazla ücret.", gecim(-1) + borc(1), 8),
        ("Basma bekleyen köylü var. Düdük aynı çalsın.", gecim(1) + pp(10), 4)], SANAYI,
-      "Gerçek olan: 1940 tarihli Millî Korunma Kanunu hükümete iş gününü üç saat uzatma ve hafta tatilini kaldırma yetkisi verdi; savaş boyunca uygulandı. Fabrika ve işçiler kurgudur.")
+      "Gerçek olan: Millî Korunma Kanunu iş gününü üç saate kadar uzatma yetkisi verdi; 1940'ta sanayi Hafta Tatili Kanunu'nun dışına çıkarıldı. Haftada bir gün dinlenme hakkı kâğıtta duruyordu. Fabrika ve işçiler kurgudur.")
 
 kurgu(2406, "Muhtarın Mührü", _TEK + _b("t45_dp_kuruldu") + "date < 1950.5.1\n",
       "Bir köyün muhtarı yeni partiye yazıldı. Ertesi hafta jandarma onbaşısı mührü “sayım için” istedi; mühür karakolda kaldı. Mühürsüz muhtar nüfus kâğıdı veremiyor, ölüm kaydı düşemiyor. Köylü doğan çocuğu yazdırmak için ilçeye yürüyor. Kaymakamın yazısı önünde: mühür kime teslim edilsin?",
       [("Mühür muhtarındır. Bugün geri verilsin.", kurum(2) + rejim(0.02) + pp(-15), 6),
        ("Azalardan birine verin, muhtar beklesin.", kurum(-1) + pp(10), 8),
        ("Onbaşıyı da mührü de değiştir.", kurum(1) + pp(-5), 6)], MEYDAN,
-      "Gerçek olan: 1946'dan sonra muhalefet köylerde idarenin ve jandarmanın baskısından sık sık şikâyet etti; 1947 başındaki muhtar seçimleri bu tartışmanın içinde geçti. Köy ve muhtar kurgudur.", 15)
+      "Gerçek olan: 1946'dan sonra muhalefet köylerde idarenin ve jandarmanın baskısından sık sık şikâyet etti; Şubat 1947'deki muhtar seçimlerinde seksene yakın köyde olay çıktı. Köy ve muhtar kurgudur.", 15)
 
 kurgu(2407, "İki Müezzin", _b("t45_ezan_serbest"),
       "Yasak kalktı. Kasabanın camisinde iki müezzin var. Yaşlısı on sekiz yıl Türkçe okudu; iki kez de okumadığı için karakola gitti. Genci Arapçasını hiç yüksek sesle okumadı, makamını bilmiyor. İlk sabah ikisi birden şerefeye çıktı. Cemaat aşağıda bekliyor, kaymakam pencereden bakıyor. Kanun artık ikisine de izin veriyor.",
@@ -102,14 +102,14 @@ kurgu(2410, "Makbuz", _b("t45_varlik_hesabi"),
       [("Cümle yazılsın, imzalı ve mühürlü.", azinlik(-2) + itibar(1) + pp(-10), 6),
        ("Cümle olmaz. Küçük bir tazminat olur.", azinlik(-1) + borc(1), 8),
        ("Defter açıldı, bu kadarı yeter.", azinlik(1) + pp(5), 5)], YAZI,
-      "Gerçek olan: Varlık Vergisi 1942'de çıktı; ödeyemeyenlerin malları satıldı, 1.229 kişi Aşkale'ye çalışmaya gönderildi, 21'i orada öldü. Vergi Mart 1944'te kaldırıldı. Tuhafiyeci ve dilekçe kurgudur.", 40)
+      "Gerçek olan: Varlık Vergisi 1942'de çıktı; ödeyemeyenlerin malları satıldı, 1.400 kadar mükellef Aşkale'ye ve başka çalışma yerlerine gönderildi, en az 21 kişi öldü. Vergi Mart 1944'te kaldırıldı. Tuhafiyeci ve dilekçe kurgudur.", 40)
 
 kurgu(2411, "Defter Yaprağından Pusula", _b("t45_vakif_iade"),
       "Bir cemaat okulunun vakfı yıllardır tek kişiyle yönetiliyordu; onu da devlet seçmişti. Şimdi cemaat kendi kurulunu seçebilecek. Seçim günü okulun salonu doldu. Sandık başındaki yaşlı öğretmen oy pusulası yerine defter yaprağı dağıttı, çünkü pusulanın nasıl olacağını hatırlayan çıkmadı. Vakıflar müdürü gözlemci göndermek için izin istiyor.",
       [("Gözlemci gitmesin. Seçim onların.", azinlik(-2) + kurum(1), 8),
        ("Gitsin, ama yalnız izlesin.", azinlik(-1), 8),
        ("Sonucu müdürlük onaylasın.", azinlik(1) + pp(5), 5)], YAZI,
-      "Gerçek olan: azınlık vakıfları 1936'da mallarını beyan etti; 1938'de getirilen tek mütevelli usulü 1949'da kaldırıldı, cemaatler yönetim kurullarını yeniden seçti. Okul ve seçim günü kurgudur.", 40)
+      "Gerçek olan: azınlık vakıfları 1936'da mallarını beyan etti; 1949'da çıkan kanunla vakıfları cemaatin seçtiği kişi ya da kurulların yönetmesi kabul edildi. Okul ve seçim günü kurgudur.", 40)
 
 kurgu(2412, "Talimnamenin Tercümanı", "has_idea = t45_abd_egitimi\n",
       "Yeni talimname geldi, İngilizce. Alayda dili bilen tek kişi yedek subay bir teğmen; sivilde lise öğretmeni. Albay otuz yıllık meslek hayatında ilk kez bir teğmenin anlattığını not alıyor. Teğmen bir kelimede durdu: inisiyatif. Karşılığını bulamadı. Albay sordu: “Emir beklemek mi?” Tam tersiymiş.",
@@ -123,25 +123,25 @@ kurgu(2413, "Telin Öbür Yanı", _b("t45_natoda") + "date > 1952.6.1\n",
       [("Kapı açılsın, anahtar jandarmada dursun.", gecim(-1) + kurum(1), 8),
        ("Tel kalsın, köye kestirme bir yol yapılsın.", gecim(-1) + borc(1), 8),
        ("Askerî bölge. Dolaşsınlar.", bati(1) + gecim(1) + pp(5), 4)], ASKER,
-      "Gerçek olan: Adana'daki İncirlik üssünün yapımına 1951'de başlandı, üs 1955'te açıldı; ortak tesisler 1954 anlaşmalarıyla çoğaldı. Köy, tarla ve kapı kurgudur.", 15)
+      "Gerçek olan: bugün İncirlik denen Adana üssünün yapımına 1951'de başlandı, üs 1955'te açıldı; ortak kullanım anlaşması Aralık 1954'te imzalandı. Köy, tarla ve kapı kurgudur.", 15)
 
 kurgu(2414, "Boş Sütun", "has_idea = t45_sansur\n",
       "Bir akşam gazetesi ön sayfasında boş bir sütunla çıktı. Yazı işleri müdürü dizilmiş yazıyı söktürmüş, yerine bir şey koydurmamış. Sıkıyönetimden soruyorlar: boşluk da yasak mı? Mürettip soruyu duyunca güldü; otuz yıllık mürettip, boşluğun kaç satır tuttuğunu biliyor. Okur o akşam gazeteyi ışığa tutup baktı.",
       [("Çıkarılan yazıyı getirin, okuyalım.", rejim(0.02) + kurum(1) + pp(-10), 6),
        ("Karışma. Yarın ilanla doldururlar.", kurum(1), 8),
        ("Boş sütun basan gazete üç gün kapansın.", rejim(-0.02) + kurum(-1) + pp(10), 5)], YAZI,
-      "Gerçek olan: sıkıyönetim 1940'tan 1947 sonuna dek İstanbul ve çevresindeki altı ilde sürdü; komutanlık gazeteleri bir tebliğle kapatabiliyordu. Gazete, boş sütun ve mürettip kurgudur.", 20)
+      "Gerçek olan: sıkıyönetim 1940'tan 1947 sonuna dek İstanbul dahil altı ilde sürdü; bu yıllarda gazeteler mahkeme kararı olmadan kapatılabildi. Gazete, boş sütun ve mürettip kurgudur.", 20)
 
 kurgu(2415, "Sayım Günü", _b("t45_halkevi_vakif"),
-      "Halkevi artık partinin değil. İlk iş sayım: kütüphaneci kadın on dört yıldır tuttuğu defteri yeni kurula teslim ediyor. Üç bin iki yüz kitap, kırk bir eksik. Eksiklerin karşısında adlar yazılı: kaymakam, parti başkanı, bir de eski müfettiş. Hiçbiri geri getirmemiş. Kütüphaneci mektup yazmak için izin istiyor; on dört yıldır yazamamış.",
+      "Halkevi artık partinin değil. İlk iş sayım: kütüphaneci kadın yıllardır tuttuğu defteri yeni kurula teslim ediyor. Üç bin iki yüz kitap, kırk bir eksik. Eksiklerin karşısında adlar yazılı: kaymakam, parti başkanı, bir de eski müfettiş. Hiçbiri geri getirmemiş. Kütüphaneci mektup yazmak için izin istiyor; yıllardır yazamamış.",
       [("Yazsın. İmzayı kurul atsın.", kurum(2) + itibar(1) + pp(-5), 8),
        ("Eksikleri kayıttan düş, yeni sayfa aç.", kurum(-1) + pp(5), 6),
        ("Getirene teşekkür, getirmeyenin adı panoya.", kurum(1) + itibar(1) + pp(-10), 4)], YAZI,
-      "Gerçek olan: Halkevleri 1932'den 1951'e dek partiye bağlı çalıştı ve çoğu kasabanın tek kütüphanesi oradaydı. Evlerin partiden ayrılması bu oyunda senin kararın. Kütüphaneci ve defter kurgudur.", 35)
+      "Gerçek olan: Halkevleri 1932'den 1951'e dek partiye bağlı çalıştı; birçok kasabada kitapçı bile yokken kütüphane Halkevindeydi. Evlerin partiden ayrılması bu oyunda senin kararın. Kütüphaneci ve defter kurgudur.", 35)
 
 kurgu(2416, "Rehin Tapu", _b("t45_toprak_ciddi") + _nb("t45_toprak_tuttu") + "date > 1947.6.1\n",
-      "Kadastro ekibinin tapu dağıttığı köyden haber var. Tapu alan otuz haneden on biri kâğıdı rehin bırakmış: tohum için, öküz için, bir cenaze için. Rehni tutan, toprağın eski sahibi. Kimse kimseyi zorlamamış. Köylü tarlayı yine sürüyor, ürünü yine yarı yarıya bölüşüyor. Eskiden de böyleydi; şimdi bir de borcu var.",
+      "Kadastro ekibinin tapu dağıttığı köyden haber var. Tapu alan otuz haneden on biri kâğıdı rehin bırakmış: tohum için, öküz için, bir cenaze için. Rehni tutan, toprağın eski sahibi. Kimse kimseyi zorlamamış. Köylü tarlayı yine sürüyor, ürünü yine yarı yarıya bölüşüyor. Kanun bunu yasaklıyor; köyde kanunu okuyan yok. Eskiden de böyleydi; şimdi bir de borcu var.",
       [("Ziraat Bankası rehni devralsın, faizi düşük olsun.", borc(2) + gecim(-2), 8),
-       ("Dağıtılan toprak on yıl devredilemesin.", kurum(2) + pp(-10), 6),
+       ("Kanundaki ortakçılık yasağı gerçekten uygulansın.", kurum(2) + pp(-10), 6),
        ("Serbest anlaşma. Devlet karışmaz.", gecim(1) + pp(5), 5)], YAZI,
-      "Gerçek olan: 1945 kanunuyla toprak alan köylülerin çoğuna araç, tohum ve kredi verilemedi; tapu tek başına ortakçılığı bitirmedi. Köy ve sayılar kurgudur.", 25)
+      "Gerçek olan: 1945 kanunuyla toprak alanlara makine ve donatım desteği verilemedi, kredi yetersiz kaldı. Kanun bu toprakta ortakçılığı yasakladı, ortakçılık yine sürdü. Köy ve sayılar kurgudur.", 25)
