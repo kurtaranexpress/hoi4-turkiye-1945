@@ -1051,7 +1051,7 @@ meclis(6692, "Depo Yarım", "1957.1.14", "1957.3.15", HERH + "country_exists = E
 
 # ---- Sekizinci parti: Haziran 1958 - Mayıs 1960 (T58-02..09, T59-40..50, T60-01..09). Çoğu HERH. Öğretmenin, müteahhidin, firmanın adı yok.
 # T58-02: ölü sayısı tutanakta yok, yazılmadı; alıntılar üç ayrı oturumdan. T59-49: iki miktar iki tarafın iddiası. T59-43: ölüm sebebi mebusun anlattığı.
-meclis(6693, "Emzik", "1958.6.6", "1958.8.5", HERH,
+meclis(6693, "Emzik", "1958.6.6", "1958.8.5", HERH + var_ust("t45_borc", 30),
        zabit(11, 4, 77, "6 Haziran 1958") + " Soru." + PR +
        "Sağlık Bakanı: beş ayda 10 milyon şişe antibiyotik dağıtıldığını, darlığın suni olduğunu söyledi. Kişi başına düşen şişeyi hesapladı. (Sağdan “nerede, hani” sesleri, gülüşmeler.)" + S +
        "Vahap Dizdaroğlu (Mardin): sınır illerinde streptomisinin Suriye'den kaçak geldiğini, kat kat pahalıya satıldığını anlattı. “Memlekette yalnız antibiyotikler değil, ben kendi çocuğuma dahi emzik bulamıyorum.” Dövizin aspirin ve öksürük şurubu hammaddesine gittiğini söyledi: “Bugün ağzına kadar dolu olarak gördüğünüz eczaneler birer parfümeri mağazasından başka bir şey değildir.”" + PR +
@@ -1096,7 +1096,7 @@ meclis(6697, "Gasp mı, Soygun mu?", "1958.12.12", "1959.2.15", HERH,
        [("Sert bir vali gitsin.", kurum(-1) + pp(5), 4), ("Boş kaymakamlıklar doldurulsun.", kurum(2) + borc(1), 7), ("Yollara karakol kurulsun.", borc(1), 5)],
        "Dönem 11, cilt 6, 14. birleşim, 12 Aralık 1958, s. 4-5.", False)
 
-meclis(6698, "Çay Vesikayla", "1958.12.19", "1959.2.20", HERH,
+meclis(6698, "Çay Vesikayla", "1958.12.19", "1959.2.20", HERH + var_ust("t45_hard", 20),
        zabit(11, 6, 17, "19 Aralık 1958") + " Soru." + PR +
        "Halim Ateşalp (Sivas): Sivas'ta ve doğu illerinde çay yokluğunun ve vesikanın ne zaman biteceğini sordu." + S +
        "Gümrük ve Tekel Bakanı'nın sayıları: tüketim 1950'de 1.741.000 kilo; şimdi yedi milyona yakın. Yerli üretim 207 tondan 3.500 tona çıktı. Ankara'da günlük satış iki üç tondan bir ara on tona fırladı. Dağıtımı valilere bırakan yazı 1955'te gitti; sınırlama 1 Aralık 1958'de kaldırıldı." + PR +
@@ -1104,7 +1104,7 @@ meclis(6698, "Çay Vesikayla", "1958.12.19", "1959.2.20", HERH,
        [("Vesika kalksın.", gecim(-1), 6), ("Doğuya fazladan gönderilsin.", gecim(-1) + borc(1), 6), ("Rize'ye yeni çaylık açılsın.", borc(1) + kurum(1), 6)],
        "Dönem 11, cilt 6, 17. birleşim, 19 Aralık 1958, s. 6-7.", False)
 
-meclis(6699, "Kasaplar Bankası", "1959.1.9", "1959.3.10", HERH,
+meclis(6699, "Kasaplar Bankası", "1959.1.9", "1959.3.10", HERH + var_ust("t45_hard", 20),
        zabit(11, 6, 22, "9 Ocak 1959") + " Soru." + PR +
        "Ticaret Bakanı: et darlığını tüketimin artmasına, güneye hayvan kaçağına ve şap hastalığına bağladı. Kuzu kesimini sınırladıklarını, soğuk depoda stok kurduklarını, meselenin kesin çözüldüğünü söyledi." + S +
        "Dursun Akçaoğlu (Çankırı): sabah yedide kuyruğa girip öğleden sonra eli boş dönenleri anlattı. Sonra bir gazete karikatürünü tarif etti: kalabalığın önünde bir Kasaplar Bankası; hesap açtırana et veriyor. (Soldan gülüşmeler.)" + S +
@@ -1123,7 +1123,7 @@ meclis(6700, "Sök İndir", "1959.2.13", "1959.4.10", HERH,
        [("Daireler tek plana bağlansın.", kurum(2), 7), ("Önce asfalt bitsin.", borc(1), 4), ("Müfettiş gitsin.", kurum(1), 5)],
        "Dönem 11, cilt 7, 37. birleşim, 13 Şubat 1959, s. 10-13.")
 
-meclis(6701, "Kuyruk", "1959.2.16", "1959.4.15", HERH,
+meclis(6701, "Kuyruk", "1959.2.16", "1959.4.15", HERH + var_ust("t45_hard", 20),
        zabit(11, 7, 37, "13 Şubat 1959") + " Soru." + PR +
        "Emin Soysal (Maraş), anlattı: bir öğretmen o gün dükkân dükkân dolaşmış; et kuyruğunda iki buçuk saate yakın beklerken güneş çarpmış; evinde beyin kanamasından ölmüş. Dünya savaşlarında bile kuyrukta böyle ölen olmadığını söyledi. “Bu, sizin kuyruklu iktisat devrinizde olmuştur.”" + S +
        "Ölüm anlatılırken: soldan gülüşmeler. Bir mebus, yerinden: Devlet Tiyatrosuna git." + S +
