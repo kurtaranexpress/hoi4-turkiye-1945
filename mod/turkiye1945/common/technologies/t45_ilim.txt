@@ -1,0 +1,1851 @@
+technologies = {
+	t45_i_saban = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_pulluk
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_pulluk = {
+		monthly_population = 0.02
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_traktor
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_traktor = {
+		consumer_goods_factor = -0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_borc_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 2 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			if = {
+				limit = { has_country_flag = t45_sehir_acik }
+				custom_effect_tooltip = t45_sehir_p2_tt
+				hidden_effect = {
+					add_to_variable = { var = t45_sehir value = 2 }
+					clamp_variable = { var = t45_sehir min = 0 max = 100 }
+					t45_gecim_yansit = yes
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_tohum
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1948
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_tohum = {
+		monthly_population = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_gubre
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1950
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_gubre = {
+		consumer_goods_factor = -0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_borc_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_sulama
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1953
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_sulama = {
+		monthly_population = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_dogu_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_dogu value = -1 }
+				clamp_variable = { var = t45_dogu min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_erozyon
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1956
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_erozyon = {
+		monthly_population = 0.03
+		stability_factor = 0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2
+		start_year = 1959
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 12 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_santral = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_rasat
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_rasat = {
+		research_speed_factor = 0.02
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_termik
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1946
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_termik = {
+		industrial_capacity_factory = 0.02
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_sebeke
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1948
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_sebeke = {
+		industrial_capacity_factory = 0.02
+		production_speed_buildings_factor = 0.03
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_baraj
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_baraj = {
+		industrial_capacity_factory = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 2 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			343 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_havza
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 1953
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_havza = {
+		production_speed_buildings_factor = 0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -1 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_itibar_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 1 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_koyelektrik
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1956
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_koyelektrik = {
+		stability_factor = 0.02
+		industrial_capacity_factory = 0.02
+		on_research_complete = {
+			custom_effect_tooltip = t45_dogu_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_dogu value = -2 }
+				clamp_variable = { var = t45_dogu min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2.5
+		start_year = 1959
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 12 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_ray = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_sose
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_sose = {
+		production_speed_infrastructure_factor = 0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -1 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_greyder
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_greyder = {
+		production_speed_infrastructure_factor = 0.08
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_karayolu
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1948
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_karayolu = {
+		production_speed_infrastructure_factor = 0.08
+		production_speed_buildings_factor = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_kurum_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_kurum value = 1 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_dogu_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_dogu value = -1 }
+				clamp_variable = { var = t45_dogu min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_liman
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_liman = {
+		consumer_goods_factor = -0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = -2 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_borc_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_havayolu
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1953
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_havayolu = {
+		political_power_factor = 0.02
+		stability_factor = 0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 2 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_kopru
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1956
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_kopru = {
+		production_speed_infrastructure_factor = 0.1
+		research_speed_factor = 0.02
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 2 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2
+		start_year = 1959
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 12 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_kinin = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_sitma
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_sitma = {
+		monthly_population = 0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -2 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_verem
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_verem = {
+		monthly_population = 0.04
+		stability_factor = 0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -1 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_ebe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1948
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_ebe = {
+		monthly_population = 0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_dogu_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_dogu value = -2 }
+				clamp_variable = { var = t45_dogu min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_bcg
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1950
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_bcg = {
+		monthly_population = 0.05
+		stability_factor = 0.01
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_ilac
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1953
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_ilac = {
+		industrial_capacity_factory = 0.01
+		consumer_goods_factor = -0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = -1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_ocak
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1956
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_ocak = {
+		monthly_population = 0.07
+		stability_factor = 0.02
+		on_research_complete = {
+			custom_effect_tooltip = t45_dogu_m3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_dogu value = -3 }
+				clamp_variable = { var = t45_dogu min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_kurum_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_kurum value = 1 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2.5
+		start_year = 1959
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 12 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_koymektebi = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_ozerklik
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_ozerklik = {
+		research_speed_factor = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_kurum_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_kurum value = 2 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_teknikokul
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1946
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_teknikokul = {
+		research_speed_factor = 0.02
+		production_factory_max_efficiency_factor = 0.05
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_kutuphane
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1948
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_kutuphane = {
+		research_speed_factor = 0.02
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 3 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_kurum_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_kurum value = 1 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_tasra
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1950
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_tasra = {
+		research_speed_factor = 0.04
+		on_research_complete = {
+			custom_effect_tooltip = t45_dogu_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_dogu value = -1 }
+				clamp_variable = { var = t45_dogu min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_kurum_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_kurum value = 1 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_teknikuni
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1953
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_teknikuni = {
+		research_speed_factor = 0.04
+		production_speed_buildings_factor = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 2 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_kurumarge
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1956
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_kurumarge = {
+		research_speed_factor = 0.06
+		on_research_complete = {
+			custom_effect_tooltip = t45_kurum_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_kurum value = 1 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_itibar_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 1 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2.5
+		start_year = 1959
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 12 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_karabuk = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_parca
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_parca = {
+		production_factory_max_efficiency_factor = 0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -1 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_kredi
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_kredi = {
+		production_speed_buildings_factor = 0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			341 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_cimento
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1948
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_cimento = {
+		production_speed_buildings_factor = 0.07
+		on_research_complete = {
+			custom_effect_tooltip = t45_gecim_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_hard value = -1 }
+				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_borc_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_rafineri
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_rafineri = {
+		local_resources_factor = 0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_m2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = -2 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_montaj
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1953
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_montaj = {
+		industrial_capacity_factory = 0.03
+		production_factory_max_efficiency_factor = 0.05
+		on_research_complete = {
+			if = {
+				limit = { has_country_flag = t45_sehir_acik }
+				custom_effect_tooltip = t45_sehir_m1_tt
+				hidden_effect = {
+					add_to_variable = { var = t45_sehir value = -1 }
+					clamp_variable = { var = t45_sehir min = 0 max = 100 }
+					t45_gecim_yansit = yes
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_yassi
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1956
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_yassi = {
+		industrial_capacity_factory = 0.05
+		consumer_goods_factor = -0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 2 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			344 = {
+				if = {
+					limit = { is_owned_by = TUR }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2.5
+		start_year = 1959
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 12 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_radyo = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_verici
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_verici = {
+		political_power_factor = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 1 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_alici
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_alici = {
+		political_power_factor = 0.02
+		stability_factor = 0.01
+		on_research_complete = {
+			custom_effect_tooltip = t45_kurum_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_kurum value = 1 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_televizyon
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1948
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_televizyon = {
+		research_speed_factor = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 1 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_atom
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1950
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_atom = {
+		research_speed_factor = 0.04
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p2_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 2 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_reaktor
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1953
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_reaktor = {
+		research_speed_factor = 0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p3_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 3 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+			custom_effect_tooltip = t45_borc_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_beyin
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 1956
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_beyin = {
+		research_speed_factor = 0.06
+		production_speed_buildings_factor = 0.03
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2
+		start_year = 1959
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 12 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_karisik = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_talim
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_talim = {
+		army_org_factor = 0.03
+		experience_gain_army_factor = 0.05
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					artillery2 = 1
+					antitank2 = 1
+					antiair2 = 1
+					tech_maintenance_company = 1
+					tech_engineers2 = 1
+					popup = no
+				}
+			}
+			custom_effect_tooltip = t45_subay_azalir_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_subay value = -1 }
+				clamp_variable = { var = t45_subay min = 0 max = 100 }
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_ates
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1947
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_ates = {
+		army_attack_factor = 0.03
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					artillery3 = 1
+					antitank3 = 1
+					support_weapons2 = 1
+					tech_signal_company2 = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_tekcap
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_tekcap = {
+		supply_consumption_factor = -0.05
+		army_org_factor = 0.03
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					improved_infantry_weapons = 1
+					motorised_infantry = 1
+					tech_logistics_company = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_zirhli
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 1952
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_zirhli = {
+		army_attack_factor = 0.03
+		experience_gain_army_factor = 0.05
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					mechanised_infantry = 1
+					artillery4 = 1
+					basic_medium_tank = 1
+					improved_medium_tank = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_dagilma
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 1955
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_dagilma = {
+		army_core_defence_factor = 0.05
+		army_org_factor = 0.02
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2
+		start_year = 1958
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_pervane = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_bakim
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_bakim = {
+		air_accidents_factor = -0.1
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					fighter2 = 1
+					CAS2 = 1
+					improved_transport_plane = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_jetegitim
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1947
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_jetegitim = {
+		experience_gain_air_factor = 0.1
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					fighter3 = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_jet
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_jet = {
+		air_superiority_bonus_in_combat = 0.05
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					jet_fighter1 = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_radar
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 1952
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_radar = {
+		air_intercept_efficiency = 0.1
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					radio_detection = 1
+					cavity_magnatron = 1
+					centimetric_radar = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_sesduvari
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_sesduvari = {
+		air_superiority_bonus_in_combat = 0.05
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					jet_fighter2 = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2.5
+		start_year = 1958
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_yavuz = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_denizalti
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_denizalti = {
+		navy_submarine_attack_factor = 0.05
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					basic_submarine = 1
+					improved_submarine = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_mayin
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1947
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_mayin = {
+		naval_coordination = 0.05
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					basic_destroyer = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_golcuk
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1950
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_golcuk = {
+		industrial_capacity_dockyard = 0.1
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					improved_destroyer = 1
+					popup = no
+				}
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_sonar
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1952
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_sonar = {
+		navy_anti_air_attack_factor = 0.02
+		naval_detection = 0.05
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_karakol
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_karakol = {
+		navy_org_factor = 0.05
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2
+		start_year = 1958
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_kirikkale = {
+		allow_branch = {
+			original_tag = TUR
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_ikmal
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1945
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 0 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_ikmal = {
+		equipment_conversion_speed = 0.1
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_m1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = -1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_mke
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1947
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_mke = {
+		industrial_capacity_factory = 0.03
+		production_factory_max_efficiency_factor = 0.05
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_barut
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 4 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_barut = {
+		industrial_capacity_factory = 0.02
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_lisans
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1952
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 6 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_lisans = {
+		production_lack_of_resource_penalty_factor = -0.05
+		on_research_complete = {
+			custom_effect_tooltip = t45_borc_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_borc value = 1 }
+				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_roket
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 8 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+	t45_i_roket = {
+		research_speed_factor = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 1 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		research_cost = 2.5
+		start_year = 1958
+		folder = {
+			name = t45_savunma_folder
+			position = { x = 0 y = 10 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_savunma_tech }
+	}
+}
