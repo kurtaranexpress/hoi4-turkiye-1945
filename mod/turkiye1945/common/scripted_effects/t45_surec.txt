@@ -3402,6 +3402,7 @@ t45_surec_ay = {
 			country_exists = GRE
 			NOT = { has_war_with = GRE }
 			check_variable = { var = t45_bk_gre value = 66 compare = greater_than_or_equals }
+			date > 1949.11.1
 			NOT = { has_country_flag = t45_bo_2300 }
 			NOT = { has_country_flag = t45_bk_ara }
 		}
@@ -3426,6 +3427,10 @@ t45_surec_ay = {
 			country_exists = BUL
 			NOT = { has_war_with = BUL }
 			check_variable = { var = t45_bk_bul value = 66 compare = greater_than_or_equals }
+			OR = {
+				date < 1950.8.1
+				date > 1953.1.1
+			}
 			NOT = { has_country_flag = t45_bo_2302 }
 			NOT = { has_country_flag = t45_bk_ara }
 		}
@@ -3450,6 +3455,7 @@ t45_surec_ay = {
 			country_exists = SYR
 			NOT = { has_war_with = SYR }
 			check_variable = { var = t45_bk_syr value = 66 compare = greater_than_or_equals }
+			date < 1956.1.1
 			NOT = { has_country_flag = t45_bo_2304 }
 			NOT = { has_country_flag = t45_bk_ara }
 		}
@@ -3462,6 +3468,7 @@ t45_surec_ay = {
 			country_exists = SYR
 			NOT = { has_war_with = SYR }
 			check_variable = { var = t45_bk_syr value = 24 compare = less_than }
+			date < 1958.2.1
 			NOT = { has_country_flag = t45_bo_2305 }
 			NOT = { has_country_flag = t45_bk_ara }
 		}
@@ -3684,6 +3691,7 @@ t45_surec_ay = {
 				has_offensive_war_with = BUL
 			}
 			NOT = { has_war_with = SOV }
+			date > 1946.1.20
 			NOT = { has_country_flag = t45_bo_2334 }
 		}
 		set_country_flag = t45_bo_2334

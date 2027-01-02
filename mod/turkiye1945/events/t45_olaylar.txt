@@ -52509,12 +52509,17 @@ country_event = {
 	option = {
 		name = t45_e2329_s_b
 		ai_chance = { factor = 5 }
-		custom_effect_tooltip = t45_bk_irq_p8_tt
-		hidden_effect = {
-			add_to_variable = { var = t45_bk_irq value = 8 }
-			clamp_variable = { var = t45_bk_irq min = 0 max = 100 }
-			add_to_variable = { var = t45_bp_irq value = 8 }
-			clamp_variable = { var = t45_bp_irq min = -30 max = 30 }
+		if = {
+			limit = {
+				date < 1958.7.14
+			}
+			custom_effect_tooltip = t45_bk_irq_p8_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_bk_irq value = 8 }
+				clamp_variable = { var = t45_bk_irq min = 0 max = 100 }
+				add_to_variable = { var = t45_bp_irq value = 8 }
+				clamp_variable = { var = t45_bp_irq min = -30 max = 30 }
+			}
 		}
 		custom_effect_tooltip = t45_bk_per_p7_tt
 		hidden_effect = {
