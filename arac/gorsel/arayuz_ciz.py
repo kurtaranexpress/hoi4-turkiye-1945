@@ -143,6 +143,25 @@ def boya(im, ton=(1.18, 0.86, 0.62)):
     return Image.fromarray(a.clip(0, 255).astype("uint8"), "RGBA")
 
 
+def kararlar():
+    """Kararlar ekranı: oyunun aynı ölçüdeki dokuları yerine kâğıt satırlar; pencere zemini ve baş şeridi yeni dokular."""
+    r = {}
+    # kategori başlığı 516x53: üstte 8 piksel boşluk, mürekkep çizgili koyuca kâğıt şerit
+    im = Image.new("RGBA", (516, 53), (0, 0, 0, 0)); k = kagit(508, 42, tohum=31); a = np.array(k, float); a[:, :, :3] *= np.array([0.94, 0.92, 0.88]); im.paste(Image.fromarray(a.astype("uint8"), "RGBA"), (4, 9))
+    d = ImageDraw.Draw(im); d.rectangle((4, 9, 511, 10), fill=MUREKKEP + (255,)); d.line((4, 50, 511, 50), fill=SOLUK + (255,)); r["decisionview/category_header_bg"] = im
+    # karar satırı 3 kare x 512x40: alınamaz (soluk), seçili (kırmızı kenar), alınabilir (yeşil kenar)
+    im = Image.new("RGBA", (1536, 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for i, (carpan, serit) in enumerate(((0.93, SOLUK), (1.0, KIRMIZI), (1.0, (35, 117, 63)))):
+        a = np.array(kagit(510, 39, tohum=32 + i), float); a[:, :, :3] *= carpan; im.paste(Image.fromarray(a.astype("uint8"), "RGBA"), (i * 512 + 1, 0))
+        d.rectangle((i * 512 + 1, 0, i * 512 + 4, 38), fill=serit + (255,)); d.line((i * 512 + 1, 38, i * 512 + 510, 38), fill=(196, 184, 160, 255))
+    r["decisionview/decision_item_bg"] = im
+    im = kagit(48, 48, kenar=2, tohum=35); r["t45/kagit_kose"] = im
+    a = np.array(kagit(24, 24, tohum=36), float); a[:, :, :3] = (a[:, :, :3] * 1.02).clip(0, 255); im = Image.fromarray(a.astype("uint8"), "RGBA"); ImageDraw.Draw(im).rectangle((0, 0, 23, 23), outline=(196, 184, 160, 255)); r["t45/kagit_ic"] = im
+    im = ahsap(540, 34, tohum=7); im.alpha_composite(kilim(540, 4).crop((0, 0, 540, 4)), (0, 30)); r["t45/karar_baslik"] = im
+    r["t45/bos"] = Image.new("RGBA", (4, 4), (0, 0, 0, 0))
+    return r
+
+
 def deniz(im):
     """Oyunun su renk haritasını turkuaza çevirir: derin yer koyu petrol, sığ yer açık turkuaz. Saydamlık kanalı aynen kalır."""
     a = np.array(im.convert("RGBA"), float); L = (a[:, :, :3] * np.array([0.25, 0.45, 0.30])).sum(axis=2) / 255
@@ -157,7 +176,7 @@ if __name__ == "__main__":
     oniz = Path(sys.argv[2]) if len(sys.argv) > 2 else None
     cikti = {}
     z = ust_cubuk(); cikti["topbar/background"] = z; cikti["topbar/background_extended"] = z
-    cikti.update(olay())
+    cikti.update(olay()); cikti.update(kararlar())
     for ad, im in cikti.items(): isle.dds(im, G / f"{ad}.dds")
     s = sekmeler(G / "t45")
     if oyun:

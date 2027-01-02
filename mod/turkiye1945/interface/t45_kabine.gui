@@ -1,7 +1,7 @@
 guiTypes = {
 	containerWindowType = {
 		name = "t45_kb_dugme_pencere"
-		position = { x = 200 y = 43 }
+		position = { x = 220 y = 43 }
 		size = { width = 138 height = 36 }
 		orientation = UPPER_LEFT
 		buttonType = {
@@ -16,26 +16,16 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "t45_kb_pencere"
-		position = { x = 368 y = 84 }
-		size = { width = 800 height = 740 }
+		position = { x = 368 y = 132 }
+		size = { width = 800 height = 304 }
 		orientation = UPPER_LEFT
+	clipping = no
 		iconType = {
 			name = "t45_kb_zemin"
 			spriteType = "GFX_t45_kabine_pencere"
 			position = { x = 0 y = 0 }
 			orientation = "UPPER_LEFT"
 			alwaystransparent = no
-		}
-		instantTextBoxType = {
-			name = "t45_kb_baslik_yazi"
-			position = { x = 30 y = 34 }
-			font = "t45_m24"
-			text = "t45_kb_baslik"
-			format = left
-			maxWidth = 600
-			maxHeight = 30
-			fixedsize = yes
-			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "t45_kb_kapat"
@@ -329,20 +319,20 @@ guiTypes = {
 		}
 		gridboxtype = {
 			name = "t45_kb_liste"
-			position = { x = 30 y = 304 }
-			size = { width = 740 height = 420 }
-			slotsize = { width = 740 height = 60 }
+			position = { x = 0 y = 304 }
+			size = { width = 800 height = 420 }
+			slotsize = { width = 800 height = 60 }
 			max_slots_horizontal = 1
 			add_horizontal = no
 			format = "UPPER_LEFT"
 		}
 		instantTextBoxType = {
 			name = "t45_kb_yok"
-			position = { x = 30 y = 376 }
-			font = "t45_m16"
+			position = { x = 330 y = 274 }
+			font = "t45_s16"
 			text = "t45_kb_yok"
-			format = left
-			maxWidth = 740
+			format = right
+			maxWidth = 440
 			maxHeight = 22
 			fixedsize = yes
 			alwaystransparent = yes
@@ -351,8 +341,9 @@ guiTypes = {
 	containerWindowType = {
 		name = "t45_kb_satir"
 		position = { x = 0 y = 0 }
-		size = { width = 740 height = 60 }
+		size = { width = 800 height = 60 }
 		orientation = UPPER_LEFT
+	clipping = no
 		buttonType = {
 			name = "t45_kb_satir_zemin"
 			spriteType = "GFX_t45_kabine_satir"
@@ -365,14 +356,14 @@ guiTypes = {
 		iconType = {
 			name = "t45_kb_portre"
 			spriteType = "GFX_t45_kabine_bos"
-			position = { x = 0 y = 2 }
+			position = { x = 30 y = 2 }
 			orientation = "UPPER_LEFT"
 			scale = 0.44
 		alwaystransparent = yes
 		}
 		instantTextBoxType = {
 			name = "t45_kb_ad"
-			position = { x = 58 y = 4 }
+			position = { x = 88 y = 3 }
 			font = "t45_m18"
 			text = "[GetT45KbAd]"
 			format = left
@@ -383,7 +374,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "t45_kb_guc"
-			position = { x = 58 y = 24 }
+			position = { x = 88 y = 23 }
 			font = "t45_m16"
 			text = "[GetT45KbGuc]"
 			format = left
@@ -394,7 +385,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "t45_kb_zaaf"
-			position = { x = 58 y = 40 }
+			position = { x = 88 y = 39 }
 			font = "t45_m16"
 			text = "[GetT45KbZaaf]"
 			format = left
@@ -406,7 +397,7 @@ guiTypes = {
 		buttonType = {
 			name = "t45_kb_ata"
 			spriteType = "GFX_t45_kabine_ata"
-			position = { x = 570 y = 13 }
+			position = { x = 600 y = 13 }
 			orientation = "UPPER_LEFT"
 			pdx_tooltip = "t45_kb_ata_ipucu"
 			clicksound = click_default
@@ -414,7 +405,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "t45_kb_ata_yazi"
-			position = { x = 570 y = 21 }
+			position = { x = 600 y = 21 }
 			font = "t45_m16"
 			text = "[GetT45KbBedel]"
 			format = center
@@ -426,7 +417,7 @@ guiTypes = {
 		iconType = {
 			name = "t45_kb_gorevde"
 			spriteType = "GFX_t45_kabine_gorevde"
-			position = { x = 596 y = 6 }
+			position = { x = 626 y = 6 }
 			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}

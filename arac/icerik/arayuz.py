@@ -28,6 +28,33 @@ yaz("interface/t45_arayuz.gui", blok("guiTypes",
 
 
 def sprite(ad, ek): return blok("spriteType", f'name = "GFX_t45_{ad}"\ntexturefile = "gfx/interface/t45/{ad}.dds"\n{ek}')
+def doseme(ad, boy, kenar): return blok("corneredTileSpriteType", f'name = "GFX_t45_{ad}"\ntexturefile = "gfx/interface/t45/{ad}.dds"\nsize = {{ x = {boy} y = {boy} }}\nborderSize = {{ x = {kenar} y = {kenar} }}')
 yaz("interface/t45_arayuz.gfx", blok("spriteTypes",
     "".join(sprite(f"sekme_{ad}", "noOfFrames = 2" if d else 'effectFile = "gfx/FX/buttonstate.lua"') for ad, d, _, _, _ in sekme.SEKME)
-    + sprite("harp_kapak", 'effectFile = "gfx/FX/buttonstate.lua"') + sprite("harp_kapat", 'effectFile = "gfx/FX/buttonstate.lua"')))
+    + sprite("harp_kapak", 'effectFile = "gfx/FX/buttonstate.lua"') + sprite("harp_kapat", 'effectFile = "gfx/FX/buttonstate.lua"')
+    + doseme("kagit_kose", 48, 8) + doseme("kagit_ic", 24, 4) + sprite("karar_baslik", "") + sprite("bos", "")))
+
+# --- Oyunun üç penceresi: dosyalar oyundan okunur, yalnız yazı tipi, zemin ve yer değişir. Depoya konmaz.
+import re, kaynak
+
+
+def oyundan(ad, degis):
+    f = kaynak.K + "/interface/" + ad
+    if not os.path.exists(f): print(f"UYARI: oyun klasörü yok, {ad} yenilenmedi"); return
+    t = kaynak.oku(f)
+    for eski, yeni, en_az in degis:
+        t, n = re.subn(eski, yeni, t); assert n >= en_az, f"{ad}: {eski} bulunamadı"
+    yaz("interface/" + ad, t)
+
+
+DAKTILO = [(r'"hoi4_typewriter16"', '"t45_d16"', 1), (r'"hoi4_typewriter22"', '"t45_d22"', 1)]
+# Olay penceresi: krem kâğıtta oyunun sarısı okunmuyor; aynı daktilo harfleri koyu renk kodlarıyla (t45_d16, t45_d22; tanım kabine.py'de).
+oyundan("eventwindow.gui", DAKTILO)
+# Uyarı simgeleri oyunda düğmelerin sağında, ikinci sırada durur; orası artık sekme şeridi. Şeridin altına, Kararlar panelinin sağına iner.
+oyundan("alerts.gui", [(r'(name\s*=\s*"alerticon_startposition(?:_extended)?"\s*position\s*=\s*)\{[^}]*\}', r"\1{ x = 562 y = 84 }", 2)])
+# Kararlar ekranı: krem kâğıt zemin, koyu yazı. Satır ve başlık dokuları oyunun aynı adlı dosyasının yerine geçer (arayuz_ciz.py).
+oyundan("countrydecisionview.gui", DAKTILO + [
+    (r'"hoi_16mbs"', '"t45_m16"', 10), (r'font = "hoi_20b"', 'font = "t45_m18"', 1),
+    (r'"GFX_tiled_window2_1b_border"', '"GFX_t45_kagit_kose"', 1), (r'"GFX_tiled_decisions_bg_small"', '"GFX_t45_kagit_ic"', 1),
+    (r'"GFX_header_bg"', '"GFX_t45_karar_baslik"', 1), (r'"GFX_category_end_bg"', '"GFX_t45_bos"', 1)])
+yaz("localisation/english/replace/t45_oyun_l_english.yml", '\ufeffl_english:\n DECISIONVIEW_TITLE:0 "Olaylar ve Kararlar"\n DECISIONSVIEW_EVENT_HEADER:0 "Olaylar"\n')

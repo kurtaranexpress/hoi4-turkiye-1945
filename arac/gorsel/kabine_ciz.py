@@ -78,7 +78,7 @@ def kase(yazi, renk=(35, 117, 63)):
     return im.rotate(5, Image.BICUBIC, expand=True).resize((118, 48), Image.LANCZOS)
 
 
-PW, PH = 800, 740   # pencere; ölçüler icerik/kabine.py ile aynı olmalı
+PW, PH = 800, 304   # pencere; ölçüler icerik/kabine.py ile aynı olmalı
 
 if __name__ == "__main__":
     kl = Path(sys.argv[1]) if len(sys.argv) > 1 else None; say = {}
@@ -86,11 +86,19 @@ if __name__ == "__main__":
         im, n = portre(karar, k[2:], kl); say.setdefault(n, []).append(karar[7:])
         if im is not None: isle.dds(cerceve(im), HEDEF / f"{karar[7:]}.dds")
     isle.dds(cerceve(siluet()), HEDEF / "bos.dds")
-    im = kagit(PW, PH, 2); im.paste(cini(PW - 4, 18), (2, 2)); d = ImageDraw.Draw(im); d.line((2, 20, PW - 3, 20), fill=MUREKKEP + (255,), width=2)
+    # Pencere yalnız baş kısımdır (alt kenarı yok); her aday satırı kendi kâğıdını ve yan çizgilerini taşır, son satırın alt çizgisi pencereyi kapatır.
+    im = kagit(PW, PH, 0); d = ImageDraw.Draw(im)
+    for i in (0, 1): d.line((i, 0, i, PH), fill=MUREKKEP + (255,)); d.line((PW - 1 - i, 0, PW - 1 - i, PH), fill=MUREKKEP + (255,)); d.line((0, i, PW, i), fill=MUREKKEP + (255,))
+    im.paste(cini(PW - 4, 18), (2, 2)); d.line((2, 20, PW - 3, 20), fill=MUREKKEP + (255,), width=2)
     for y in (297, 300): d.line((30, y, PW - 31, y), fill=MUREKKEP + (255,))   # adaylar başlığının altındaki çift çizgi
+    f = ImageFont.truetype(str(B / "font/oswald.ttf"), 88); f.set_variation_by_axes([500]); b = Image.new("RGBA", (PW * 4, 160), (0, 0, 0, 0)); bd = ImageDraw.Draw(b); x = 0
+    for c in "BAKANLAR KURULU": bd.text((x, 20), c, font=f, fill=MUREKKEP + (255,)); x += f.getlength(c) + 9
+    im.alpha_composite(b.resize((PW, 40), Image.LANCZOS), (30, 30))
     isle.dds(im, HEDEF / "pencere.dds")
     isle.dds(kagit(100, 190, 0, 2), HEDEF / "koltuk.dds")
-    im = kagit(740, 60, 0, 3); ImageDraw.Draw(im).line((0, 59, 739, 59), fill=(196, 184, 160, 255)); isle.dds(im, HEDEF / "satir.dds")
+    im = kagit(PW, 62, 0, 3); d = ImageDraw.Draw(im); d.line((30, 59, PW - 31, 59), fill=(196, 184, 160, 255))
+    for i in (0, 1): d.line((i, 0, i, 62), fill=MUREKKEP + (255,)); d.line((PW - 1 - i, 0, PW - 1 - i, 62), fill=MUREKKEP + (255,)); d.line((0, 60 + i, PW, 60 + i), fill=MUREKKEP + (255,))
+    isle.dds(im, HEDEF / "satir.dds")
     isle.dds(kagit(170, 34, 2, 4), HEDEF / "ata.dds")
     isle.dds(Image.new("RGBA", (100, 4), KIRMIZI + (255,)), HEDEF / "secili.dds")
     isle.dds(kase("GÖREVDE"), HEDEF / "gorevde.dds")

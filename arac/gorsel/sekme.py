@@ -9,7 +9,7 @@ YUK = 36
 KABINE = 138  # Bakanlar Kurulu sekmesinin genişliği (betik arayüzünden gelir, Kararlar'dan sonra durur)
 ARA = 18     # harp işlerinden önceki boşluk
 SEKME = [
-    ("kararlar", "decisionview_button", "KARARLAR", 96, False),
+    ("kararlar", "decisionview_button", "KARARLAR", 116, False),
     ("kabine", None, "BAKANLAR KURULU", KABINE, False),
     ("ilim", "technology_button", "İLİM", 52, False),
     ("disisleri", "diplomacy_button", "DIŞİŞLERİ", 86, False),
@@ -51,7 +51,7 @@ def ust_cubuk(t):
 
     for ad, dugme, _, _, _ in SEKME:
         if dugme: oge(dugme, y[ad], Y, f"GFX_t45_sekme_{ad}")
-    k = y["kararlar"] + w["kararlar"] - 22
+    k = y["kararlar"] + w["kararlar"] - 24  # sayaçlar yazının sağında, ayrı durur
     for ad, x, yy in (("decision_view_alert_glow", -9000, -9000), ("production_button_glow", -9000, -9000),
                       ("decisionview_amount_timeout_bg", k, Y + 2), ("decisionview_amount_timeout_items", k - 2, Y + 2),
                       ("decisionview_amount_to_take_bg", k, Y + 18), ("decisionview_amount_to_take_items", k - 2, Y + 18),
