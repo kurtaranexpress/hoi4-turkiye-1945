@@ -1112,7 +1112,7 @@ technologies = {
 			original_tag = TUR
 		}
 		path = {
-			leads_to_tech = t45_i_verici
+			leads_to_tech = t45_i_alici
 			research_cost_coeff = 1
 		}
 		research_cost = 1
@@ -1120,32 +1120,6 @@ technologies = {
 		folder = {
 			name = t45_kalkinma_folder
 			position = { x = 0 y = 0 }
-		}
-		ai_will_do = { factor = 5 }
-		categories = { t45_kalkinma_tech }
-	}
-	t45_i_verici = {
-		political_power_factor = 0.03
-		on_research_complete = {
-			custom_effect_tooltip = t45_itibar_p1_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_itibar value = 1 }
-				clamp_variable = { var = t45_itibar min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
-		}
-		allow = {
-			original_tag = TUR
-		}
-		path = {
-			leads_to_tech = t45_i_alici
-			research_cost_coeff = 1
-		}
-		research_cost = 1.5
-		start_year = 1946
-		folder = {
-			name = t45_kalkinma_folder
-			position = { x = 0 y = 2 }
 		}
 		ai_will_do = { factor = 5 }
 		categories = { t45_kalkinma_tech }
@@ -1158,6 +1132,32 @@ technologies = {
 			hidden_effect = {
 				add_to_variable = { var = t45_kurum value = 1 }
 				clamp_variable = { var = t45_kurum min = 0 max = 100 }
+				t45_gecim_yansit = yes
+			}
+		}
+		allow = {
+			original_tag = TUR
+		}
+		path = {
+			leads_to_tech = t45_i_verici
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1946
+		folder = {
+			name = t45_kalkinma_folder
+			position = { x = 0 y = 2 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = { t45_kalkinma_tech }
+	}
+	t45_i_verici = {
+		political_power_factor = 0.03
+		on_research_complete = {
+			custom_effect_tooltip = t45_itibar_p1_tt
+			hidden_effect = {
+				add_to_variable = { var = t45_itibar value = 1 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
 		}
@@ -1221,7 +1221,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 2
-		start_year = 1953
+		start_year = 1955
 		folder = {
 			name = t45_kalkinma_folder
 			position = { x = 0 y = 8 }
@@ -1253,7 +1253,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		research_cost = 2.5
-		start_year = 1956
+		start_year = 1958
 		folder = {
 			name = t45_kalkinma_folder
 			position = { x = 0 y = 10 }
@@ -1725,7 +1725,7 @@ technologies = {
 			original_tag = TUR
 		}
 		path = {
-			leads_to_tech = t45_i_ikmal
+			leads_to_tech = t45_i_ucak
 			research_cost_coeff = 1
 		}
 		research_cost = 1
@@ -1737,13 +1737,14 @@ technologies = {
 		ai_will_do = { factor = 5 }
 		categories = { t45_savunma_tech }
 	}
-	t45_i_ikmal = {
-		equipment_conversion_speed = 0.1
+	t45_i_ucak = {
+		research_speed_factor = 0.02
+		production_factory_max_efficiency_factor = 0.05
 		on_research_complete = {
-			custom_effect_tooltip = t45_borc_m1_tt
+			custom_effect_tooltip = t45_itibar_p1_tt
 			hidden_effect = {
-				add_to_variable = { var = t45_borc value = -1 }
-				clamp_variable = { var = t45_borc min = 0 max = 100 }
+				add_to_variable = { var = t45_itibar value = 1 }
+				clamp_variable = { var = t45_itibar min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
 		}
@@ -1754,7 +1755,7 @@ technologies = {
 			leads_to_tech = t45_i_mke
 			research_cost_coeff = 1
 		}
-		research_cost = 1.5
+		research_cost = 2
 		start_year = 1947
 		folder = {
 			name = t45_savunma_folder
