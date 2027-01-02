@@ -5,14 +5,22 @@ t45_dp_hesap = {
 	if = {
 		limit = {
 			NOT = { has_country_flag = t45_jandarma_cekildi }
+			NOT = { has_country_flag = t45_jandarma_kayit }
 		}
-		add_to_variable = { var = t45_dpguc value = 18 }
+		add_to_variable = { var = t45_dpguc value = 10 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_jandarma_cekildi }
+			has_country_flag = t45_jandarma_kayit
+		}
+		add_to_variable = { var = t45_dpguc value = 5 }
 	}
 	if = {
 		limit = {
 			NOT = { has_country_flag = t45_yolvergisi_kalkti }
 		}
-		add_to_variable = { var = t45_dpguc value = 12 }
+		add_to_variable = { var = t45_dpguc value = 10 }
 	}
 	if = {
 		limit = {
@@ -55,14 +63,58 @@ t45_dp_hesap = {
 		limit = {
 			NOT = { has_country_flag = t45_ezan_serbest }
 		}
+		add_to_variable = { var = t45_dpguc value = 7 }
+	}
+	if = {
+		limit = {
+			has_stability > 0.8
+		}
+		add_to_variable = { var = t45_dpguc value = -12 }
+	}
+	if = {
+		limit = {
+			has_stability > 0.65
+			NOT = { has_stability > 0.8 }
+		}
+		add_to_variable = { var = t45_dpguc value = -7 }
+	}
+	if = {
+		limit = {
+			has_stability < 0.35
+		}
 		add_to_variable = { var = t45_dpguc value = 8 }
 	}
 	if = {
 		limit = {
-			has_idea = t45_toprak
-			NOT = { has_country_flag = t45_cozum_ekmek }
+			has_country_flag = t45_ir_gecti
+			check_variable = { var = t45_ir_yer value = 55 compare = greater_than_or_equals }
+			check_variable = { var = t45_ir_s_koy value = 20 compare = greater_than_or_equals }
 		}
-		add_to_variable = { var = t45_dpguc value = 8 }
+		add_to_variable = { var = t45_dpguc value = -14 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_gecti
+			check_variable = { var = t45_ir_yer value = 12 compare = greater_than_or_equals }
+			check_variable = { var = t45_ir_yer value = 55 compare = less_than }
+			check_variable = { var = t45_ir_s_koy value = 20 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_dpguc value = -8 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_gecti
+			check_variable = { var = t45_ir_s_aga value = -50 compare = less_than }
+		}
+		add_to_variable = { var = t45_dpguc value = 5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_gecti
+			date > 1946.6.1
+			check_variable = { var = t45_ir_yer value = 12 compare = less_than }
+		}
+		add_to_variable = { var = t45_dpguc value = 6 }
 	}
 	if = {
 		limit = {
@@ -112,6 +164,13 @@ t45_dp_hesap = {
 	if = {
 		limit = {
 			has_country_flag = t45_cozum_ekmek
+			NOT = {
+				AND = {
+					has_country_flag = t45_ir_gecti
+					check_variable = { var = t45_ir_yer value = 55 compare = greater_than_or_equals }
+					check_variable = { var = t45_ir_s_koy value = 20 compare = greater_than_or_equals }
+				}
+			}
 		}
 		add_to_variable = { var = t45_dpguc value = -10 }
 	}
@@ -649,16 +708,172 @@ t45_dert_ay = {
 	if = {
 		limit = {
 			has_government = neutrality
-			NOT = { has_country_flag = t45_dp_yasak }
 			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
-			NOT = { democratic > 0.46 }
+			has_stability > 0.55
 		}
-		add_popularity = { ideology = democratic popularity = 0.008 }
+		add_stability = -0.015
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			has_stability > 0.65
+		}
+		add_stability = -0.01
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_dp_kuruldu
+		}
+		add_to_variable = { var = t45_dp_yas value = 1 }
 	}
 	if = {
 		limit = {
 			has_government = neutrality
 			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { democratic > 0.15 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.20
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.25
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { democratic > 0.26 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.31
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.36
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { democratic > 0.34 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.39
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.44
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { democratic > 0.46 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
 			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
 			NOT = { has_country_flag = t45_yol_demokrat }
 			NOT = { has_country_flag = t45_yol_mukaddes }
@@ -667,22 +882,180 @@ t45_dert_ay = {
 			NOT = { has_country_flag = t45_yol_hanedan }
 			democratic > 0.51
 		}
-		add_popularity = { ideology = democratic popularity = -0.008 }
+		add_popularity = { ideology = democratic popularity = -0.012 }
 	}
 	if = {
 		limit = {
 			has_government = neutrality
 			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.56
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { democratic > 0.15 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.20
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.25
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { democratic > 0.26 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.31
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.36
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { democratic > 0.34 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.39
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.44
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
 			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
 			check_variable = { var = t45_dpguc value = 70 compare = less_than }
 			NOT = { democratic > 0.38 }
 		}
-		add_popularity = { ideology = democratic popularity = 0.008 }
+		add_popularity = { ideology = democratic popularity = 0.01 }
 	}
 	if = {
 		limit = {
 			has_government = neutrality
 			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
 			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
 			check_variable = { var = t45_dpguc value = 70 compare = less_than }
 			NOT = { has_country_flag = t45_yol_demokrat }
@@ -692,22 +1065,134 @@ t45_dert_ay = {
 			NOT = { has_country_flag = t45_yol_hanedan }
 			democratic > 0.43
 		}
-		add_popularity = { ideology = democratic popularity = -0.008 }
+		add_popularity = { ideology = democratic popularity = -0.012 }
 	}
 	if = {
 		limit = {
 			has_government = neutrality
 			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 70 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.48
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { democratic > 0.15 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.20
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.25
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { democratic > 0.26 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.31
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.36
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
 			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
 			check_variable = { var = t45_dpguc value = 50 compare = less_than }
 			NOT = { democratic > 0.27 }
 		}
-		add_popularity = { ideology = democratic popularity = 0.008 }
+		add_popularity = { ideology = democratic popularity = 0.01 }
 	}
 	if = {
 		limit = {
 			has_government = neutrality
 			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
 			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
 			check_variable = { var = t45_dpguc value = 50 compare = less_than }
 			NOT = { has_country_flag = t45_yol_demokrat }
@@ -717,21 +1202,129 @@ t45_dert_ay = {
 			NOT = { has_country_flag = t45_yol_hanedan }
 			democratic > 0.32
 		}
-		add_popularity = { ideology = democratic popularity = -0.008 }
+		add_popularity = { ideology = democratic popularity = -0.012 }
 	}
 	if = {
 		limit = {
 			has_government = neutrality
 			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.37
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { democratic > 0.27 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.32
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 30 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 50 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.37
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { democratic > 0.15 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.20
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_dp_kuruldu }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.25
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
 			check_variable = { var = t45_dpguc value = 30 compare = less_than }
 			NOT = { democratic > 0.16 }
 		}
-		add_popularity = { ideology = democratic popularity = 0.008 }
+		add_popularity = { ideology = democratic popularity = 0.01 }
 	}
 	if = {
 		limit = {
 			has_government = neutrality
 			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
 			check_variable = { var = t45_dpguc value = 30 compare = less_than }
 			NOT = { has_country_flag = t45_yol_demokrat }
 			NOT = { has_country_flag = t45_yol_mukaddes }
@@ -740,7 +1333,112 @@ t45_dert_ay = {
 			NOT = { has_country_flag = t45_yol_hanedan }
 			democratic > 0.21
 		}
-		add_popularity = { ideology = democratic popularity = -0.008 }
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = less_than }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.26
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { democratic > 0.16 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.21
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t45_dp_yas value = 19 compare = less_than }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.26
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { democratic > 0.16 }
+		}
+		add_popularity = { ideology = democratic popularity = 0.01 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.21
+		}
+		add_popularity = { ideology = democratic popularity = -0.012 }
+	}
+	if = {
+		limit = {
+			has_government = neutrality
+			NOT = { has_country_flag = t45_dp_yasak }
+			has_country_flag = t45_dp_kuruldu
+			check_variable = { var = t45_dp_yas value = 19 compare = greater_than_or_equals }
+			check_variable = { var = t45_dpguc value = 30 compare = less_than }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_senato }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			democratic > 0.26
+		}
+		add_popularity = { ideology = democratic popularity = -0.015 }
 	}
 	if = {
 		limit = {

@@ -33,7 +33,7 @@ def gun(s): y, a, g = (list(map(int, s.split("."))) + [1, 1])[:3]; return date(y
 class D:
     def __init__(s, tohum):
         s.r = random.Random(tohum); s.t = BAS; s.v = {}; s.f = {}; s.g = {"t45_active"}; s.i = {}; s.pp = 120.; s.bop = -.6; s.fab = 24.
-        s.pop = dict(democratic=.24, neutrality=.62, fascism=.07, communism=.07); s.gov = "neutrality"; s.kuy = []; s.gor = []; s.yapilan = {}; s.odak = {}  # odak: bittiği gün
+        s.pop = dict(democratic=.14, neutrality=.74, fascism=.06, communism=.06); s.ist = .51; s.gov = "neutrality"; s.kuy = []; s.gor = []; s.yapilan = {}; s.odak = {}  # odak: bittiği gün
         T = "".join(f.read_text("utf-8-sig") for f in (M / "history").rglob("*.txt")) + "".join(f.read_text("utf-8-sig") for f in (M / "common/bookmarks").glob("*.txt")) + "".join(f.read_text("utf-8-sig") for f in (M / "common/scripted_effects").glob("*.txt") if "t45_dogu = " in f.read_text("utf-8-sig"))
         for a, b in re.findall(r"set_variable = \{ (t45_\w+) = ([\d.]+) \}", T): s.v[a] = float(b)
         s.e(ETKI["t45_surec_kur"])
@@ -56,6 +56,7 @@ class D:
         if k == "has_government": return s.gov == v
         if k == "date": return kr((s.t, gun(v)))[o]
         if k in s.pop: return kr((s.pop[k], float(v)))[o]
+        if k == "has_stability": return kr((min(1, max(0, s.ist)), float(v)))[o]
         if k == "has_political_power": return kr((s.pp, float(v)))[o]
         if k == "num_of_factories": return kr((s.fab, float(v)))[o]
         if k == "power_balance_value": return next(kr((s.bop, float(z)))[q] for w, q, z in v if w == "value")
@@ -93,6 +94,7 @@ class D:
             elif k == "add_political_power": s.pp += float(v)
             elif k == "add_power_balance_value": s.bop = max(-1, min(1, s.bop + float(al(v, "value"))))
             elif k == "set_politics": s.gov = al(v, "ruling_party")
+            elif k == "add_stability": s.ist = min(1, max(0, s.ist + float(v)))
             elif k == "add_popularity":
                 i = al(v, "ideology"); y = max(0., min(1., s.pop[i] + float(al(v, "popularity")))); z = 1 - s.pop[i]
                 for q in s.pop: s.pop[q] = y if q == i else s.pop[q] * (1 - y) / z if z else 0
@@ -134,6 +136,8 @@ def oyna(tohum, sec, kararlar, son=date(1962, 2, 1), her_gun=None):
             s.e(ETKI["t45_aylik"]); s.pp = min(1000, s.pp + 42); s.fab += .12
             if s.t == date(1946, 2, 1): s.i.pop("t45_silah_altinda", 0); s.i["t45_yarim_terhis"] = s.t + timedelta(500); s.v["t45_hard"] -= 6
             if s.t == date(1947, 1, 1): s.i.pop("t45_karneli_yillar", 0)
+            for f_, d_ in (("t45_karneli_yillar", .003), ("t45_hileli_sandik", .012)):
+                if f_ in s.i: s.pop["democratic"] += d_; s.pop["neutrality"] -= d_
             if s.t.month == 1: iz[s.t.year] = {k[4:]: round(s.v.get(k, 0)) for k in "t45_soviet t45_west t45_hard t45_borc t45_kurum t45_subay t45_dogu t45_azinlik t45_dpguc".split()} | dict(dem=round(s.pop["democratic"], 2), gov=s.gov[:3], rej=round(s.bop, 2), pp=round(s.pp), fab=round(s.fab))
         if s.t > BAS: s.e(ETKI.get("t45_gunluk", [])); s.e(ETKI.get("t45_ir_gunluk", []))
         if her_gun: her_gun(s)

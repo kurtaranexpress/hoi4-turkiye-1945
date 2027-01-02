@@ -103,8 +103,9 @@ for d in SIRA:
 
 # ---------------------------------------------------------------- Demokratların gücü
 G_ = "t45_dpguc"
-DPS = [("", 10, "Yirmi yıllık iktidarın yorgunluğu"), (JAN, 18, "Jandarma dayağı"), (YOLV, 12, "Yol vergisi"), (vu("t45_hard", 50), 15, "Pahalılık"), (vu("t45_hard", 30) + va("t45_hard", 50), 8, "Azalan pahalılık"),
-       ("has_idea = t45_hileli_sandik\n", 18, "1946'nın sandığı"), ("has_idea = t45_sansur\n", 8, "Kapatılan gazete"), (rj("<", -0.3), 12, "Tek parti düzeni"), ("has_idea = t45_karneli_yillar\n", 6, "Karne"), (_nb("t45_ezan_serbest"), 8, "Ezan"),
+DPS = [("", 10, "Yirmi yıllık iktidarın yorgunluğu"), (JAN + _nb("t45_jandarma_kayit"), 10, "Jandarma dayağı"), (JAN + _b("t45_jandarma_kayit"), 5, "Jandarma: dayağın artık kaydı var"), (YOLV, 10, "Yol vergisi"), (vu("t45_hard", 50), 15, "Pahalılık"), (vu("t45_hard", 30) + va("t45_hard", 50), 8, "Azalan pahalılık"),
+       ("has_idea = t45_hileli_sandik\n", 18, "1946'nın sandığı"), ("has_idea = t45_sansur\n", 8, "Kapatılan gazete"), (rj("<", -0.3), 12, "Tek parti düzeni"), ("has_idea = t45_karneli_yillar\n", 6, "Karne"), (_nb("t45_ezan_serbest"), 7, "Ezan"),
+       ("has_stability > 0.8\n", -12, "Sakin memleket: kahvede siyaset değil hasat konuşuluyor"), ("has_stability > 0.65\nNOT = { has_stability > 0.8 }\n", -7, "Düzen oturuyor"), ("has_stability < 0.35\n", 8, "Huzursuz memleket"),
        *TOPRAK_DP, ("date > 1950.6.1\n", 8, "Yıpranma: beşinci yıl"), ("date > 1954.6.1\n", 10, "Yıpranma: dokuzuncu yıl"), ("date > 1958.6.1\n", 10, "Yıpranma: on üçüncü yıl"), ("date > 1955.1.1\nhas_country_flag = t45_jandarma_cekildi\n", 12, "Çözülen dert unutulur: genç seçmen jandarma dayağını bilmiyor"),
        (_b("t45_sehir_acik") + _nb("t45_bitti_sehir") + vu("t45_sehir", 50), 9, "Şehrin kenarında su bekleyenler"), (_b("t45_bitti_sehir"), -6, "Tapusunu alan mahalle"),
        (_b("t45_d_memur"), -8, "Partisiz memur"), (_b(CZ("ekmek")) + DEGIL_COK, -10, "Köyde çözülen toprak işi"), (_b("t45_dort_iceride"), -6, "Dördü de hâlâ senin partinde"), (_b(B("dogu")), -4, "Doğu'nun güveni")]
@@ -118,16 +119,25 @@ for k, n, _ in DPS: (eger(k, ekle(G_, n)) if k else M.append(ekle(G_, n).strip()
 M.append(f"clamp_variable = {{ var = {G_} min = 0 max = 100 }}")
 HESAP, M = M, ESKI + ["t45_dp_hesap = yes"]
 ACIKYOL = "".join(_nb("t45_yol_" + y) for y in ("demokrat", "mukaddes", "demirag", "senato", "hanedan"))
-for alt, ust, hedef in ((70, None, 0.48), (50, 70, 0.40), (30, 50, 0.29), (None, 30, 0.18)):
-    k = _TEK + _nb("t45_dp_yasak") + (vu(G_, alt) if alt else "") + (va(G_, ust) if ust else "")
-    eger(k + f"NOT = {{ democratic > {hedef - 0.02:.2f} }}", pop("democratic", 0.008))
-    eger(k + ACIKYOL + f"democratic > {hedef + 0.03:.2f}", pop("democratic", -0.008))
+# Şikâyet birikirken istikrar tavanda kalmasın: iki sayı birbirini yalanlıyordu
+eger(_TEK + vu(G_, 70) + "has_stability > 0.55\n", ist(-0.015)); eger(_TEK + vu(G_, 50) + va(G_, 70) + "has_stability > 0.65\n", ist(-0.01))
+# Parti gençken sebep oya hemen dönüşmez: t45_dp_yas kuruluştan beri geçen ay. Yaş sınırı hedefi keser; eski hâlde parti kurulduğu hafta iktidarı geçiyordu.
+eger(_b("t45_dp_kuruldu"), ekle("t45_dp_yas", 1))
+YAS = [(_nb("t45_dp_kuruldu"), 0.17), (_b("t45_dp_kuruldu") + va("t45_dp_yas", 7), 0.28), (_b("t45_dp_kuruldu") + vu("t45_dp_yas", 7) + va("t45_dp_yas", 19), 0.36), (_b("t45_dp_kuruldu") + vu("t45_dp_yas", 19), 1)]
+for alt, ust, ham in ((70, None, 0.48), (50, 70, 0.40), (30, 50, 0.29), (None, 30, 0.18)):
+    for yas, tavan in YAS:
+        hedef = min(ham, tavan)
+        k = _TEK + _nb("t45_dp_yasak") + yas + (vu(G_, alt) if alt else "") + (va(G_, ust) if ust else "")
+        eger(k + f"NOT = {{ democratic > {hedef - 0.02:.2f} }}", pop("democratic", 0.01))
+        eger(k + ACIKYOL + f"democratic > {hedef + 0.03:.2f}", pop("democratic", -0.012))
+        eger(k + ACIKYOL + f"democratic > {hedef + 0.08:.2f}", pop("democratic", -0.015))
 kategori("t45_sandik", "Sandık Hesabı", f"Muhalefet kendiliğinden büyümez, senin bıraktığın sebeplerle büyür. Köylünün oyu bir listeye değil, bir şikâyete gider.\\n\\nDemokratların Gücü: §Y[?TUR.{G_}|0]§! / 100" + dokum("Dp", DPS) +
-         "\\n\\n§Y70 ve üstü:§! sandıkta ezer. §Y50:§! başa baş. §Y50'nin altı:§! Halk Partisi hakkıyla kazanır. Köyde şikâyet biterse köylü kahvede başka şey konuşur.", oncelik=185, gorunur="has_government = neutrality")
+         "\\n\\n§Y70 ve üstü:§! sandıkta ezer. §Y50:§! başa baş. §Y50'nin altı:§! Halk Partisi hakkıyla kazanır. Köyde şikâyet biterse köylü kahvede başka şey konuşur.\\n\\nYeni partinin ilçede adamı yok: sebep oya hemen değil, bir buçuk yılda yavaş yavaş döner. Sayı 50'nin üstündeyken istikrar da her ay biraz aşınır.", oncelik=185, gorunur="has_government = neutrality")
 S_ = "t45_sandik"
 for k, ad, acik, bedel, etki, gor, sart in [
- ("jandarma", "Jandarma Köyden Çekilsin", "Başçavuş muhtarın sofrasından kalkacak, dayak kaydı savcıya gidecek. Başçavuş sordu: “Kaydı kim tutacak?” Savcı kalemini gösterdi.", 65, bayrak("t45_jandarma_cekildi") + kurum(4) + subay(3) + dogu(-4) + ist(0.02), JAN, ""),
- ("yolvergisi", "Yol Vergisini Kaldır", "Ödeyemeyen köylü yolda taş kırıyordu. Yol bitti, köylünün borcu bitmedi. Maliyeci boşalan sütunu cetvelle çizdi.", 55, bayrak("t45_yolvergisi_kalkti") + gecim(-3) + borc(3) + ist(0.02), YOLV, ""),
+ ("jandarma_kayit", "Dayağın Kaydı Tutulsun", "Karakola bir defter: kim getirildi, neden getirildi, nasıl çıktı. Jandarma köyde kalıyor, ama artık yazıyor. Başçavuş defterin ilk sayfasını boş bıraktı, belki gerekmez diye.", 25, bayrak("t45_jandarma_kayit") + kurum(1), JAN + _nb("t45_jandarma_kayit"), ""),
+ ("jandarma", "Jandarma Köyden Çekilsin", "Başçavuş muhtarın sofrasından kalkacak, dayak kaydı savcıya gidecek. Başçavuş sordu: “Kaydı kim tutacak?” Savcı kalemini gösterdi.", 45, bayrak("t45_jandarma_cekildi") + kurum(4) + subay(3) + dogu(-4) + ist(0.02), JAN, ""),
+ ("yolvergisi", "Yol Vergisini Kaldır", "Ödeyemeyen köylü yolda taş kırıyordu. Yol bitti, köylünün borcu bitmedi. Maliyeci boşalan sütunu cetvelle çizdi.", 45, bayrak("t45_yolvergisi_kalkti") + gecim(-3) + borc(3) + ist(0.02), YOLV, ""),
  ("ezan", "Minare Kavgası Bitsin", "Yasağı kaldıran bir Halk Partisi önergesi. Müezzin sordu: “Hangisini okuyayım?” Kaymakam ilk kez cevap vermek zorunda değildi. (Gerçekte Haziran 1950'de, CHP'lilerin de oyuyla kalktı.)", 50, bayrak("t45_ezan_serbest") + ist(0.03) + rejim(0.02), _nb("t45_ezan_serbest"), _TEK)]:
     karar(S_, "t45_sh_" + k, ad, acik, bedel, etki + "hidden_effect = { t45_dp_hesap = yes }\n", gor, sart, bir_kez=True, ai=0)
 

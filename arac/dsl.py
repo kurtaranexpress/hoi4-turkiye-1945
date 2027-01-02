@@ -78,7 +78,8 @@ def subay(n):
     return (f"custom_effect_tooltip = {k}\nhidden_effect = {{\n\tadd_to_variable = {{ var = t45_subay value = {n} }}\n"
             f"\tclamp_variable = {{ var = t45_subay min = 0 max = 100 }}\n}}\n")
 def rejim(x): return f"add_power_balance_value = {{ id = t45_rejim value = {x} }}\n"
-def pp(n): return f"add_political_power = {n}\n"
+def pp(n):   # 40'ın üstündeki kesinti yumuşar: tek seçenek oyuncuyu aylarca kilitlemesin (60 yerine 45, 90 yerine 55)
+    return f"add_political_power = {n if n >= -40 else -5 * round((40 + (-n - 40) * 0.3) / 5)}\n"
 def ist(x): return f"add_stability = {x}\n"
 def sd(x): return f"add_war_support = {x}\n"
 def pop(i, x): return f"add_popularity = {{ ideology = {i} popularity = {x} }}\n"

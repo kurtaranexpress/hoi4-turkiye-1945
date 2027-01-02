@@ -291,7 +291,7 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 		election_frequency = 48
 		elections_allowed = no
 	}
-	set_popularities = { democratic = 24 neutrality = 62 fascism = 7 communism = 7 }
+	set_popularities = { democratic = 14 neutrality = 74 fascism = 6 communism = 6 }
 	set_stability = 0.55
 	set_war_support = 0.40
 	set_political_power = 120
@@ -320,7 +320,7 @@ yaz("common/scripted_effects/t45_dunya.txt", "t45_turkiyeyi_kur = {\n" +
 	set_variable = { t45_bp_per = 0 }
 	set_variable = { t45_bk_yug = 36 }
 	set_variable = { t45_bp_yug = 0 }
-	set_variable = { t45_dpguc = 81 }
+	set_variable = { t45_dpguc = 58 }
 	t45_surec_kur = yes
 	add_ideas = t45_yer_0
 	t45_gecim_yansit = yes
@@ -602,7 +602,7 @@ _TAKRIR = _nb("t45_takrir_kabul") + _nb("t45_dp_kuruldu")
 SEBEP = {
     9: (_rj("<", -0.25), 540), 21: ("OR = {\n\t" + _rj("<", -0.2) + "\t" + _KR(25) + "}\n", 541), 351: (_nb("t45_jandarma_cekildi"), 542), 175: (_KR(45), 543), 406: (_KR(45), 544),
     411: (_KR(55), 545), 412: (_KR(50), 546), 487: (_nb("t45_cozum_kisla") + var_ust("t45_subay", 20), 547), 415: (_nb("t45_erken_secim") + _KR(55), 548), 292: (_nb("t45_varlik_hesabi"), 549),
-    12: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\tNOT = { has_country_flag = t45_takrir_kabul }\n\t" + var_ust("t45_dpguc", 45) + "}\n", 530),
+    12: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\tNOT = { has_country_flag = t45_takrir_kabul }\n\t" + var_ust("t45_dpguc", 30) + "}\n", 530),
     15: ("OR = {\n\thas_country_flag = t45_dp_kuruldu\n\thas_country_flag = t45_dp_yasak\n}\n", 532), 552: (_nb("t45_bitti_dogu") + _nb("t45_cozum_dogu"), 553)}
 SART[23] += _nb("t45_sabahattin_yasiyor") + "OR = {\n\thas_country_flag = t45_sr_sabahattin\n\tpower_balance_value = { id = t45_rejim value < 0.1 }\n}\n"   # yazarı sıkıştırmayan ülkede kaçış da yoktur
 SART[213] = SART.get(213, "") + _nb("t45_barut_tasindi")

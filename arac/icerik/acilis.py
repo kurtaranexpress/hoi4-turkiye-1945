@@ -154,6 +154,7 @@ def ana_oyun():
         yaz("common/decisions/categories/" + f, "\n".join(s for _, L in cik for s in L))
 
 EKRAN = {
+    "KUR_neutrality": "Mahabad Cumhuriyeti", "KUR_neutrality_DEF": "Mahabad Cumhuriyeti", "KUR_neutrality_ADJ": "Mahabad",
     "CATEGORY_COLLAPSE_DESC": "Kapatmak için §Gtıkla§!", "CATEGORY_EXPAND_DESC": "Açmak için §Gtıkla§!",
     "DECISION_KEEP_NOTIFIED": "§HHaber ver§!\\n\\nBu karar alınabilir olunca haber §Rgelmesin§! diye §Gtıkla§!.\\n", "DECISION_NOT_KEEP_NOTIFIED": "§HHaber ver§!\\n\\nBu karar alınabilir olunca haber §Ggelsin§! diye §Gtıkla§!.\\n",
     "TAKE_DECISION_HEADER": "§HKararı al§!\\n\\n", "DECISION_COST_DESC": "Bedeli: £pol_power $VAL|H0$ siyasi güç", "DECISION_COST_NOT_ENOUGH": "Bedeli: £pol_power $VAL|HR0$ siyasi güç", "ON_MAP_DECISION_NAME_DEFAULT": "Haritadaki kararları göster.",

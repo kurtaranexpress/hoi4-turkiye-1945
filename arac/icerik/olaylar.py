@@ -62,7 +62,7 @@ O("t45.9", "4 Aralık: Tan Matbaası", "Hüseyin Cahit Yalçın'ın “Kalkın E
 O("t45.11", "İki Profesörün Mektubu", "20 Aralık'ta Gürcü akademisyenler Canaşia ile Berdzenişvili'nin Sovyet gazetelerinde çıkan yazısı Ardahan, Artvin, Oltu, Tortum, İspir, Bayburt, Gümüşhane ve Giresun'a kadar Doğu Karadeniz'i “eski Gürcü toprağı” diye istedi.", [
     ("Basına belge ver, sesini yükselt.", sd(0.06) + sov(3) + bati(3), 12), ("Profesörlere profesörler cevap versin.", sov(1) + pp(20), 5)], SOVY)
 O("t45.12", "7 Ocak 1946: Demokrat Parti", "Bayar partinin kuruluş dilekçesini verdi. Genel başkan Bayar, kurucular Menderes, Köprülü, Koraltan. İlk gün “danışıklı dövüş” diyenler çoğunluktaydı, birkaç ayda teşkilatın yetişemediği kadar üye yazıldı.", [
-    ("Hayırlı olsun.", bayrak("t45_dp_kuruldu") + parti("democratic", "dp") + rejim(0.1) + pop("democratic", 0.08) + bati(4) + "hidden_effect = { country_event = { id = t45.156 days = 1 } }\n", 15),
+    ("Hayırlı olsun.", bayrak("t45_dp_kuruldu") + parti("democratic", "dp") + rejim(0.1) + pop("democratic", 0.05) + bati(4) + "hidden_effect = { country_event = { id = t45.156 days = 1 } }\n", 15),
     ("Dilekçeyi işleme koyma.", rejim(-0.25) + bati(-12) + ist(-0.08) + pop("democratic", 0.06) + subay(8) + bayrak("t45_dp_yasak"), 0)], P + "menderes_opposition", {
     "n": "Yeni parti yabancı bir şey önermedi: laiklik, milliyetçilik, devletin biraz geri çekilmesi. Asıl yenilik programda değil, köylünün ilk kez bir memurdan şikâyet edebileceği adres bulmasındaydı.",
     "k": "Programında altı ok duruyordu. Hangisinin süs, hangisinin temel olduğunu zaman gösterecek.",
