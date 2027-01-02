@@ -32,17 +32,7 @@ O("t45.2", "Dört İmza", "Celâl Bayar, Adnan Menderes, Fuad Köprülü ve Refi
     "t": "Takrir hürriyet diyor ama içeride yatan Türkçülerden bir satır bahsetmiyordu. Yine de kapıyı araladı; o kapıdan herkes geçecekti.",
     "s": "Egemenler kendi aralarında kavgaya tutuştu. Kavga büyükse, aradan işçinin de sesi sızabilirdi. Tan gazetesi bu yüzden sayfalarını dörtlere açtı."})
 
-O("t45.3", "On Yedinci Madde", "Çiftçiyi Topraklandırma Kanunu 11 Haziran'da kabul edildi. Kanunun on yedinci maddesi, topraksız köylünün ya da ortakçının işlediği araziden, sahibine belli bir bölüm bırakılarak toprak dağıtılmasına imkân veriyordu. Yurdun 37 ilinde yapılan ankete göre 61 bin aile tümüyle topraksız.", [
-    ("Kanun çıktı, uygulamayı zamana bırakalım.", ist(0.03) + pp(25), 12),
-    ("Kadastro ekipleri bu yaz köye insin.", gecim(-5) + ist(-0.05) + bayrak("t45_toprak_ciddi"), 4),
-    ("Tek madde: toprak işleyenin. Uran itiraz ederse etsin.", bayrak("t45_toprak_ciddi") + fikir_ekle("t45_toprak") + gecim(-8) + ist(-0.1) + pop("neutrality", -0.08) + pop("democratic", 0.04) + pp(-60), 1),
-    ("Yalnızca hazine toprağını dağıt.", gecim(-3) + ist(0.01), 8)], E_ + "peasant_revolt", {
-    "n": "Türkiye'de toprak boldu, kıt olan öküz, tohum ve sermayeydi. Kanunu geçirmek ilk iştir, uygulamak bambaşka bir iş. Kadastro memuru köye indiğinde onu kimin arabası karşılıyor, asıl ona bak.",
-    "k": "Toprak reformu Atatürk'ün 1937 Meclis konuşmasındaki vasiyetiydi: topraksız çiftçi bırakılmamalı. Onu kendi sıralarımızdaki ağalar boğdu.",
-    "m": "Jandarma dipçiğiyle vergi toplayan devlet birden köylünün dostu kesildi. Köylü tapudan önce bir gün rahat bırakılmak istiyordu.",
-    "t": "Köy, milletin ruh köküdür. Ona toprak vermek iyi; ruhunu Ankara'dan gönderilen broşürle değiştirmeye kalkmak başka.",
-    "s": "Ağanın partisi ağanın toprağını dağıtmaz. On yedinci maddenin altına imza atanların yarısı, maddenin uygulanmamasını da bekliyor."})
-
+# t45.3 (On Yedinci Madde) kalktı: oylama ve ilk emir icerik/irade.py'de, t45.7005
 O("t45.5", "Potsdam'dan Gelen Notlar", "Truman, Stalin ve Churchill, ardından Attlee. Boğazlar masaya geldi: Stalin üs istedi, Truman uluslararası su yollarında serbest geçiş önerdi. Karar çıkmadı; her devletin görüşünü Ankara'ya ayrıca bildirmesi kararlaştırıldı.", [
     ("En azından hâlâ konuşuyorlar.", sov(3), 10), ("Montrö'nün değişebileceğini, üssün olamayacağını bildir.", bati(4) + pp(-20), 10)], P + "the_montreux_convention")
 MKP_KUR = ack("mkp") + "hidden_effect = {\n" + gir(parti_ac("mkp") + "if = {\n\tlimit = {\n\t\tNOT = { has_country_flag = t45_yol_demirag }\n\t\tNOT = { has_country_flag = t45_dp_kuruldu }\n\t}\n" + gir(parti_adi("democratic", "muh2")) + "\n}\n") + "\n}\n"

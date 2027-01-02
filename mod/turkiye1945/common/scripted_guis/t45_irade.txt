@@ -1,0 +1,201 @@
+scripted_gui = {
+	t45_ir_etiket_gui = {
+		context_type = player_context
+		window_name = "t45_ir_etiket_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_ir_basladi
+			check_variable = { var = t45_ir_asama value = 5 compare = less_than }
+		}
+		effects = {
+			t45_ir_etiket_click = {
+				if = {
+					limit = { has_country_flag = t45_ir_acik }
+					clr_country_flag = t45_ir_acik
+					else = {
+						set_country_flag = t45_ir_acik
+						clr_country_flag = t45_kb_acik
+						clr_country_flag = t45_pr_acik
+						clr_country_flag = t45_di_acik
+						clr_country_flag = t45_cb_pano
+						t45_ir_gor = yes
+					}
+				}
+			}
+		}
+	}
+	t45_ir_gui = {
+		context_type = player_context
+		window_name = "t45_ir_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_ir_basladi
+			check_variable = { var = t45_ir_asama value = 5 compare = less_than }
+			has_country_flag = t45_ir_acik
+			NOT = { has_country_flag = t45_kb_acik }
+			NOT = { has_country_flag = t45_pr_acik }
+			NOT = { has_country_flag = t45_di_acik }
+		}
+		dynamic_lists = {
+			t45_ir_liste = {
+				array = t45_ir_sozler
+				value = t45_irs
+				index = t45_irsi
+				entry_container = "t45_ir_soz_satir"
+			}
+		}
+		effects = {
+			t45_ir_kapat_click = {
+				clr_country_flag = t45_ir_acik
+			}
+			t45_ir_dg_taviz_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_taviz = yes
+				}
+			}
+			t45_ir_dg_para_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_para = yes
+				}
+			}
+			t45_ir_dg_disiplin_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_disiplin = yes
+				}
+			}
+			t45_ir_dg_komisyon_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_komisyon = yes
+				}
+			}
+			t45_ir_dg_gundem_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_gundem = yes
+				}
+			}
+			t45_ir_dg_kredi_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_kredi = yes
+				}
+			}
+			t45_ir_dg_heyet_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_heyet = yes
+				}
+			}
+			t45_ir_dg_teftis_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_teftis = yes
+				}
+			}
+			t45_ir_dg_tahvil_click = {
+				clr_country_flag = t45_ir_acik
+				hidden_effect = {
+					t45_ir_bas_tahvil = yes
+				}
+			}
+		}
+		triggers = {
+			t45_ir_dg_taviz_visible = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+			}
+			t45_ir_dy_taviz_visible = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+			}
+			t45_ir_dg_taviz_click_enabled = {
+				t45_ir_dg_taviz = yes
+			}
+			t45_ir_dg_para_visible = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+			}
+			t45_ir_dy_para_visible = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+			}
+			t45_ir_dg_para_click_enabled = {
+				t45_ir_dg_para = yes
+			}
+			t45_ir_dg_disiplin_visible = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+				check_variable = { var = t45_ir_gun value = 1 compare = greater_than_or_equals }
+			}
+			t45_ir_dy_disiplin_visible = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+				check_variable = { var = t45_ir_gun value = 1 compare = greater_than_or_equals }
+			}
+			t45_ir_dg_disiplin_click_enabled = {
+				t45_ir_dg_disiplin = yes
+			}
+			t45_ir_dg_komisyon_visible = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+			}
+			t45_ir_dy_komisyon_visible = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+			}
+			t45_ir_dg_komisyon_click_enabled = {
+				t45_ir_dg_komisyon = yes
+			}
+			t45_ir_dg_gundem_visible = {
+				check_variable = { t45_ir_asama = 2 }
+				check_variable = { var = t45_ir_gun value = 1 compare = less_than }
+			}
+			t45_ir_dy_gundem_visible = {
+				check_variable = { t45_ir_asama = 2 }
+				check_variable = { var = t45_ir_gun value = 1 compare = less_than }
+			}
+			t45_ir_dg_gundem_click_enabled = {
+				t45_ir_dg_gundem = yes
+			}
+			t45_ir_dg_kredi_visible = {
+				check_variable = { t45_ir_asama = 3 }
+			}
+			t45_ir_dy_kredi_visible = {
+				check_variable = { t45_ir_asama = 3 }
+			}
+			t45_ir_dg_kredi_click_enabled = {
+				t45_ir_dg_kredi = yes
+			}
+			t45_ir_dg_heyet_visible = {
+				check_variable = { t45_ir_asama = 3 }
+			}
+			t45_ir_dy_heyet_visible = {
+				check_variable = { t45_ir_asama = 3 }
+			}
+			t45_ir_dg_heyet_click_enabled = {
+				t45_ir_dg_heyet = yes
+			}
+			t45_ir_dg_teftis_visible = {
+				check_variable = { t45_ir_asama = 3 }
+			}
+			t45_ir_dy_teftis_visible = {
+				check_variable = { t45_ir_asama = 3 }
+			}
+			t45_ir_dg_teftis_click_enabled = {
+				t45_ir_dg_teftis = yes
+			}
+			t45_ir_dg_tahvil_visible = {
+				check_variable = { t45_ir_asama = 3 }
+			}
+			t45_ir_dy_tahvil_visible = {
+				check_variable = { t45_ir_asama = 3 }
+			}
+			t45_ir_dg_tahvil_click_enabled = {
+				t45_ir_dg_tahvil = yes
+			}
+			t45_ir_sozyok_visible = {
+				check_variable = { t45_ir_sozler^num < 1 }
+			}
+		}
+	}
+}

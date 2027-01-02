@@ -122,7 +122,7 @@ EK["otobus"] = (
 
 
 konu("traktor", 6400, "1949.9.1", var_alt("t45_borc", 45), SANAYI,
- "1948'de Türkiye'de iki bine yakın traktör vardı, 1950'lerin ortasında kırk bini geçti. Döviz daralınca yedek parça bulunamadı, pek çok makine tarlada kaldı.",
+ "Türkiye'de 1948'de 1.756, 1955'te 40.282 traktör vardı. Yedek parça yokluğu, makineleşmeye o yıllarda en çok yöneltilen eleştirilerdendi.",
  ("Kırk Traktöre Bir Tamirci", "Ziraat müdürlüğünün yazısı: ilçeye bir yılda kırk traktör girdi, ilçede bir tamirci var. O da eskiden nalbanttı. Makineler değişik markadan, parçaları birbirine uymuyor. Müdür iki yol öneriyor. Ya ilçeye tamir kursu açılacak ve tek marka alınacak, ya da köylü istediği makineyi almaya devam edecek.\\n\\nMakineyi mi çoğaltacaksın, tamircisini mi?",
   [("Kurs açılsın, tek marka alınsın.", borc(2) + kurum(2) + pp(-20), 6), ("Köylü istediğini alsın. Hasat beklemez.", gecim(-2) + borc(3), 8)]),
  ("Kursun İlk Mezunları", "İki yıl önce açtırdığın tamir kursundan yüz yirmi kişi çıktı. Şimdi başka bir dertleri var: çoğu köyüne dönmedi, şehirde garaj açtı. Kaymakam köye dönene alet takımı verilmesini istiyor. Maliye, şehirdeki garajın da vergi verdiğini hatırlatıyor.\\n\\nUstalar nerede kalsın?",
@@ -161,7 +161,7 @@ konu("okul", 6410, "1949.6.15", var_ust("t45_kurum", 50), YAZI,
   [("Çift öğretim başlasın.", kurum(1) + gecim(-1), 7), ("Ek bina için ödenek.", borc(4) + kurum(3), 5), ("Tayinler durdurulsun.", kurum(-2) + pp(10), 4)]))
 
 konu("saglik", 6415, "1950.5.1", var_ust("t45_kr_hifzi", 50), YAZI,
- "Verem 1940'ların sonunda şehirlerde başlıca ölüm sebeplerindendi. Yeni ilaçlar, aşı ve dispanserlerle 1950'lerde ölümler hızla düştü.",
+ "1943-47 arasında beş büyük şehirde ölümlerin yüzde 13,5'i veremdendi. Aşı kampanyası 1953'te başladı, 1960'ta verem ölümü yüz binde 55'e inmişti.",
  ("Dispansere Sığmayan Sıra", "İl sağlık müdürü iki rakam yazmış: dispanserin günlük sırası yüz kırk, röntgen makinesinin günde çekebildiği film altmış. Bir seçim istiyor. Ya ikinci makine alınacak, ya da aynı parayla köyleri dolaşan bir aşı ekibi kurulacak.\\n\\nPara hastaya mı gidecek, hastalanmamış olana mı?",
   [("Aşı ekibi kurulsun.", kr("hifzi", 5) + borc(1), 6), ("İkinci röntgen alınsın.", borc(2) + ist(0.02) + kr("hifzi", 1), 6)]),
  ("Aşı Ekibinin Haritası", "Kurdurduğun aşı ekibi ilin yarısını bitirdi, hasta sayısı düşmeye başladı. Komşu iki il ekibi ödünç istiyor. Sağlık müdürü ise vermek istemiyor: işin yarısı duruyor, doktoru da tek.\\n\\nEkip nereye gidecek?",
@@ -174,7 +174,7 @@ konu("saglik", 6415, "1950.5.1", var_ust("t45_kr_hifzi", 50), YAZI,
   [("İlaca döviz önceliği.", borc(4) + kr("hifzi", 5), 7), ("Karaborsaya baskın.", kurum(1) + ist(-0.01) + gecim(-1), 5), ("İllere kendi alımını serbest bırak.", kr("hifzi", 1) + gecim(2), 4)]))
 
 konu("silo", 6420, "1950.10.1", var_ust("t45_kr_tmo", 48), SANAYI,
- "Ofis 1950'lerin başındaki bol hasatlarda buğdayı açıkta yığmak zorunda kaldı. Türkiye 1953'te buğday satan büyük ülkelerdendi, 1954'teki kötü hasattan sonra yeniden buğday aldı.",
+ "Türkiye 1950'lerin başındaki bol hasatlarda buğday sattı, 1954 kuraklığından sonra yeniden buğday aldı. Ofis 1938'de kurulmuştu.",
  ("Açıkta Duran Buğday", "Hasat beklenenden iyi. Ofis'in ambarı on beş bin ton alıyor, istasyona yirmi üç bin ton geldi. Fazlası muşamba altında. Meteoroloji on gün sonra yağmur bildirdi. Dışarıdan bir alıcı düşük fiyat veriyor, ama malı hemen kaldıracak.\\n\\nBuğday satılacak mı, saklanacak mı?",
   [("Sakla. Yeni ambar yapılsın.", borc(3) + kr("tmo", 4), 6), ("Hemen sat.", borc(-4) + kr("tmo", -2), 7), ("Köylüde kalsın, bedeli ödensin.", borc(2) + gecim(-3), 4)]),
  ("Dolu Ambarın Hesabı", "Yaptırdığın ambarlar dolu, içindeki buğday iki yıllık. Ofis müdürü ikiye bölünmüş: kötü bir yıl gelirse bu buğday ülkeyi kurtarır, gelmezse böcek yer. Değirmenciler ucuza almaya hazır.\\n\\nYedek ne kadar tutulacak?",
@@ -213,7 +213,7 @@ konu("tapu", 6430, "1950.12.1", var_alt("t45_sehir", 45), YAZI,
   [("Bahara kalsın, yer bulunsun.", sehir(-2) + borc(2) + kurum(-1), 7), ("Karar uygulanır.", kurum(1) + sehir(-2) + ist(-0.03), 3), ("Arsayı devlet satın alsın.", sehir(-4) + borc(4), 5)]))
 
 konu("fabrika", 6435, "1951.2.1", var_alt("t45_hard", 45), SANAYI,
- "İşçi sendikaları 1947 kanunuyla kuruldu, grev hakkı ise 1963'e kadar tanınmadı. Ücret anlaşmazlıklarına il hakem kurulları bakıyordu.",
+ "Sendikalar 1947 kanunuyla yasal dayanak buldu, grev yasak kaldı. Hakkı 1961 Anayasası tanıdı, 1963 kanunu düzenledi. Anlaşmazlıklara hakem kurulları bakıyordu.",
  ("Gece Vardiyasının Servisi", "Dokuma fabrikasının gece vardiyası saat on birde çıkıyor, son otobüs on buçukta. Kadın işçiler altı kilometreyi topluca yürüyor. Sendika servis istedi. Müdürün cevabı kısa: bir servise izin verirsem bütün fabrikalar ister.\\n\\nÇalışma Bakanlığı ne diyecek?",
   [("Servis bütün fabrikalarda zorunlu olsun.", ist(0.02) + borc(1) + gecim(-2), 6), ("Her fabrika kendi işçisiyle anlaşsın.", kurum(1) + gecim(1), 6)]),
  ("Zorunlu Servisin Faturası", "Zorunlu kıldığın servis yerleşti, geceleyin işe gelmeyen azaldı. Küçük atölyeler ise dert yanıyor: on işçiye otobüs tutulmuyor. Birkaçı kadınları gündüze almış, birkaçı işten çıkarmış.\\n\\nKüçük işyeri için ne yapılacak?",
@@ -226,7 +226,7 @@ konu("fabrika", 6435, "1951.2.1", var_alt("t45_hard", 45), SANAYI,
   [("Zam fiyat artışı kadar olsun.", gecim(-4) + borc(3), 7), ("Yarısı zam, yarısı ucuz kumaş ve kömür.", gecim(-3) + kr("sumer", -3), 6), ("Talep reddedilsin.", gecim(3) + ist(-0.02) + borc(-1), 3)]))
 
 konu("baraj", 6440, "1952.3.1", var_ust("t45_kurum", 48), YAZI,
- "1950'lerde Sarıyar, Seyhan, Hirfanlı ve Demirköprü barajları yapıldı. Göl alanında kalan köylerin halkı parayla ya da toprakla başka yere yerleşti.",
+ "Sarıyar ve Seyhan barajları 1956'da hizmete girdi. Baraj gölü altında kalan köylerin halkı yerinden taşındı.",
  ("Suyun Altında Kalacak Köy", "Baraj gölünün haritasında üç köy var. Halkın önüne iki yol konacak: toprağının bedelini almak ya da devletin göstereceği yere taşınmak. Gösterilecek yer iki gün uzakta. Köylüler üçüncü bir şey soruyor: mezarlık ne olacak?\\n\\nYerleşim nasıl yapılacak?",
   [("Yeni köy kurulsun, mezarlar da taşınsın.", borc(4) + ist(0.02) + kurum(2), 6), ("Bedeli peşin ödensin.", borc(2) + gecim(-1), 7)]),
  ("Yeni Köyün İlk Yazı", "Kurdurduğun yeni köyde evler sağlam, tarla zayıf çıktı. Hanelerin üçte biri eski yerine yakın bir kıyıya dönmüş, kulübe yapmış. Su İşleri kıyının sulama alanı olduğunu söylüyor.\\n\\nDönenlere ne denecek?",
@@ -239,7 +239,7 @@ konu("baraj", 6440, "1952.3.1", var_ust("t45_kurum", 48), YAZI,
   [("Sürsün, zemin yeniden incelensin.", borc(5) + kurum(2), 7), ("Dursun. Küçük sulamalar bitsin.", gecim(-3) + kurum(1) + ist(-0.01), 5), ("Sürsün, hesap sorulmasın.", borc(4) + kurum(-3) + pp(20), 3)]))
 
 konu("basin", 6445, "1951.10.1", "power_balance_value = { id = t45_rejim value > 0 }\n", MECLIS,
- "Resmî ilan, küçük gazetelerin başlıca geliriydi. İlanın hangi gazeteye verileceği uzun süre hükümetlerin elinde bir ödül ve ceza aracı oldu; Basın İlan Kurumu 1961'de kuruldu.",
+ "Resmî ilanla ayakta tutulan gazetelere “besleme” denirdi. Dağıtımdaki haksızlığı gidermek için Basın İlan Kurumu 1961'de kuruldu.",
  ("İlanı Kesilen Gazete", "Bir ilin iki gazetesi var. Valilik resmî ilanı altı aydır yalnız birine veriyor, öteki kapanmak üzere. Vali gerekçesini yazmış: o gazete her gün belediyenin çöpünü yazıyor. Çöpü kimse yalanlamıyor.\\n\\nİlan nasıl dağıtılacak?",
   [("Satışına göre, ikisine de.", kurum(3) + rejim(0.03) + pp(-20), 6), ("Takdir valinindir.", rejim(-0.03) + kurum(-2) + pp(20), 6)]),
  ("Tiraj Beyanı", "İlanı satışa göre dağıttırmıştın. Beyanlar geldi: ilin iki gazetesi toplam dokuz bin satıyor, ilde okur yazar sayısı on bir bin. Biri fazla söylüyor, belki ikisi de.\\n\\nBeyanı kim denetleyecek?",
@@ -265,7 +265,7 @@ konu("dogu", 6450, "1951.4.1", var_alt("t45_dogu", 40), YAZI,
   [("Köprü yapılsın, sorguyu yapan görevden alınsın.", dogu(-6) + borc(2) + pp(-30), 6), ("Köprü yapılsın, öteki iş kapansın.", dogu(-2) + borc(2), 6), ("Asayiş işine karışılmaz.", dogu(5) + pp(15), 3)]))
 
 konu("sahne", 6455, "1949.8.1", var_ust("t45_itibar", 40), MEYDAN,
- "Devlet Tiyatroları 1949 kanunuyla kuruldu, 1950'lerde turneler ve yeni sahnelerle Ankara dışına çıktı. Aynı yıllarda yılda elliyi aşan yerli film çevrildi, açık hava sineması mahalleye yayıldı.",
+ "Devlet Tiyatroları 1949 kanunuyla kuruldu. 1948'de yerli filmin vergisi yabancı filminkinin çok altına indirilince yerli film sayısı arttı.",
  ("Turne Kamyonu", "Devlet tiyatrosu yaz turnesi için bir kamyon ve on iki şehirlik ödenek istiyor. Sinemacılar aynı ay vergi indirimi istedi: bilet vergisi düşerse her mahalleye perde kurulur. Kasada birine yetecek para var.\\n\\nPara tiyatroya mı, perdeye mi?",
   [("Turneye.", itibar(3) + borc(1), 6), ("Sinema vergisine.", gecim(-2) + itibar(1) + borc(1), 6)]),
  ("On Üçüncü Şehir", "Turne iki yazdır on iki şehre gidiyor. Gidilmeyen şehirlerden dördü kendi salonunu yaptı ve oyuncu istiyor. Tiyatronun kadrosu yetmez, yerli heveslileri yetiştirmek gerekir.\\n\\nYerleşik sahne kurulacak mı?",
@@ -291,7 +291,7 @@ konu("memur", 6460, "1952.9.1", var_alt("t45_hard", 42), YAZI,
   [("Yasak kalsın, maaş düzelsin.", borc(4) + gecim(-3) + kurum(2), 6), ("Mesai dışında serbest.", gecim(-2) + kurum(-2), 6), ("Uygulansın.", gecim(3) + kurum(1) + subay(2), 3)]))
 
 konu("orman", 6465, "1951.8.1", var_ust("t45_kurum", 46), YAZI,
- "1950 affı orman suçlarını bağışladı, 1956'da yeni Orman Kanunu çıktı. Tarla açma, kaçak kesim ve yangın orman idaresinin başlıca derdiydi.",
+ "1950'de bazı özel ve köy ormanları sahiplerine geri verildi, 1956'da yeni Orman Kanunu çıktı. Tarla açma, kaçak kesim ve yangın idarenin eski dertleriydi.",
  ("Orman Kenarındaki Köy", "Orman idaresi bir köyün tamamını mahkemeye vermiş: kırk dokuz hane, kırk dokuz kaçak kesim davası. Köyün tarlası yok, kışı eksi yirmi. İdare davayı geri çekerse komşu köyler de baltaya sarılır.\\n\\nDavalar ne olacak?",
   [("Dava düşsün, köy ormanda ücretle çalışsın.", gecim(-3) + borc(2) + kurum(1), 7), ("Dava sürsün.", kurum(2) + gecim(2) + ist(-0.01), 4)]),
  ("Ormanda Çalışan Köy", "Davasını düşürdüğün köy iki yıldır ormanda ücretli çalışıyor, kaçak kesim bitti. Şimdi kestikleri odunu kendileri satmak istiyorlar. İdare tek satıcı olmaktan vazgeçmek niyetinde değil.\\n\\nKooperatife izin verilecek mi?",

@@ -3,7 +3,10 @@ t45_surec_ay = {
 	t45_acilis_ay = yes
 	if = {
 		limit = {
-			has_idea = t45_toprak
+			OR = {
+				has_idea = t45_toprak
+				has_country_flag = t45_ir_tapu
+			}
 			check_variable = { var = t45_acik value = 2 compare = less_than }
 			NOT = { has_country_flag = t45_sr_toprak }
 		}

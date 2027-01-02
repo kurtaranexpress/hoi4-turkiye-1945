@@ -138,6 +138,9 @@ for y, a in dosya.items():
             if not re.fullmatch(r"\d+|[A-Z]{3}|t45_\w+", k) and k not in bil: hata(y, "bilinmeyen anahtar", k, "<", "/".join(map(str, t[-3:])))
 for f, y in bayrakH.items():
     if f not in bayrakS and "/00_" not in str(y) and "/TUR_" not in str(y): hata("hiç verilmeyen bayrak", f, y)   # oyundan üretilen kategori dosyaları oyunun kendi bayraklarını sorar
+_m = {f: f.read_text("utf-8-sig", errors="ignore") for f in MOD.rglob("*") if f.suffix in (".txt", ".gui", ".yml")}   # metinde çağrılıp hiç tanımlanmayan GetT45… parçası oyunda boş çıkar
+_t = set(re.findall(r"name = (GetT45\w+)", "".join(m for f, m in _m.items() if "scripted_localisation" in str(f))))
+for g in sorted(set(re.findall(r"\[(?:\w+\.)*(GetT45\w+)\]", "".join(_m.values()))) - _t): hata("tanımsız metin parçası", g)
 for f in bayrakS - set(bayrakH):
     if not f.startswith("t45_rol_"): hata("verilip hiç okunmayan bayrak", f)
 # Her durumda en az bir geçerli seçenek var mı? Koşul atomlarının bütün birleşimleri denenir.

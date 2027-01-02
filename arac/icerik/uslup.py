@@ -120,11 +120,6 @@ U = {
                 "3. Montrö yeniden yazılmalı." + P +
                 "Büyükelçi toprak konusunu görüşmeyeceğini bildirdi. Talimat bekliyor." + P +
                 "Not: görüşme duyurulmadı. Ekmek karneyle, ordu silah altında; halk terhisi bekliyor.",
-    "t45_e3_d": "TÜRKİYE BÜYÜK MİLLET MECLİSİ. Zabıt özeti, 11 Haziran 1945." + P +
-                "Çiftçiyi Topraklandırma Kanunu 345 oyla kabul edildi. Görüşmeler kıştan beri sürüyordu." + P +
-                "En çok tartışılan: on yedinci madde. Ortakçının, kiracının, tarım işçisinin işlediği toprak, sahibine belli bir pay bırakılarak kendisine verilebilecek. Aleyhte en çok söz alanlar, kendileri toprak sahibi olan mebuslar." + P +
-                "Dayanak: otuz yedi ilde yapılan anket; altmış bir bin aile büsbütün topraksız." + P +
-                "Kanunda ayrıca öküz, saban, tohumluk ve hasada kadar kredi verilmesi yazılı. Bunların bütçedeki karşılığı gösterilmemiştir.",
     "t45_e5_d": "HARİCİYE VEKÂLETİ. Potsdam Konferansı hakkında derlenen bilgi." + P +
                 "Türkiye davetli değildi; gündemdeydi." + P +
                 "Sovyetler Birliği (Stalin): Kars ile Ardahan, Boğazlar'da üs." + S +

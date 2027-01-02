@@ -1163,12 +1163,7 @@ focus_tree = {
 			}
 			add_ideas = t45_toprak
 			add_stability = -0.05
-			custom_effect_tooltip = t45_gecim_m6_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -6 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
+			hidden_effect = { t45_ir_yukaridan = yes }
 		}
 	}
 	focus = {
@@ -2228,13 +2223,14 @@ focus_tree = {
 				clamp_variable = { var = t45_ulku min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			custom_effect_tooltip = t45_gecim_m15_tt
+			custom_effect_tooltip = t45_gecim_m8_tt
 			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -15 }
+				add_to_variable = { var = t45_hard value = -8 }
 				clamp_variable = { var = t45_hard min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
 			add_ideas = t45_toprak
+			hidden_effect = { t45_ir_yukaridan = yes }
 		}
 	}
 	focus = {
@@ -3035,13 +3031,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = t45_gecim_m4_tt
+			add_political_power = 30
+			custom_effect_tooltip = t45_kurum_p1_tt
 			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -4 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
+				add_to_variable = { var = t45_kurum value = 1 }
+				clamp_variable = { var = t45_kurum min = 0 max = 100 }
 				t45_gecim_yansit = yes
 			}
-			add_political_power = 30
+			custom_effect_tooltip = t45_ir_hazirlik_tt
+			hidden_effect = { t45_ir_hazirlik = yes }
 		}
 	}
 	focus = {
@@ -3053,26 +3051,22 @@ focus_tree = {
 		prerequisite = { focus = T45_ciftciyi_topraklandirma }
 		mutually_exclusive = { focus = T45_buyuk_ciftlik }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = t45_ir_kanun_var_tt
+				has_country_flag = t45_ir_gecti
+				check_variable = { t45_ir_kapsam = 3 }
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			if = {
-				limit = { has_country_flag = t45_toprak_ciddi }
-				custom_effect_tooltip = t45_gecim_m5_tt
-				hidden_effect = {
-					add_to_variable = { var = t45_hard value = -5 }
-					clamp_variable = { var = t45_hard min = 0 max = 100 }
-					t45_gecim_yansit = yes
-				}
-			}
 			add_ideas = t45_toprak
-			custom_effect_tooltip = t45_gecim_m8_tt
-			hidden_effect = {
-				add_to_variable = { var = t45_hard value = -8 }
-				clamp_variable = { var = t45_hard min = 0 max = 100 }
-				t45_gecim_yansit = yes
-			}
 			add_stability = -0.05
 			add_popularity = { ideology = democratic popularity = 0.03 }
+			custom_effect_tooltip = t45_ir_onyedi_tt
+			hidden_effect = { t45_ir_onyedi = yes }
 		}
 	}
 	focus = {
