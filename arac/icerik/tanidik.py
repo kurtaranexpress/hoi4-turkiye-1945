@@ -6,6 +6,7 @@ Metinde adı geçen kişi danışman adayı olur (tanisma.py). Kimlikler 2200-22
 import dsl
 from dsl import *
 from icerik.temel import _DEM, _TEK, _NKOM, _NFAS, _b, _nb, ARA
+from icerik.odaklar import kur
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT
 from icerik.dert import vu, va, dogu, azinlik
 from icerik.surec import S_M, T
@@ -13,6 +14,8 @@ R = lambda a: "GFX_t45_olay_" + a
 KUR = "\\n\\n§g(Sahne kurgudur.)§!"
 UST = _NFAS + _NKOM
 BAY_ = _DEM + _b("t45_bayar_secildi")
+def ac_(k): return kur(k)
+CMP_KUR = ac_("cmp") + "clr_country_flag = t45_pt_mp\n"
 def kar(no, bas, son, kosul_, baslik, metin, sec, resim, nt=None):
     O(f"t45.{no}", baslik, metin + KUR, sec, resim, nt)
     y = lambda s: f"{s[:4]}.{int(s[5:7])}.1"
@@ -88,7 +91,7 @@ kar(2217, "1953-05", "1954-01", UST, "Beş Yüz Yıl, Tek Gün", "Fethin beş y�
     "n": "Hükümet 29 Mayıs 1953 kutlamalarına, Yunanistan gücenmesin diye resmen katılmadı; bir yıl önce Yunanistan'la birlikte NATO'ya girilmiş, Balkan ittifakı görüşülüyordu. Fetih, dış politikaya göre büyüyüp küçülen bir yıldönümü oldu.",
     "m": "Kendi fethinden utanan bir tören. Boş sandalyeleri herkes saydı."})
 kar(2218, "1953-07", "1954-03", BAY_, "Tabela Sökülürken", "Millet Partisi'nin kapısında üç memur. Merdiveni, çekiçi, bir de mahkeme kâğıdını getirmişler. Kurucularından Enis Akaygen eski elçi; tabelayı kendisi indirdi, vidaları cebine koydu. Yoldan geçen biri sordu: “Taşınıyor musunuz?” Elçi biraz düşündü: “Evet. Adres henüz belli değil.”", [
-    ("Kararı durdur. Parti sandıkta yargılanır.", kurum(5) + rejim(0.06) + pp(-50), 3), ("Mahkemenin işi.", kurum(-2) + pp(20), 7), ("Aynı gün başka adla kurulabilsin.", kurum(1) + pp(-10), 4)], R("ulusmeclis"), {
+    ("Kararı durdur. Parti sandıkta yargılanır.", kurum(5) + rejim(0.06) + pp(-50), 3), ("Mahkemenin işi.", CMP_KUR + kurum(-2) + pp(20), 7), ("Aynı gün başka adla kurulabilsin.", CMP_KUR + kurum(1) + pp(-10), 4)], R("ulusmeclis"), {
     "n": "Millet Partisi'nin faaliyeti Temmuz 1953'te durduruldu, parti Ocak 1954'te kapatıldı. Aynı kadro birkaç hafta sonra Cumhuriyetçi Millet Partisi'ni kurdu. Kapatılan parti gider, seçmeni kalır."})
 kar(2219, "1953-11", "1954-06", UST, "Son Odanın Anahtarı", "Naaş kasımda Anıttepe'ye taşındı. Hasan Rıza Soyak törende arka sırada. Dolmabahçe'deki odada saatin durdurulduğu dakikayı o hatırlıyor; on beş yıl yanında tuttuğu hesap defterinde Atatürk'ün bakkal borcu bile var. Genç bir memur defterin müzeye verilmesini istedi. Soyak sordu: “Hangi müzeye? Hepsini okuyacak mısınız?”", [
     ("Olduğu gibi yayımlansın.", kurum(2) + itibar(2), 5), ("Müzeye konsun, camın arkasına.", ist(0.02), 6), ("Borç sayfası çıkarılsın.", pp(15) + kurum(-1), 4)], R("etnografya"), {
@@ -99,7 +102,7 @@ kar(2220, "1954-06", "1955-02", BAY_, "Trabzon'un Ayıbı", "Faik Ahmet Barutçu
     ("Muhalefet azsa söz süresi uzasın.", kurum(3) + rejim(0.04) + pp(-30), 4), ("Az oy, az söz.", pp(30) + kurum(-3), 6), ("Barutçu'yu bir komisyona çağır.", kurum(2) + pp(-10), 4)], R("meclisbahce"), {
     "n": "1954'te CHP yüzde otuz beşi aşan oyla otuz bir sandalye aldı. Seçim sistemini vaktiyle CHP korumuştu. Barutçu'nun günlükleri dönemin en açık sözlü kaynaklarından biridir."})
 kar(2221, "1954-11", "1955-10", UST, "Yirmi Dokuz Ekim'de Bir Dilekçe", "Kıvılcımlı partisini Cumhuriyet Bayramı'nda kurdu: Vatan Partisi. Dilekçeyi alan memur tatil günü çalıştığı için zaten kızgın. Aynı hafta Azra Erhat çalıştığı gazetenin köşesinde Homeros çeviriyor: bir öfke destanı. Çeviriyi düzelten arkadaşı sordu: “Aşil haklı mı?” Erhat: “Haklı. Ama surun önünde herkes haklı.”", [
-    ("Dilekçe usulüne uygunsa işleme koy.", kurum(3) + pop("communism", 0.01) + bati(-1), 5), ("Koy, ama kapısına bir bekçi.", kurum(-1) + pp(10), 6), ("Tatil günü dilekçe olmaz.", kurum(-2) + pp(20), 4)], R("gazeteci"), {
+    ("Dilekçe usulüne uygunsa işleme koy.", ac_("vatan") + kurum(3) + pop("communism", 0.01) + bati(-1), 5), ("Koy, ama kapısına bir bekçi.", ac_("vatan") + kurum(-1) + pp(10), 6), ("Tatil günü dilekçe olmaz.", kurum(-2) + pp(20), 4)], R("gazeteci"), {
     "n": "Vatan Partisi 29 Ekim 1954'te kuruldu, 1957 sonunda kapatıldı, yöneticileri tutuklandı. Azra Erhat 1948'de üniversiteden çıkarılan kadronun genç asistanıydı; İlyada'yı şair A. Kadir'le birlikte çevirdi, ilk cilt 1958'de çıktı."})
 kar(2222, "1954-12", "1956-03", UST, "Yerden Kalkamayan Uçaklar", "Vecihi Hürkuş devletin hurdaya ayırdığı uçakları satın aldı, kendi şirketini kurdu. Hürkuş Hava Yolları'nın bütün filosu bir hangarda; yedek parça yok, sigorta yok, pilot kendisi. Sivil Havacılık Dairesi dosyayı geri gönderdi: “Kanatçık belgesi eksik.” Hürkuş altmışına gelmiş. İlk uçağını yaptığında ceza almıştı, izinsiz uçtu diye.", [
     ("Parça ver, denetle, uçsun.", borc(1) + itibar(3) + pp(-25) + eger("t45_thk_siparis", borc(-2) + gecim(-1)), 5), ("Köy ilaçlaması için kirala.", gecim(-2) + borc(1), 5), ("Belge tamam olmadan uçmaz.", kurum(1) + itibar(-2), 6)], R("vecihi14"), {
@@ -112,7 +115,7 @@ kar(2224, "1955-07", "1956-03", UST, "Altı Yıl Önceki Notlar", "Hasene Ilgaz 
     ("Adaya asker değil, önce öğretmen ve kitap.", itibar(3) + bati(1) + pp(-20), 5), ("Ilgaz'ı heyete al.", kurum(2) + itibar(1), 4), ("Kitabı Londra'ya gönder, konferansta lazım.", bati(2) + pp(10) + eger("t45_kibris_erken", itibar(3)), 5)], R("lefkosa"), {
     "n": "Ilgaz CHP'nin ilk kadın milletvekillerinden sonraki kuşaktandı, Kıbrıs Notları 1949'da yayımlandı. 1955'e kadar Ankara'nın resmî cümlesi “Kıbrıs diye bir meselemiz yok” idi."})
 kar(2225, "1955-12", "1956-09", BAY_ + _nb("t45_fren_ispat"), "On Dokuz Boş Sandalye", "Sandalyeler bir gecede boşaldı. Fevzi Lütfi Karaosmanoğlu, partiyi Ege'de kuran adam, şimdi aynı Ege'de ayrılanların başında. Fethi Çelikbaş rakamları, Karaosmanoğlu insanları sayıyor. İstedikleri tek cümlelik bir kanundu: gazeteci yazdığını ispat edebilsin. Grupta biri bağırdı: “Trenden atlayan bir daha binemez.” Karaosmanoğlu: “Makas nerede, onu soruyoruz.”", [
-    ("İspat hakkını kanuna koy. Dönmek isteyen dönsün.", kurum(6) + rejim(0.08) + pp(-60), 3), ("Gitsinler. Yerleri dolar.", pp(30) + kurum(-4) + pop("democratic", -0.03), 7), ("Grup kararını gevşet, kanunu beklet.", kurum(1) + pp(-15), 5)], R("p_fevzi_lutfi_karaosmanoglu"), {
+    ("İspat hakkını kanuna koy. Dönmek isteyen dönsün.", kurum(6) + rejim(0.08) + pp(-60), 3), ("Gitsinler. Yerleri dolar.", ac_("hp") + pp(30) + kurum(-4) + pop("democratic", -0.03), 7), ("Grup kararını gevşet, kanunu beklet.", ac_("hp") + kurum(1) + pp(-15), 5)], R("p_fevzi_lutfi_karaosmanoglu"), {
     "n": "İspat hakkı teklifini verenlerin bir kısmı DP'den atıldı, ötekiler ayrıldı; 20 Aralık 1955'te Hürriyet Partisi kuruldu. İçlerindeki iktisatçı ve hukukçular, partinin kendi kendini düzeltme ihtimaliydi.",
     "k": "1946'da “Hürriyet Misakı” yazan parti, 1955'te bir ispat cümlesini kaldıramadı."})
 kar(2226, "1956-03", "1957-02", UST, "Müftünün İlmihali", "İstanbul Müftüsü Ömer Nasuhi Bilmen ilmihalinin yeni baskısı için matbaaya geldi. Matbaacı daha ucuz kâğıt önerdi: döviz yok. Aynı matbaada yan makinede bir piyango afişi basılıyor. Bilmen afişe baktı, makineye baktı: “Mürekkep aynı mürekkep,” dedi, “kâğıdı iyi olsun.”", [
@@ -137,5 +140,5 @@ kar(2231, "1950-06", "1951-03", BAY_, "Cübbe Askıda", "Halil Özyörük yedi y
     ("Hâkimi bakan emekli edemesin, kanuna yaz.", kurum(6) + rejim(0.05) + pp(-45), 3), ("Özyörük'e güveniyoruz.", kurum(1) + pp(10), 7), ("Yetki bizde kalsın, lazım olur.", pp(30) + kurum(-4), 6)], R("sayistay"), {
     "n": "1950 seçimi yargıç denetiminde yapılan ilk genel seçimdi. Yargıtay Başkanı Özyörük kazanan partiden milletvekili ve bakan oldu. Aynı iktidar sonraki yıllarda hâkimleri emekliye ayırma yetkisini genişletti."})
 kar(2232, "1952-06", "1953-04", UST, "Köylünün Partisi", "Remzi Oğuz Arık arkeolog: Anadolu'yu önce kazdı, sonra yazdı, şimdi partisini kuruyor. Adı Türkiye Köylü Partisi. İlk toplantıda bir köylü el kaldırdı: “Hocam, tüzükte gübre var mı?” Arık “Anadolu var” dedi. Köylü oturdu, sonra yine kalktı: “Anadolu'da gübre yok da hocam.” Arık kalemi aldı, tüzüğe bir madde ekledi.", [
-    ("Köy kooperatifine kredi. Rakip bile olsa haklı.", gecim(-3) + borc(2) + pp(-15), 5), ("Gübreyi biz verelim, sözü de biz alalım.", gecim(-1) + borc(2) + pp(15), 6), ("Küçük parti, geçer.", pp(10) + gecim(1), 5)], R("koykadin"), {
+    ("Köy kooperatifine kredi. Rakip bile olsa haklı.", ac_("koylu") + gecim(-3) + borc(2) + pp(-15), 5), ("Gübreyi biz verelim, sözü de biz alalım.", ac_("koylu") + gecim(-1) + borc(2) + pp(15), 6), ("Küçük parti, geçer.", ac_("koylu") + pp(10) + gecim(1), 5)], R("koykadin"), {
     "n": "Türkiye Köylü Partisi 1952'de kuruldu. Arık 3 Nisan 1954'te, seçimden bir ay önce uçak kazasında öldü. Partisi sonra Bölükbaşı'nın partisiyle birleşti ve Cumhuriyetçi Köylü Millet Partisi adını aldı; aynı tabela 1960'larda bambaşka ellere geçecekti."})

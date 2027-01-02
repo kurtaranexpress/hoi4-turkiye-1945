@@ -153,7 +153,7 @@ sahne(2150, "Kadro'nun İki Yazarı", "1957.11.5", "1958.7.1", DPH,
        ("Kâğıt ve resmî ilan musluğu bizde. Kıs.", rejim(-0.05) + kurum(-2) + pp(20), 8)], YAZI,
       "Yakup Kadri 1957'de Ulus'un başyazarı oldu, Burhan Belge aynı yıl Demokrat Parti'den Meclis'e girdi. Kadro'yu 1932'de birlikte çıkarmışlardı.")
 
-sahne(2151, "Ortak Liste", "1957.7.1", "1957.10.20", DPH,
+sahne(2151, "Ortak Liste", "1957.7.1", "1957.10.20", DPH + _b("t45_pt_hp") + _b("t45_pt_cmp"),
       "Muhalefet ilk kez aynı masada. Halk Partisi, Cumhuriyetçi Millet Partisi ve iki yıl önce ispat hakkı yüzünden senin partinden kopanların kurduğu Hürriyet Partisi ortak listeyi konuşuyor. Hürriyet'in başında Fevzi Lütfi Karaosmanoğlu var, yanında Fethi Çelikbaş; ikisi de dün senin sıralarında oturuyordu." + PR +
       "Çoğunluk usulünde bir ilde bir oy fazla alan bütün sandalyeleri alır. Üçü birleşirse hesap değişir. Grup senden bir kanun istiyor: ortak liste yasak, parti değiştiren aday olamaz.",
       [("Kanun çıksın. Ortak liste yasak.", rejim(-0.06) + kurum(-3) + pp(30), 10),
@@ -169,12 +169,12 @@ sahne(2152, "Grev Sözü", "1957.4.1", "1958.1.1", _NKOM + _NFAS + NU_ + CUNTASI
        ("Söz sözdür, ama zamanı değil.", pp(15) + gecim(1), 8)], SANAYI,
       "Grev hakkı seçim programlarına 1950'de girdi, anayasaya 1961'de, kanuna 1963'te. Demirsoy 1960'tan ölümüne dek Türk-İş'in genel başkanıydı.")
 
-sahne(2153, "Eyüp Nutku", "1957.11.1", "1958.5.1", _NKOM + _NFAS + NU_ + CUNTASIZ + _nb("t45_sol_yasal"),
+sahne(2153, "Eyüp Nutku", "1957.11.1", "1958.5.1", _NKOM + _NFAS + NU_ + CUNTASIZ + _nb("t45_sol_yasal") + _b("t45_pt_vatan"),
       "Dr. Hikmet Kıvılcımlı yirmi yılı aşan mahpusluktan sonra 1954'te yasal bir parti kurdu: Vatan Partisi. Tüzüğü savcılıktan geçti; üyeleri tütün deposundan, tersaneden. Aralarında Kavala doğumlu tütün işçisi Zehra Kosova da var. Seçim günlerinde Eyüp'te konuştu; dinleyen azdı, not tutan çoktu." + PR +
       "Emniyetin önerisi hazır: partiyi kapatmaya gerek yok, yöneticileri toplamak yeter. Dosyada nutkun metni var, suçun adı henüz yok.",
       [("Yasal partinin nutku suç olmaz. Dosya kapansın.", rejim(0.04) + kurum(2) + pp(-15), 5),
        ("İzlensin, dokunulmasın.", kurum(1), 8),
-       ("Toplayın.", rejim(-0.04) + kurum(-2) + pp(15), 10)], MEYDAN,
+       ("Toplayın.", "clr_country_flag = t45_pt_vatan\n" + rejim(-0.04) + kurum(-2) + pp(15), 10)], MEYDAN,
       "Kıvılcımlı ve arkadaşları Eyüp konuşmasından sonra tutuklandı, iki yıla yakın yargılandı. Parti bir daha toparlanamadı.")
 
 # ---------------------------------------------------------------- 1958

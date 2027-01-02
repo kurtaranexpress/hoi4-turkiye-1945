@@ -5,6 +5,7 @@ Demirağ zinciri: Karataş ve Solak 2023 (dergipark 3197986), Öztürk 2014 (der
 import dsl
 from dsl import *
 from icerik.temel import _b, _nb, _TEK, _NKOM, _NFAS
+from icerik.odaklar import kur
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT
 from icerik.dert import vu, va, metin, OL, dogu, azinlik
 from icerik.surec import S_M, miras, kr, K, surec, iz
@@ -107,7 +108,7 @@ aday("ic", 4, "Fevzi Lütfi Karaosmanoğlu", "Manisalı demokrat. Muhalefetteyke
   ("Muhalefetteki Defter", "Karaosmanoğlu kabineye eski defterini getirdi. Sayfa üç: “Partizan valiye hayır.” Masada yedi yeni vali, yedisi de partiden. Defter masada açık kaldı, kimse sayfayı çevirmeye cesaret edemedi.", [("Yediden beşini geri yolla.", kurum(4) + pop("democratic", -0.02) + pp(-40), 3, 4), ("Defteri kapat.", pp(50) + kurum(-3), -3, 7), ("Sayfa dördü oku.", kurum(2) + pp(-20), 2, 4)], MEC),
   ("İspat Hakkı", "Gazeteci bir bakanın yolsuzluğunu yazdı, belgesi var. Kanun belgeyi dinlemiyor, yalnız hakareti dinliyor. Karaosmanoğlu teklif etti: belgesi olan ispat etsin. Salonda iki kişi öksürdü, aynı iki kişi, aynı bakanlık.", [("Kanunu değiştir.", kurum(6) + rejim(0.07) + pp(-60), 4, 3), ("Komisyona gönder.", pp(10), 0, 6), ("Gazeteciyi yargıla.", rejim(-0.07) + kurum(-3) + pop("democratic", 0.01), -3, 5)], E_ + "journalists_speech")],
   ("Kapanmayan Defter", "İspat hakkı kanunlaştı. Öksüren iki kişi istifa etti, biri gerçekten hastaymış. Karaosmanoğlu defterin son sayfasına geldi, boş. Muhalefete uzattı: “Sıra sizde, yazın.”", [("Defteri Meclis'e bağışla.", kurum(10) + rejim(0.06) + bati(3))], MEC),
-  ("On Dokuz İmza", "Karaosmanoğlu ihraç edildi. Onunla birlikte on dokuz kişi partiden koptu, yeni bir parti kurdular. Gerçekte de böyle olmuştu, 1955'te. Partinin yazıhanesinde eski defter var, sayfa üç açık. Kirayı ödeyebilecekleri belli değil.", [("Ayrılan ayrılır.", pop("democratic", -0.05) + kurum(-3) + pp(50) + otur("ic", 6))], GOST)), 6)
+  ("On Dokuz İmza", "Karaosmanoğlu ihraç edildi. Onunla birlikte on dokuz kişi partiden koptu, yeni bir parti kurdular. Gerçekte de böyle olmuştu, 1955'te. Partinin yazıhanesinde eski defter var, sayfa üç açık. Kirayı ödeyebilecekleri belli değil.", [("Ayrılan ayrılır.", kur("hp") + pop("democratic", -0.05) + kurum(-3) + pp(50) + otur("ic", 6))], GOST)), 6)
 aday("ic", 5, "Namık Gedik", "Hekim. Teşhisi çabuk koyar: asayiş.", "Emir aynı gün yerine gider.", "Öğrenciyle konuşmayı bilmez.", [("pp", 6), ("kurum", -0.4), ("subay", 0.3)], DPA + "date > 1954.5.1\n")
 aday("ic", 6, "Rükneddin Nasuhioğlu", "", "Eski idareci, kanunu bilir.", "Partinin taşrasına söz geçiremez.", [("kurum", 0.05)], DPA)
 aday("ic", 7, "Münir Hüsrev Göle", "", "Üç kabine gördü, hiçbirinin kapısını çarpmadı.", "Kimse ne düşündüğünü sormadı, o da söylemedi.", [("pp", 2), ("kurum", -0.05)])

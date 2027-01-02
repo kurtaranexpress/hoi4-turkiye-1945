@@ -13,6 +13,9 @@ from icerik.arayuz import sekme, SEKME_YER
 RESIM = dsl.MOD / "gfx/interface/kabine/t45"
 S = list(KOLTUK)
 KISI = [(s, a[0], 10 * (S.index(s) + 1) + a[0], a) for s in S for a in ADAY[s]]  # (koltuk, no, kod, aday)
+def kisa(ad):
+    """Koltuk kartına sığmayan ad: soyadı dışındakiler baş harfe iner."""
+    p = ad.split(); return ad if len(ad) <= 16 else " ".join(x[0] + "." for x in p[:-1]) + " " + p[-1]
 def sec(s): return f"check_variable = {{ t45_kb_sec = {S.index(s) + 1} }}\n"
 def oturan(s, n): return f"check_variable = {{ t45_kl_{s} = {n} }}\n"
 def kod(k): return f"check_variable = {{ t45_ka = {k} }}\n"
@@ -24,7 +27,7 @@ def resim_adi(s, n): return f"GFX_t45_kabine_{s}_{n}" if (RESIM / f"{s}_{n}.dds"
 
 loc("t45_kb_bos", " "); loc("t45_kb_kimse", "§gBoş§!"); loc("t45_kb_resim_bos", "GFX_t45_kabine_bos")
 for s, n, k, a in KISI:
-    loc(f"t45_kb_ad_{k}", a[1]); loc(f"t45_kb_guc_{k}", f"§G+§! {a[2]}"); loc(f"t45_kb_zaaf_{k}", f"§R-§! {a[3]}"); loc(f"t45_kb_resim_{k}", resim_adi(s, n))
+    loc(f"t45_kb_ad_{k}", a[1]); loc(f"t45_kb_kisa_{k}", kisa(a[1])); loc(f"t45_kb_guc_{k}", f"§G+§! {a[2]}"); loc(f"t45_kb_zaaf_{k}", f"§R-§! {a[3]}"); loc(f"t45_kb_resim_{k}", resim_adi(s, n))
     loc(f"t45_kb_tanit_{k}", f"§Y{a[1]}§!" + (f"\\n\\n{a[6]}" if a[6] else "") + f"\\n\\n§GGücü:§! {a[2]}\\n§RZaafı:§! {a[3]}")
 for s in S: loc(f"t45_kb_koltuk_{s}", KOLTUK[s][0]); loc(f"t45_kb_bedel_{s}", f"Ata: {KOLTUK[s][1]} siyasi güç")
 loc("t45_kb_baslik", "Bakanlar Kurulu"); loc("t45_kb_gorevde", "§YGörevde§!"); loc("t45_kb_adaylar", "[GetT45KbKoltuk] için adaylar")
@@ -34,7 +37,7 @@ loc("t45_kb_koltuk_ipucu", "Tıkla: bu koltuğun adaylarını gör."); loc("t45_
 loc("t45_kb_bekle_tt", "Bu koltuğa son 300 günde atama yapılmamış olmalı"); loc("t45_kb_pp_tt", "[GetT45KbBedel]")
 
 yaz("common/scripted_localisation/t45_kabine.txt", "".join(
-    secim(f"GetT45KbOturan_{s}", [(ACIK + oturan(s, n), f"t45_kb_ad_{k}") for q, n, k, _ in KISI if q == s], "t45_kb_kimse")
+    secim(f"GetT45KbOturan_{s}", [(ACIK + oturan(s, n), f"t45_kb_kisa_{k}") for q, n, k, _ in KISI if q == s], "t45_kb_kimse")
     + secim(f"GetT45KbResim_{s}", [(ACIK + oturan(s, n), f"t45_kb_resim_{k}") for q, n, k, _ in KISI if q == s], "t45_kb_resim_bos") for s in S)
     + "".join(secim(f"GetT45Kb{ad}", [(kod(k), f"t45_kb_{an}_{k}") for _, _, k, _ in KISI], son) for ad, an, son in (("Ad", "ad", "t45_kb_bos"), ("Guc", "guc", "t45_kb_bos"), ("Zaaf", "zaaf", "t45_kb_bos"), ("Resim", "resim", "t45_kb_resim_bos"), ("Tanit", "tanit", "t45_kb_bos")))
     + secim("GetT45KbKoltuk", [(sec(s), f"t45_kb_koltuk_{s}") for s in S], "t45_kb_bos") + secim("GetT45KbBedel", [(sec(s), f"t45_kb_bedel_{s}") for s in S], "t45_kb_bos"))
@@ -59,7 +62,7 @@ ata = "".join(eger(kod(k) + f"t45_atanir_{s}_{n} = yes\n" + parasi(s) + blok("NO
 yaz("common/scripted_effects/t45_kabine.txt", blok("t45_kb_doldur", doldur) + blok("t45_kb_ata", ata))
 yaz("common/on_actions/t45_kabine.txt", blok("on_actions", blok("on_daily_TUR", blok("effect", eger(SENARYO + "\nhas_country_flag = t45_kb_acik", "t45_kb_doldur = yes")))))
 
-ac = "if = {\n\tlimit = { has_country_flag = t45_kb_acik }\n\tclr_country_flag = t45_kb_acik\n\telse = {\n\t\tset_country_flag = t45_kb_acik\n\t\tclr_country_flag = t45_cb_pano\n\t\tif = {\n\t\t\tlimit = { NOT = { check_variable = { t45_kb_sec > 0 } } }\n\t\t\tset_variable = { t45_kb_sec = 1 }\n\t\t}\n\t\tt45_kb_doldur = yes\n\t}\n}"
+ac = "if = {\n\tlimit = { has_country_flag = t45_kb_acik }\n\tclr_country_flag = t45_kb_acik\n\telse = {\n\t\tset_country_flag = t45_kb_acik\n\t\tclr_country_flag = t45_cb_pano\n\t\tclr_country_flag = t45_pr_acik\n\t\tif = {\n\t\t\tlimit = { NOT = { check_variable = { t45_kb_sec > 0 } } }\n\t\t\tset_variable = { t45_kb_sec = 1 }\n\t\t}\n\t\tt45_kb_doldur = yes\n\t}\n}"
 gui = ("context_type = player_context\nwindow_name = \"t45_kb_pencere\"\nparent_window_token = top_bar\n" + blok("visible", SEN + "has_country_flag = t45_kb_acik")
        + blok("dynamic_lists", blok("t45_kb_liste", 'array = t45_kb_aday\nvalue = t45_ka\nindex = t45_kai\nentry_container = "t45_kb_satir"'))
        + blok("properties", "".join(blok(f"t45_kb_portre_{s}", f'image = "[GetT45KbResim_{s}]"') for s in S) + blok("t45_kb_portre", 'image = "[GetT45KbResim]"'))

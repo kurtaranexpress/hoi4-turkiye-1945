@@ -11,6 +11,7 @@ ARA = 18     # harp işlerinden önceki boşluk
 SEKME = [
     ("kararlar", "decisionview_button", "KARARLAR", 116, False),
     ("kabine", None, "BAKANLAR KURULU", KABINE, False),
+    ("partiler", None, "PARTİLER", 84, False),
     ("ilim", "technology_button", "İLİM", 52, False),
     ("disisleri", "diplomacy_button", "DIŞİŞLERİ", 86, False),
     ("ticaret", "trade_button", "TİCARET", 74, False),
@@ -51,10 +52,10 @@ def ust_cubuk(t):
 
     for ad, dugme, _, _, _ in SEKME:
         if dugme: oge(dugme, y[ad], Y, f"GFX_t45_sekme_{ad}")
-    k = y["kararlar"] + w["kararlar"] - 24  # sayaçlar yazının sağında, ayrı durur
+    k = y["kararlar"] + w["kararlar"] - 38  # sayaçlar yazının sağında, ayrı durur
     for ad, x, yy in (("decision_view_alert_glow", -9000, -9000), ("production_button_glow", -9000, -9000),
-                      ("decisionview_amount_timeout_bg", k, Y + 2), ("decisionview_amount_timeout_items", k - 2, Y + 2),
-                      ("decisionview_amount_to_take_bg", k, Y + 18), ("decisionview_amount_to_take_items", k - 2, Y + 18),
+                      ("decisionview_amount_timeout_bg", k + 18, Y + 9), ("decisionview_amount_timeout_items", k + 16, Y + 9),
+                      ("decisionview_amount_to_take_bg", k, Y + 9), ("decisionview_amount_to_take_items", k - 2, Y + 9),
                       ("prototype_rewards_aquired_bg", y["ilim"] + w["ilim"] - 12, Y + 18), ("prototype_rewards_aquired", y["ilim"] + w["ilim"] - 14, Y + 18),
                       ("non_delivering_contracts", y["ticaret"] + w["ticaret"] - 12, Y + 2), ("delivering_contracts", y["ticaret"] + w["ticaret"] - 12, Y + 18)):
         oge(ad, x, yy)

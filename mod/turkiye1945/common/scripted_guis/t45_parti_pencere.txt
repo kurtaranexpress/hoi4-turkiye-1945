@@ -1,0 +1,192 @@
+scripted_gui = {
+	t45_pr_dugme_gui = {
+		context_type = player_context
+		window_name = "t45_pr_dugme_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+		}
+		effects = {
+			t45_pr_dugme_click = {
+				if = {
+					limit = { has_country_flag = t45_pr_acik }
+					clr_country_flag = t45_pr_acik
+					else = {
+						set_country_flag = t45_pr_acik
+						clr_country_flag = t45_kb_acik
+						clr_country_flag = t45_cb_pano
+						t45_pr_doldur = yes
+					}
+				}
+			}
+		}
+	}
+	t45_pr_gui = {
+		context_type = player_context
+		window_name = "t45_pr_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_pr_acik
+		}
+		dynamic_lists = {
+			t45_pr_liste = {
+				array = t45_pr
+				value = t45_pi
+				index = t45_pii
+				entry_container = "t45_pr_satir"
+			}
+		}
+		properties = {
+			t45_pr_logo = {
+				image = "[GetT45PrLogo]"
+			}
+			t45_pr_kisi = {
+				image = "[GetT45PrKisi]"
+			}
+		}
+		effects = {
+			t45_pr_kapat_click = {
+				clr_country_flag = t45_pr_acik
+			}
+		}
+		triggers = {
+			t45_pr_iktidar_visible = {
+				OR = {
+					AND = {
+						check_variable = { t45_pi = 1 }
+						NOT = { has_country_flag = t45_pa_sark }
+						NOT = { has_country_flag = t45_pa_hanedan }
+						NOT = { has_country_flag = t45_pa_nobet }
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_government = neutrality
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 2 }
+						has_country_flag = t45_pt_mkp
+						OR = {
+							date < 1958.6.1
+							has_country_flag = t45_yol_demirag
+						}
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_mkp
+						has_government = democratic
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 3 }
+						has_country_flag = t45_pt_dp
+						NOT = { has_country_flag = t45_dp_yasak }
+						NOT = {
+							AND = {
+								has_country_flag = t45_darbe60
+								date > 1960.9.29
+							}
+						}
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_dp
+						has_government = democratic
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 4 }
+						has_country_flag = t45_pt_dg
+						NOT = { has_country_flag = t45_dp_yasak }
+						NOT = {
+							AND = {
+								has_country_flag = t45_darbe60
+								date > 1960.9.29
+							}
+						}
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_dg
+						has_government = democratic
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 5 }
+						has_country_flag = t45_pt_tsp
+						has_country_flag = t45_pa_tsp
+						has_government = communism
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 6 }
+						has_country_flag = t45_pt_tsekp
+						has_country_flag = t45_pa_tsekp
+						has_government = communism
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 7 }
+						has_country_flag = t45_pt_tkp
+						has_country_flag = t45_pa_tkp
+						has_government = communism
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 8 }
+						has_country_flag = t45_pt_mp
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_mp
+						has_government = democratic
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 9 }
+						has_country_flag = t45_pt_bd
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_bd
+						has_government = democratic
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 14 }
+						has_country_flag = t45_pt_ap
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_ap
+						has_government = democratic
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 16 }
+						has_country_flag = t45_pt_sark
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_sark
+						has_government = neutrality
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 17 }
+						has_country_flag = t45_pt_hanedan
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_hanedan
+						has_government = neutrality
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_pi = 18 }
+						has_country_flag = t45_pt_nobet
+						NOT = { has_government = communism }
+						NOT = { has_government = fascism }
+						has_country_flag = t45_pa_nobet
+						has_government = neutrality
+						NOT = { has_country_flag = t45_cunta }
+					}
+				}
+			}
+		}
+	}
+}

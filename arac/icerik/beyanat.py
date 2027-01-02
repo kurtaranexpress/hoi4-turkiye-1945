@@ -387,7 +387,7 @@ beyanat(2537, "En Büyük Tehlike", "kursu", "1947.11.1", "1948.2.1", DPM + _b("
         [("Valilere yaz: iki partiye eşit mesafe.", rejim(0.05) + kurum(4) + pp(-40), 6),
          ("Nutuk nutuktur. Teşkilata ayrıca yazılmasın.", rejim(-0.03) + pp(15), 5)], ZABIT + "1 Kasım 1947")
 manset("1947.11.1", "1948.4.1", CHP + _NKOM + _nb("t45_sovyet_anlasma"), "1 Kasım 1947, Meclis. İnönü: “Sovyetler Birliği tarafından haksız tarizlere uğramaktayız…” Emin Sazak yerinden “Lanet ederiz” diye bağırdı.")
-manset("1947.11.1", "1948.4.1", CHP + _b("t45_truman_yardimi"), "1 Kasım 1947, Meclis. İnönü: “Amerika Birleşik Devletleri ile sıkı dostluk bağlarımız hergün daha fazla kuvvetlenmektedir.” Zabıt alkışları yazıyor.")
+manset("1947.11.1", "1948.4.1", CHP + "has_idea = t45_truman_yardimi\n", "1 Kasım 1947, Meclis. İnönü: “Amerika Birleşik Devletleri ile sıkı dostluk bağlarımız hergün daha fazla kuvvetlenmektedir.” Zabıt alkışları yazıyor.")
 
 beyanat(2538, "Tavizin Adı", "kongre", "1947.11.17", "1948.3.1", KURULTAY,
         "Kasım 1947, Ankara. CHP'nin Yedinci Kurultayı. Salonda asıl tartışma din eğitimi: sandıkta kaybedilen oyu buna bağlayan delege çok. Erzincan milletvekili Behçet Kemal Çağlar karşı çıktı:",
