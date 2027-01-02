@@ -194,6 +194,8 @@ def uygula():
             L[k] = v
 
 
+from icerik.uslup import U  # üslup çeşitlemesi: aynı olgu, başka biçim
+M.update(U)
 uygula()
 duzelt()
 
