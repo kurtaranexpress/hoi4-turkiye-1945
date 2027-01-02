@@ -1,10 +1,10 @@
 """Karar sonuç olayları: bir karar alındıktan bir süre sonra ne olduğunu anlatan kısa olaylar.
 
 Her kararın gizli bir dağıtıcısı var (t45.28x0, 28x5). Dağıtıcı, o kararın henüz görülmemiş ve koşulu tutan sonuçlarından birini
-rastgele seçer; hepsi görüldüyse ya da "bos" payı çıkarsa susar. Ortak t45_ara doluysa 12 gün sonra yeniden dener.
+rastgele seçer; hepsi görüldüyse ya da "bos" payı çıkarsa susar. O gün başka olay geldiyse iki gün bekler, ortak t45_ara aralığına bakmaz.
 Kararın kendi ipucu metnine dokunulmaz: sürpriz sonuç olayındadır. Sonuçların çoğu anlatıdır; sayısal etki kararınkini geçmez.
 Gerçek kişili sonuçlar kaynaklı olgudur (arastirma/27, 28). Adsız kişili sahneler kurgudur, sonunda KUR etiketi ve notta "Gerçek olan" yazar.
-Bağlama (kararın complete_effect'ine country_event satırı) mod işinde yapılır; liste dosyanın sonundaki BAGLA sözlüğünde.
+Bağlamayı dsl._sonuc_bagla yapar: karar hangi dosyada olursa olsun BAGLA sözlüğünden bulunur. Yazılan gün sayısı 0,6 ile çarpılır.
 Kimlikler 2800-2899. 2840-2869 derleme gezisine (t45_c_plak) ayrıldı, türkü listesi gelince dolacak.
 """
 import dsl
@@ -22,18 +22,18 @@ def tarih(a, b): return f"date > {a}\ndate < {b}\n"
 
 def sonuc(karar_, dagitici, gun, liste, bos=0):
     """liste: (no, ağırlık, koşul, başlık, metin, seçenekler, resim, not, kurgu mu)"""
-    BAGLA[karar_] = (f"t45.{dagitici}", gun)
+    BAGLA[karar_] = (f"t45.{dagitici}", max(10, round(gun * 0.6)))   # oyuncu kararı unutmadan sonucu görsün
     dallar, acik = [], []
     for no, w, ko, ad, metin, sec, resim, not_, kur in liste:
         assert len(sec) <= 3, no
         O(f"t45.{no}", ad, metin + (KUR if kur else ""), sec, resim, {"n": not_})
         f = f"has_country_flag = t45_sn_{no}"
         engel = f"OR = {{\n\t{f}\n" + (f"\tNOT = {{\n\t\tAND = {{\n{gir(ko, 3)}\n\t\t}}\n\t}}\n" if ko else "") + "}"
-        dallar.append(f"{w} = {{\n\tmodifier = {{\n\t\tfactor = 0\n{gir(engel, 2)}\n\t}}\n\tset_country_flag = t45_sn_{no}\n{gir(ARA)}\n\tcountry_event = {{ id = t45.{no} }}\n}}")
+        dallar.append(f"{w} = {{\n\tmodifier = {{\n\t\tfactor = 0\n{gir(engel, 2)}\n\t}}\n\tset_country_flag = t45_sn_{no}\n\tcountry_event = {{ id = t45.{no} }}\n}}")
         acik.append(f"AND = {{\n\tNOT = {{ {f} }}\n{gir(ko) if ko else ''}\n}}")
     if bos: dallar.append(f"{bos} = {{ }}")
     ic = f"if = {{\n\tlimit = {{\n\t\tOR = {{\n{gir(chr(10).join(acik), 3)}\n\t\t}}\n\t}}\n\trandom_list = {{\n{gir(chr(10).join(dallar), 2)}\n\t}}\n}}"
-    govde = f"if = {{\n\tlimit = {{ has_country_flag = t45_ara }}\n\tcountry_event = {{ id = t45.{dagitici} days = 12 }}\n\telse = {{\n{gir(ic, 2)}\n\t}}\n}}"
+    govde = f"if = {{\n\tlimit = {{ has_country_flag = t45_bugun }}\n\tcountry_event = {{ id = t45.{dagitici} days = 2 }}\n\telse = {{\n{gir(ic, 2)}\n\t}}\n}}"
     dsl.OLAY.append((f"t45.{dagitici}", f"country_event = {{\n\tid = t45.{dagitici}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n{gir(govde, 2)}\n\t}}\n}}\n"))
 
 

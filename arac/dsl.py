@@ -205,6 +205,7 @@ def olay_tanim(id, baslik, metin, secenek, resim="GFX_report_event_generic_read_
     if haber: s.append("major = yes")
     else: s.append("timeout_days = 60")   # oyunda 13 gün: saat akarken okunmayan olayı oyun kendi seçiyordu
     if oncelik: s.append(oncelik)
+    s.append("immediate = { hidden_effect = { t45_olay_geldi = yes } }")   # nabız (icerik/nabiz.py) son görünen olayı bundan bilir
     for i, o in enumerate(secenek):
         h = "abcdefghij"[i]
         loc(f"{k}_s_{h}", o[0])
@@ -218,15 +219,20 @@ def yedek(secenekler, ek=""):
     return "NOT = {\n\tOR = {\n" + "\n".join("\t\tAND = {\n" + gir(o[3], 3) + "\n\t\t}" for o in secenekler) + "\n\t}\n}\n" + ek
 
 
+def sirala(id, ic):
+    """Bugün başka olay geldiyse iki gün bekle: aynı güne yığılan takvim olayları ayrı günlere dağılır."""
+    return f"if = {{\n\tlimit = {{ has_country_flag = t45_bugun }}\n\tcountry_event = {{ id = {id} days = 2 }}\n\telse = {{\n\t\tset_country_flag = {{ flag = t45_bugun days = 1 value = 1 }}\n{gir(ic, 2)}\n\t}}\n}}"
+
+
 def perde(id, olay_id, kosul_, sebep="", yerine=""):
     """Gizli kapı olayı: takvim bunu çağırır, koşul o gün hâlâ geçerliyse asıl olay gelir."""
     if sebep:  # sebebi kalkmış tarihî olay gelmez, yerine 'olmayan olay' gelir
         yok = f"if = {{\n\tlimit = {{\n{gir(kosul_, 2)}\n\t\tNOT = {{\n\t\t\tAND = {{\n{gir(sebep, 4)}\n\t\t\t}}\n\t\t}}\n\t}}\n\tcountry_event = {{ id = {yerine} }}\n}}"
         var = f"if = {{\n\tlimit = {{\n{gir(kosul_ + sebep, 2)}\n\t}}\n\tcountry_event = {{ id = {olay_id} }}\n}}"
-        OLAY.append((id, f"country_event = {{\n\tid = {id}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n{gir(var, 2)}\n{gir(yok, 2)}\n\t}}\n}}\n"))
+        OLAY.append((id, f"country_event = {{\n\tid = {id}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n{gir(sirala(id, var + chr(10) + yok), 2)}\n\t}}\n}}\n"))
         return
-    OLAY.append((id, f"country_event = {{\n\tid = {id}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(kosul_, 4)}\n\t\t\t}}\n"
-                 f"\t\t\tcountry_event = {{ id = {olay_id} }}\n\t\t}}\n\t}}\n}}\n"))
+    ic = f"if = {{\n\tlimit = {{\n{gir(kosul_, 2)}\n\t}}\n\tcountry_event = {{ id = {olay_id} }}\n}}"
+    OLAY.append((id, f"country_event = {{\n\tid = {id}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n{gir(sirala(id, ic), 2)}\n\t}}\n}}\n"))
 
 
 def olay_yaz():
@@ -256,7 +262,24 @@ def karar(kat, id, ad, acik, maliyet, etki, gorunur="", kosul_="", tekrar=0, bir
     KARAR[kat].append(f"{id} = {{\n" + gir("\n".join(b)) + "\n}\n")
 
 
+def _sonuc_bagla():
+    """Sonucu yazılmış her kararı (icerik/sonuc.py) kendi sonuç olayına bağlar; karar hangi dosyada tanımlanmış olursa olsun."""
+    from icerik.sonuc import BAGLA
+    kalan = set(BAGLA)
+    loc("t45_sonuc_gelir", "§GBu kararın sonucu birkaç hafta içinde önüne gelecek.§!")
+    for l in KARAR.values():
+        for i, m in enumerate(l):
+            id = m.split(" = {", 1)[0]
+            if id not in BAGLA: continue
+            o, gun = BAGLA[id]; kalan.discard(id)
+            l[i] = m.replace("\tcomplete_effect = {\n", f"\tcomplete_effect = {{\n\t\tif = {{\n\t\t\tlimit = {{ NOT = {{ has_country_flag = t45_sb_{o[4:]} }} }}\n\t\t\tcustom_effect_tooltip = t45_sonuc_gelir\n\t\t}}\n"
+                             f"\t\thidden_effect = {{\n\t\t\tset_country_flag = t45_sb_{o[4:]}\n\t\t\tcountry_event = {{ id = {o} days = {gun} }}\n\t\t}}\n", 1)
+            assert l[i] != m, id
+    assert not kalan, f"sonucu var, kararı yok: {kalan}"
+
+
 def karar_yaz():
+    _sonuc_bagla()
     for k, v in KARAR.items():
         yaz("common/decisions/t45_kararlar.txt", f"{k} = {{\n" + gir("\n".join(v)) + "\n}\n" if v else "")
 
@@ -275,7 +298,7 @@ def fikir_yaz():
 def loc_yaz():
     s = ["l_english:"]
     for k in sorted(LOC):
-        s.append(f' {k}: "{LOC[k]}"')
+        s.append(f' {k}: "{LOC[k].replace("•", "-")}"')   # oyunun yazı dosyalarında madde imi yok, "?" çıkıyor
     DOSYA["localisation/english/t45_l_english.yml"] = "\ufeff" + "\n".join(s) + "\n"
 
 
@@ -283,6 +306,7 @@ def bitir():
     from icerik import gorsel; gorsel.uygula()
     from icerik import tanisma; tanisma.uygula()
     from icerik import acilis; acilis.uygula()
+    from icerik import nabiz; nabiz.uygula()
     odak_yaz(); olay_yaz(); karar_yaz(); fikir_yaz(); loc_yaz()
     for y in DOSYA: DOSYA[y] = surume_uydur(DOSYA[y])
     (KOK / "mod" / "turkiye1945.mod").write_text(DOSYA["descriptor.mod"] + 'path="mod/turkiye1945"\n', encoding="utf-8")

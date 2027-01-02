@@ -85,7 +85,7 @@ class D:
             elif k == "add_ideas": [s.i.setdefault(x, None) for x in ([v] if isinstance(v, str) else [z[2] for z in v])]
             elif k == "remove_ideas": s.i.pop(v, None)
             elif k == "add_timed_idea": s.i[al(v, "idea")] = s.t + timedelta(int(al(v, "days")))
-            elif k in ("country_event", "news_event"): s.kuy.append((s.t + timedelta(int(al(v, "days", 0)) if not isinstance(v, str) else 0), v if isinstance(v, str) else al(v, "id")))
+            elif k in ("country_event", "news_event"): s.kuy.append((s.t + timedelta(int(al(v, "days", 0)) + s.r.randint(0, int(al(v, "random_days", 0))) if not isinstance(v, str) else 0), v if isinstance(v, str) else al(v, "id")))
             elif k == "add_political_power": s.pp += float(v)
             elif k == "add_power_balance_value": s.bop = max(-1, min(1, s.bop + float(al(v, "value"))))
             elif k == "set_politics": s.gov = al(v, "ruling_party")
@@ -131,6 +131,7 @@ def oyna(tohum, sec, kararlar):
             if s.t == date(1946, 2, 1): s.i.pop("t45_silah_altinda", 0); s.i["t45_yarim_terhis"] = s.t + timedelta(500); s.v["t45_hard"] -= 6
             if s.t == date(1947, 1, 1): s.i.pop("t45_karneli_yillar", 0)
             if s.t.month == 1: iz[s.t.year] = {k[4:]: round(s.v.get(k, 0)) for k in "t45_soviet t45_west t45_hard t45_borc t45_kurum t45_subay t45_dogu t45_azinlik t45_dpguc".split()} | dict(dem=round(s.pop["democratic"], 2), gov=s.gov[:3], rej=round(s.bop, 2), pp=round(s.pp), fab=round(s.fab))
+        if s.t > BAS: s.e(ETKI.get("t45_gunluk", []))
         for k in kararlar:
             b = KARAR[k]
             if k in s.yapilan and (al(b, "fire_only_once") == "yes" or (s.t - s.yapilan[k]).days < int(al(b, "days_re_enable", 0))): continue
