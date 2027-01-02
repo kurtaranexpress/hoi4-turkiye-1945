@@ -719,3 +719,140 @@ meclis(6657, "Yemin", "1949.11.23", "1950.1.15", DPM,
        "Cumhurbaşkanlığı makamı için hükümetin görüşü ne?",
        [("Yemin görev yükler; gereğini yapar.", pp(5), 6), ("Söz Meclis'indir; makam sussun.", kurum(1) + pp(-5), 5)],
        "Dönem 8, cilt 21, 8. birleşim, 23 Kasım 1949, s. 5-11.")
+
+
+# ---- Altıncı parti: Kasım 1952 - Temmuz 1953 (T52-09..18, T53-01..04). Konular partiden bağımsız: hangi hükümet olursa olsun gelir (HERH).
+# Bakan adı yazılmadı, yalnız unvan. Özel kişilerin adı yok. 6664 ve 6670 gerçek iktidarı ister (DPH).
+from icerik.temel import _NFAS
+HERH = _NKOM + _NFAS + NU_ + CUNTASIZ
+meclis(6658, "Emir Eri", "1952.12.12", "1953.2.20", HERH,
+       zabit(9, 18, 16, "12 Aralık 1952") + " Kanun tasarısı." + PR +
+       "Konu: subaya verilen hizmet eri." + S +
+       "Ali Fahri İşeri (Balıkesir): kaldırılmasını, yerine subaya para verilmesini istedi. “55 sene evvel 1313 tarihinde kabul edilmiş olan bu kanun ve bu usul, ki tam benimle yaşıttır arkadaşlar”" + S +
+       "Hüseyin Ortakcıoğlu (Çorum): talimatnamenin ev işini yasaklayan maddesini okudu. “günün her saatinde her yerde, yüzlerce bu talimatnameye aykırı olarak tahta silen, kucağında odun taşıyan, önünde prostelası mutfaklarda çalışan emir erlerini gösterebilirim.”" + S +
+       "Karşı çıkanlar: suiistimali kabul etti, geleneği savundu." + PR +
+       "Emir eri ne olacak?",
+       [("Kalksın, subaya para verilsin.", subay(-1) + borc(1) + kurum(1), 5), ("Kalsın, ev işi yasak olsun.", kurum(1), 6), ("Olduğu gibi kalsın.", subay(1), 5)],
+       "Dönem 9, cilt 18, 16. birleşim, 12 Aralık 1952, s. 20-30. 4 Şubat 1953'te maddeler tek tek reddedildi; eski kanun kaldı.")
+
+meclis(6659, "Beş Yüz Kilometre", "1952.11.21", "1953.1.25", HERH,
+       zabit(9, 17, 7, "21 Kasım 1952") + " Kanun teklifi." + PR +
+       "Yürürlükteki kanun (3236): kan davasında öldürenin yakınları beş yüz kilometre uzağa gönderilir." + S +
+       "Mahmut Goloğlu (Trabzon): kanunun düzeltilmesini, göçen ailenin toprağının değerini almasını istedi." + S +
+       "Cevdet Soydan (Ankara), eski savcı: kendi sürdüğü suçsuz bir adamın sözünü aktardı: “ben memleketten mi kovuluyorum, yurdumda oturmuyor muyum, niçin beni suçum olmadığı halde sürüyorsunuz”" + S +
+       "Sinan Tekelioğlu (Seyhan): asıl eksiğin, devletin katili yakalamaması olduğunu söyledi. “Bu müzakereyi dinlerken insan, âdeta memlekette Hükümet yokmuş gibi bir zehaba kapılıyor.”" + PR +
+       "Kan davasına karşı hangi yol?",
+       [("Sürgün sürsün, toprağın bedeli ödensin.", borc(1), 6), ("Kanun kalksın.", kurum(1) + pp(-5), 4), ("Jandarma ve mahkeme hızlansın.", kurum(2) + borc(1) + pp(-5), 6)],
+       "Dönem 9, cilt 17, 7. birleşim, 21 Kasım 1952, s. 12-18. Haziran 1953'te kan gütme saikiyle öldürme idam maddesine eklendi.")
+
+meclis(6660, "Deprem İçin Piyango", "1952.12.5", "1953.2.5", HERH,
+       zabit(9, 18, 13, "5 Aralık 1952") + " Kanun teklifi." + PR +
+       "Sebep: 3 Ocak 1952 Pasinler depremi. Dört köy yeniden yapıldı. Erzurum mebusları kırk bir köyün çatlak duvarla kışa girdiğini ileri sürdü; Bayındırlık Bakanı açıkta kimse kalmadığını söyledi. İstenen: bir kerelik Millî Piyango çekilişi." + S +
+       "Ziya Termen (Kastamonu): “Erzurum” yerine “Türkiye” yazılmasını istedi. Kastamonu'nun dört depreminde gelen yardımı saydı: “Hükümetin yardımı iki bin deste kibritle yirmi bin kuru ekmek, altmış sandık çividir.”" + S +
+       "Ömer Bilen (Ankara): “acaba bu piyangodan bize bir şey isabet eder mi diye düşünerek yardım etmiyelim, doğrudan doğruya kesemizin ağzını açalım.” (Bravo sesleri, alkışlar.)" + PR +
+       "Gerçekte teklif reddedildi. Yardım nereden gelecek?",
+       [("Bir kerelik piyango.", gecim(-1), 5), ("Bütçeden verilsin; şansa bırakılmasın.", gecim(-1) + borc(1), 6), ("Kalıcı bir afet fonu kurulsun.", kurum(2) + borc(1) + pp(-10), 5)],
+       "Dönem 9, cilt 18, 13. birleşim, 5 Aralık 1952, s. 6-16.")
+
+meclis(6661, "Cephane Taşıyan Çocuk", "1952.12.8", "1953.2.10", HERH,
+       zabit(9, 18, 13, "5 Aralık 1952") + " Kanun teklifi." + PR +
+       "Dosya: Birinci Dünya Savaşı, Erzurum. On altı yaşında bir çocuk, valinin emriyle Deveboynu'na cephane ve erzak taşırken arabanın altında kaldı; sakat kaldı. Asker sayılmadığı için aylık alamadı. Mustafa Zeren (Erzurum) onun için kanun teklif etti." + S +
+       "Sinan Tekelioğlu (Seyhan): belge olmadığını, o yıllarda herkesin cephane taşıdığını, otuz yedi yıl aranmamış bir hakkın şimdi aranamayacağını söyledi." + S +
+       "Dr. Burhanettin Onat (Antalya): “Omuzunda cephane taşırken bir uzvunu kaybediyor. Buna da beş, on kuruş bir şey bağlarsak çok mudır arkadaşlar?” (Alkışlar, bravo sesleri.)" + PR +
+       "Gerçekte Meclis ret raporunu kabul etmedi; teklif komisyona döndü. Senin grubun ne diyecek?",
+       [("Aylık bağlansın.", kurum(1), 7), ("Belge yoksa olmaz.", "", 3), ("Sivil gaziler topluca tanınsın.", kurum(2) + borc(1), 5)],
+       "Dönem 9, cilt 18, 13. birleşim, 5 Aralık 1952, s. 16-22.")
+
+meclis(6662, "İki Köy, Bir Mera", "1952.11.28", "1953.2.1", HERH,
+       zabit(9, 17, 10, "28 Kasım 1952") + " Soru." + PR +
+       "Yer: Çorum'un bir köyü ile Amasya'nın bir köyü aynı merayı sürüyor. İki il arasındaki sınır için heyetler ayrı ayrı çizgi çizdi; dosya haritaya uymadı, geri döndü. Bu arada köylüler yaralandı. Sınır kararı şikâyetten on altı ay sonra tebliğ edildi." + S +
+       "İçişleri Bakanı: makineli tarımla toprağın değerlendiğini, köylünün ortak merayı sürmeye başladığını söyledi." + S +
+       "Hüseyin Ortakcıoğlu (Çorum): karardan sonra da beş kamyonla öteki köye gidildiğini anlattı." + PR +
+       "Mera için ne yapılacak?",
+       [("Ankara'dan heyet gitsin.", kurum(1), 6), ("Mera ikiye bölünsün.", "", 5), ("Merayı sürmek yasaklansın.", gecim(1) + kurum(1), 4)],
+       "Dönem 9, cilt 17, 10. birleşim, 28 Kasım 1952, s. 22-24.", False)
+
+meclis(6663, "Evet mi, Hayır mı?", "1952.12.3", "1953.2.8", HERH,
+       zabit(9, 18, 12, "3 Aralık 1952") + " Sorular." + PR +
+       "Sebep: Bayındırlık Bakanı bütçe komisyonunda demiryolunun modasının geçtiğini söylemişti. Başka bakanlar yazın Muş-Tatvan hattını müjdeledi." + S +
+       "Bakan: Genç-Muş hattının 1953 sonunda biteceğini, Tatvan kısmının ondan sonra topluca ele alınacağını, üç yıl süreceğini söyledi." + S +
+       "Ferid Melen (Van): “Hükümet bu hattın yapılmasını istiyorlar mı, yani yapacaklar mı, yapmıyacaklar mı? Bir kelime ile evet veya hayır desinler.”" + S +
+       "Aynı gün Hüsamettin Tugaç (Kars), Göle yolu için: “Burada vesaiti sürat 20 kilometreyi geçmez.” Batıda 70-80 kilometreyle gidildiğini hatırlattı." + PR +
+       "Doğuya ray mı, yol mu?",
+       [("Hat Tatvan'a gitsin.", borc(2) + pp(5), 5), ("Ray Muş'ta bitsin, yol yapılsın.", borc(1), 6), ("Önce kar makinesi.", "", 5)],
+       "Dönem 9, cilt 18, 12. birleşim, 3 Aralık 1952, s. 10-12.")
+
+meclis(6664, "Volga Volga", "1952.11.28", "1953.1.30", DPH + _NKOM,
+       zabit(9, 17, 10, "28 Kasım 1952") + " Soru." + PR +
+       "Mehmet Kâmil Boran (Mardin): Millî Eğitim Bakanı'nın bulunduğu bir sofrada “Volga Volga” söylendiğini, bakanın tepki göstermediğini duymuş. Doğru mu?" + S +
+       "Bakan Tevfik İleri, önce: “Bir gün kendisi buraya gelir, ben Millî Eğitim Bakanı Tevfik İleri'yi gece rüyamda gördüm beni korkuttu, niçin beni korkuttu diye bir sual sorarsa buna da cevap verecek miyim?” Sonra anlattı: Süreyya plajında devlet sanatçılarıyla yemek yenmiş, aryalardan sonra bu da söylenmiş. Şarkı eski bir Kazak aşk türküsüymüş." + S +
+       "Boran: çocuklar da söylerse ne olacağını sordu. Saffet Gürol (Konya), sıradan: “Burası Meclis olmasaydı ben de aynı şarkıyı söylerdim.” (Gülüşmeler.)" + PR +
+       "Boran ikna olmadı. Hükümet ne diyecek?",
+       [("Bir türküden ne çıkar.", kurum(1), 7), ("Soruşturulsun.", kurum(-1), 3), ("Radyonun repertuvarı gözden geçsin.", kurum(-1) + pp(5), 4)],
+       "Dönem 9, cilt 17, 10. birleşim, 28 Kasım 1952, s. 25-29.")
+
+meclis(6665, "Çekirge Sınırda", "1952.11.17", "1953.1.20", HERH,
+       zabit(9, 17, 5, "17 Kasım 1952") + " Soru." + PR +
+       "Salâhattin Hüdayioğlu (Maraş): bahardaki çekirge tehlikesini sordu." + S +
+       "Tarım Bakanı'nın saydıkları: Amman'daki konferansa katılındı. Ürdün'e 200 ton kepek ve 7 ton ilaç, İran'a 20 ton ilaç gönderildi." + S +
+       "Sürüleri asıl durduran: 10-11 Nisan gecesi Diyarbakır'da sıcaklık 25'ten 5 dereceye düştü. Bakan bunu anlatmaya şöyle başladı: “Bir hüsnütesadüf diyelim, Allahın yardımı diyelim;”" + S +
+       "Bakan konuşurken salonda elektrik kesildi. (“İşitmiyoruz” sesleri.)" + PR +
+       "Gelecek bahar için hazırlık ne olacak?",
+       [("İlaç yine komşuya gitsin.", borc(1) + itibar(1), 7), ("Sınırda beklensin.", "", 4), ("Köylü hendek kazmaya çağrılsın.", gecim(1), 4)],
+       "Dönem 9, cilt 17, 5. birleşim, 17 Kasım 1952, s. 12-13.")
+
+meclis(6666, "Seksen Beş Metre", "1952.12.3", "1953.2.12", HERH,
+       zabit(9, 18, 12, "3 Aralık 1952") + " Soru." + PR +
+       "Olay: 19 Kasım 1951 gecesi Devlet Havayolları'nın bir uçağı Kahire'ye inerken tepeye çarptı." + S +
+       "Rapor: yükseklik göstergesi yanlış basınca ayarlıydı; uçak sanıldığından 85 metre alçaktaydı. Motorlarda arıza yoktu." + S +
+       "Ulaştırma Bakanı: uçağı işletenle denetleyenin aynı idare olduğunu, ayrı bir sivil havacılık dairesinin henüz kurulmadığını söyledi." + S +
+       "Hüsamettin Tugaç (Kars): böyle bir düzende sorumlunun hiç bulunamayacağını savundu." + PR +
+       "Havacılığı kim denetleyecek?",
+       [("Ayrı bir denetim dairesi kurulsun.", kurum(2) + borc(1), 7), ("İdare kendi içinde düzeltsin.", "", 5), ("Gece seferleri dursun.", itibar(-1), 3)],
+       "Dönem 9, cilt 18, 12. birleşim, 3 Aralık 1952, s. 7-10.", False)
+
+meclis(6667, "Taşınacak Kasaba", "1953.4.10", "1953.6.15", HERH,
+       zabit(9, 21, 66, "10 Nisan 1953") + " Yazılı soru." + PR +
+       "Yer: Tavas'ın Kale bucağı; heyelan bölgesinde." + S +
+       "Dosyanın geçmişi: taşıma işi 1938'de başladı, 1940'a bırakıldı, para bulunamadı. Valiliğin gönderdiği dosya hükümet konağı yangınında kayboldu. Bölgeye başka iş için gelen bir maden jeoloğu, yerin hemen boşaltılması gerektiğini yazdı." + S +
+       "Bu arada: belediye yeni yerde 40 bin metrekare arsa aldı; dükkân ve ev yeri satmaya başladı. Devlet yardımı hâlâ yazışmada." + S +
+       "Soran: Ali Çobanoğlu (Denizli)." + PR +
+       "Kasaba için ne yapılacak?",
+       [("Bu yıl taşınsın.", borc(2) + gecim(-1), 5), ("Yeni yere su gitsin; gerisini kasaba yapsın.", borc(1), 7), ("Yeni rapor istensin.", "", 3)],
+       "Dönem 9, cilt 21, 66. birleşim, 10 Nisan 1953, s. 29-30.", False)
+
+meclis(6668, "Depo", "1953.2.9", "1953.4.12", HERH,
+       zabit(9, 20, 40, "9 Şubat 1953") + " Soru." + PR +
+       "Yer: Trabzon'daki Ayasofya. 1945'te askerî makamlarca alındı; 1949'da akaryakıt deposu yapıldı." + S +
+       "Cemal Reşit Eyüboğlu (Trabzon): eski eser içinde, mahalle ortasında yakıt saklanmasının doğru olup olmadığını sordu." + S +
+       "Devlet Bakanı: freskleri ve mozaikleri olan bir yapının depo yapılmasının caiz olmadığını kabul etti. Orduya başka bina bulunacağını, yapının birkaç ayda ibadete açılacağını bildirdi." + PR +
+       "Yapı ne olacak?",
+       [("Ordu çıksın, cami açılsın.", pp(5) + subay(-1), 6), ("Önce yeni depo yapılsın.", borc(1), 5), ("Freskler için müze olsun.", itibar(1) + pp(-5), 4)],
+       "Dönem 9, cilt 20, 40. birleşim, 9 Şubat 1953, s. 17-18.", False)
+
+meclis(6669, "Üç Bin İki Yüz Otuz Dört", "1953.5.7", "1953.7.10", HERH + var_ust("t45_sehir", 20),
+       zabit(9, 22, 78, "7 Mayıs 1953") + " Soru." + PR +
+       "Yusuf Karslıoğlu (Yozgat): 1930 tarihli Belediye Kanunu'nun dilenciliği önleme görevini hatırlattı; yirmi iki yıldır yapılmadığını söyledi." + S +
+       "İçişleri Bakanı'nın sayımı: 1950'den beri İstanbul'da 3.234 dilenci toplandı. 146'sı mahkemeye verildi. 178'i Darülaceze'ye ve hastanelere yatırıldı. 1.690'ı memleketine, 1.220'si ailesine gönderildi." + S +
+       "Sonuç: dilencilik bitmedi. Belediyelerin parası yetmiyor." + PR +
+       "Dilenciliğe karşı ne yapılacak?",
+       [("Toplansın, memleketine gönderilsin.", "", 5), ("Her büyük şehre bir darülaceze.", gecim(-1) + borc(1), 6), ("Önce iş bulunsun, sonra yasaklansın.", gecim(-1) + borc(1) + pp(-5), 5)],
+       "Dönem 9, cilt 22, 78. birleşim, 7 Mayıs 1953, s. 16-18.", False)
+
+meclis(6670, "İmeceye Gelmeyenler", "1952.12.15", "1953.2.18", DPH,
+       zabit(9, 18, 17, "15 Aralık 1952") + " Yazılı soru." + PR +
+       "Olay: Buldan'ın bir köyünde yol onarımı için imece çağrıldı. Yirmi beş kişi gelmedi. Köy ihtiyar meclisi on üçünden onar lira ceza aldı, on ikisini affetti." + S +
+       "Hamdi Orhon (Trabzon): ceza yiyenlerin Halk Partili, affedilenlerin Demokrat Partili olduğunu ileri sürdü." + S +
+       "İçişleri Bakanlığı'nın cevabı: partiden söz etmedi. Yirmi beşi de özür bildirmediği hâlde yalnız on üçüne ceza verildiğini, tutanak tutulmadığını kabul etti. Muhtar ve üyeler için yargılama kararı verildi." + PR +
+       "Köy için ne yapılacak?",
+       [("Cezalar geri verilsin.", kurum(1), 6), ("Muhtar yargılansın.", kurum(1) + pp(-5), 6), ("İmece kalksın, yolu devlet yapsın.", borc(1) + gecim(-1), 4)],
+       "Dönem 9, cilt 18, 17. birleşim, 15 Aralık 1952, s. 42-43.", False)
+
+meclis(6671, "Boş Sağlık Evi", "1953.5.22", "1953.7.25", HERH,
+       zabit(9, 22, 86, "22 Mayıs 1953") + " Yazılı soru." + PR +
+       "Naci Altuğ (Trabzon): Yomra'nın bir mevkiine dört yıl önce sağlık evi yapıldı. Memuru alınınca yerine kimse gelmedi. Bucak merkezine bir yıl önce verilen ebe de dört ay önce alındı." + S +
+       "Anlattığı: yol olmadığı için hastalar sırtta taşınıyor; doğumlarda ölenler oluyor." + S +
+       "Durum: bina duruyor. Hizmet bir kişiye bağlı." + PR +
+       "Önce hangisi?",
+       [("Hemen bir ebe ve bir memur gitsin.", gecim(-1), 7), ("Ebe okulları çoğalsın; bina sonra.", borc(1) + kurum(1), 6), ("Önce yol.", borc(1), 4)],
+       "Dönem 9, cilt 22, 86. birleşim, 22 Mayıs 1953, s. 36-37.", False)
