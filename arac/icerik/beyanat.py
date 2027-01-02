@@ -1596,4 +1596,9 @@ manset("1948.6.18", "1948.8.15", CHP, "18 Haziran 1948, Meclis. Güvenoyu görü
 manset("1949.2.2", "1949.4.1", CHP + _nb("t45_mc_iskele"), "2 Şubat 1949, Meclis. Çanakkale mebusu Nurettin Ünen iskeleyi yine sordu: söz veren bakanlar değişti, iskele de “suya düştü”. Keşif bedeli bir buçuk milyon lira. Bütün kıyıların iskele ihtiyacı 45 milyon, yıllık ödenek 300 bin. (Gülüşmeler.)")
 manset("1949.3.14", "1949.5.10", DPM, "14 Mart 1949, Meclis. Mebus ödeneğine bir yıl önce yapılan zammın geri alınması teklif edildi. Denizli mebusu Reşad Aydınlı: “Milletvekilleri ödenekleri çok olursa, ihtiras da o nispette artar” (Gülüşmeler.) Teklif reddedildi.")
 
+# Tutanak, dördüncü parti (T50-02, T52-08, T52-06)
+manset("1950.12.11", "1951.3.1", DPH, "11 Aralık 1950, Meclis. Başkan, grubu olmayan mebusun söz için sıra beklemesi gerektiğini anlattı. Sıralardan ses geldi: “O da Bölükbaşı.” (Gülüşmeler.) Bölükbaşı, aynı Başkan'ın hükümet programında kendisine herkesten önce söz verdiğini hatırlattı.")
+manset("1952.5.9", "1952.7.10", DPH, "9 Mayıs 1952, Meclis. Osman Bölükbaşı saatlerdir kürsüde. Zonguldak mebusu Suat Başol, yerinden: “Bölükbaşı, bırak artık Kandil aşkına.” (Gülüşmeler.)")
+manset("1952.5.30", "1952.8.1", DPH, "30 Mayıs 1952, Meclis. Resmî ilan görüşmesinde Osman Bölükbaşı: “Deveye boynun eğri demişler de, mirim benim nerem doğru demiş.”")
+
 bitir()
