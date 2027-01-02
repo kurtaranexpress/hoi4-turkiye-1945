@@ -89,7 +89,7 @@ def sekmeler(hedef):
     f = yazi(14 * 4, 500); r = {}
     for ad, _, s, w, soluk in sekme.SEKME:
         im = sekme_resmi(s, w, soluk, f)
-        if ad == "kabine": im = im.crop((0, 0, w, sekme.YUK))
+        if _ is None: im = im.crop((0, 0, w, sekme.YUK))  # betik arayüzünden gelen sekme: tek kare
         isle.dds(im, hedef / f"sekme_{ad}.dds"); r[ad] = im
     # harp işlerinin kapağı ve kapatma oku
     y = sekme.yerler(); kw = y["son"] - y["harp"] + 22; K = 4

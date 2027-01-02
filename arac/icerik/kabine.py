@@ -59,7 +59,7 @@ ata = "".join(eger(kod(k) + f"t45_atanir_{s}_{n} = yes\n" + parasi(s) + blok("NO
 yaz("common/scripted_effects/t45_kabine.txt", blok("t45_kb_doldur", doldur) + blok("t45_kb_ata", ata))
 yaz("common/on_actions/t45_kabine.txt", blok("on_actions", blok("on_daily_TUR", blok("effect", eger(SENARYO + "\nhas_country_flag = t45_kb_acik", "t45_kb_doldur = yes")))))
 
-ac = "if = {\n\tlimit = { has_country_flag = t45_kb_acik }\n\tclr_country_flag = t45_kb_acik\n\telse = {\n\t\tset_country_flag = t45_kb_acik\n\t\tclr_country_flag = t45_cb_pano\n\t\tif = {\n\t\t\tlimit = { NOT = { check_variable = { t45_kb_sec > 0 } } }\n\t\t\tset_variable = { t45_kb_sec = 1 }\n\t\t}\n\t\tt45_kb_doldur = yes\n\t}\n}"
+ac = "if = {\n\tlimit = { has_country_flag = t45_kb_acik }\n\tclr_country_flag = t45_kb_acik\n\telse = {\n\t\tset_country_flag = t45_kb_acik\n\t\tclr_country_flag = t45_cb_pano\n\t\tclr_country_flag = t45_pr_acik\n\t\tif = {\n\t\t\tlimit = { NOT = { check_variable = { t45_kb_sec > 0 } } }\n\t\t\tset_variable = { t45_kb_sec = 1 }\n\t\t}\n\t\tt45_kb_doldur = yes\n\t}\n}"
 gui = ("context_type = player_context\nwindow_name = \"t45_kb_pencere\"\nparent_window_token = top_bar\n" + blok("visible", SEN + "has_country_flag = t45_kb_acik")
        + blok("dynamic_lists", blok("t45_kb_liste", 'array = t45_kb_aday\nvalue = t45_ka\nindex = t45_kai\nentry_container = "t45_kb_satir"'))
        + blok("properties", "".join(blok(f"t45_kb_portre_{s}", f'image = "[GetT45KbResim_{s}]"') for s in S) + blok("t45_kb_portre", 'image = "[GetT45KbResim]"'))

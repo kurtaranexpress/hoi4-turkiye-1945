@@ -11,6 +11,7 @@ ARA = 18     # harp işlerinden önceki boşluk
 SEKME = [
     ("kararlar", "decisionview_button", "KARARLAR", 116, False),
     ("kabine", None, "BAKANLAR KURULU", KABINE, False),
+    ("partiler", None, "PARTİLER", 84, False),
     ("ilim", "technology_button", "İLİM", 52, False),
     ("disisleri", "diplomacy_button", "DIŞİŞLERİ", 86, False),
     ("ticaret", "trade_button", "TİCARET", 74, False),
