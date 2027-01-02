@@ -4988,4 +4988,43 @@ t45_gazete_bas = {
 		set_variable = { t45_ms1 = 250 }
 		set_variable = { t45_mg1 = 0 }
 	}
+	if = {
+		limit = {
+			date > 1949.2.2
+			date < 1949.4.1
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_mc_iskele }
+			NOT = { has_country_flag = t45_ms_ay }
+			NOT = { has_country_flag = t45_ms_g251 }
+		}
+		set_country_flag = t45_ms_g251
+		set_country_flag = { flag = t45_ms_ay days = 12 value = 1 }
+		set_variable = { t45_ms3 = t45_ms2 }
+		set_variable = { t45_mg3 = t45_mg2 }
+		set_variable = { t45_ms2 = t45_ms1 }
+		set_variable = { t45_mg2 = t45_mg1 }
+		set_variable = { t45_ms1 = 251 }
+		set_variable = { t45_mg1 = 0 }
+	}
+	if = {
+		limit = {
+			date > 1949.3.14
+			date < 1949.5.10
+			has_government = neutrality
+			has_country_flag = t45_dp_kuruldu
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ms_ay }
+			NOT = { has_country_flag = t45_ms_g252 }
+		}
+		set_country_flag = t45_ms_g252
+		set_country_flag = { flag = t45_ms_ay days = 12 value = 1 }
+		set_variable = { t45_ms3 = t45_ms2 }
+		set_variable = { t45_mg3 = t45_mg2 }
+		set_variable = { t45_ms2 = t45_ms1 }
+		set_variable = { t45_mg2 = t45_mg1 }
+		set_variable = { t45_ms1 = 252 }
+		set_variable = { t45_mg1 = 0 }
+	}
 }

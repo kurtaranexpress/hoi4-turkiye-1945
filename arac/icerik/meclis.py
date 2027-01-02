@@ -303,3 +303,173 @@ meclis(6615, "Din Dersi Ne Zaman?", "1949.1.3", "1949.3.5", CHP,
        "Derslerin takvimi ne olacak?",
        [("Dersler şubatta başlasın.", pp(10) + kurum(-1), 6), ("Önce kitap ve öğretmen hazır olsun.", "", 6), ("Okulda değil, kursta olsun.", kurum(1) + pp(-5), 4)],
        "Dönem 8, cilt 15, 26. birleşim, 3 Ocak 1949, s. 8-12.", False)
+
+
+# ---- Üçüncü parti: Ocak-Nisan 1949 (T49-02..22) ve T47-11. Söyleyeni bulguda belli olmayan alıntı "Kürsüden" diye verildi.
+# T49-16: konuşmanın Yahudilik karşıtı cümleleri alınmadı. T49-18, T49-19: suçlanan özel kişilerin adı yok.
+ENVERSIZ = "NOT = { has_country_flag = t45_yol_enver }\n"
+meclis(6616, "İskelesi Olmayan Liman", "1947.9.3", "1947.11.5", CHP,
+       zabit(8, 6, 80, "3 Eylül 1947") + " Soru." + PR +
+       "Ali Rıza Kırsever (Çanakkale): gümrük iskelesinin beş yıldır kullanılmadığını söyledi. Anlattığı: vapur gece gelirse ışık yok, eşya karışıp kayboluyor; fırtınada yolcu inemiyor, İzmir'e kadar gidiyor." + S +
+       "Halkın isteği: boş duran askerî iskele açılsın." + PR +
+       "Çanakkale'ye ne cevap verilecek?",
+       [("Askerî iskele halka açılsın.", bayrak("t45_mc_iskele") + subay(-1), 6), ("Yeni iskele için söz verilsin.", pp(5), 6), ("Bütçede yeri yok, densin.", "", 3)],
+       "Dönem 8, cilt 6, 80. birleşim, 3 Eylül 1947, s. 19.", False)
+
+meclis(6617, "Söz Cezalı, Tokat Cezasız", "1949.1.5", "1949.3.1", DPM,
+       zabit(8, 15, 27, "5 Ocak 1949") + " Geçen tutanak hakkında." + PR +
+       "Olay, 29 Aralık 1948: geçici bütçe görüşülüyordu. Ahmet Tahtakılıç (Kütahya): “Şimdi anlıyorum ki, ekseriyetin alkışlarla dinlediği nutuk, mahza: Ey Türk memurları, size hitap ediyorum: Sizin sırtınızdan kendi politikalarına merhamet dilenmek içindir.” Başkanlık bunu hakaret saydı, ara verdi." + S +
+       "Arada: Şeref Uluğ (Diyarbakır), “sahtekârlar” dendiğini duyduğunu ileri sürerek Tahtakılıç'a tokat attı; o da karşılık verdi. (Şahin Lâçin: öyle söz söylemedi.)" + S +
+       "Sonuç: Tahtakılıç üç birleşim çıkarıldı. Tokadı atan için ceza istenmedi. Başkan kararın kesinleştiğini bildirdi." + PR +
+       "Senin grubun bu işi nasıl kapatacak?",
+       [("Karar kesin; yalnız söz cezalandırılır.", pp(5) + kurum(-1), 5), ("Tokadı atan da çıkarılsın.", kurum(2) + pp(-10), 5), ("İkisi barışsın, zabıttan silinsin.", "", 5)],
+       "Dönem 8, cilt 15, 27. birleşim, 5 Ocak 1949, s. 3-5; 29. birleşim, s. 3-4.")
+
+meclis(6618, "İmzasız Mektuplar", "1949.1.14", "1949.3.15", CHP,
+       zabit(8, 15, 32, "14 Ocak 1949") + " Özel af." + PR +
+       "Dosya: eski İktisat Vekili Sırrı Bellioğlu 1940'ta komutanlara ve ileri gelenlere, hükümeti devirmeye çağıran imzasız mektuplar yollamış; dokuz yıl dört ay almıştı. Yaşı yetmiş iki. Yedi ayı kaldı." + S +
+       "Komisyon: affını istedi; General Ali İhsan Sabis'in affedildiğini hatırlattı." + S +
+       "Muzaffer Akalın (Kastamonu): 1940'ta İstanbul Emniyet Müdürü'ydü. Bellioğlu'nu posta kutusunun başında nasıl yakaladıklarını kürsüden anlattı. Kürsüden: “Bu suretle Bellioğlu'nun sırrı belli oldu.”" + S +
+       "Dr. Saim Ali Dilemre: adli tıp raporu olup olmadığını sordu. Cevap verilmedi. (“Ret” sesleri, bravo.)" + PR +
+       "Gerçekte af reddedildi. Senin grubun ne diyecek?",
+       [("Kalan yedi ay bağışlansın.", kurum(1) + pp(-5), 6), ("Cezasını bitirsin.", "", 6), ("Bütün siyasi mahkûmların dosyası açılsın.", kurum(2) + pp(-15), 3)],
+       "Dönem 8, cilt 15, 32. birleşim, 14 Ocak 1949, s. 21-26.")
+
+meclis(6619, "Tokadı Yiyen Benim", "1949.2.18", "1949.4.20", CHP,
+       zabit(8, 16, 47, "18 Şubat 1949") + " Genel af teklifleri." + PR +
+       "Konu: Cumhuriyet'in yirmi beşinci yılı için üç ayrı af teklifi." + S +
+       "Savunanlar: dört lira açık için beş yıl alan bir veznedarı, veremli oğlu için 150 lira alıp sekiz buçuk yıl yattığı söylenen bir tahsildarı anlattı. Komisyon sözcüsü ikinci cezaya inanmadı; evrakta tahrif de bulunması gerektiğini söyledi." + S +
+       "Necati Erdem (Muğla): şeriat hükümlerini örnek gösterenlere çıkıştı." + S +
+       "Ekrem Oran (İzmir), eski sulh hâkimi: tokat yemiş bir köylü kadının af haberine verdiği cevabı aktardı: “Yahu, tokadı yiyen benim, Büyük Millet Meclisine ne oluyor” (Gülüşmeler.)" + PR +
+       "Gerçekte komisyon oy birliğiyle, Meclis de çoğunlukla reddetti. Hükümet ne isteyecek?",
+       [("Genel af.", pp(10) + kurum(-2), 4), ("Yalnız Millî Korunma mahkûmları.", pp(5) + kurum(-1), 6), ("Af yok; dosyalar tek tek incelensin.", kurum(1), 6)],
+       "Dönem 8, cilt 16, 47. birleşim, 18 Şubat 1949, s. 9-24.")
+
+meclis(6620, "Orgenerallere Garanti İş", "1949.2.24", "1949.4.25", DPM,
+       zabit(8, 16, 51, "24 Şubat 1949") + " Millî Savunma bütçesi." + PR +
+       "General Sadık Aldoğan (Afyon): elli yaşından yukarı general kalmamasını, terfide önce ehliyete bakılmasını istedi. Hatırlattıkları: orgeneraller Askerî Şûra kararıyla sağlık muayenesinden muaf; erin günlük iaşesi 92 kuruş. “Orgeneraller oturunuz yerinde; 65 yaşına kadar garanti iş.” (Gülüşmeler. “İnönü de öyle” sesleri.)" + S +
+       "Salondaki paşalar yerlerinden laf attı." + S +
+       "Oturumun sonunda: Aldoğan, eski komutanı Orgeneral İzzettin Çalışlar'ın gönlünü aldı." + PR +
+       "Yaş haddi ne olacak?",
+       [("Yaş haddi insin.", subay(-2) + kurum(1), 4), ("Yalnız muayene herkese şart olsun.", subay(-1) + kurum(1), 6), ("Şûra'nın kararına dokunulmasın.", subay(1), 6)],
+       "Dönem 8, cilt 16, 51. birleşim, 24 Şubat 1949, s. 9-11.")
+
+meclis(6621, "Halkevine Değil, Partiye", "1949.2.25", "1949.4.25", CHP + _nb("t45_halkevi_vakif") + _nb("t45_halkevi_kasabanin"),
+       zabit(8, 16, 52, "25 Şubat 1949") + " Bütçe." + PR +
+       "Kalem: halkevlerine 1.950.000 lira. Halkevinin tüzel kişiliği yok; para Cumhuriyet Halk Partisi'ne ödeniyor." + S +
+       "Hazım Bozca (Afyon): “Buradaki halkevi yerine Cumhuriyet Halk Partisine yardım diyelim ve bu suretle hakikati ifade etmiş olalım.”" + S +
+       "Hamdullah Suphi Tanrıöver (İstanbul, Halk Partisi): bu evlerin, bir gün iktidardan düşecek bir partinin talihine bağlanamayacağını söyledi. “Tarihi uzayıp giden bir müessese var, Türk Milleti; halkevleri onun parasiyle yapılmıştır. Onları Türk Milletine iade ediniz.” (Sağdan sürekli alkışlar.)" + S +
+       "Sahir Kurutluoğlu: kurultayın parti bağını koruma kararını anlattı." + PR +
+       "Gerçekte ödenek olduğu gibi kaldı. Halkevleri kimin olacak?",
+       [("Millete bırakılsın; vakıf kurulsun.", kurum(2) + pp(-15), 5), ("Partide kalsın.", pp(5) + kurum(-1), 6), ("Millî Eğitim'e devredilsin.", kurum(1) + pp(-5), 4)],
+       "Dönem 8, cilt 16, 52. birleşim, 25 Şubat 1949, s. 5-18.")
+
+meclis(6622, "Meclis'in Dişçisi", "1949.2.27", "1949.4.20", CHP,
+       zabit(8, 16, 54, "27 Şubat 1949") + " Bütçe, son gece." + PR +
+       "Mesele: Bütçe Komisyonu Meclis binasındaki diş hekimini kadrodan çıkardı. Genel Kurul kalsın dedi. Komisyon kararında direndi." + S +
+       "Hıfzı Oğuz Bekata (Ankara): Meclis'in kararını bir komisyonun bozamayacağını söyledi." + S +
+       "Başkan: “Bütçe Komisyonunun raporunu kabul buyurursanız dişçi kalmıyacaktır. Rapor ret olunursa dişçi kalacaktır. Anlaşıldı mı?” (Gülüşmeler, “anlaşıldı” sesleri.)" + S +
+       "Oylama: el kaldırıldı, sayılamadı. Ayağa kalkıldı, yine sayılamadı. Kutular dolaştırıldı." + PR +
+       "Gerçekte 142 kabul, 93 ret: dişçi gitti. Senin grubun nasıl oy verecek?",
+       [("Dişçi kalsın.", "", 6), ("Dişçi gitsin.", borc(-1), 5), ("Mesele dişçi değil: tüzük düzeltilsin.", kurum(1) + pp(-5), 5)],
+       "Dönem 8, cilt 16, 54. birleşim, 27 Şubat 1949, s. 160-161.")
+
+meclis(6623, "Bir Dernek Açıldı", "1949.3.18", "1949.5.10", CHP,
+       zabit(8, 17, 57, "18 Mart 1949") + " Soru." + PR +
+       "Konu: 1935'ten beri kapalı duran Mason Derneği, Cemiyetler Kanunu'na göre tüzüğünü verip yeniden açıldı." + S +
+       "İçişleri Bakanı: derneklerin kurulmak için izin almadığını, yalnız uluslararası bağ için Bakanlar Kurulu kararı gerekebileceğini söyledi." + S +
+       "Sinan Tekelioğlu (Seyhan): derneği kökü dışarıda bir tarikat saydı, kapatılmasını istedi; ona izin verilirse Mevlevi'nin de izin isteyeceğini söyledi. “Ben saçımı değirmende ağartmadım. Bu memleketin siyasetinde ağarttım.” (“Mason musun?” sesleri.)" + PR +
+       "Kanun kime açık olacak?",
+       [("Kanun herkese açık.", kurum(2) + pp(-5), 6), ("Açık kalsın, dış bağını kessin.", kurum(1), 5), ("Kapatılsın.", kurum(-2) + pp(5), 4)],
+       "Dönem 8, cilt 17, 57. birleşim, 18 Mart 1949, s. 11-12. Konuşmanın Yahudilere yönelik cümleleri buraya alınmadı.")
+
+meclis(6624, "Üç Seyis, Bir At", "1949.3.18", "1949.5.15", CHP + _nb("t45_barut_tasindi") + ENVERSIZ,
+       zabit(8, 17, 57, "18 Mart 1949") + " Sütlüce soruları." + PR +
+       "Hükümetin sayısı: 27 ölü. Kemal Zeytinoğlu (Eskişehir): 28 ölü, 21 kayıp. Bakan toplarken salondan düzeltildi: “29 eder.”" + S +
+       "Ortaya çıkanlar: ruhsat madeni eşya içindi. Fabrika sahibi 1947'de harp imalatını bıraktığını bildirip sigorta primini yüzde 5'ten 1,5'a indirtmişti. 1940 tarihli denetim kanunu beş bakanlığa görev veriyor; hiçbiri yapmamış. 1945'te bir istihkâm subayı burada mühimmat yapılamaz diye rapor yazmış; rapor valilikte kalmış." + S +
+       "Kürsüden: “ata bakmak için üç tane seyis tâyin etmişler, fakat neticede at bakımsızlıktan ölmüştür.”" + S +
+       "Açık kalan: işçilerin son yevmiyesini kim ödeyecek?" + PR +
+       "Hükümet ne yapacak?",
+       [("Beş bakanlığın memurları yargılansın.", kurum(2) + pp(-15), 4), ("Tek teftiş kurulu kurulsun.", kurum(2) + borc(1), 6), ("İşçilerin alacağını Hazine ödesin.", gecim(-1) + borc(1), 6)],
+       "Dönem 8, cilt 17, 57. birleşim, 18 Mart 1949, s. 12-21. Başbakan 23 Mart'ta ihmali kabul etti (59. birleşim, s. 14-18).")
+
+meclis(6625, "Selanik'te Olmayan Otel", "1949.3.23", "1949.5.25", CHP,
+       zabit(8, 17, 59, "23 Mart 1949") + " Soru." + PR +
+       "Geçmiş: mübadeleyle gelenlere, geride bıraktıklarını bildirdikleri mal karşılığında Rumlardan kalan mallar verilmişti." + S +
+       "Sinan Tekelioğlu (Seyhan): Selanik'te var olmayan bir otel ve han gösterilerek servet edinildiğini ileri sürdü; konsolosluğun böyle bir otel bulunmadığını yazdığını söyledi. Hazine dava açmış, mahkemeler beş yıllık süre geçti diye reddetmiş. Otuz yıllık süreyi savunan yorum teklifi Meclis'te iki kez düşmüş." + S +
+       "Süresi dolunca Başkan sözü kesmek istedi; salon “devam” diye bağırdı." + PR +
+       "Bunlar bir mebusun iddiasıdır; adı geçen kişi hakkında mahkeme hükmü yoktur. Hükümet ne yapacak?",
+       [("Kanun yorumlansın, davalar açılsın.", kurum(2) + pp(-15), 4), ("Tapuya dokunulmasın.", pp(5) + kurum(-1), 6), ("Yalnız büyük mülkler incelensin.", kurum(1) + pp(-5), 5)],
+       "Dönem 8, cilt 17, 59. birleşim, 23 Mart 1949, s. 4-9. Konuşmada, mallarından çıkarılan Rumlardan mal sahibi olarak söz edilmez.", False)
+
+meclis(6626, "Vergiyi Kim Ödeyecek?", "1949.4.4", "1949.6.5", CHP,
+       zabit(8, 18, 64, "4 Nisan 1949") + " Gelir Vergisi tasarısı." + PR +
+       "Tasarı: kazancı beyana göre ölçüyor. Çiftçi dışarıda; gerekçe, çiftçinin hesap tutamaması." + S +
+       "Emin Sazak (Eskişehir), kendisi büyük toprak sahibi: kanunun memur maaşını kurtarmak için yapıldığını söyledi. Varlık Vergisi'ni en kötü vergi diye andı; kasaya hiç değilse bir şey girdiğini ekledi. “Ama bundan, yemin edeyim, inşallah ben yalancı çıkayım, genç Maliye Vekilimiz haklı çıksın, Devletin kasasına bir metelik girmiyeceği, gibi bilâkis borçlu çıkacak ödeme kabiliyeti azalacaktır.” (“Kanaat meselesi” sesleri.)" + PR +
+       "Tasarı hangi hâliyle geçecek?",
+       [("Büyük çiftçi de ödesin.", borc(-1) + kurum(1) + pp(-15), 4), ("Olduğu gibi geçsin.", kurum(1), 7), ("Eski kazanç vergisi düzeltilsin, yenisi beklesin.", pp(5), 4)],
+       "Dönem 8, cilt 18, 64. birleşim, 4 Nisan 1949, s. 27-28.")
+
+meclis(6627, "Yüz Kızartıcı, Yüz Ağartıcı", "1949.4.7", "1949.6.10", DPM,
+       zabit(8, 18, 66, "7 Nisan 1949") + " Gelir Vergisi, devam." + PR +
+       "Ahmet Kemal Silivrili (İstanbul): yeni kanunun, daha önce çıkmış bazı kanunlar gibi “yüz kızartıcı” olmamasını istedi. Saydıklarının başında Varlık Vergisi vardı." + S +
+       "Başkan: sözünü geri almasını istedi. Silivrili üç kez reddetti; heyecanlı olduğunu söyleyip savunmasını Ahmet Oğuz'a (Eskişehir) bıraktı." + S +
+       "Oğuz: “Yüz ağartıcı olunca güzel de, yüz kızartıcı olunca fena mı?”" + S +
+       "İbrahim Arvas (Van), yerinden: geri al, sen vekilisin. (Gürültüler.)" + PR +
+       "Gerçekte Silivrili bir birleşim çıkarıldı. Senin grubun ne diyecek?",
+       [("Geri almazsa çıkarılsın.", pp(5) + kurum(-1), 5), ("Söz onundur, zabıtta kalsın.", kurum(1), 6), ("Varlık Vergisi dosyası açılsın.", kurum(2) + pp(-15), 3)],
+       "Dönem 8, cilt 18, 66. birleşim, 7 Nisan 1949, s. 20-22.")
+
+meclis(6628, "Çıldır'da Kaç Aile?", "1949.2.2", "1949.4.5", CHP,
+       zabit(8, 16, 40, "2 Şubat 1949") + " Soru." + PR +
+       "Hüsamettin Tugaç (Kars): kurak yılın ardından Çıldır'da ekmeğe muhtaç aileleri sordu." + S +
+       "Rakamlar: Ankara'nın elindeki sayı 400 aile. Valinin yazısındaki sayı 1.625. Kızılay eliyle 17.500 lira gönderildi. Vali beş bin ton tahıl istedi; Bakanlık gereken miktarı 150 ton buldu." + S +
+       "Ekonomi ve Ticaret Bakanı: doğudaki makamların rakamda mübalağa ettiğini söyledi. Bakanlığın vilayete dört beş kez yazdığını, cevap alamadığını da bildirdi." + PR +
+       "Hangi rakama göre tahıl gidecek?",
+       [("Valinin rakamına göre.", gecim(-1) + borc(1), 6), ("Önce müfettiş saysın.", "", 5), ("Ankara'nın hesabı yeter.", gecim(1), 3)],
+       "Dönem 8, cilt 16, 40. birleşim, 2 Şubat 1949, s. 5-6.", False)
+
+meclis(6629, "Amerika'daki Dolarlar", "1949.2.22", "1949.4.25", DPM,
+       zabit(8, 16, 49, "22 Şubat 1949") + " Maliye bütçesi." + PR +
+       "Söylenti: gazetelere göre Türk zenginlerinin Amerikan bankalarında 150-170 milyon doları var." + S +
+       "Reşad Aydınlı (Denizli): gizli bir rapordan bölümler okudu." + S +
+       "Maliye Bakanı: uluslararası istatistikte Türkiye'nin payının 18 milyon göründüğünü, şahıslara ait 140 milyonu gösteren belge bulunmadığını söyledi. Elçilik, bankaların ad vermediğini bildirmiş." + S +
+       "Bir cevap tehdit sayılınca Ahmet Oğuz (Eskişehir): demokraside soru sormanın bozgunculuk olmadığını savundu. Dr. Saim Ali Dilemre, belgenin tamamının okunmadığını hatırlattı. (Gülüşmeler.)" + PR +
+       "Hükümet bu söylentiyle ne yapacak?",
+       [("Adlar Amerika'dan istensin.", kurum(1) + bati(-1), 4), ("Parasını getirene ceza yok.", borc(-1) + kurum(-1), 6), ("Söylenti yalanlansın.", "", 5)],
+       "Dönem 8, cilt 16, 49. birleşim, 22 Şubat 1949, s. 23-53.", False)
+
+meclis(6630, "Van'a Üniversite", "1949.2.25", "1949.4.28", CHP + _nb("t45_rf_universite"),
+       zabit(8, 16, 52, "25 Şubat 1949") + " Millî Eğitim bütçesi." + PR +
+       "İbrahim Arvas (Van): Atatürk'ün Van'da bir üniversite istediğini hatırlattı. Van olmazsa Diyarbakır ya da Elazığ'da küçük bir çekirdek atılmasını istedi." + S +
+       "Millî Eğitim Bakanı: bunun Atatürk'ün vasiyeti olduğunu kabul etti; bugün için mümkün görmediğini söyledi." + S +
+       "Bakan Van üniversitesini anınca: (Gülüşmeler.)" + PR +
+       "Doğuya ne verilecek?",
+       [("Van'da tek fakülteyle başlansın.", borc(1) + kurum(1), 5), ("Önce liseler.", "", 6), ("Burs verilsin, çocuklar Ankara'da okusun.", "", 5)],
+       "Dönem 8, cilt 16, 52. birleşim, 25 Şubat 1949, s. 58 ve 75.", False)
+
+meclis(6631, "Yanan Dosyalar", "1949.4.1", "1949.6.1", CHP,
+       zabit(8, 18, 63, "1 Nisan 1949") + " Soru." + PR +
+       "Dr. Fahri Kurtuluş (Rize): 1925'te Ankara İstiklâl Mahkemesi'nde görülen komünistlik davasının dosyasını istedi." + S +
+       "Adalet Bakanı'nın verdiği bilgi: dosya 1927'de Meclis'ten alınmış, geri verilmemiş. 1933'te İstanbul Adliyesi yangınında yanmış. Hükümetin Meclis'ten aldığı seksen küsur dosyadan kırk dokuzu dönmüş; otuz küsuru hâlâ dışarıda." + PR +
+       "Kalan dosyalar ne olacak?",
+       [("Otuz dosya geri toplansın.", kurum(1), 7), ("Hepsi araştırmacıya açılsın.", kurum(2) + pp(-10), 4), ("Kapalı kalsın.", "", 4)],
+       "Dönem 8, cilt 18, 63. birleşim, 1 Nisan 1949, s. 3-5.", False)
+
+meclis(6632, "Bekleyen Rapor", "1949.3.25", "1949.5.28", DPM,
+       zabit(8, 17, 60, "25 Mart 1949") + " Soru." + PR +
+       "Reşad Aydınlı (Denizli): Maden Tetkik Arama'nın jeoloğu 1947'de Muş'un bir köyünde barit bulmuş. Rapor enstitüde bir buçuk yıl beklemiş. Bu sırada başka biri aynı maden için ruhsat istemiş. Gazeteler suçu bir kadın memura yükledi." + S +
+       "Ekonomi ve Ticaret Bakanı: ihmal bulunduğunu, rüşvet bulunmadığını söyledi. Kadın memurların yalnız kadın oldukları için teşhir edildiğini ekledi. Raporun arkasında bir petrol çekişmesi olabileceğinden kuşkulandığını da söyledi. (Gülüşmeler.)" + PR +
+       "Dosya nasıl kapanacak?",
+       [("Ruhsat dursun, rapor işlensin.", kurum(1), 7), ("Memur başka yere gönderilsin.", kurum(-1), 3), ("Gazeteye belgeyle cevap verilsin.", "", 5)],
+       "Dönem 8, cilt 17, 60. birleşim, 25 Mart 1949, s. 5-10.", False)
+
+meclis(6633, "Muhtar ve Bucak Müdürü", "1949.1.26", "1949.3.28", DPM,
+       zabit(8, 15, 37, "26 Ocak 1949") + " Soru." + PR +
+       "İddia: Yenice'nin bir bucak müdürü, köy bütçesine istediği parayı koymadıkları için muhtarla kâtibi karakol komutanının önünde dövdü." + S +
+       "İçişleri Bakanı: idare kurulunun dayağı sabit görmediğini, yalnız bütçeye izinsiz konan 300 liradan yargılama kararı verdiğini bildirdi. Müdür başka yere alındı." + S +
+       "Nurettin Ünen (Çanakkale): müdürün tek tanığının, yanındaki başçavuş olduğunu söyledi." + S +
+       "Arka sıralardan: bunun mahkeme işi olduğu söylendi." + PR +
+       "Bu iş nerede bitecek?",
+       [("Müdür mahkemeye verilsin.", kurum(1) + pp(-5), 6), ("Başka yere gitmesi yeter.", "", 5), ("Köy bütçesine bucak karışmasın.", kurum(2) + pp(-10), 4)],
+       "Dönem 8, cilt 15, 37. birleşim, 26 Ocak 1949, s. 10-12.", False)
