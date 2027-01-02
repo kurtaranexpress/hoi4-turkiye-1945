@@ -147,6 +147,57 @@ S = {
  303: "Ağır sanayi sayfası ne olacak?",
  301: "Planı kim, nasıl yapacak?",
  305: "Sürgünler köylerine dönecek mi?",
+ # kirilma
+ 150: "Subayların bu toplantılarına nasıl karşılık vereceksin?", 151: "Darbe başladı. Ne yapacaksın?", 152: "Komite kışlaya ne zaman dönecek?",
+ 153: "Çok partili hayat sürecek mi?", 154: "Askıya alınan hayat geri gelsin mi?", 155: "Sandık nasıl kurulacak?", 156: "Partinin adı ne olacak?",
+ 157: "Afişte ne olacak?", 158: "Köprüdeki tuzağın hesabı sorulacak mı?", 159: "Dolap açılacak mı?", 160: "Bu kalabalığa cevabın ne?",
+ 165: "Boykot sürecek mi?", 161: "Kürsüdeki söz geri alınacak mı?", 163: "Arabulucular dinlenecek mi?", 174: "Kurultay hangi yöne dönecek?",
+ 164: "Seçim kanununa hangisi yazılacak?", 167: "Komutanlara ne cevap verilecek?", 166: "İhbarla ne yapacaksın?", 170: "İki mahpus ne olacak?",
+ 177: "Nâzım Hikmet için ne karar çıkacak?", 179: "Heykelleri hangi kanun koruyacak?", 178: "Halkevleri ne olacak?", 184: "Davete nasıl hazırlanacaksın?",
+ 183: "Tüzüğe grev yazılacak mı?", 186: "Roman basılacak mı?",
+ # koltuk
+ 800: "Üç dakika kuralı ne olacak?", 801: "Kâğıdı imzalayacak mısın?", 802: "Kâtip ne yazsın?", 803: "Bu bakan ne olacak?", 806: "Açıkla ne yapılacak?",
+ 807: "Kapanan açığın ardından ne yapılacak?", 808: "Bu hükümet böyle sürecek mi?", 810: "Din dersi nasıl konacak?", 812: "Masa kalsın mı?",
+ 813: "Günaltay kalsın mı?", 816: "Listeyle ne yapılacak?", 818: "Köprülü'yle devam mı?", 820: "Moskova'daki eski dosta ne denecek?",
+ 821: "Aras hangi davete gidecek?", 822: "Bu sıkıcı kâğıdın devamı gelsin mi?", 825: "Krom kaça, neye karşılık satılacak?",
+ 826: "1943 dosyasına nasıl cevap verilecek?", 827: "Bu pazarlığın devamı gelsin mi?", 828: "Limandaki krom ne olacak?",
+ 830: "Açıkalın gördüğünü ne yapsın?", 831: "Pakta girmek için ne öne sürülecek?", 832: "Harita nasıl kalıcı olacak?", 833: "Açıkalın yeniden denesin mi?",
+ 836: "Ada görüşmesi nasıl sürecek?", 837: "Anlaşmaya ne eklenecek?", 838: "Bu zaferin hesabı nasıl kapanacak?", 840: "Fiş dolabı ne olacak?",
+ 841: "Kapatma listesi imzalanacak mı?", 843: "Bu düzen sürecek mi?", 848: "Erişirgil kalsın mı?", 850: "Yedi valiyle ne yapılacak?",
+ 851: "İspat hakkı tanınacak mı?", 853: "Ayrılanların ardından ne yapılacak?", 855: "Kızlı erkekli okul için kararın ne?", 856: "Müfredatta ne kalacak?",
+ 858: "Bakan yerinde kalsın mı?", 863: "Bu kitapla devam mı?", 865: "Köy okullarını kim yapacak?", 868: "Müsteşarın cetveli ne olacak?",
+ 871: "Irgat pazarına devlet girecek mi?", 873: "Çadırlar deftere girecek mi?", 875: "Planın sırası ne olacak?", 878: "Yarım planın faturası nasıl ödenecek?",
+ 880: "Süvari ne olacak?", 881: "Yüzbaşının tayini düzeltilecek mi?", 883: "Yatakhanedeki okumaya ne denecek?", 886: "Paşanın etrafındaki kalabalığa ne denecek?",
+ 888: "Saati ileri alınan ev için ne yapılacak?", 891: "Telefondaki komutanlara emrin ne?", 700: "Sofra sürecek mi?", 702: "Tornacıya ne yemin ettirilecek?",
+ 703: "Hangi proje, hangi sırayla?", 707: "Parti neyi değiştirecek?",
+ # surec
+ 601: "Kredi çıkacak mı?", 602: "Misafirin anlattığından ne alınacak?", 603: "Para yola mı, suya mı?", 606: "Bu köyde tutan iş nereye taşınacak?",
+ 607: "Kooperatifin kapısı açılacak mı?", 608: "Baştan başlanacak mı?", 611: "Yedek parça işi nasıl çözülecek?", 613: "Topraktan çıkanlar için ne yapılacak?",
+ 617: "Paslanan traktörler için ne yapılacak?", 618: "Toprağı geri getirmek için ne yapılacak?", 622: "Rayla lastik arasında devlet ne yapacak?",
+ 627: "Tarife düzelecek mi?", 628: "Kapanan hat açılacak mı?", 630: "Müfettiş ne yazsın?", 631: "Bu davada nerede duracaksın?", 632: "Enstitüde ne değişecek?",
+ 637: "Okula bahçesi geri verilecek mi?", 638: "Çekmecedeki müfredat çıkarılacak mı?", 650: "Bina kimin olacak?", 651: "Salonu kim kullanacak?",
+ 652: "Kitaplar kime kalacak?", 657: "Bu düzen böyle sürsün mü?", 660: "Sıtmayla nasıl savaşılacak?", 662: "Aşı köye nasıl ulaşacak?",
+ 667: "Veremliler için yatak bulunacak mı?", 668: "Bu köy için ne yapılacak?", 670: "Mükellefiyet kalkacak mı?", 671: "Ocakta ne değişecek?",
+ 672: "O kelime kanuna girecek mi?", 677: "Yarım kalanlar tamamlanacak mı?", 678: "Kazanın hesabı nasıl sorulacak?", 692: "Boş satıra ne yazılacak?",
+ 697: "Kaçağın üstüne gidilecek mi?", 698: "Yük yine memura mı binecek?", 642: "Fabrika kapısındaki kadına ne cevap verilecek?", 643: "Dilekçeye ne denecek?",
+ 645: "Kürsüler geri açılacak mı?", 646: "Bu küçük partiye devlet nasıl bakacak?", 647: "Programa grev de girecek mi?", 649: "Yasağın sınırı yazılacak mı?",
+ 770: "Gençlerle nasıl konuşulacak?",
+ # yasam
+ 710: "Kooperatife iplik verilecek mi?", 711: "Ressam mahpus için ne yapılacak?", 712: "Dosyayla ne yapacaksın?", 716: "Şairin kitapları ne olacak?",
+ 717: "Komisyon toplanacak mı?", 718: "Şair için ne yapılacak?", 720: "Pasaport verilecek mi?", 721: "Kürsü nasıl dolacak?", 722: "Yazarın peşindeki sivil ne olacak?",
+ 727: "Gidene kapı açık kalacak mı?", 728: "Kamyonun sahibi aranacak mı?", 730: "Yerli uçağa sipariş verilecek mi?", 731: "İki hangar birleşecek mi?",
+ 732: "Kopenhag'a ne cevap verilecek?", 737: "Çizimler çekmeceden çıkacak mı?", 740: "Sondaja ne gönderilecek?", 741: "Jeoloğun itirazları ne olacak?",
+ 742: "Petrol kanunu nasıl yazılacak?", 747: "Batman'a elektrik de gidecek mi?", 748: "Kapatılan kuyu yeniden açılacak mı?", 750: "Radyo saati nasıl paylaştırılacak?",
+ 752: "Spiker ne yapsın?", 757: "Radyoda neye yer açılacak?", 758: "Derneğe ne cevap verilecek?", 761: "Cip kimde kalacak?", 762: "Defter ne işe yarayacak?",
+ 767: "Bir ebe daha gönderilecek mi?", 768: "Kâğıt üstündeki ebeler köye dönecek mi?", 900: "Tarla kimin sayılacak?", 901: "Üçüncü kâğıt deftere yazılacak mı?",
+ 902: "Hâkim nerede kalacak?", 907: "Dava bitecek mi?", 908: "Kan davasını ne durduracak?", 681: "Çocuğu tornanın başında ne tutacak?",
+ 682: "Müdür görevden alınacak mı?", 687: "Usta açığı nasıl kapanacak?", 688: "Usta nereden gelecek?",
+ # dert
+ 500: "Rahatlayan ordu neye dönecek?", 501: "Artan para nereye gidecek?", 502: "Ayağa kalkan sanayiyle ne yapılacak?", 504: "Kışla rahatladı. Sıradaki iş ne?",
+ 505: "Doğu'da bir sonraki adım ne?", 506: "Geriye bir iş kaldı. Hangisi?", 511: "Ucuz buğdayda çiftçiye ne verilecek?", 512: "İşçiye ne cevap verilecek?",
+ 516: "Dönenlerin evi ne olacak?", 2337: "Dosya rafa kalktı. İlk iş ne olacak?", 521: "Dilini bilmediği mahkemedeki köylü için ne yapılacak?",
+ 522: "Kapılardaki işarete ne yapılacak?", 530: "Dört imza sahibine nerede yer verilecek?", 531: "Dilekçe kabul edilecek mi?",
+ 532: "Sandıktan çıkan bu sesle ne yapılacak?", 551: "Teklife cevap ne?", 552: "Kırk dokuz tutuklu için kararın ne?",
 }
 
 
@@ -159,7 +210,8 @@ def uygula():
             v = L[a]
             i = v.find(NOT)
             govde, son = (v, "") if i < 0 else (v[:i], v[i:])
-            if govde.endswith(KUR): govde, son = govde[:-len(KUR)], KUR + son
+            while True:  # sondaki renkli etiket paragrafları (kurgu etiketi, "bu dert bitti" satırı) sorudan sonra kalır
+                j = govde.rfind("\\n\\n")
+                if j < 0 or not (govde[j + 4:].startswith("§") and govde.endswith("§!")): break
+                govde, son = govde[:j], govde[j:] + son
             L[a] = govde + "\\n\\n" + soru + son
-    for ek in list(getattr(dsl, "DESC_BASKA", {})):
-        pass  # koşula göre değişen gövdelere dokunulmaz
