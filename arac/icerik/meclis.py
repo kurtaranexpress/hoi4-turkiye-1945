@@ -1063,7 +1063,7 @@ meclis(6694, "Gemiyi Kim Durdurabilirdi?", "1958.6.13", "1958.8.15", HERH,
        zabit(11, 4, 80, "13 Haziran 1958") + " Sorular." + PR +
        "Olay: 1 Mart 1958'de İzmit Körfezi'nde Üsküdar vapuru battı. Nusret Safa Coşkun (Erzincan) on iki soru hazırladı." + S +
        "Ulaştırma Bakanı: uyarı kaptanlara bildirilmişti. “Ancak havanın muhtemel muhalefetine dayanarak liman reislerinin gemilerin hareketlerine müdahale edebileceklerine dair mevzuatta bir hüküm mevcut değildir.”" + S +
-       "Bakanın anlattığı: kızı da o vapura binecek olan bir deniz binbaşısı askerî telefonla jandarmayı aradı, öğrencilerin bindirilmemesini istedi. Karşıdaki yanlış anladı, hat kapandı." + S +
+       "Bakanın anlattığı: kızı da o vapura binecek olan bir deniz binbaşısı askerî telefonla jandarmayı aradı, öğrencilerin bindirilmemesini istedi. Hat kapandı; haber ulaşmadı." + S +
        "Coşkun, “boşalsın” diye seslenen bir mebusa: “Bu ihmalleri, tedbirsizlikleri takibetmezsek İzmit'te vapur batar, burada da Sergi Sarayı çöker!” (Sağdan alkışlar.)" + PR +
        "Bundan sonrası için ne yapılacak?",
        [("Liman reisine durdurma yetkisi verilsin.", kurum(2), 7), ("Eski gemiler hizmetten çekilsin.", borc(1) + gecim(1), 5), ("Meclis soruşturması açılsın.", kurum(2) + pp(-10), 4)],
