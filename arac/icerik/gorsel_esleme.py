@@ -216,6 +216,8 @@ ADAYLI = dict(x.split("=") for x in """
 2180=kizilaygm 2181=ankbanka 2182=ballik 2186=ankbanka 2187=ankaraev 2188=mahalle 2190=mahalle 2191=ankuzak 2192=ankcadde 2196=ankkale50 2197=ulusgar 2198=ulusgece
 2300=bentdere 2301=ballik 2302=bulgarkadin 2303=bentdere 2304=musulcarsi 2305=halepsokak 2306=kerkuk3 2307=bagdatyan 2308=tahrangar 2309=disisleri 2310=izmirliman 2311=belgradpazar 2312=ulusgece 2313=ankaraev
 2320=bagdatmidan 2321=radyoevi 2322=bogazgecis 2323=ankgar 2324=gazetebayi 2325=p_nazim 2326=tahranperon 2327=urdun 2328=bandung 2329=halife_cami 2330=disisleri 2331=kurtkoy 2332=gazeteci 2333=bogaz
+2334=sanfran 2335=yukgari 2336=musuldicle 2337=disisleri 2340=ankkale50 2341=ankaraev 2342=sadirvan 2343=mahalle 2344=cibali 2345=meclis2 2346=kahvebaraka 2347=eminonucadde 2348=iskelehalk 2349=ahsapev 2350=yamacev
+2360=atarabasi 2361=kenarcocuk 2362=hamal 2366=darsokak 2367=carsi62 2368=koykadin
 """.split())
 # 910-989 kişi süreçleri: her onluk bir kişinin; ilk numaralar sahne, 6-8 sonuç
 for _o, _p, _t in (("91", "orbay", "kosk yamut52 ulusgece"), ("92", "koprulu", "dtcf meclis28 disisleri"), ("93", "gunaltay", "dtcf meclis2 ulusmeclis"), ("94", "sarper", "disisleri disisleri disisleri"),
