@@ -64,8 +64,8 @@ if __name__ == "__main__":
     f = ImageFont.truetype(str(B / "font/oswald.ttf"), 88); f.set_variation_by_axes([500]); b = Image.new("RGBA", (PW * 4, 160), (0, 0, 0, 0)); bd = ImageDraw.Draw(b); x = 0
     for c in "PARTİLER": bd.text((x, 20), c, font=f, fill=MUREKKEP + (255,)); x += f.getlength(c) + 9
     im.alpha_composite(b.resize((PW, 40), Image.LANCZOS), (30, 30)); isle.dds(im, HEDEF / "pencere.dds")
-    im = kagit(PW, SAT + 2, 0, 42); d = ImageDraw.Draw(im); d.line((30, SAT - 1, PW - 31, SAT - 1), fill=(196, 184, 160, 255))
-    for i in (0, 1): d.line((i, 0, i, SAT + 2), fill=MUREKKEP + (255,)); d.line((PW - 1 - i, 0, PW - 1 - i, SAT + 2), fill=MUREKKEP + (255,)); d.line((0, SAT + i, PW, SAT + i), fill=MUREKKEP + (255,))
+    im = kagit(PW, SAT + 14, 0, 42); d = ImageDraw.Draw(im); d.line((30, SAT - 1, PW - 31, SAT - 1), fill=(196, 184, 160, 255))
+    for i in (0, 1): d.line((i, 0, i, SAT + 14), fill=MUREKKEP + (255,)); d.line((PW - 1 - i, 0, PW - 1 - i, SAT + 14), fill=MUREKKEP + (255,)); d.line((0, SAT + 12 + i, PW, SAT + 12 + i), fill=MUREKKEP + (255,))
     isle.dds(im, HEDEF / "satir.dds")
     isle.dds(Image.new("RGBA", (5, SAT - 14), YESIL + (255,)), HEDEF / "iktidar.dds")
     print(len(ROZET), "amblem,", len(var), "portre:", " ".join(var))

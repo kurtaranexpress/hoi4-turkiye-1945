@@ -57,4 +57,8 @@ oyundan("countrydecisionview.gui", DAKTILO + [
     (r'"hoi_16mbs"', '"t45_m16"', 10), (r'font = "hoi_20b"', 'font = "t45_m18"', 1),
     (r'"GFX_tiled_window2_1b_border"', '"GFX_t45_kagit_kose"', 1), (r'"GFX_tiled_decisions_bg_small"', '"GFX_t45_kagit_ic"', 1),
     (r'"GFX_header_bg"', '"GFX_t45_karar_baslik"', 1), (r'"GFX_category_end_bg"', '"GFX_t45_bos"', 1)])
-yaz("localisation/english/replace/t45_oyun_l_english.yml", '\ufeffl_english:\n DECISIONVIEW_TITLE:0 "Olaylar ve Kararlar"\n DECISIONSVIEW_EVENT_HEADER:0 "Olaylar"\n')
+yaz("localisation/english/replace/t45_oyun_l_english.yml", '\ufeffl_english:\n DECISIONVIEW_TITLE:0 "Olaylar ve Kararlar"\n DECISIONSVIEW_EVENT_HEADER:0 "Olaylar"\n FE_SELECT_SCENARIO:0 "Senaryoyu Seç"\n BM_HISTORY_TITLE:0 "Kısa Tarihçe"\n BACK:0 "Geri"\n')
+
+# Senaryo seçme ekranı: oyunun 1936 ve 1939 senaryoları boş gölge dosyayla kapanır, yalnız 7 Haziran 1945 kalır. Pencere dokuları arayuz_ciz.senaryo'dan.
+for ad in ("blitzkrieg", "the_gathering_storm"): yaz(f"common/bookmarks/{ad}.txt", "bookmarks = {\n}\n")
+yaz("interface/t45_senaryo.gfx", blok("spriteTypes", blok("spriteType", 'name = "GFX_t45_senaryo"\ntexturefile = "gfx/interface/t45/senaryo.dds"')))

@@ -13,6 +13,9 @@ from icerik.arayuz import sekme, SEKME_YER
 RESIM = dsl.MOD / "gfx/interface/kabine/t45"
 S = list(KOLTUK)
 KISI = [(s, a[0], 10 * (S.index(s) + 1) + a[0], a) for s in S for a in ADAY[s]]  # (koltuk, no, kod, aday)
+def kisa(ad):
+    """Koltuk kartına sığmayan ad: soyadı dışındakiler baş harfe iner."""
+    p = ad.split(); return ad if len(ad) <= 16 else " ".join(x[0] + "." for x in p[:-1]) + " " + p[-1]
 def sec(s): return f"check_variable = {{ t45_kb_sec = {S.index(s) + 1} }}\n"
 def oturan(s, n): return f"check_variable = {{ t45_kl_{s} = {n} }}\n"
 def kod(k): return f"check_variable = {{ t45_ka = {k} }}\n"
@@ -24,7 +27,7 @@ def resim_adi(s, n): return f"GFX_t45_kabine_{s}_{n}" if (RESIM / f"{s}_{n}.dds"
 
 loc("t45_kb_bos", " "); loc("t45_kb_kimse", "§gBoş§!"); loc("t45_kb_resim_bos", "GFX_t45_kabine_bos")
 for s, n, k, a in KISI:
-    loc(f"t45_kb_ad_{k}", a[1]); loc(f"t45_kb_guc_{k}", f"§G+§! {a[2]}"); loc(f"t45_kb_zaaf_{k}", f"§R-§! {a[3]}"); loc(f"t45_kb_resim_{k}", resim_adi(s, n))
+    loc(f"t45_kb_ad_{k}", a[1]); loc(f"t45_kb_kisa_{k}", kisa(a[1])); loc(f"t45_kb_guc_{k}", f"§G+§! {a[2]}"); loc(f"t45_kb_zaaf_{k}", f"§R-§! {a[3]}"); loc(f"t45_kb_resim_{k}", resim_adi(s, n))
     loc(f"t45_kb_tanit_{k}", f"§Y{a[1]}§!" + (f"\\n\\n{a[6]}" if a[6] else "") + f"\\n\\n§GGücü:§! {a[2]}\\n§RZaafı:§! {a[3]}")
 for s in S: loc(f"t45_kb_koltuk_{s}", KOLTUK[s][0]); loc(f"t45_kb_bedel_{s}", f"Ata: {KOLTUK[s][1]} siyasi güç")
 loc("t45_kb_baslik", "Bakanlar Kurulu"); loc("t45_kb_gorevde", "§YGörevde§!"); loc("t45_kb_adaylar", "[GetT45KbKoltuk] için adaylar")
@@ -34,7 +37,7 @@ loc("t45_kb_koltuk_ipucu", "Tıkla: bu koltuğun adaylarını gör."); loc("t45_
 loc("t45_kb_bekle_tt", "Bu koltuğa son 300 günde atama yapılmamış olmalı"); loc("t45_kb_pp_tt", "[GetT45KbBedel]")
 
 yaz("common/scripted_localisation/t45_kabine.txt", "".join(
-    secim(f"GetT45KbOturan_{s}", [(ACIK + oturan(s, n), f"t45_kb_ad_{k}") for q, n, k, _ in KISI if q == s], "t45_kb_kimse")
+    secim(f"GetT45KbOturan_{s}", [(ACIK + oturan(s, n), f"t45_kb_kisa_{k}") for q, n, k, _ in KISI if q == s], "t45_kb_kimse")
     + secim(f"GetT45KbResim_{s}", [(ACIK + oturan(s, n), f"t45_kb_resim_{k}") for q, n, k, _ in KISI if q == s], "t45_kb_resim_bos") for s in S)
     + "".join(secim(f"GetT45Kb{ad}", [(kod(k), f"t45_kb_{an}_{k}") for _, _, k, _ in KISI], son) for ad, an, son in (("Ad", "ad", "t45_kb_bos"), ("Guc", "guc", "t45_kb_bos"), ("Zaaf", "zaaf", "t45_kb_bos"), ("Resim", "resim", "t45_kb_resim_bos"), ("Tanit", "tanit", "t45_kb_bos")))
     + secim("GetT45KbKoltuk", [(sec(s), f"t45_kb_koltuk_{s}") for s in S], "t45_kb_bos") + secim("GetT45KbBedel", [(sec(s), f"t45_kb_bedel_{s}") for s in S], "t45_kb_bos"))
