@@ -167,7 +167,7 @@ GIR = {  # olay: (ağırlık, koşul)
     7024: (24, SAHA + va(V + "s_kadro", 15) + bir(7024)),
     7025: (20, SAHA + va(V + "s_tic", 25) + bir(7025)),
     7026: (24, SAHA + bir(7026) + _nb(V + "kom_kadro") + _nb(V + "kom_aga")),
-    7027: (34, va(V + "s_muh", 0) + "date > 1945.6.13\n" + bir(7027)),
+    7027: (34, va(V + "s_muh", 0) + "date > 1945.6.13\n" + _nb("t45_dp_kuruldu") + bir(7027)),
     7028: (30, SAHA + vu(V + "s_koy", 30) + va(V + "yer", 30) + "date > 1945.9.1\n" + bir(7028)),
     7029: (30, va(V + "s_koy", 5) + "date > 1945.9.1\n" + bir(7029)),
     7030: (18, SAHA + _b(V + "pesin") + "date > 1945.8.1\n" + bir(7030)),
