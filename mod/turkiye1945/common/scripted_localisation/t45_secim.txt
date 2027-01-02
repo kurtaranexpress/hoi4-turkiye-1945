@@ -1,0 +1,2301 @@
+defined_text = {
+	name = GetT45ScMgrup
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_tes value = -30 compare = less_than }
+		}
+		localization_key = t45_sc_m_grup_0
+	}
+	text = {
+		localization_key = t45_sc_m_grup_1
+	}
+}
+defined_text = {
+	name = GetT45ScMdptavir
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_dp value = 15 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_dptavir_0
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_dp value = -35 compare = less_than }
+		}
+		localization_key = t45_sc_m_dptavir_1
+	}
+	text = {
+		localization_key = t45_sc_m_dptavir_2
+	}
+}
+defined_text = {
+	name = GetT45ScMbel
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					check_variable = { var = t45_sc_s_dp value = 8 compare = greater_than_or_equals }
+				}
+				AND = {
+					check_variable = { t45_sc_z1 = 1 }
+				}
+				AND = {
+					check_variable = { t45_sc_z2 = 1 }
+				}
+				AND = {
+					has_country_flag = t45_sc_bel_gec
+					check_variable = { var = t45_sc_s_dp value = -15 compare = greater_than_or_equals }
+				}
+			}
+			check_variable = { var = t45_dpguc value = 50 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_bel_0
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					check_variable = { var = t45_sc_s_dp value = 8 compare = greater_than_or_equals }
+				}
+				AND = {
+					check_variable = { t45_sc_z1 = 1 }
+				}
+				AND = {
+					check_variable = { t45_sc_z2 = 1 }
+				}
+				AND = {
+					has_country_flag = t45_sc_bel_gec
+					check_variable = { var = t45_sc_s_dp value = -15 compare = greater_than_or_equals }
+				}
+			}
+		}
+		localization_key = t45_sc_m_bel_1
+	}
+	text = {
+		localization_key = t45_sc_m_bel_2
+	}
+}
+defined_text = {
+	name = GetT45ScMoys
+	text = {
+		trigger = {
+			check_variable = { t45_sc_oy = 1 }
+			check_variable = { t45_sc_say = 1 }
+		}
+		localization_key = t45_sc_m_oys_0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_say = 1 }
+		}
+		localization_key = t45_sc_m_oys_1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_oy = 1 }
+		}
+		localization_key = t45_sc_m_oys_2
+	}
+	text = {
+		localization_key = t45_sc_m_oys_3
+	}
+}
+defined_text = {
+	name = GetT45ScMkurs
+	text = {
+		trigger = {
+			check_variable = { t45_sc_kur = 2 }
+		}
+		localization_key = t45_sc_m_kurs_0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_kur = 1 }
+		}
+		localization_key = t45_sc_m_kurs_1
+	}
+	text = {
+		localization_key = t45_sc_m_kurs_2
+	}
+}
+defined_text = {
+	name = GetT45ScMsaks
+	text = {
+		trigger = {
+			check_variable = { t45_sc_sakla = 1 }
+		}
+		localization_key = t45_sc_m_saks_0
+	}
+	text = {
+		localization_key = t45_sc_m_saks_1
+	}
+}
+defined_text = {
+	name = GetT45ScMniss
+	text = {
+		trigger = {
+			check_variable = { t45_sc_nisp = 1 }
+		}
+		localization_key = t45_sc_m_niss_0
+	}
+	text = {
+		localization_key = t45_sc_m_niss_1
+	}
+}
+defined_text = {
+	name = GetT45ScMkirm
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_kirp_say
+			has_country_flag = t45_sc_kirp_kur
+		}
+		localization_key = t45_sc_m_kirm_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_kirp_say
+		}
+		localization_key = t45_sc_m_kirm_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_kirp_kur
+		}
+		localization_key = t45_sc_m_kirm_2
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_country_flag = t45_sc_kirp_kur
+				has_country_flag = t45_sc_kirp_nisp
+				has_country_flag = t45_sc_kirp_sakla
+				has_country_flag = t45_sc_kirp_say
+				has_country_flag = t45_sc_kirp_oy
+			}
+		}
+		localization_key = t45_sc_m_kirm_3
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScMorgm
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_org value = 50 compare = less_than }
+		}
+		localization_key = t45_sc_m_orgm_0
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_org value = 75 compare = less_than }
+		}
+		localization_key = t45_sc_m_orgm_1
+	}
+	text = {
+		localization_key = t45_sc_m_orgm_2
+	}
+}
+defined_text = {
+	name = GetT45ScMgirer
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_m_girer_0
+	}
+	text = {
+		localization_key = t45_sc_m_girer_1
+	}
+}
+defined_text = {
+	name = GetT45ScMsanm
+	text = {
+		trigger = {
+			check_variable = { t45_sc_oy = 1 }
+		}
+		localization_key = t45_sc_m_sanm_0
+	}
+	text = {
+		localization_key = t45_sc_m_sanm_1
+	}
+}
+defined_text = {
+	name = GetT45ScMgecem
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_m_gecem_0
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 50 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_gecem_1
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 18 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_gecem_2
+	}
+	text = {
+		localization_key = t45_sc_m_gecem_3
+	}
+}
+defined_text = {
+	name = GetT45ScMsonm
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_m_sonm_0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 1 }
+			check_variable = { var = t45_sc_ilan value = 50 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_sonm_1
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_sonm_2
+	}
+	text = {
+		localization_key = t45_sc_m_sonm_3
+	}
+}
+defined_text = {
+	name = GetT45ScMsonp
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_m_sonp_0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 1 }
+			check_variable = { var = t45_sc_ilan value = 50 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_sonp_1
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_sonp_2
+	}
+	text = {
+		localization_key = t45_sc_m_sonp_3
+	}
+}
+defined_text = {
+	name = GetT45ScMcuval
+	text = {
+		trigger = {
+			check_variable = { t45_sc_sakla = 1 }
+		}
+		localization_key = t45_sc_m_cuval_0
+	}
+	text = {
+		localization_key = t45_sc_m_cuval_1
+	}
+}
+defined_text = {
+	name = GetT45ScMsaym
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_gercek value = 50 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_saym_0
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_saym_1
+	}
+	text = {
+		localization_key = t45_sc_m_saym_2
+	}
+}
+defined_text = {
+	name = GetT45ScMmeym
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_m_meym_0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 1 }
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_sc_duzeldi }
+		}
+		localization_key = t45_sc_m_meym_1
+	}
+	text = {
+		localization_key = t45_sc_m_meym_2
+	}
+}
+defined_text = {
+	name = GetT45ScMitm
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_m_itm_0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 1 }
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_sc_duzeldi }
+		}
+		localization_key = t45_sc_m_itm_1
+	}
+	text = {
+		localization_key = t45_sc_m_itm_2
+	}
+}
+defined_text = {
+	name = GetT45ScSonSoz
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 1 }
+		}
+		localization_key = t45_sc_soz_1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 2 }
+		}
+		localization_key = t45_sc_soz_2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 3 }
+		}
+		localization_key = t45_sc_soz_3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 4 }
+		}
+		localization_key = t45_sc_soz_4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 5 }
+		}
+		localization_key = t45_sc_soz_5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 6 }
+		}
+		localization_key = t45_sc_soz_6
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScSonKim
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 1 }
+		}
+		localization_key = t45_sc_ki_dp
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 2 }
+		}
+		localization_key = t45_sc_ki_dp
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 3 }
+		}
+		localization_key = t45_sc_ki_tes
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 4 }
+		}
+		localization_key = t45_sc_ki_ilim
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 5 }
+		}
+		localization_key = t45_sc_ki_sert
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_son = 6 }
+		}
+		localization_key = t45_sc_ki_hakim
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScMs1
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_org value = 65 compare = less_than }
+		}
+		localization_key = t45_sc_m_s1_0
+	}
+	text = {
+		localization_key = t45_sc_m_s1_1
+	}
+}
+defined_text = {
+	name = GetT45ScMs2
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_m_s2_0
+	}
+	text = {
+		localization_key = t45_sc_m_s2_1
+	}
+}
+defined_text = {
+	name = GetT45ScMs3
+	text = {
+		trigger = {
+			check_variable = { t45_sc_nisp = 1 }
+		}
+		localization_key = t45_sc_m_s3_0
+	}
+	text = {
+		localization_key = t45_sc_m_s3_1
+	}
+}
+defined_text = {
+	name = GetT45ScMs4
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_kasada
+		}
+		localization_key = t45_sc_m_s4_0
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_duzeldi
+		}
+		localization_key = t45_sc_m_s4_1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_duzeltti
+		}
+		localization_key = t45_sc_m_s4_2
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 13 compare = less_than }
+		}
+		localization_key = t45_sc_m_s4_3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_sakla = 0 }
+			NOT = { has_country_flag = t45_sc_mahzen }
+		}
+		localization_key = t45_sc_m_s4_4
+	}
+	text = {
+		localization_key = t45_sc_m_s4_5
+	}
+}
+defined_text = {
+	name = GetT45ScMs6
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_sustu
+		}
+		localization_key = t45_sc_m_s6_0
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScMs5
+	text = {
+		trigger = {
+			check_variable = { t45_sc_itiraz = 2 }
+		}
+		localization_key = t45_sc_m_s5_0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_itiraz = 1 }
+		}
+		localization_key = t45_sc_m_s5_1
+	}
+	text = {
+		localization_key = t45_sc_m_s5_2
+	}
+}
+defined_text = {
+	name = GetT45ScMneden
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_sc_tarafsiz }
+			NOT = { has_country_flag = t45_sc_kazan }
+		}
+		localization_key = t45_sc_m_neden_0
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+			has_country_flag = t45_sc_kazan
+		}
+		localization_key = t45_sc_m_neden_1
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+			has_country_flag = t45_sc_kirp_say
+		}
+		localization_key = t45_sc_m_neden_2
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_delik value = 35 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_m_neden_3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 1 }
+			check_variable = { var = t45_sc_delik value = 35 compare = less_than }
+			has_country_flag = t45_sc_teftis
+		}
+		localization_key = t45_sc_m_neden_4
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScDurum
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 1 }
+			check_variable = { var = t45_sc_bel value = 1 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_d1b
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 1 }
+		}
+		localization_key = t45_sc_p_d1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 2 }
+		}
+		localization_key = t45_sc_p_d2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 3 }
+		}
+		localization_key = t45_sc_p_d3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 4 }
+		}
+		localization_key = t45_sc_p_d4
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScTtes
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_tes value = 45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_ark
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_tes value = 15 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_egi
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_tes value = -18 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kar
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_tes value = -45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kay
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_tes value = -70 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kars
+	}
+	text = {
+		localization_key = t45_sc_p_tv_sert
+	}
+}
+defined_text = {
+	name = GetT45ScNtes
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 1 }
+		}
+		localization_key = t45_sc_p_sb1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 2 }
+		}
+		localization_key = t45_sc_p_sb2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 3 }
+		}
+		localization_key = t45_sc_p_sb3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 4 }
+		}
+		localization_key = t45_sc_p_sb4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 5 }
+		}
+		localization_key = t45_sc_p_sb5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 6 }
+		}
+		localization_key = t45_sc_p_sb6
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 7 }
+		}
+		localization_key = t45_sc_p_sb7
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 8 }
+		}
+		localization_key = t45_sc_p_sb8
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 9 }
+		}
+		localization_key = t45_sc_p_sb9
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 10 }
+		}
+		localization_key = t45_sc_p_sb10
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 11 }
+		}
+		localization_key = t45_sc_p_sb11
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 12 }
+		}
+		localization_key = t45_sc_p_sb12
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 13 }
+		}
+		localization_key = t45_sc_p_sb13
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 14 }
+		}
+		localization_key = t45_sc_p_sb14
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 15 }
+		}
+		localization_key = t45_sc_p_sb15
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 16 }
+		}
+		localization_key = t45_sc_p_sb16
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 17 }
+		}
+		localization_key = t45_sc_p_sb17
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 18 }
+		}
+		localization_key = t45_sc_p_sb18
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 19 }
+		}
+		localization_key = t45_sc_p_sb19
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 20 }
+		}
+		localization_key = t45_sc_p_sb20
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 21 }
+		}
+		localization_key = t45_sc_p_sb21
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 22 }
+		}
+		localization_key = t45_sc_p_sb22
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 23 }
+		}
+		localization_key = t45_sc_p_sb23
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 24 }
+		}
+		localization_key = t45_sc_p_sb24
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_tes = 25 }
+		}
+		localization_key = t45_sc_p_sb25
+	}
+	text = {
+		localization_key = t45_sc_p_kim_tes
+	}
+}
+defined_text = {
+	name = GetT45ScTsert
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_sert value = 45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_ark
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_sert value = 15 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_egi
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_sert value = -18 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kar
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_sert value = -45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kay
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_sert value = -70 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kars
+	}
+	text = {
+		localization_key = t45_sc_p_tv_sert
+	}
+}
+defined_text = {
+	name = GetT45ScNsert
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 1 }
+		}
+		localization_key = t45_sc_p_sb1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 2 }
+		}
+		localization_key = t45_sc_p_sb2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 3 }
+		}
+		localization_key = t45_sc_p_sb3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 4 }
+		}
+		localization_key = t45_sc_p_sb4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 5 }
+		}
+		localization_key = t45_sc_p_sb5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 6 }
+		}
+		localization_key = t45_sc_p_sb6
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 7 }
+		}
+		localization_key = t45_sc_p_sb7
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 8 }
+		}
+		localization_key = t45_sc_p_sb8
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 9 }
+		}
+		localization_key = t45_sc_p_sb9
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 10 }
+		}
+		localization_key = t45_sc_p_sb10
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 11 }
+		}
+		localization_key = t45_sc_p_sb11
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 12 }
+		}
+		localization_key = t45_sc_p_sb12
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 13 }
+		}
+		localization_key = t45_sc_p_sb13
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 14 }
+		}
+		localization_key = t45_sc_p_sb14
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 15 }
+		}
+		localization_key = t45_sc_p_sb15
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 16 }
+		}
+		localization_key = t45_sc_p_sb16
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 17 }
+		}
+		localization_key = t45_sc_p_sb17
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 18 }
+		}
+		localization_key = t45_sc_p_sb18
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 19 }
+		}
+		localization_key = t45_sc_p_sb19
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 20 }
+		}
+		localization_key = t45_sc_p_sb20
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 21 }
+		}
+		localization_key = t45_sc_p_sb21
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 22 }
+		}
+		localization_key = t45_sc_p_sb22
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 23 }
+		}
+		localization_key = t45_sc_p_sb23
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 24 }
+		}
+		localization_key = t45_sc_p_sb24
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_sert = 25 }
+		}
+		localization_key = t45_sc_p_sb25
+	}
+	text = {
+		localization_key = t45_sc_p_kim_sert
+	}
+}
+defined_text = {
+	name = GetT45ScTilim
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_ilim value = 45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_ark
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_ilim value = 15 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_egi
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_ilim value = -18 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kar
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_ilim value = -45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kay
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_ilim value = -70 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kars
+	}
+	text = {
+		localization_key = t45_sc_p_tv_sert
+	}
+}
+defined_text = {
+	name = GetT45ScNilim
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 1 }
+		}
+		localization_key = t45_sc_p_sb1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 2 }
+		}
+		localization_key = t45_sc_p_sb2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 3 }
+		}
+		localization_key = t45_sc_p_sb3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 4 }
+		}
+		localization_key = t45_sc_p_sb4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 5 }
+		}
+		localization_key = t45_sc_p_sb5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 6 }
+		}
+		localization_key = t45_sc_p_sb6
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 7 }
+		}
+		localization_key = t45_sc_p_sb7
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 8 }
+		}
+		localization_key = t45_sc_p_sb8
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 9 }
+		}
+		localization_key = t45_sc_p_sb9
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 10 }
+		}
+		localization_key = t45_sc_p_sb10
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 11 }
+		}
+		localization_key = t45_sc_p_sb11
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 12 }
+		}
+		localization_key = t45_sc_p_sb12
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 13 }
+		}
+		localization_key = t45_sc_p_sb13
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 14 }
+		}
+		localization_key = t45_sc_p_sb14
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 15 }
+		}
+		localization_key = t45_sc_p_sb15
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 16 }
+		}
+		localization_key = t45_sc_p_sb16
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 17 }
+		}
+		localization_key = t45_sc_p_sb17
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 18 }
+		}
+		localization_key = t45_sc_p_sb18
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 19 }
+		}
+		localization_key = t45_sc_p_sb19
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 20 }
+		}
+		localization_key = t45_sc_p_sb20
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 21 }
+		}
+		localization_key = t45_sc_p_sb21
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 22 }
+		}
+		localization_key = t45_sc_p_sb22
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 23 }
+		}
+		localization_key = t45_sc_p_sb23
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 24 }
+		}
+		localization_key = t45_sc_p_sb24
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_ilim = 25 }
+		}
+		localization_key = t45_sc_p_sb25
+	}
+	text = {
+		localization_key = t45_sc_p_kim_ilim
+	}
+}
+defined_text = {
+	name = GetT45ScTvali
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_vali value = 45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_ark
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_vali value = 15 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_egi
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_vali value = -18 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kar
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_vali value = -45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kay
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_vali value = -70 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kars
+	}
+	text = {
+		localization_key = t45_sc_p_tv_sert
+	}
+}
+defined_text = {
+	name = GetT45ScNvali
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 1 }
+		}
+		localization_key = t45_sc_p_sb1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 2 }
+		}
+		localization_key = t45_sc_p_sb2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 3 }
+		}
+		localization_key = t45_sc_p_sb3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 4 }
+		}
+		localization_key = t45_sc_p_sb4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 5 }
+		}
+		localization_key = t45_sc_p_sb5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 6 }
+		}
+		localization_key = t45_sc_p_sb6
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 7 }
+		}
+		localization_key = t45_sc_p_sb7
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 8 }
+		}
+		localization_key = t45_sc_p_sb8
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 9 }
+		}
+		localization_key = t45_sc_p_sb9
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 10 }
+		}
+		localization_key = t45_sc_p_sb10
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 11 }
+		}
+		localization_key = t45_sc_p_sb11
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 12 }
+		}
+		localization_key = t45_sc_p_sb12
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 13 }
+		}
+		localization_key = t45_sc_p_sb13
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 14 }
+		}
+		localization_key = t45_sc_p_sb14
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 15 }
+		}
+		localization_key = t45_sc_p_sb15
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 16 }
+		}
+		localization_key = t45_sc_p_sb16
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 17 }
+		}
+		localization_key = t45_sc_p_sb17
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 18 }
+		}
+		localization_key = t45_sc_p_sb18
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 19 }
+		}
+		localization_key = t45_sc_p_sb19
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 20 }
+		}
+		localization_key = t45_sc_p_sb20
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 21 }
+		}
+		localization_key = t45_sc_p_sb21
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 22 }
+		}
+		localization_key = t45_sc_p_sb22
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 23 }
+		}
+		localization_key = t45_sc_p_sb23
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 24 }
+		}
+		localization_key = t45_sc_p_sb24
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_vali = 25 }
+		}
+		localization_key = t45_sc_p_sb25
+	}
+	text = {
+		localization_key = t45_sc_p_kim_vali
+	}
+}
+defined_text = {
+	name = GetT45ScTdp
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_dp value = 45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_ark
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_dp value = 15 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_egi
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_dp value = -18 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kar
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_dp value = -45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kay
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_dp value = -70 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kars
+	}
+	text = {
+		localization_key = t45_sc_p_tv_sert
+	}
+}
+defined_text = {
+	name = GetT45ScNdp
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 1 }
+		}
+		localization_key = t45_sc_p_sb1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 2 }
+		}
+		localization_key = t45_sc_p_sb2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 3 }
+		}
+		localization_key = t45_sc_p_sb3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 4 }
+		}
+		localization_key = t45_sc_p_sb4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 5 }
+		}
+		localization_key = t45_sc_p_sb5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 6 }
+		}
+		localization_key = t45_sc_p_sb6
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 7 }
+		}
+		localization_key = t45_sc_p_sb7
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 8 }
+		}
+		localization_key = t45_sc_p_sb8
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 9 }
+		}
+		localization_key = t45_sc_p_sb9
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 10 }
+		}
+		localization_key = t45_sc_p_sb10
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 11 }
+		}
+		localization_key = t45_sc_p_sb11
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 12 }
+		}
+		localization_key = t45_sc_p_sb12
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 13 }
+		}
+		localization_key = t45_sc_p_sb13
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 14 }
+		}
+		localization_key = t45_sc_p_sb14
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 15 }
+		}
+		localization_key = t45_sc_p_sb15
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 16 }
+		}
+		localization_key = t45_sc_p_sb16
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 17 }
+		}
+		localization_key = t45_sc_p_sb17
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 18 }
+		}
+		localization_key = t45_sc_p_sb18
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 19 }
+		}
+		localization_key = t45_sc_p_sb19
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 20 }
+		}
+		localization_key = t45_sc_p_sb20
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 21 }
+		}
+		localization_key = t45_sc_p_sb21
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 22 }
+		}
+		localization_key = t45_sc_p_sb22
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 23 }
+		}
+		localization_key = t45_sc_p_sb23
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 24 }
+		}
+		localization_key = t45_sc_p_sb24
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_dp = 25 }
+		}
+		localization_key = t45_sc_p_sb25
+	}
+	text = {
+		localization_key = t45_sc_p_kim_dp
+	}
+}
+defined_text = {
+	name = GetT45ScThakim
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_hakim value = 45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_ark
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_hakim value = 15 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_egi
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_hakim value = -18 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kar
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_hakim value = -45 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kay
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_s_hakim value = -70 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_tv_kars
+	}
+	text = {
+		localization_key = t45_sc_p_tv_sert
+	}
+}
+defined_text = {
+	name = GetT45ScNhakim
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 1 }
+		}
+		localization_key = t45_sc_p_sb1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 2 }
+		}
+		localization_key = t45_sc_p_sb2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 3 }
+		}
+		localization_key = t45_sc_p_sb3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 4 }
+		}
+		localization_key = t45_sc_p_sb4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 5 }
+		}
+		localization_key = t45_sc_p_sb5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 6 }
+		}
+		localization_key = t45_sc_p_sb6
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 7 }
+		}
+		localization_key = t45_sc_p_sb7
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 8 }
+		}
+		localization_key = t45_sc_p_sb8
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 9 }
+		}
+		localization_key = t45_sc_p_sb9
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 10 }
+		}
+		localization_key = t45_sc_p_sb10
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 11 }
+		}
+		localization_key = t45_sc_p_sb11
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 12 }
+		}
+		localization_key = t45_sc_p_sb12
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 13 }
+		}
+		localization_key = t45_sc_p_sb13
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 14 }
+		}
+		localization_key = t45_sc_p_sb14
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 15 }
+		}
+		localization_key = t45_sc_p_sb15
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 16 }
+		}
+		localization_key = t45_sc_p_sb16
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 17 }
+		}
+		localization_key = t45_sc_p_sb17
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 18 }
+		}
+		localization_key = t45_sc_p_sb18
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 19 }
+		}
+		localization_key = t45_sc_p_sb19
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 20 }
+		}
+		localization_key = t45_sc_p_sb20
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 21 }
+		}
+		localization_key = t45_sc_p_sb21
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 22 }
+		}
+		localization_key = t45_sc_p_sb22
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 23 }
+		}
+		localization_key = t45_sc_p_sb23
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 24 }
+		}
+		localization_key = t45_sc_p_sb24
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_n_hakim = 25 }
+		}
+		localization_key = t45_sc_p_sb25
+	}
+	text = {
+		localization_key = t45_sc_p_kim_hakim
+	}
+}
+defined_text = {
+	name = GetT45ScBMu
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_org value = 40 compare = less_than }
+		}
+		localization_key = t45_sc_p_b_Mu0
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_org value = 65 compare = less_than }
+		}
+		localization_key = t45_sc_p_b_Mu1
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_org value = 85 compare = less_than }
+		}
+		localization_key = t45_sc_p_b_Mu2
+	}
+	text = {
+		localization_key = t45_sc_p_b_Mu3
+	}
+}
+defined_text = {
+	name = GetT45ScBGi
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 1 }
+		}
+		localization_key = t45_sc_p_b_Gi0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_p_b_Gi1
+	}
+	text = {
+		localization_key = t45_sc_p_b_Gi2
+	}
+}
+defined_text = {
+	name = GetT45ScBTe
+	text = {
+		trigger = {
+			check_variable = { t45_sc_nisp = 1 }
+		}
+		localization_key = t45_sc_p_b_Te0
+	}
+	text = {
+		localization_key = t45_sc_p_b_Te1
+	}
+}
+defined_text = {
+	name = GetT45ScBSa
+	text = {
+		trigger = {
+			check_variable = { t45_sc_oy = 1 }
+			check_variable = { t45_sc_say = 1 }
+			check_variable = { var = t45_sc_kur value = 1 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_b_Sa0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_say = 1 }
+		}
+		localization_key = t45_sc_p_b_Sa1
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_kur value = 1 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_b_Sa2
+	}
+	text = {
+		localization_key = t45_sc_p_b_Sa3
+	}
+}
+defined_text = {
+	name = GetT45ScBDe
+	text = {
+		trigger = {
+			check_variable = { t45_sc_itiraz = 2 }
+		}
+		localization_key = t45_sc_p_b_De0
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_itiraz = 1 }
+		}
+		localization_key = t45_sc_p_b_De1
+	}
+	text = {
+		localization_key = t45_sc_p_b_De2
+	}
+}
+defined_text = {
+	name = GetT45ScOyk
+	text = {
+		trigger = {
+			check_variable = { t45_sc_oy = 1 }
+			check_variable = { t45_sc_say = 1 }
+		}
+		localization_key = t45_sc_p_o1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_say = 1 }
+		}
+		localization_key = t45_sc_p_o2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_oy = 1 }
+		}
+		localization_key = t45_sc_p_o3
+	}
+	text = {
+		localization_key = t45_sc_p_o4
+	}
+}
+defined_text = {
+	name = GetT45ScKrk
+	text = {
+		trigger = {
+			check_variable = { t45_sc_kur = 2 }
+		}
+		localization_key = t45_sc_p_k2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_kur = 1 }
+		}
+		localization_key = t45_sc_p_k1
+	}
+	text = {
+		localization_key = t45_sc_p_k0
+	}
+}
+defined_text = {
+	name = GetT45ScTah
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 1 }
+			check_variable = { var = t45_sc_grup value = -46 compare = less_than }
+		}
+		localization_key = t45_sc_p_t3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 1 }
+			check_variable = { var = t45_sc_grup value = -24 compare = less_than }
+		}
+		localization_key = t45_sc_p_t2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 1 }
+		}
+		localization_key = t45_sc_p_t1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 2 }
+		}
+		localization_key = t45_sc_p_t4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 3 }
+			has_country_flag = t45_sc_teftis
+			check_variable = { var = t45_sc_baski value = 50 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_t5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 3 }
+			has_country_flag = t45_sc_teftis
+			check_variable = { var = t45_sc_baski value = 28 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_t6
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 3 }
+			has_country_flag = t45_sc_teftis
+		}
+		localization_key = t45_sc_p_t7
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 3 }
+		}
+		localization_key = t45_sc_p_t8
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 4 }
+			check_variable = { t45_sc_girdi = 2 }
+		}
+		localization_key = t45_sc_p_t9
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 4 }
+			has_country_flag = t45_sc_sayildi
+		}
+		localization_key = t45_sc_p_t10
+	}
+	text = {
+		localization_key = t45_sc_p_t11
+	}
+}
+defined_text = {
+	name = GetT45ScEmir
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_tarafsiz
+		}
+		localization_key = t45_sc_p_e1
+	}
+	text = {
+		trigger = {
+			has_country_flag = t45_sc_kazan
+		}
+		localization_key = t45_sc_p_e2
+	}
+	text = {
+		localization_key = t45_sc_p_e3
+	}
+}
+defined_text = {
+	name = GetT45ScItibar
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_itibar value = 70 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_i4
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_itibar value = 48 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_i3
+	}
+	text = {
+		trigger = {
+			check_variable = { var = t45_sc_itibar value = 30 compare = greater_than_or_equals }
+		}
+		localization_key = t45_sc_p_i2
+	}
+	text = {
+		localization_key = t45_sc_p_i1
+	}
+}
+defined_text = {
+	name = GetT45ScHak
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 1 }
+		}
+		localization_key = t45_sc_p_m1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 3 }
+		}
+		localization_key = t45_sc_p_m2
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScSozAd
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 1 }
+		}
+		localization_key = t45_sc_soz_1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 2 }
+		}
+		localization_key = t45_sc_soz_2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 3 }
+		}
+		localization_key = t45_sc_soz_3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 4 }
+		}
+		localization_key = t45_sc_soz_4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 5 }
+		}
+		localization_key = t45_sc_soz_5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 6 }
+		}
+		localization_key = t45_sc_soz_6
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScSozKim
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 1 }
+		}
+		localization_key = t45_sc_p_ad_dp
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 2 }
+		}
+		localization_key = t45_sc_p_ad_dp
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 3 }
+		}
+		localization_key = t45_sc_p_ad_tes
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 4 }
+		}
+		localization_key = t45_sc_p_ad_ilim
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 5 }
+		}
+		localization_key = t45_sc_p_ad_sert
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 6 }
+		}
+		localization_key = t45_sc_p_ad_hakim
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScSozHal
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 1 }
+			check_variable = { t45_sc_z1 = 1 }
+		}
+		localization_key = t45_sc_p_sg1
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 1 }
+			check_variable = { t45_sc_z1 = 2 }
+		}
+		localization_key = t45_sc_p_s_tut
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 1 }
+			check_variable = { t45_sc_z1 = 3 }
+		}
+		localization_key = t45_sc_p_s_boz
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 2 }
+			check_variable = { t45_sc_z2 = 1 }
+		}
+		localization_key = t45_sc_p_sg2
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 2 }
+			check_variable = { t45_sc_z2 = 2 }
+		}
+		localization_key = t45_sc_p_s_tut
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 2 }
+			check_variable = { t45_sc_z2 = 3 }
+		}
+		localization_key = t45_sc_p_s_boz
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 3 }
+			check_variable = { t45_sc_z3 = 1 }
+		}
+		localization_key = t45_sc_p_sg3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 3 }
+			check_variable = { t45_sc_z3 = 2 }
+		}
+		localization_key = t45_sc_p_s_tut
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 3 }
+			check_variable = { t45_sc_z3 = 3 }
+		}
+		localization_key = t45_sc_p_s_boz
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 4 }
+			check_variable = { t45_sc_z4 = 1 }
+		}
+		localization_key = t45_sc_p_sg4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 4 }
+			check_variable = { t45_sc_z4 = 2 }
+		}
+		localization_key = t45_sc_p_s_tut
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 4 }
+			check_variable = { t45_sc_z4 = 3 }
+		}
+		localization_key = t45_sc_p_s_boz
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 5 }
+			check_variable = { t45_sc_z5 = 1 }
+		}
+		localization_key = t45_sc_p_sg5
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 5 }
+			check_variable = { t45_sc_z5 = 2 }
+		}
+		localization_key = t45_sc_p_s_tut
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 5 }
+			check_variable = { t45_sc_z5 = 3 }
+		}
+		localization_key = t45_sc_p_s_boz
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 6 }
+			check_variable = { t45_sc_z6 = 1 }
+		}
+		localization_key = t45_sc_p_sg6
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 6 }
+			check_variable = { t45_sc_z6 = 2 }
+		}
+		localization_key = t45_sc_p_s_tut
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_scs = 6 }
+			check_variable = { t45_sc_z6 = 3 }
+		}
+		localization_key = t45_sc_p_s_boz
+	}
+	text = {
+		localization_key = ""
+	}
+}
+defined_text = {
+	name = GetT45ScEtiket
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 4 }
+		}
+		localization_key = t45_sc_p_e_4
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 3 }
+		}
+		localization_key = t45_sc_p_e_3
+	}
+	text = {
+		trigger = {
+			check_variable = { t45_sc_asama = 2 }
+		}
+		localization_key = t45_sc_p_e_2
+	}
+	text = {
+		localization_key = t45_sc_p_e_1
+	}
+}

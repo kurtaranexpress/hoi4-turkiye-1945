@@ -58,7 +58,7 @@ ic += blok("gridboxtype", f'name = "t45_ir_liste"\n{yer(X_SOZ, Y_AK)}size = {{ w
 ACIKKEN = SEN + _b(V + "basladi") + va(V + "asama", 5)
 ET = secim("Etiket", [(es("asama", 4), L("e4", "Toprak kanunu: rapor okundu")), (es("asama", 3), L("e3", "Toprak kanunu: yürürlükte")), (es("asama", 2), L("e2", "Toprak kanunu: bekliyor")), (vu(V + "gun", 1), L("e1", f"Toprak kanunu: oylamaya [?{V}gun|0] gün")), ("", L("e0", "Toprak kanunu"))], bos=False)
 yaz("common/scripted_localisation/t45_irade.txt", "".join(SL) + "\n".join(METIN) + "\n")
-AC = f"if = {{\n\tlimit = {{ has_country_flag = {V}acik }}\n\t{KAP.strip()}\n\telse = {{\n\t\tset_country_flag = {V}acik\n" + "".join(f"\t\tclr_country_flag = {f}\n" for f in ("t45_kb_acik", "t45_pr_acik", "t45_di_acik", "t45_cb_pano")) + "\t\tt45_ir_gor = yes\n\t}\n}"
+AC = f"if = {{\n\tlimit = {{ has_country_flag = {V}acik }}\n\t{KAP.strip()}\n\telse = {{\n\t\tset_country_flag = {V}acik\n" + "".join(f"\t\tclr_country_flag = {f}\n" for f in ("t45_kb_acik", "t45_pr_acik", "t45_di_acik", "t45_cb_pano", "t45_sc_acik")) + "\t\tt45_ir_gor = yes\n\t}\n}"
 yaz("common/scripted_guis/t45_irade.txt", blok("scripted_gui",
     blok("t45_ir_etiket_gui", 'context_type = player_context\nwindow_name = "t45_ir_etiket_pencere"\nparent_window_token = top_bar\n' + blok("visible", ACIKKEN) + blok("effects", blok("t45_ir_etiket_click", AC)))
     + blok("t45_ir_gui", 'context_type = player_context\nwindow_name = "t45_ir_pencere"\nparent_window_token = top_bar\n' + blok("visible", ACIKKEN + _b(V + "acik") + "".join(_nb(f) for f in ("t45_kb_acik", "t45_pr_acik", "t45_di_acik")))

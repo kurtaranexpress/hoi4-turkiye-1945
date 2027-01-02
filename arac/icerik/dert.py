@@ -7,6 +7,7 @@ Kaynak: arastirma/11-yer-ve-zorluk.md, 12-1950-1961.md. Çözümlerin çoğu kur
 import dsl
 from dsl import *
 from icerik.toprak_oy import TOPRAK_DP, DEGIL_COK
+from icerik.secim_oy import SECIM_DP
 from icerik.temel import BARIS, _DEM, _TEK, _NKOM, _NFAS, _BAR, _b, _nb
 from icerik.odaklar import iktidar, parti
 from icerik.olaylar import O, P, E_, YAZ, GOST, MEC, PROT, SOVY
@@ -103,10 +104,13 @@ for d in SIRA:
 
 # ---------------------------------------------------------------- Demokratların gücü
 G_ = "t45_dpguc"
+# Baskıyla gelen sükûnet oy değildir: sansür ya da hileli sandık varken istikrarın katkısı azdır
+_KISIK = "has_idea = t45_sansur\nhas_idea = t45_hileli_sandik\n"
+ACIK_AGIZ, KISIK_AGIZ = "NOT = {\n\tOR = {\n" + gir(_KISIK, 2) + "\n\t}\n}\n", "OR = {\n" + gir(_KISIK) + "\n}\n"
 DPS = [("", 10, "Yirmi yıllık iktidarın yorgunluğu"), (JAN + _nb("t45_jandarma_kayit"), 10, "Jandarma dayağı"), (JAN + _b("t45_jandarma_kayit"), 5, "Jandarma: dayağın artık kaydı var"), (YOLV, 10, "Yol vergisi"), (vu("t45_hard", 50), 15, "Pahalılık"), (vu("t45_hard", 30) + va("t45_hard", 50), 8, "Azalan pahalılık"),
        ("has_idea = t45_hileli_sandik\n", 18, "1946'nın sandığı"), ("has_idea = t45_sansur\n", 8, "Kapatılan gazete"), (rj("<", -0.3), 12, "Tek parti düzeni"), ("has_idea = t45_karneli_yillar\n", 6, "Karne"), (_nb("t45_ezan_serbest"), 7, "Ezan"),
-       ("has_stability > 0.8\n", -12, "Sakin memleket: kahvede siyaset değil hasat konuşuluyor"), ("has_stability > 0.65\nNOT = { has_stability > 0.8 }\n", -7, "Düzen oturuyor"), ("has_stability < 0.35\n", 8, "Huzursuz memleket"),
-       *TOPRAK_DP, ("date > 1950.6.1\n", 8, "Yıpranma: beşinci yıl"), ("date > 1954.6.1\n", 10, "Yıpranma: dokuzuncu yıl"), ("date > 1958.6.1\n", 10, "Yıpranma: on üçüncü yıl"), ("date > 1955.1.1\nhas_country_flag = t45_jandarma_cekildi\n", 12, "Çözülen dert unutulur: genç seçmen jandarma dayağını bilmiyor"),
+       (ACIK_AGIZ + "has_stability > 0.8\n", -12, "Sakin memleket: kahvede siyaset değil hasat konuşuluyor"), (ACIK_AGIZ + "has_stability > 0.65\nNOT = { has_stability > 0.8 }\n", -7, "Düzen oturuyor"), (KISIK_AGIZ + "has_stability > 0.65\n", -7, "Sessiz memleket: kimse şikâyet etmiyor, çünkü soran yok"), ("has_stability < 0.35\n", 8, "Huzursuz memleket"),
+       *TOPRAK_DP, *SECIM_DP, ("date > 1950.6.1\n", 8, "Yıpranma: beşinci yıl"), ("date > 1954.6.1\n", 10, "Yıpranma: dokuzuncu yıl"), ("date > 1958.6.1\n", 10, "Yıpranma: on üçüncü yıl"), ("date > 1955.1.1\nhas_country_flag = t45_jandarma_cekildi\n", 12, "Çözülen dert unutulur: genç seçmen jandarma dayağını bilmiyor"),
        (_b("t45_sehir_acik") + _nb("t45_bitti_sehir") + vu("t45_sehir", 50), 9, "Şehrin kenarında su bekleyenler"), (_b("t45_bitti_sehir"), -6, "Tapusunu alan mahalle"),
        (_b("t45_d_memur"), -8, "Partisiz memur"), (_b(CZ("ekmek")) + DEGIL_COK, -10, "Köyde çözülen toprak işi"), (_b("t45_dort_iceride"), -6, "Dördü de hâlâ senin partinde"), (_b(B("dogu")), -4, "Doğu'nun güveni")]
 # Talepler bir açılış derdidir: çözülmezse de sonsuza kadar sürmez, rafa kalkar; ama rafa kalkan dert ödül vermez

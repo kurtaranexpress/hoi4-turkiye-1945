@@ -316,6 +316,7 @@ def bitir():
     from icerik import nabiz; nabiz.uygula()
     _sonuc_bagla()
     from icerik import isler; isler.uygula()
+    from icerik import masa; masa.uygula()
     odak_yaz(); olay_yaz(); karar_yaz(); fikir_yaz(); loc_yaz()
     for y in DOSYA: DOSYA[y] = surume_uydur(DOSYA[y])
     (KOK / "mod" / "turkiye1945.mod").write_text(DOSYA["descriptor.mod"] + 'path="mod/turkiye1945"\n', encoding="utf-8")

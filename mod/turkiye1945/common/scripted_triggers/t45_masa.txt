@@ -1,0 +1,46 @@
+t45_masada_toprak = {
+	has_country_flag = t45_ir_basladi
+	check_variable = { t45_ir_asama = 1 }
+}
+t45_masada_secim = {
+	has_country_flag = t45_sc_basladi
+	OR = {
+		check_variable = { t45_sc_asama = 1 }
+		check_variable = { t45_sc_asama = 4 }
+		AND = {
+			check_variable = { t45_sc_asama = 3 }
+			check_variable = { var = t45_sc_gun value = 60 compare = less_than }
+		}
+	}
+}
+t45_kriz = {
+	OR = {
+		has_war = yes
+		has_stability < 0.35
+		AND = {
+			check_variable = { var = t45_soviet value = 80 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_talep_kapandi }
+		}
+	}
+}
+t45_masa_yer = {
+	OR = {
+		NOT = {
+			count_triggers = {
+				amount = 2
+				t45_masada_toprak = yes
+				t45_masada_secim = yes
+			}
+		}
+		AND = {
+			t45_kriz = yes
+			NOT = {
+				count_triggers = {
+					amount = 3
+					t45_masada_toprak = yes
+					t45_masada_secim = yes
+				}
+			}
+		}
+	}
+}

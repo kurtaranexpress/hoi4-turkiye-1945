@@ -67,14 +67,36 @@ t45_dp_hesap = {
 	}
 	if = {
 		limit = {
+			NOT = {
+				OR = {
+					has_idea = t45_sansur
+					has_idea = t45_hileli_sandik
+				}
+			}
 			has_stability > 0.8
 		}
 		add_to_variable = { var = t45_dpguc value = -12 }
 	}
 	if = {
 		limit = {
+			NOT = {
+				OR = {
+					has_idea = t45_sansur
+					has_idea = t45_hileli_sandik
+				}
+			}
 			has_stability > 0.65
 			NOT = { has_stability > 0.8 }
+		}
+		add_to_variable = { var = t45_dpguc value = -7 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_idea = t45_sansur
+				has_idea = t45_hileli_sandik
+			}
+			has_stability > 0.65
 		}
 		add_to_variable = { var = t45_dpguc value = -7 }
 	}
@@ -128,6 +150,56 @@ t45_dp_hesap = {
 			check_variable = { var = t45_ir_yer value = 12 compare = less_than }
 		}
 		add_to_variable = { var = t45_dpguc value = 6 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_dp_kuruldu
+			has_country_flag = t45_sc_basladi
+			check_variable = { var = t45_sc_org value = 80 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_dpguc value = 6 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_dp_kuruldu
+			has_country_flag = t45_sc_basladi
+			check_variable = { var = t45_sc_org value = 55 compare = greater_than_or_equals }
+			check_variable = { var = t45_sc_org value = 80 compare = less_than }
+		}
+		add_to_variable = { var = t45_dpguc value = 2 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_dp_kuruldu
+			has_country_flag = t45_sc_basladi
+			check_variable = { var = t45_sc_org value = 36 compare = less_than }
+		}
+		add_to_variable = { var = t45_dpguc value = -5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sc_radyo
+		}
+		add_to_variable = { var = t45_dpguc value = 2 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sc_maresal
+			date < 1948.7.20
+		}
+		add_to_variable = { var = t45_dpguc value = 3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sc_duzeldi
+		}
+		add_to_variable = { var = t45_dpguc value = -6 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sc_liste_yeni
+		}
+		add_to_variable = { var = t45_dpguc value = -3 }
 	}
 	if = {
 		limit = {
