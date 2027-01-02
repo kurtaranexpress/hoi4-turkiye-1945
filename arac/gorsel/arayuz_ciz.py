@@ -184,6 +184,26 @@ def kagit_duz(w, h, tohum):
     return Image.fromarray(np.dstack([a.clip(0, 255), np.full((h, w, 1), 255.0)]).astype("uint8"), "RGBA")
 
 
+def ilim():
+    """Araştırma paneli: oyunun aynı ölçüdeki satır ve baş dokuları yerine kâğıt satır, ceviz baş."""
+    r = {}
+    for ad, cizgi in (("research_line_bg", SOLUK), ("military_industrial_organization/research_line_mio_bg", HARDAL)):
+        im = Image.new("RGBA", (508, 99), (0, 0, 0, 0)); im.paste(kagit(500, 91, tohum=51), (4, 4)); d = ImageDraw.Draw(im)
+        d.rectangle((4, 4, 503, 94), outline=MUREKKEP + (255,)); d.rectangle((4, 4, 8, 94), fill=cizgi + (255,)); d.ellipse((14, 16, 50, 52), outline=(196, 184, 160, 255), width=2); r[ad] = im
+    im = Image.new("RGBA", (548, 138), (0, 0, 0, 0)); im.paste(ahsap(540, 130, 52), (4, 4)); im.paste(kilim(540), (4, 98)); d = ImageDraw.Draw(im)
+    d.rectangle((4, 4, 543, 133), outline=MUREKKEP + (255,), width=2); r["research_top_win"] = im
+    return r
+
+
+def sepya(im):
+    """Oyunun gri araştırma ağacı resimlerini bizim fotoğrafların sıcak tonuna çeker."""
+    a = np.array(im.convert("RGBA"), float); gri = a[:, :, :3].mean(axis=2, keepdims=True)
+    a[:, :, :3] = gri * np.array((1.12, 0.96, 0.76))[None, None, :] * 0.95 + 6
+    return Image.fromarray(a.clip(0, 255).astype("uint8"), "RGBA")
+
+
+AGAC = ["techtree/%s_techtree_bg" % n for n in ("air", "artillery", "engineering", "industry", "infantry", "naval", "support")] + ["armortech_bg"]
+
 if __name__ == "__main__":
     oyun = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "-" else None
     oniz = Path(sys.argv[2]) if len(sys.argv) > 2 else None
@@ -197,6 +217,12 @@ if __name__ == "__main__":
             p = oyun / "gfx/interface" / f"{ad}.dds"
             if p.exists(): cikti[ad] = boya(Image.open(p)); isle.dds(cikti[ad], G / f"{ad}.dds")
     cikti.update(senaryo())
+    il = ilim(); cikti.update(il)
+    for ad, im in il.items(): isle.dds(im, G / f"{ad}.dds")
+    if oyun:  # araştırma ağacı fonları oyunun resminden türer, depoya konmaz
+        for ad in AGAC:
+            p = oyun / "gfx/interface" / f"{ad}.dds"
+            if p.exists(): isle.dds(sepya(Image.open(p)), G / f"{ad}.dds")
     for ad in ("select_date_bg", "bookmark_entry_bg", "t45/senaryo"): isle.dds(cikti[ad], G / f"{ad}.dds")
     if oniz:
         oniz.mkdir(parents=True, exist_ok=True)
