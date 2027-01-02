@@ -303,4 +303,180 @@ beyanat(2527, "Elçiye Verilen Söz", "kulis", "1960.5.28", "1960.9.1", _b("t45_
 manset("1960.5.27", "1960.9.1", _b("t45_cunta") + YENI_CUNTA + _b("t45_natoda"), "27 Mayıs 1960, Ankara Radyosu. Bildirinin dış siyaset cümlesi: “Bütün ittifaklarımıza ve taahhütlerimize sadığız.”")
 
 
+# ================================================================ Parti 02 (arastirma/beyanat/24-beyanat-02), 1945-49
+# Atlananlar: B2-33, B2-34 modda (t45.22); B2-11 aktarmadır, birebir değil; B2-14, B2-27, B2-28, B2-49 gizli ya da kapalı ve küçük; B2-46, B2-52.
+GULEN = "Gülen, Atatürk Dergisi X/1 (2021)"
+AKALIN = "C. Akalın, Missouri'nin Ziyareti"
+SALIM = "Salimoğlu, CHP'nin Yedinci Kurultayı ve Din Politikası, Nosyon 4 (2020)"
+CAYLAK = "A. Çaylak, AÜSBFD 62-1 (2007)"
+AKIN = "F. Akın, 12 Temmuz Beyannamesi"
+OZT_G = "A. Öztürkci, Günaltay Hükümeti'nin Programı, Iğdır Üni. SBD 23 (2020)"
+YANIK = "L. K. Yanık, Uluslararası İlişkiler 9/34 (2012)"
+KURULTAY = _TEK + CUNTASIZ + NU_ + _b("t45_dp_kuruldu")
+
+manset("1945.6.8", "1945.11.1", CHP, "Mayıs 1945, Meclis. Toprak kanunu görüşülürken Manisa milletvekili F. Uslu: “Benim gönlüm arkadaşlar, Türk çiftçisinin, şunun, bunun kulu, kölesi olmasına katiyen razı olmuyor.”")
+manset("1945.6.8", "1945.11.1", CHP, "Mayıs 1945, Meclis. Toprak kanunu görüşülürken İçel milletvekili Refik Koraltan: “Bunu genişletmeye başladınız mı bu anlayış giderek Anayasada sınırını genişletir, bu doğru değildir.”")
+
+# ---- Missouri, 1946 baharı
+beyanat(2530, "“Ne Kadar Yakın Bulunursa”", "dis", "1946.4.6", "1946.6.15", CHP + _NKOM + "country_exists = USA\n",
+        "6 Nisan 1946, Ankara. Missouri zırhlısı İstanbul'da demirli. İnönü yabancı gazetecileri kabul etti:",
+        "Amerikan Donanmasına mensup gemiler bize ne kadar yakın bulunursa, o kadar iyi olur.",
+        "Moskova'da İzvestiya, Türk basınını ziyareti fırsat bilip Sovyetler Birliği'ne saldırmakla suçladı.",
+        [("Söz söylendi. Basın da dilediğini yazsın.", bati(4) + sov(4) + sd(0.02), 7),
+         ("Söz yeter. Basına ölçü telkin et.", bati(2) + sov(-2) + pp(-20), 5),
+         ("Moskova'ya ayrıca bildir: ziyaret kimseye karşı değil.", bati(-2) + sov(-5) + pp(-30), 2)], AKALIN)
+manset("1946.4.5", "1946.7.1", CHP + _NKOM, "5 Nisan 1946, Ulus, “Welcome Missouri” başlıklı haber: “Yeryüzünün en büyük devleti Birleşik Amerika'nın en büyük zırhlısı Missouri bu sabah erkenden İstanbul'a varmış…”")
+manset("1946.4.6", "1946.7.1", CHP + _NKOM + KL("bas", 1), "Nisan 1946. Saraçoğlu yabancı gazetecilere: “…varlığımız uğruna döğüşmekten başka bir ihtimal hatırımıza gelmez.”")
+manset("1946.4.10", "1946.8.1", _NKOM + "country_exists = GRE\n", "Nisan 1946, Pire. Yunanistan Dışişleri Bakanı Çaldaris, Amerikan filosu onuruna verilen yemekte: “Missouri hepimiz için değerli bir mesaj getirdi. Bu, güç ve demokrasi mesajıdır.”")
+manset("1946.4.15", "1946.8.1", "country_exists = GRE\n", "15 Nisan 1946, Cumhuriyet, Selanik'ten. Yunanistan Komünist Partisi lideri Zahariadis: “İngilizlerin yaşamlarını imkansız hale getirmek için elimizden geleni yapmalıyız.”")
+
+# ---- 1946 seçim kampanyası
+beyanat(2531, "Öne Alınan Sandık", "beyanname", "1946.5.8", "1946.7.1", DPM,
+        "8 Mayıs 1946. Belediye seçimleri öne alındı. Demokrat Parti Genel İdare Kurulu bir bildiri yayımladı; metin ertesi gün Yeni Sabah'ta:",
+        "Hiçbir mucip sebep yokken seçim tarihinin geri alınması Halk partisinin bir devir daha siyasî hayatta fiilen tek kalmak istediğini gösterir.",
+        "Demokrat Parti belediye seçimine girmiyor.",
+        [("Takvim değişmez. Girmeyen kendi bilir.", rejim(-0.06) + pp(30) + kurum(-3), 8),
+         ("Muhalefete hazırlık için süre tanı.", rejim(0.08) + kurum(4) + pp(-60), 3),
+         ("Bildiriye Ulus cevap versin, hükümet susmasın.", rejim(-0.03) + pp(15), 5)], GULEN)
+beyanat(2532, "Adana'da Bir Soru", "meydan", "1946.6.25", "1946.7.18", DPM,
+        "30 Haziran 1946, Adana, Demokrat Parti binası. Kampanyada muhalefete “kızıl” diyenler var. Celâl Bayar bu soruya cevap verdi:",
+        "Biz ne mütareke devrinin Sait Mollasıyız, ne de Stalin kırıntısıyız.", "",
+        [("Bu suçlama parti ağzından düşsün.", rejim(0.04) + kurum(2) + pp(-20), 5),
+         ("Kampanya kampanyadır. Herkes bildiğini söyler.", rejim(-0.04) + pp(20), 7)], GULEN, gun=2)
+beyanat(2533, "Radyo Kimin", "mektup", "1946.6.25", "1946.7.15", DPM + KL("bas", 1),
+        "7 Temmuz 1946. Seçime iki hafta var. Celâl Bayar, Şükrü Saraçoğlu'na bir yazı gönderdi. Şikâyeti:",
+        "Radyo idaresi C.H.P'nin propagandasını yapmakta…", "",
+        [("Radyo Basın Yayın'a bağlıdır. Cevap budur. (Tarihî)", rejim(-0.05) + kurum(-3) + pp(25), 8),
+         ("Muhalefete de radyoda süre ver.", rejim(0.07) + kurum(5) + pp(-50), 3)], GULEN, gun=8)
+manset("1946.5.6", "1946.8.1", DPM, "6 Mayıs 1946, Ulus. İnönü Akşehir'de: “Dünya vaziyeti kararsız ve karanlık olarak uzun bir sürünceme devresine girmiş bulunuyor.”")
+manset("1946.5.10", "1946.8.1", DPM, "10 Mayıs 1946, CHP Olağanüstü Kurultayı. İnönü: “…hiçbir politika, otoritesinden şüphe edilen bir Büyük Millet Meclisi ile yürütülemez…”")
+manset("1946.7.1", "1946.9.1", DPM, "1 Temmuz 1946, Tarsus. Emniyet amiri Celâl Bayar'dan konuşmamasını istedi. Bayar'ın cevabı: “Ben yapacağımı bilirim.” Kalabalığa kısa bir konuşmayla dağılmasını rica etti.")
+manset("1946.7.4", "1946.9.1", DPM, "4 Temmuz 1946, Ulus. Falih Rıfkı Atay'ın başyazısından: “Demokrat Parti bir siyasi parti olmaktan çıkmıştır. Bu bir yıkıcılar ve intikamcılar hareketidir.”")
+manset("1946.3.1", "1946.12.1", DPM, "Ankara, Cebeci. Demokrat Parti ocağının açılışında Celâl Bayar: “Biz siyasî hayatımızın ikindi namazını kılan insanlarız.” Omuzlarda üst kata çıkarıldı.")
+manset("1946.8.25", "1946.12.1", CHP + _NKOM, "25 Ağustos 1946, Cumhuriyet, Boğazlar notası üzerine: “Amerika, İngiltere ve Fransa, Türkiye'yi tehdit eden tehlikeye karşı aynı blok içinde yer alıyorlar.”")
+
+# ---- Aralık 1946: din ve komünizm tartışması
+beyanat(2534, "Dinimiz, Milliyetimiz", "kursu", "1946.12.1", "1947.3.1", DPM,
+        "Aralık 1946, Meclis. Komünizmle nasıl mücadele edileceği konuşuluyor. CHP'nin İstanbul milletvekili Hamdullah Suphi Tanrıöver çareyi polisten başka bir yerde gösterdi:",
+        "Bizi en müşkül zamanlarda ayakta tutmuş olan dinimiz, milliyetimiz ve tarihi şuurumuzdur.",
+        "Söz iktidar sıralarından geldi. Cevap da oradan gelecek.",
+        [("Cevabı hükümet versin, sert versin.", bayrak("t45_byn_din_cevap") + pp(20) + pop("democratic", 0.01), 7),
+         ("Öneri parti içinde konuşulsun.", pp(-20) + pop("democratic", -0.01) + itibar(-1), 4),
+         ("Söz Tanrıöver'in şahsi fikridir. Geçilsin.", pp(5), 6)], SALIM)
+beyanat(2535, "Zehir ve Zehir", "kursu", "1946.12.1", "1947.4.1", DPM + _b("t45_byn_din_cevap") + KL("bas", 2),
+        "Aralık 1946, Meclis. Tanrıöver'e cevabı Recep Peker verdi:",
+        "Bir şeriat hayatının ikamesi ihtimalini tedbir diye düşünmek… öldürücü zehrin… başka bir zehirle tedavi edileceğini zannetmekten ibarettir.", "",
+        [("Hükümetin görüşü budur.", pp(20) + pop("democratic", 0.02) + itibar(1), 7),
+         ("Söz ağır kaçtı. Zabıt yeter, tekrar edilmesin.", pp(-15) + pop("democratic", 0.01), 5)], SALIM)
+manset("1946.12.1", "1947.4.1", DPM, "Aralık 1946, Meclis. Hamdullah Suphi Tanrıöver komünizm tehlikesi için: “Mahkemeler bunu tedavi etmeye kâfi gelmez, polis, jandarma, ceza buna deva değildir.”")
+manset("1947.1.8", "1947.6.1", DPM, "Ocak 1947, Demokrat Parti kongresi. Bursa delegesi Fuat Ama: “Bugün de biz iktidar sevdalılarına, senden büyük millet var diyoruz.”")
+manset("1947.1.8", "1947.6.1", DPM, "Ocak 1947, Demokrat Parti kongresi. General Sadık Aldoğan: “23 senede değişen sadece şekildir. Üst tarafı eski hamam eski tas.”")
+manset("1947.1.8", "1947.6.1", DPM, "Ocak 1947, Demokrat Parti kongresi. Osman Bölükbaşı, kendi düzelttiği hâliyle: “Taçsız-tahtsız sultan istemiyoruz. 23 senelik idarenin adı ile tadı bir olmamıştır.”")
+
+# ---- 1947: 12 Temmuz'a giden yol, 1 Kasım nutku, Yedinci Kurultay
+beyanat(2536, "“Demek Bile Gücüme Gidiyor”", "kulis", "1947.5.25", "1947.7.8", DPM + _nb("t45_hakem"),
+        "17 Haziran 1947, Çankaya. İnönü iki partiyi ayrı ayrı dinliyor. Kendi defterine yazdığına göre Celâl Bayar özel görüşmede şunu söyledi:",
+        "Kanun dışı hareket, ihtilal teşebbüsleri düşünmüyoruz demek bile gücüme gidiyor.",
+        "Görüşme özeldi. Cümle defterde kaldı.",
+        [("Bu kırgınlık not edilsin. Hükümet de dinlenecek.", rejim(0.05) + kurum(3) + pp(-30), 6),
+         ("Söz yetmez. Yazılı teminat iste.", rejim(-0.04) + pp(20), 4)], AKIN, gun=17)
+beyanat(2537, "En Büyük Tehlike", "kursu", "1947.11.1", "1948.2.1", DPM + _b("t45_hakem"),
+        "1 Kasım 1947, Meclis'in açılışı. 12 Temmuz'un üstünden dört ay geçti. İnönü iki partiye birden konuştu:",
+        "Vatandaşlarımın siyaset mücadelesi yaparken birbirine düşman haline gelmelerini memleketimiz için en büyük tehlike sayıyorum.",
+        "Zabıt “bravo” seslerini yazıyor.",
+        [("Valilere yaz: iki partiye eşit mesafe.", rejim(0.05) + kurum(4) + pp(-40), 6),
+         ("Nutuk nutuktur. Teşkilata ayrıca yazılmasın.", rejim(-0.03) + pp(15), 5)], ZABIT + "1 Kasım 1947")
+manset("1947.11.1", "1948.4.1", CHP + _NKOM + _nb("t45_sovyet_anlasma"), "1 Kasım 1947, Meclis. İnönü: “Sovyetler Birliği tarafından haksız tarizlere uğramaktayız…” Emin Sazak yerinden “Lanet ederiz” diye bağırdı.")
+manset("1947.11.1", "1948.4.1", CHP + _b("t45_truman_yardimi"), "1 Kasım 1947, Meclis. İnönü: “Amerika Birleşik Devletleri ile sıkı dostluk bağlarımız hergün daha fazla kuvvetlenmektedir.” Zabıt alkışları yazıyor.")
+
+beyanat(2538, "Tavizin Adı", "kongre", "1947.11.17", "1948.3.1", KURULTAY,
+        "Kasım 1947, Ankara. CHP'nin Yedinci Kurultayı. Salonda asıl tartışma din eğitimi: sandıkta kaybedilen oyu buna bağlayan delege çok. Erzincan milletvekili Behçet Kemal Çağlar karşı çıktı:",
+        "İnkılaplarımızdan belki hoşa gideriz diye fedakârlıklarda bulunmak, halkı kazanacağız batıl zannıyla, prensiplerimizden tavizler vermek şiarımızdan değildir.",
+        "Kurultay karar bekliyor.",
+        [("Çağlar haklı. Kurultay eski çizgide kalsın.", itibar(3) + pop("democratic", 0.02) + pp(-20), 4),
+         ("Yumuşama yolu açılsın: din eğitimi konuşulsun.", bayrak("t45_byn_kurultay_din") + pop("democratic", -0.02) + itibar(-2) + pp(20), 8),
+         ("Kararı delegeye bırak, ağırlığını koyma.", pp(-10), 4)], SALIM)
+beyanat(2539, "Bakanın Cümlesi", "kongre", "1947.11.17", "1948.6.1", KURULTAY + _b("t45_byn_kurultay_din") + KL("egitim", 2),
+        "Kasım 1947, CHP Kurultayı. Din eğitimi tartışmasında söz Maarif adına Reşat Şemsettin Sirer'de:",
+        "Türk milleti Müslüman bir millet olduğuna göre bu camiada İslam dininin akidelerini öğrenmek ve öğretmek isteyen vatandaşlar bulunacaktır.", "",
+        [("Öğretim okulun dışında, devlet denetiminde olsun.", pop("democratic", -0.01) + pp(10), 7),
+         ("İsteyen çocuğa okulda ders verilsin.", pop("democratic", -0.03) + itibar(-2) + pp(20), 4)], SALIM)
+beyanat(2541, "Türbelerin Kapısı", "kongre", "1947.11.17", "1948.5.1", KURULTAY,
+        "Kasım 1947, CHP Kurultayı. Türbelerin açılması için bir önerge var. Hamdullah Suphi Tanrıöver, yabancı bir diplomata vaktiyle verdiği cevabı kürsüden anlattı:",
+        "Bir müddet mazi ile alakamızı kesmek istedik, onun için türbeleri kapattık.",
+        "Oturumu yöneten Şükrü Saraçoğlu önergeyi oya koymak istemiyor. Onun sözü: “Vazifemiz türbe açmak kapamak değildir.”",
+        [("Önerge oya konmasın. (Tarihî)", pp(10) + pop("democratic", 0.01), 8),
+         ("Büyük türbeler ziyarete açılsın.", pop("democratic", -0.02) + itibar(-1) + pp(-20), 4)], "Kılıç, ÇTTAD XII/24 (2012); " + SALIM)
+manset("1947.11.17", "1948.5.1", KURULTAY, "Kasım 1947, CHP Kurultayı. Maraş delegesi Emin Karpuzoğlu din meselesindeki oy kaybı için: “Bana ne derlerse desinler CHP'nin bu uğurdaki kaybı büyüktür.”")
+manset("1947.11.17", "1948.5.1", KURULTAY, "Kasım 1947, CHP Kurultayı. Seyhan milletvekili Sinan Tekelioğlu: “Anaya, babaya, büyüğe itaat kalmadı…” Salon alkışladı.")
+manset("1947.11.17", "1948.5.1", KURULTAY, "Kasım 1947, CHP Kurultayı. Bingöl milletvekili Tahsin Banguoğlu: “Dinin artık dünya politikasında işi yoktur ve biz dini bir politika olarak kullanmayacağız.”")
+manset("1947.11.17", "1948.5.1", KURULTAY, "Kasım 1947, CHP Kurultayı. Gaziantep milletvekili Cemil Sait Barlas: “Türk milletinin son bekası ne dinde ne imandadır. Türk'ün kendi vicdanı ile Allah arasındadır.”")
+
+# ---- 1948: muhalefet bölünüyor, Saka programı
+beyanat(2543, "Mareşal'in Yeni Adresi", "gazete", "1948.7.20", "1948.11.1", DPM,
+        "Temmuz 1948. Demokrat Parti'den kopanlar Millet Partisi'ni kuruyor. Mareşal Fevzi Çakmak, Demokratlarla arasındaki hesabı şöyle kapattı:",
+        "Yurda iyilik yapmak isteyen herkes gibi ben de Demokrat Parti'yi desteklemekten asla çekinmedim.",
+        "Mareşal Demokratların gevşediğini söylüyor. Yeni partinin fahri başkanlığını aldı.",
+        [("Muhalefet bölünüyor. Karışma, seyret.", pp(25) + rejim(-0.02), 8),
+         ("Mareşal'e saygıda kusur edilmesin: yeni partiye engel yok.", rejim(0.05) + kurum(3) + subay(-3) + pp(-20), 4),
+         ("Yeni partinin kürsülerini yakından izlet.", rejim(-0.06) + kurum(-3) + pp(15), 3)], "A. Limoncuoğlu, Akademik Hassasiyetler 5/10 (2018)")
+beyanat(2542, "“Sadece Taktiğimiz”", "meydan", "1948.2.15", "1948.5.15", DPM + _b("t45_hakem"),
+        "15 Şubat 1948, İzmir. Demokrat Parti'nin içinde bir kanat, 12 Temmuz'dan beri iktidarla danışıklı dövüş yapıldığını söylüyor. Adnan Menderes bu suçlamaya cevap verdi:",
+        "12 Temmuz'dan sonra bizim sadece taktiğimiz değişmiştir.", "",
+        [("Söz kendi partisine söylendi. Üstüne alınma.", pp(10), 8),
+         ("Taktik değiştiyse teminat da konuşulur.", rejim(-0.05) + pp(25) + kurum(-2), 3)], AKIN)
+beyanat(2544, "Bütçenin Yarısı", "kursu", "1948.6.18", "1948.9.15", CHP + KL("bas", 3),
+        "18 Haziran 1948, Meclis. Hasan Saka ikinci hükümetinin programını okuyor. Paranın nereye gittiğini tek cümleyle anlattı:",
+        "Sekiz yıldır Devlet Bütçesinin yarısına yakın, hattâ zaman, zaman yarısından fazlası vatan müdafaasına ayrılmaktadır.",
+        "Hükümet güvenoyu aldı. Rakam yerinde duruyor.",
+        [("Pay korunur. Sınır beklemeye gelmez.", sd(0.02) + gecim(3), 7),
+         ("Payın bir bölümü geçime kaydırılsın.", gecim(-4) + sd(-0.02) + subay(4), 5)], ZABIT + "18 Haziran 1948")
+beyanat(2545, "Sandığın Başındaki Hâkim", "kursu", "1948.6.18", "1948.10.1", DPM + _nb("t45_serbest_secim"),
+        "18 Haziran 1948, Meclis. Güvenoyu görüşmesinde Demokrat Parti'nin Eskişehir milletvekili İsmail Hakkı Çevik, seçimde yargı denetimi istedi:",
+        "Hâkimin seçime nezaret etmesi politika ile iştigali demek değildir.", "",
+        [("İstek haklı. Seçim kanunu yeniden ele alınsın.", rejim(0.07) + kurum(5) + pp(-50), 4),
+         ("Hâkim siyasete karıştırılmaz. Kanun yerinde kalsın.", rejim(-0.05) + kurum(-3) + pp(20), 7)], ZABIT + "18 Haziran 1948")
+beyanat(2549, "“Bizzat Koruyun Diyeceğiz”", "meydan", "1948.9.7", "1948.12.15", DPM + _nb("t45_serbest_secim"),
+        "Eylül 1948. Demokrat Parti yöneticileri meydanlarda seçim kanununu anlatıyor. Yeni Asır'ın 7 Eylül'de verdiği söz:",
+        "1950 yılına kadar böyle giderse millete mesuliyetler onlara ait olmak üzere mukaddes haklarını bizzat koruyun diyeceğiz.", "",
+        [("Kanun değişecek. Takvimini açıkla.", rejim(0.08) + kurum(5) + pp(-60), 5),
+         ("Meydan sözüdür. Kanun meydanda yazılmaz.", rejim(-0.05) + pp(20) + kurum(-2), 6)], OZT_G)
+manset("1948.1.10", "1948.5.1", DPM, "Ocak 1948. Demokrat Parti milletvekili General Sadık Aldoğan, ödenek tartışmasında partisine: “Ben bu işlerde kimseden emir ve akıl alabilecek yapıda değilim…”")
+manset("1948.2.10", "1948.6.1", DPM, "10 Şubat 1948, Yeni Sabah. Hikmet Bayur, Bayar'ın Balıkesir nutkundaki sözü aktarıp diktatörlük belirtisi saydı: “Nizamname hududu dışına çıkanlar kulaklarından tutulup Haysiyet Divanı'nda atılırlar.”")
+manset("1948.6.22", "1948.10.1", DPM, "22 Haziran 1948, Kütahya. Adnan Menderes: “Halk partisi yıpranmış ve heyecanını kaybetmiş kadrosuyla eskimiş…”")
+manset("1948.6.18", "1948.10.1", CHP + KL("bas", 3), "18 Haziran 1948, Meclis. Hasan Saka hükümet programında: “…bütçe masrafları için hiçbir suretle emisyon tedbirine gitmiyeceğiz.”")
+manset("1948.6.18", "1948.10.1", DPM + var_ust("t45_hard", 40), "18 Haziran 1948, Meclis. Demokrat Partili İsmail Hakkı Çevik ekmek ve şeker fiyatları için, alayla: “Hükümetin hayatı ucuzlatma işindeki maharetinin canlı bir misali olarak ileri sürülebilir.”")
+
+# ---- 1949: Günaltay, Atlantik Paktı
+beyanat(2546, "Vicdan Hürriyeti", "kursu", "1949.1.24", "1949.4.15", _TEK + CUNTASIZ + NU_ + KL("bas", 4),
+        "24 Ocak 1949, Meclis. Şemsettin Günaltay hükümet programını okuyor. Medresede okumuş bir tarih profesörü; programa bir cümle koymuş:",
+        "Bütün diğer hürriyetler gibi vatandaşın vicdan hürriyetini de mukaddes tanırız.",
+        "Muhalefet sıralarından Menderes programı iyi karşıladı.",
+        [("Cümlenin karşılığı olsun: isteyene ilkokulda din dersi.", bayrak("t45_byn_din_dersi") + pop("democratic", -0.03) + itibar(-2) + pp(20), 8),
+         ("Cümle programda kalsın, okul olduğu gibi.", pop("democratic", 0.01) + itibar(1) + pp(-10), 4)], OZT_G)
+beyanat(2548, "Başbakanın Cevabı", "kursu", "1949.6.8", "1949.10.1", _TEK + CUNTASIZ + KL("bas", 4) + _b("t45_byn_din_dersi"),
+        "8 Haziran 1949, Meclis. Millet Partili Osman Nuri Köni hükümeti din işlerine karışmakla suçlamıştı. Şemsettin Günaltay kürsüden cevap verdi:",
+        "İlk mekteplerde din dersleri okutturmaya başlayan hükümetin başkanıyım.",
+        "Aynı günlerde Ceza Kanunu'nun dini siyasete alet etmeyi cezalandıran 163. maddesi Meclis'te.",
+        [("İkisi birlikte: hem ders hem ağır ceza. (Tarihî)", pp(20) + rejim(-0.03) + pop("democratic", -0.01), 8),
+         ("Ders yeter. Ceza kanununa dokunma.", rejim(0.03) + pp(-20) + pop("democratic", -0.02), 4),
+         ("İmam hatip kursları da açılsın.", pop("democratic", -0.03) + itibar(-2) + pp(10), 5)], OZT_G)
+manset("1949.1.24", "1949.6.1", _TEK + CUNTASIZ + KL("bas", 4), "24 Ocak 1949, Meclis. Millet Partili Osman Nuri Köni hükümet programına cevabında: “Devlet adamlarının da din işlerine ve müesseselerine müdahale etmemeleri esastır.”")
+
+beyanat(2550, "Paktın Dışında", "kursu", "1949.3.16", "1949.6.1", CHP + _NKOM + KL("dis", 2) + _nb("t45_natoda"),
+        "16 Mart 1949, Meclis. Atlantik Paktı kuruluyor, Türkiye listede yok. Hariciye adına Necmettin Sadak konuştu:",
+        "…sulha ve emniyete hizmet eden her andlaşmanın gerçekleşmesini Türkiye memnuniyetle karşılar.",
+        "Kürsüye çıkan eski Hariciye Vekili Yusuf Kemal Tengirşenk daha kısa söyledi: “Atlantik Paktına girememişiz. Giremezdik zaten.”",
+        [("Memnuniyet yeter. Kapıyı zorlamayız.", bati(-2) + sov(-2) + pp(10), 5),
+         ("Kapı zorlanacak. Washington'a heyet gitsin.", bati(3) + sov(3) + pp(-30), 8)], YANIK)
+beyanat(2552, "“İhtimali Zayıf Görüyorum”", "kulis", "1949.4.12", "1949.7.1", CHP + _NKOM + KL("dis", 2) + _nb("t45_natoda") + "country_exists = USA\n",
+        "12 Nisan 1949, Washington. Necmettin Sadak, Amerikan Dışişleri Bakanı Dean Acheson'a sordu: bir yıl içinde Türkiye'yle yazılı bir ittifak olur mu? Acheson'ın kendi görüşme notuna göre cevabı:",
+        "Açıkça söyledim, bunun gerçekleşme ihtimalini zayıf görüyorum.",
+        "Görüşme gizliydi. Sadak iki gün sonra gazetecilere başka bir cümle kurdu.",
+        [("Israr edilecek. Her kapı yeniden çalınsın.", bati(3) + pp(-30), 8),
+         ("Cevap alındı. Yardım sürüyor, ötesi beklesin.", bati(-2) + sov(-2) + pp(10), 4)], "Truman Library, Acheson-Sadak görüşme notu, 12 Nisan 1949", ceviri=True)
+manset("1949.3.16", "1949.7.1", DPM + _NKOM + _nb("t45_natoda"), "16 Mart 1949, Meclis. Atlantik Paktı görüşmesinde Fuad Köprülü: “Türk millet… hizmetini satan ücretli bir millet, ücretli asker değildir.”")
+manset("1949.4.14", "1949.8.1", CHP + _NKOM + KL("dis", 2) + _nb("t45_natoda"), "14 Nisan 1949, Washington. Necmettin Sadak yabancı basına, İngilizce haberden çeviriyle: “Türkiye manen kendini Atlantik Paktı'nın siyasetine çok bağlı sayar.”")
+
+
 bitir()
