@@ -1,0 +1,719 @@
+scripted_gui = {
+	t45_kb_dugme_gui = {
+		context_type = player_context
+		window_name = "t45_kb_dugme_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+		}
+		effects = {
+			t45_kb_dugme_click = {
+				if = {
+					limit = { has_country_flag = t45_kb_acik }
+					clr_country_flag = t45_kb_acik
+					else = {
+						set_country_flag = t45_kb_acik
+						clr_country_flag = t45_cb_pano
+						clr_country_flag = t45_di_acik
+						clr_country_flag = t45_pr_acik
+						if = {
+							limit = { NOT = { check_variable = { t45_kb_sec > 0 } } }
+							set_variable = { t45_kb_sec = 1 }
+						}
+						t45_kb_doldur = yes
+					}
+				}
+			}
+		}
+		triggers = {
+			t45_mk_sayi_visible = {
+				check_variable = { var = t45_mk_say value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_sayi_y_visible = {
+				check_variable = { var = t45_mk_say value = 1 compare = greater_than_or_equals }
+			}
+		}
+	}
+	t45_kb_gui = {
+		context_type = player_context
+		window_name = "t45_kb_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_kb_acik
+		}
+		dynamic_lists = {
+			t45_kb_liste = {
+				array = t45_kb_aday
+				value = t45_ka
+				index = t45_kai
+				entry_container = "t45_kb_satir"
+			}
+		}
+		properties = {
+			t45_kb_portre_bas = {
+				image = "[GetT45KbResim_bas]"
+			}
+			t45_kb_portre_dis = {
+				image = "[GetT45KbResim_dis]"
+			}
+			t45_kb_portre_ic = {
+				image = "[GetT45KbResim_ic]"
+			}
+			t45_kb_portre_egitim = {
+				image = "[GetT45KbResim_egitim]"
+			}
+			t45_kb_portre_tarim = {
+				image = "[GetT45KbResim_tarim]"
+			}
+			t45_kb_portre_kurmay = {
+				image = "[GetT45KbResim_kurmay]"
+			}
+			t45_kb_portre = {
+				image = "[GetT45KbResim]"
+			}
+		}
+		effects = {
+			t45_kb_kapat_click = {
+				clr_country_flag = t45_kb_acik
+			}
+			t45_kb_koltuk_1_click = {
+				set_variable = { t45_kb_sec = 1 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_bas = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
+				t45_kb_doldur = yes
+			}
+			t45_kb_koltuk_2_click = {
+				set_variable = { t45_kb_sec = 2 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_dis = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
+				t45_kb_doldur = yes
+			}
+			t45_kb_koltuk_3_click = {
+				set_variable = { t45_kb_sec = 3 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_ic = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
+				t45_kb_doldur = yes
+			}
+			t45_kb_koltuk_4_click = {
+				set_variable = { t45_kb_sec = 4 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_egitim = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
+				t45_kb_doldur = yes
+			}
+			t45_kb_koltuk_5_click = {
+				set_variable = { t45_kb_sec = 5 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_tarim = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
+				t45_kb_doldur = yes
+			}
+			t45_kb_koltuk_6_click = {
+				set_variable = { t45_kb_sec = 6 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_kurmay = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
+				t45_kb_doldur = yes
+			}
+			t45_mk_gecis_click = {
+				if = {
+					limit = { has_country_flag = t45_mk_aday }
+					clr_country_flag = t45_mk_aday
+					else = { set_country_flag = t45_mk_aday }
+				}
+				t45_kb_doldur = yes
+			}
+			t45_kb_ata_click = {
+				hidden_effect = { t45_kb_ata = yes }
+			}
+		}
+		triggers = {
+			t45_kb_secili_1_visible = {
+				check_variable = { t45_kb_sec = 1 }
+			}
+			t45_kb_secili_2_visible = {
+				check_variable = { t45_kb_sec = 2 }
+			}
+			t45_kb_secili_3_visible = {
+				check_variable = { t45_kb_sec = 3 }
+			}
+			t45_kb_secili_4_visible = {
+				check_variable = { t45_kb_sec = 4 }
+			}
+			t45_kb_secili_5_visible = {
+				check_variable = { t45_kb_sec = 5 }
+			}
+			t45_kb_secili_6_visible = {
+				check_variable = { t45_kb_sec = 6 }
+			}
+			t45_kb_yok_visible = {
+				check_variable = { t45_kb_aday^num < 2 }
+				has_country_flag = t45_mk_aday
+			}
+			t45_mk_et_bas_visible = {
+				check_variable = { var = t45_mk_dos_bas value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_dis_visible = {
+				check_variable = { var = t45_mk_dos_dis value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_ic_visible = {
+				check_variable = { var = t45_mk_dos_ic value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_egitim_visible = {
+				check_variable = { var = t45_mk_dos_egitim value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_tarim_visible = {
+				check_variable = { var = t45_mk_dos_tarim value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_kurmay_visible = {
+				check_variable = { var = t45_mk_dos_kurmay value = 1 compare = greater_than_or_equals }
+			}
+			t45_kb_ata_visible = {
+				NOT = {
+					OR = {
+						AND = {
+							check_variable = { t45_ka = 11 }
+							check_variable = { t45_kl_bas = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 12 }
+							check_variable = { t45_kl_bas = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 13 }
+							check_variable = { t45_kl_bas = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 14 }
+							check_variable = { t45_kl_bas = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 15 }
+							check_variable = { t45_kl_bas = 5 }
+						}
+						AND = {
+							check_variable = { t45_ka = 16 }
+							check_variable = { t45_kl_bas = 6 }
+						}
+						AND = {
+							check_variable = { t45_ka = 17 }
+							check_variable = { t45_kl_bas = 7 }
+						}
+						AND = {
+							check_variable = { t45_ka = 21 }
+							check_variable = { t45_kl_dis = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 22 }
+							check_variable = { t45_kl_dis = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 23 }
+							check_variable = { t45_kl_dis = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 24 }
+							check_variable = { t45_kl_dis = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 25 }
+							check_variable = { t45_kl_dis = 5 }
+						}
+						AND = {
+							check_variable = { t45_ka = 26 }
+							check_variable = { t45_kl_dis = 6 }
+						}
+						AND = {
+							check_variable = { t45_ka = 27 }
+							check_variable = { t45_kl_dis = 7 }
+						}
+						AND = {
+							check_variable = { t45_ka = 31 }
+							check_variable = { t45_kl_ic = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 32 }
+							check_variable = { t45_kl_ic = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 33 }
+							check_variable = { t45_kl_ic = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 34 }
+							check_variable = { t45_kl_ic = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 35 }
+							check_variable = { t45_kl_ic = 5 }
+						}
+						AND = {
+							check_variable = { t45_ka = 36 }
+							check_variable = { t45_kl_ic = 6 }
+						}
+						AND = {
+							check_variable = { t45_ka = 37 }
+							check_variable = { t45_kl_ic = 7 }
+						}
+						AND = {
+							check_variable = { t45_ka = 41 }
+							check_variable = { t45_kl_egitim = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 42 }
+							check_variable = { t45_kl_egitim = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 43 }
+							check_variable = { t45_kl_egitim = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 44 }
+							check_variable = { t45_kl_egitim = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 45 }
+							check_variable = { t45_kl_egitim = 5 }
+						}
+						AND = {
+							check_variable = { t45_ka = 51 }
+							check_variable = { t45_kl_tarim = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 52 }
+							check_variable = { t45_kl_tarim = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 53 }
+							check_variable = { t45_kl_tarim = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 54 }
+							check_variable = { t45_kl_tarim = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 56 }
+							check_variable = { t45_kl_tarim = 6 }
+						}
+						AND = {
+							check_variable = { t45_ka = 57 }
+							check_variable = { t45_kl_tarim = 7 }
+						}
+						AND = {
+							check_variable = { t45_ka = 61 }
+							check_variable = { t45_kl_kurmay = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 62 }
+							check_variable = { t45_kl_kurmay = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 63 }
+							check_variable = { t45_kl_kurmay = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 64 }
+							check_variable = { t45_kl_kurmay = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 65 }
+							check_variable = { t45_kl_kurmay = 5 }
+						}
+					}
+				}
+			}
+			t45_kb_ata_yazi_visible = {
+				NOT = {
+					OR = {
+						AND = {
+							check_variable = { t45_ka = 11 }
+							check_variable = { t45_kl_bas = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 12 }
+							check_variable = { t45_kl_bas = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 13 }
+							check_variable = { t45_kl_bas = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 14 }
+							check_variable = { t45_kl_bas = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 15 }
+							check_variable = { t45_kl_bas = 5 }
+						}
+						AND = {
+							check_variable = { t45_ka = 16 }
+							check_variable = { t45_kl_bas = 6 }
+						}
+						AND = {
+							check_variable = { t45_ka = 17 }
+							check_variable = { t45_kl_bas = 7 }
+						}
+						AND = {
+							check_variable = { t45_ka = 21 }
+							check_variable = { t45_kl_dis = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 22 }
+							check_variable = { t45_kl_dis = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 23 }
+							check_variable = { t45_kl_dis = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 24 }
+							check_variable = { t45_kl_dis = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 25 }
+							check_variable = { t45_kl_dis = 5 }
+						}
+						AND = {
+							check_variable = { t45_ka = 26 }
+							check_variable = { t45_kl_dis = 6 }
+						}
+						AND = {
+							check_variable = { t45_ka = 27 }
+							check_variable = { t45_kl_dis = 7 }
+						}
+						AND = {
+							check_variable = { t45_ka = 31 }
+							check_variable = { t45_kl_ic = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 32 }
+							check_variable = { t45_kl_ic = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 33 }
+							check_variable = { t45_kl_ic = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 34 }
+							check_variable = { t45_kl_ic = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 35 }
+							check_variable = { t45_kl_ic = 5 }
+						}
+						AND = {
+							check_variable = { t45_ka = 36 }
+							check_variable = { t45_kl_ic = 6 }
+						}
+						AND = {
+							check_variable = { t45_ka = 37 }
+							check_variable = { t45_kl_ic = 7 }
+						}
+						AND = {
+							check_variable = { t45_ka = 41 }
+							check_variable = { t45_kl_egitim = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 42 }
+							check_variable = { t45_kl_egitim = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 43 }
+							check_variable = { t45_kl_egitim = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 44 }
+							check_variable = { t45_kl_egitim = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 45 }
+							check_variable = { t45_kl_egitim = 5 }
+						}
+						AND = {
+							check_variable = { t45_ka = 51 }
+							check_variable = { t45_kl_tarim = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 52 }
+							check_variable = { t45_kl_tarim = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 53 }
+							check_variable = { t45_kl_tarim = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 54 }
+							check_variable = { t45_kl_tarim = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 56 }
+							check_variable = { t45_kl_tarim = 6 }
+						}
+						AND = {
+							check_variable = { t45_ka = 57 }
+							check_variable = { t45_kl_tarim = 7 }
+						}
+						AND = {
+							check_variable = { t45_ka = 61 }
+							check_variable = { t45_kl_kurmay = 1 }
+						}
+						AND = {
+							check_variable = { t45_ka = 62 }
+							check_variable = { t45_kl_kurmay = 2 }
+						}
+						AND = {
+							check_variable = { t45_ka = 63 }
+							check_variable = { t45_kl_kurmay = 3 }
+						}
+						AND = {
+							check_variable = { t45_ka = 64 }
+							check_variable = { t45_kl_kurmay = 4 }
+						}
+						AND = {
+							check_variable = { t45_ka = 65 }
+							check_variable = { t45_kl_kurmay = 5 }
+						}
+					}
+				}
+			}
+			t45_kb_gorevde_visible = {
+				OR = {
+					AND = {
+						check_variable = { t45_ka = 11 }
+						check_variable = { t45_kl_bas = 1 }
+					}
+					AND = {
+						check_variable = { t45_ka = 12 }
+						check_variable = { t45_kl_bas = 2 }
+					}
+					AND = {
+						check_variable = { t45_ka = 13 }
+						check_variable = { t45_kl_bas = 3 }
+					}
+					AND = {
+						check_variable = { t45_ka = 14 }
+						check_variable = { t45_kl_bas = 4 }
+					}
+					AND = {
+						check_variable = { t45_ka = 15 }
+						check_variable = { t45_kl_bas = 5 }
+					}
+					AND = {
+						check_variable = { t45_ka = 16 }
+						check_variable = { t45_kl_bas = 6 }
+					}
+					AND = {
+						check_variable = { t45_ka = 17 }
+						check_variable = { t45_kl_bas = 7 }
+					}
+					AND = {
+						check_variable = { t45_ka = 21 }
+						check_variable = { t45_kl_dis = 1 }
+					}
+					AND = {
+						check_variable = { t45_ka = 22 }
+						check_variable = { t45_kl_dis = 2 }
+					}
+					AND = {
+						check_variable = { t45_ka = 23 }
+						check_variable = { t45_kl_dis = 3 }
+					}
+					AND = {
+						check_variable = { t45_ka = 24 }
+						check_variable = { t45_kl_dis = 4 }
+					}
+					AND = {
+						check_variable = { t45_ka = 25 }
+						check_variable = { t45_kl_dis = 5 }
+					}
+					AND = {
+						check_variable = { t45_ka = 26 }
+						check_variable = { t45_kl_dis = 6 }
+					}
+					AND = {
+						check_variable = { t45_ka = 27 }
+						check_variable = { t45_kl_dis = 7 }
+					}
+					AND = {
+						check_variable = { t45_ka = 31 }
+						check_variable = { t45_kl_ic = 1 }
+					}
+					AND = {
+						check_variable = { t45_ka = 32 }
+						check_variable = { t45_kl_ic = 2 }
+					}
+					AND = {
+						check_variable = { t45_ka = 33 }
+						check_variable = { t45_kl_ic = 3 }
+					}
+					AND = {
+						check_variable = { t45_ka = 34 }
+						check_variable = { t45_kl_ic = 4 }
+					}
+					AND = {
+						check_variable = { t45_ka = 35 }
+						check_variable = { t45_kl_ic = 5 }
+					}
+					AND = {
+						check_variable = { t45_ka = 36 }
+						check_variable = { t45_kl_ic = 6 }
+					}
+					AND = {
+						check_variable = { t45_ka = 37 }
+						check_variable = { t45_kl_ic = 7 }
+					}
+					AND = {
+						check_variable = { t45_ka = 41 }
+						check_variable = { t45_kl_egitim = 1 }
+					}
+					AND = {
+						check_variable = { t45_ka = 42 }
+						check_variable = { t45_kl_egitim = 2 }
+					}
+					AND = {
+						check_variable = { t45_ka = 43 }
+						check_variable = { t45_kl_egitim = 3 }
+					}
+					AND = {
+						check_variable = { t45_ka = 44 }
+						check_variable = { t45_kl_egitim = 4 }
+					}
+					AND = {
+						check_variable = { t45_ka = 45 }
+						check_variable = { t45_kl_egitim = 5 }
+					}
+					AND = {
+						check_variable = { t45_ka = 51 }
+						check_variable = { t45_kl_tarim = 1 }
+					}
+					AND = {
+						check_variable = { t45_ka = 52 }
+						check_variable = { t45_kl_tarim = 2 }
+					}
+					AND = {
+						check_variable = { t45_ka = 53 }
+						check_variable = { t45_kl_tarim = 3 }
+					}
+					AND = {
+						check_variable = { t45_ka = 54 }
+						check_variable = { t45_kl_tarim = 4 }
+					}
+					AND = {
+						check_variable = { t45_ka = 56 }
+						check_variable = { t45_kl_tarim = 6 }
+					}
+					AND = {
+						check_variable = { t45_ka = 57 }
+						check_variable = { t45_kl_tarim = 7 }
+					}
+					AND = {
+						check_variable = { t45_ka = 61 }
+						check_variable = { t45_kl_kurmay = 1 }
+					}
+					AND = {
+						check_variable = { t45_ka = 62 }
+						check_variable = { t45_kl_kurmay = 2 }
+					}
+					AND = {
+						check_variable = { t45_ka = 63 }
+						check_variable = { t45_kl_kurmay = 3 }
+					}
+					AND = {
+						check_variable = { t45_ka = 64 }
+						check_variable = { t45_kl_kurmay = 4 }
+					}
+					AND = {
+						check_variable = { t45_ka = 65 }
+						check_variable = { t45_kl_kurmay = 5 }
+					}
+				}
+			}
+			t45_kb_ata_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = t45_kb_bekle_tt
+					NOT = {
+						OR = {
+							AND = {
+								check_variable = { t45_kb_sec = 1 }
+								has_country_flag = t45_kl_bekle_bas
+							}
+							AND = {
+								check_variable = { t45_kb_sec = 2 }
+								has_country_flag = t45_kl_bekle_dis
+							}
+							AND = {
+								check_variable = { t45_kb_sec = 3 }
+								has_country_flag = t45_kl_bekle_ic
+							}
+							AND = {
+								check_variable = { t45_kb_sec = 4 }
+								has_country_flag = t45_kl_bekle_egitim
+							}
+							AND = {
+								check_variable = { t45_kb_sec = 5 }
+								has_country_flag = t45_kl_bekle_tarim
+							}
+							AND = {
+								check_variable = { t45_kb_sec = 6 }
+								has_country_flag = t45_kl_bekle_kurmay
+							}
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_kb_pp_tt
+					OR = {
+						AND = {
+							check_variable = { t45_kb_sec = 1 }
+							has_political_power > 74.99
+						}
+						AND = {
+							check_variable = { t45_kb_sec = 2 }
+							has_political_power > 64.99
+						}
+						AND = {
+							check_variable = { t45_kb_sec = 3 }
+							has_political_power > 59.99
+						}
+						AND = {
+							check_variable = { t45_kb_sec = 4 }
+							has_political_power > 54.99
+						}
+						AND = {
+							check_variable = { t45_kb_sec = 5 }
+							has_political_power > 54.99
+						}
+						AND = {
+							check_variable = { t45_kb_sec = 6 }
+							has_political_power > 79.99
+						}
+					}
+				}
+			}
+		}
+	}
+}

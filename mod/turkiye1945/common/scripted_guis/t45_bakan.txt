@@ -1,0 +1,342 @@
+scripted_gui = {
+	t45_mk_gui = {
+		context_type = player_context
+		window_name = "t45_mk_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_kb_acik
+			NOT = { has_country_flag = t45_mk_aday }
+			has_country_flag = t45_mk_kuruldu
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_utopya }
+			OR = {
+				has_government = neutrality
+				AND = {
+					has_government = democratic
+					has_country_flag = t45_bayar_secildi
+				}
+			}
+		}
+		effects = {
+			t45_mk_yon_1_click = {
+				hidden_effect = {
+					t45_mk_yon_ver_1 = yes
+				}
+			}
+			t45_mk_yon_2_click = {
+				hidden_effect = {
+					t45_mk_yon_ver_2 = yes
+				}
+			}
+			t45_mk_yon_3_click = {
+				hidden_effect = {
+					t45_mk_yon_ver_3 = yes
+				}
+			}
+			t45_mk_k_1_click = {
+				hidden_effect = {
+					t45_mk_bas_1 = yes
+				}
+			}
+			t45_mk_k_2_click = {
+				hidden_effect = {
+					t45_mk_bas_2 = yes
+				}
+			}
+		}
+		triggers = {
+			t45_mk_yon_s_1_visible = {
+				check_variable = { var = t45_mk_g_yon value = 1 compare = equals }
+			}
+			t45_mk_yon_1_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_ayni
+					OR = {
+						NOT = {
+							check_variable = { var = t45_mk_g_yon value = 1 compare = equals }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 1 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_bas }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 2 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_dis }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 3 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_ic }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 4 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_egitim }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 5 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_tarim }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 6 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_kurmay }
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_dolu
+					check_variable = { var = t45_mk_g_kod value = 1 compare = greater_than_or_equals }
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_bek
+					NOT = {
+						OR = {
+							AND = {
+								check_variable = { var = t45_kb_sec value = 1 compare = equals }
+								has_country_flag = t45_mk_yb_bas
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 2 compare = equals }
+								has_country_flag = t45_mk_yb_dis
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 3 compare = equals }
+								has_country_flag = t45_mk_yb_ic
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 4 compare = equals }
+								has_country_flag = t45_mk_yb_egitim
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 5 compare = equals }
+								has_country_flag = t45_mk_yb_tarim
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 6 compare = equals }
+								has_country_flag = t45_mk_yb_kurmay
+							}
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_pp
+					has_political_power > 14.99
+				}
+			}
+			t45_mk_yon_s_2_visible = {
+				check_variable = { var = t45_mk_g_yon value = 2 compare = equals }
+			}
+			t45_mk_yon_2_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_ayni
+					OR = {
+						NOT = {
+							check_variable = { var = t45_mk_g_yon value = 2 compare = equals }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 1 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_bas }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 2 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_dis }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 3 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_ic }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 4 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_egitim }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 5 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_tarim }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 6 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_kurmay }
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_dolu
+					check_variable = { var = t45_mk_g_kod value = 1 compare = greater_than_or_equals }
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_bek
+					NOT = {
+						OR = {
+							AND = {
+								check_variable = { var = t45_kb_sec value = 1 compare = equals }
+								has_country_flag = t45_mk_yb_bas
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 2 compare = equals }
+								has_country_flag = t45_mk_yb_dis
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 3 compare = equals }
+								has_country_flag = t45_mk_yb_ic
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 4 compare = equals }
+								has_country_flag = t45_mk_yb_egitim
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 5 compare = equals }
+								has_country_flag = t45_mk_yb_tarim
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 6 compare = equals }
+								has_country_flag = t45_mk_yb_kurmay
+							}
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_pp
+					has_political_power > 14.99
+				}
+			}
+			t45_mk_yon_s_3_visible = {
+				check_variable = { var = t45_mk_g_yon value = 3 compare = equals }
+			}
+			t45_mk_yon_3_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_ayni
+					OR = {
+						NOT = {
+							check_variable = { var = t45_mk_g_yon value = 3 compare = equals }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 1 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_bas }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 2 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_dis }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 3 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_ic }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 4 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_egitim }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 5 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_tarim }
+						}
+						AND = {
+							check_variable = { var = t45_kb_sec value = 6 compare = equals }
+							NOT = { has_country_flag = t45_mk_ben_kurmay }
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_dolu
+					check_variable = { var = t45_mk_g_kod value = 1 compare = greater_than_or_equals }
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_bek
+					NOT = {
+						OR = {
+							AND = {
+								check_variable = { var = t45_kb_sec value = 1 compare = equals }
+								has_country_flag = t45_mk_yb_bas
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 2 compare = equals }
+								has_country_flag = t45_mk_yb_dis
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 3 compare = equals }
+								has_country_flag = t45_mk_yb_ic
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 4 compare = equals }
+								has_country_flag = t45_mk_yb_egitim
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 5 compare = equals }
+								has_country_flag = t45_mk_yb_tarim
+							}
+							AND = {
+								check_variable = { var = t45_kb_sec value = 6 compare = equals }
+								has_country_flag = t45_mk_yb_kurmay
+							}
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_pp
+					has_political_power > 14.99
+				}
+			}
+			t45_mk_kd_1_visible = {
+				check_variable = { var = t45_mk_g_il value = 10 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_2_visible = {
+				check_variable = { var = t45_mk_g_il value = 20 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_3_visible = {
+				check_variable = { var = t45_mk_g_il value = 30 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_4_visible = {
+				check_variable = { var = t45_mk_g_il value = 40 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_5_visible = {
+				check_variable = { var = t45_mk_g_il value = 50 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_6_visible = {
+				check_variable = { var = t45_mk_g_il value = 60 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_7_visible = {
+				check_variable = { var = t45_mk_g_il value = 70 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_8_visible = {
+				check_variable = { var = t45_mk_g_il value = 80 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_9_visible = {
+				check_variable = { var = t45_mk_g_il value = 90 compare = greater_than_or_equals }
+			}
+			t45_mk_kd_10_visible = {
+				check_variable = { var = t45_mk_g_il value = 100 compare = greater_than_or_equals }
+			}
+			t45_mk_k_1_visible = {
+				check_variable = { var = t45_mk_g_dos value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_ky_1_visible = {
+				check_variable = { var = t45_mk_g_dos value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_k_1_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_emir
+					OR = {
+						check_variable = { var = t45_mk_g_egi value = 1 compare = equals }
+						check_variable = { var = t45_mk_g_egi value = 0 compare = equals }
+						has_political_power > 24.99
+					}
+				}
+			}
+			t45_mk_k_2_visible = {
+				check_variable = { var = t45_mk_g_dos value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_ky_2_visible = {
+				check_variable = { var = t45_mk_g_dos value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_k_2_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = t45_mk_p_t_emir
+					OR = {
+						check_variable = { var = t45_mk_g_egi value = 2 compare = equals }
+						check_variable = { var = t45_mk_g_egi value = 0 compare = equals }
+						has_political_power > 24.99
+					}
+				}
+			}
+		}
+	}
+}

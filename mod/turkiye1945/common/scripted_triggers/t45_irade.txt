@@ -1,0 +1,57 @@
+t45_ir_dg_taviz = {
+	check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+	check_variable = { var = t45_ir_hamle value = 4 compare = less_than }
+	NOT = { has_country_flag = t45_ir_y1 }
+	check_variable = { var = t45_ir_kapsam value = 2 compare = greater_than_or_equals }
+}
+t45_ir_dg_para = {
+	check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+	check_variable = { var = t45_ir_hamle value = 4 compare = less_than }
+	NOT = { has_country_flag = t45_ir_y2 }
+}
+t45_ir_dg_disiplin = {
+	check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+	check_variable = { var = t45_ir_gun value = 1 compare = greater_than_or_equals }
+	check_variable = { var = t45_ir_hamle value = 4 compare = less_than }
+	NOT = { has_country_flag = t45_ir_y3 }
+}
+t45_ir_dg_komisyon = {
+	check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+	check_variable = { var = t45_ir_hamle value = 4 compare = less_than }
+	NOT = { has_country_flag = t45_ir_y4 }
+}
+t45_ir_dg_gundem = {
+	check_variable = { t45_ir_asama = 2 }
+	check_variable = { var = t45_ir_gun value = 1 compare = less_than }
+	has_country_flag = t45_ir_degisti
+}
+t45_ir_dg_kredi = {
+	check_variable = { t45_ir_asama = 3 }
+	check_variable = { var = t45_ir_shamle value = 4 compare = less_than }
+	NOT = { has_country_flag = t45_ir_kredi }
+	has_political_power > 24
+}
+t45_ir_dg_heyet = {
+	check_variable = { t45_ir_asama = 3 }
+	check_variable = { var = t45_ir_shamle value = 4 compare = less_than }
+	NOT = { has_country_flag = t45_ir_y5 }
+}
+t45_ir_dg_teftis = {
+	check_variable = { t45_ir_asama = 3 }
+	check_variable = { var = t45_ir_shamle value = 4 compare = less_than }
+	NOT = { has_country_flag = t45_ir_y6 }
+}
+t45_ir_dg_tahvil = {
+	check_variable = { t45_ir_asama = 3 }
+	check_variable = { var = t45_ir_shamle value = 4 compare = less_than }
+	NOT = { has_country_flag = t45_ir_tahvil }
+}
+t45_ir_dg_masa = {
+	check_variable = { t45_ir_asama = 3 }
+	OR = {
+		has_country_flag = t45_ir_k_ambar
+		has_country_flag = t45_ir_k_tahliye
+		has_country_flag = t45_ir_k_dava
+	}
+	check_variable = { var = t45_ir_masa value = 1 compare = less_than }
+}

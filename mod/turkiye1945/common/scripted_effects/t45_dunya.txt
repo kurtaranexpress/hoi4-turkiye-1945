@@ -1,0 +1,956 @@
+# Haziran 1945 dünyası. Yalnızca bu senaryoda çalışır.
+t45_dunyayi_kur = {
+	if = {
+		limit = { NOT = { has_global_flag = t45_active } }
+		set_global_flag = t45_active
+		# Eski ittifaklar biter
+		every_country = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		GER = { delete_unit = { disband = yes } }
+		SOV = {
+			if = { limit = { country_exists = EST } annex_country = { target = EST transfer_troops = no } }
+			if = { limit = { country_exists = LAT } annex_country = { target = LAT transfer_troops = no } }
+			if = { limit = { country_exists = LIT } annex_country = { target = LIT transfer_troops = no } }
+		}
+		POL = {
+			transfer_state = 10
+			add_state_core = 10
+			transfer_state = 85
+			add_state_core = 85
+			transfer_state = 86
+			add_state_core = 86
+			transfer_state = 87
+			add_state_core = 87
+			transfer_state = 88
+			add_state_core = 88
+			transfer_state = 90
+			add_state_core = 90
+			transfer_state = 92
+			add_state_core = 92
+			transfer_state = 97
+			add_state_core = 97
+			transfer_state = 98
+			add_state_core = 98
+			transfer_state = 762
+			add_state_core = 762
+			transfer_state = 807
+			add_state_core = 807
+			transfer_state = 63
+			add_state_core = 63
+			transfer_state = 66
+			add_state_core = 66
+			transfer_state = 67
+			add_state_core = 67
+			transfer_state = 68
+			add_state_core = 68
+			transfer_state = 5
+			add_state_core = 5
+			set_capital = { state = 10 }
+		}
+		SOV = {
+			transfer_state = 89
+			add_state_core = 89
+			transfer_state = 91
+			add_state_core = 91
+			transfer_state = 93
+			add_state_core = 93
+			transfer_state = 94
+			add_state_core = 94
+			transfer_state = 95
+			add_state_core = 95
+			transfer_state = 96
+			add_state_core = 96
+			transfer_state = 784
+			add_state_core = 784
+			transfer_state = 763
+			add_state_core = 763
+			transfer_state = 73
+			add_state_core = 73
+			transfer_state = 78
+			add_state_core = 78
+			transfer_state = 80
+			add_state_core = 80
+			transfer_state = 766
+			add_state_core = 766
+			transfer_state = 146
+			transfer_state = 147
+			transfer_state = 722
+		}
+		CZE = {
+			transfer_state = 9
+			add_state_core = 9
+			transfer_state = 69
+			add_state_core = 69
+			transfer_state = 70
+			add_state_core = 70
+			transfer_state = 71
+			add_state_core = 71
+			transfer_state = 72
+			add_state_core = 72
+			transfer_state = 74
+			add_state_core = 74
+			transfer_state = 75
+			add_state_core = 75
+			transfer_state = 664
+			add_state_core = 664
+			transfer_state = 972
+			add_state_core = 972
+			set_capital = { state = 9 }
+		}
+		AUS = {
+			transfer_state = 4
+			add_state_core = 4
+			transfer_state = 152
+			add_state_core = 152
+			transfer_state = 153
+			add_state_core = 153
+			transfer_state = 848
+			add_state_core = 848
+			transfer_state = 975
+			add_state_core = 975
+			transfer_state = 976
+			add_state_core = 976
+			set_capital = { state = 4 }
+		}
+		WGR = {
+			transfer_state = 42
+			add_state_core = 42
+			transfer_state = 50
+			add_state_core = 50
+			transfer_state = 51
+			add_state_core = 51
+			transfer_state = 52
+			add_state_core = 52
+			transfer_state = 53
+			add_state_core = 53
+			transfer_state = 54
+			add_state_core = 54
+			transfer_state = 55
+			add_state_core = 55
+			transfer_state = 56
+			add_state_core = 56
+			transfer_state = 57
+			add_state_core = 57
+			transfer_state = 58
+			add_state_core = 58
+			transfer_state = 59
+			add_state_core = 59
+			transfer_state = 909
+			add_state_core = 909
+			transfer_state = 978
+			add_state_core = 978
+			set_capital = { state = 51 }
+		}
+		DDR = {
+			transfer_state = 60
+			add_state_core = 60
+			transfer_state = 61
+			add_state_core = 61
+			transfer_state = 62
+			add_state_core = 62
+			transfer_state = 64
+			add_state_core = 64
+			transfer_state = 65
+			add_state_core = 65
+			set_capital = { state = 64 }
+		}
+		ROM = {
+			transfer_state = 76
+			transfer_state = 79
+			transfer_state = 81
+			transfer_state = 82
+			transfer_state = 83
+			transfer_state = 84
+			transfer_state = 46
+			transfer_state = 971
+		}
+		HUN = {
+			transfer_state = 43
+			transfer_state = 154
+			transfer_state = 155
+		}
+		ALB = {
+			transfer_state = 44
+			transfer_state = 805
+			transfer_state = 934
+			set_capital = { state = 44 }
+		}
+		YUG = {
+			transfer_state = 163
+			add_state_core = 163
+			transfer_state = 852
+			add_state_core = 852
+			transfer_state = 102
+		}
+		GRE = {
+			transfer_state = 185
+		}
+		ENG = {
+			transfer_state = 273
+			transfer_state = 448
+			transfer_state = 449
+			transfer_state = 450
+			transfer_state = 451
+			transfer_state = 661
+			transfer_state = 662
+			transfer_state = 663
+			transfer_state = 550
+			transfer_state = 559
+			transfer_state = 844
+			transfer_state = 164
+		}
+		ETH = {
+			transfer_state = 271
+			transfer_state = 835
+			transfer_state = 836
+			transfer_state = 837
+			transfer_state = 838
+			transfer_state = 839
+			transfer_state = 840
+			transfer_state = 841
+			transfer_state = 842
+			transfer_state = 843
+			set_capital = { state = 271 }
+		}
+		TUR = {
+			transfer_state = 799
+			add_state_core = 799
+		}
+		BEL = {
+			transfer_state = 977
+			transfer_state = 980
+		}
+		DEN = {
+			transfer_state = 37
+			transfer_state = 99
+			transfer_state = 910
+			transfer_state = 911
+			transfer_state = 912
+		}
+		if = { limit = { country_exists = GER } WGR = { annex_country = { target = GER transfer_troops = no } } }  # kalan Alman toprağı
+		if = { limit = { country_exists = SLO } CZE = { annex_country = { target = SLO transfer_troops = no } } }
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1945.1.1"
+					election_frequency = 48
+				}
+				set_popularities = { democratic = 92 neutrality = 6 fascism = 1 communism = 1 }
+				create_country_leader = {
+					name = "Harry S. Truman"
+					picture = "GFX_portrait_Harry_S_Truman"
+					expire = "1965.1.1"
+					ideology = liberalism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = ENG }
+			ENG = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1945.1.1"
+					election_frequency = 48
+				}
+				set_popularities = { democratic = 92 neutrality = 4 fascism = 1 communism = 3 }
+				if = {
+					limit = { has_character = ENG_winston_churchill }
+					promote_character = { character = ENG_winston_churchill ideology = conservatism }
+					else = {
+						create_country_leader = {
+							name = "Winston Churchill"
+							picture = "GFX_portrait_ENG_winston_churchill"
+							expire = "1965.1.1"
+							ideology = conservatism
+							traits = { }
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = FRA }
+			FRA = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1945.1.1"
+					election_frequency = 48
+				}
+				set_popularities = { democratic = 68 neutrality = 6 fascism = 0 communism = 26 }
+				create_country_leader = {
+					name = "Charles de Gaulle"
+					picture = "GFX_portrait_FRA_charles_de_gaulle"
+					expire = "1965.1.1"
+					ideology = conservatism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = YUG }
+			YUG = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = { democratic = 8 neutrality = 7 fascism = 0 communism = 85 }
+				if = {
+					limit = { has_character = YUG_josip_broz_tito }
+					promote_character = { character = YUG_josip_broz_tito ideology = leninism }
+					else = {
+						create_country_leader = {
+							name = "Josip Broz Tito"
+							picture = "GFX_portrait_YUG_josip_broz_tito"
+							expire = "1965.1.1"
+							ideology = leninism
+							traits = { }
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = ALB }
+			ALB = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = { democratic = 4 neutrality = 10 fascism = 0 communism = 86 }
+				create_country_leader = {
+					name = "Enver Hoca"
+					picture = "GFX_portrait_Enver_Hoxha"
+					expire = "1965.1.1"
+					ideology = stalinism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = BUL }
+			BUL = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = { democratic = 20 neutrality = 15 fascism = 0 communism = 65 }
+				create_country_leader = {
+					name = "Georgi Dimitrov"
+					picture = "GFX_portrait_BUL_georgi_dimitrov"
+					expire = "1965.1.1"
+					ideology = stalinism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = CZE }
+			CZE = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1945.1.1"
+					election_frequency = 48
+				}
+				set_popularities = { democratic = 60 neutrality = 2 fascism = 0 communism = 38 }
+				create_country_leader = {
+					name = "Edvard Beneš"
+					picture = "GFX_portrait_Edvard_Benes"
+					expire = "1965.1.1"
+					ideology = socialism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = AUS }
+			AUS = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1945.1.1"
+					election_frequency = 48
+				}
+				set_popularities = { democratic = 90 neutrality = 4 fascism = 1 communism = 5 }
+				if = {
+					limit = { has_character = AUS_karl_renner }
+					promote_character = { character = AUS_karl_renner ideology = socialism }
+					else = {
+						create_country_leader = {
+							name = "Karl Renner"
+							picture = "GFX_portrait_AUS_karl_renner"
+							expire = "1965.1.1"
+							ideology = socialism
+							traits = { }
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = DDR }
+			DDR = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = { democratic = 20 neutrality = 5 fascism = 5 communism = 70 }
+				if = {
+					limit = { has_character = GER_wilhelm_pieck }
+					promote_character = { character = GER_wilhelm_pieck ideology = stalinism }
+					else = {
+						create_country_leader = {
+							name = "Wilhelm Pieck"
+							picture = "GFX_portrait_Wilhelm_Pieck"
+							expire = "1965.1.1"
+							ideology = stalinism
+							traits = { }
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = WGR }
+			WGR = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1945.1.1"
+					election_frequency = 48
+				}
+				set_popularities = { democratic = 80 neutrality = 8 fascism = 6 communism = 6 }
+				create_country_leader = {
+					name = "Müttefik Kontrol Konseyi"
+					picture = "GFX_Portrait_Europe_Generic_1"
+					expire = "1965.1.1"
+					ideology = conservatism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = POL }
+			POL = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = { democratic = 25 neutrality = 15 fascism = 0 communism = 60 }
+				create_country_leader = {
+					name = "Bolesław Bierut"
+					picture = "GFX_Portrait_Europe_Generic_2"
+					expire = "1965.1.1"
+					ideology = stalinism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = ROM }
+			ROM = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = { democratic = 25 neutrality = 20 fascism = 0 communism = 55 }
+				create_country_leader = {
+					name = "Petru Groza"
+					picture = "GFX_Portrait_Europe_Generic_3"
+					expire = "1965.1.1"
+					ideology = marxism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = HUN }
+			HUN = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = { democratic = 40 neutrality = 10 fascism = 0 communism = 50 }
+				if = {
+					limit = { has_character = HUN_matyas_rakosi }
+					promote_character = { character = HUN_matyas_rakosi ideology = stalinism }
+					else = {
+						create_country_leader = {
+							name = "Mátyás Rákosi"
+							picture = "GFX_Portrait_hungary_matyas_rakosi"
+							expire = "1965.1.1"
+							ideology = stalinism
+							traits = { }
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = ITA }
+			ITA = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1945.1.1"
+					election_frequency = 48
+				}
+				set_popularities = { democratic = 62 neutrality = 6 fascism = 4 communism = 28 }
+				create_country_leader = {
+					name = "Ferruccio Parri"
+					picture = "GFX_Portrait_Europe_Generic_1"
+					expire = "1965.1.1"
+					ideology = liberalism
+					traits = { }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = GRE }
+			GRE = {
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+					last_election = "1945.1.1"
+					election_frequency = 48
+				}
+				set_popularities = { democratic = 58 neutrality = 12 fascism = 2 communism = 28 }
+				create_country_leader = {
+					name = "Petros Vulgaris"
+					picture = "GFX_Portrait_Europe_Generic_2"
+					expire = "1965.1.1"
+					ideology = conservatism
+					traits = { }
+				}
+			}
+		}
+		SOV = {
+			puppet = POL
+			puppet = ROM
+			puppet = BUL
+			puppet = HUN
+			puppet = DDR
+			add_opinion_modifier = { target = TUR modifier = t45_talepler }
+		}
+		USA = { puppet = WGR }
+		# Pasifik savaşı 201'de anlatılır; burada ilan edilirse açılışta onlarca savaş haberi düşüyor ve dünya gerilimi şişiyor
+		SOV = { add_named_threat = { threat = 12 name = t45_gerilim } }
+		USA = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 30 } }
+		SOV = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_offsite_building = { type = arms_factory level = 20 } add_ideas = t45_zafer_ordusu add_timed_idea = { idea = t45_yikik_birlik days = 1460 } }
+		ENG = { t45_savas_teknigi = yes t45_buyuk_guc = yes add_timed_idea = { idea = t45_borclu_imparatorluk days = 1460 } }
+		TUR = { t45_turkiyeyi_kur = yes }
+	}
+}
+# 1939 başlangıcının tekniğini 1945'e taşır
+t45_savas_teknigi = {
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		improved_infantry_weapons = 1
+		improved_infantry_weapons_2 = 1
+		advanced_infantry_weapons = 1
+		infantry_at = 1
+		infantry_at2 = 1
+		support_weapons = 1
+		support_weapons2 = 1
+		support_weapons3 = 1
+		support_weapons4 = 1
+		motorised_infantry = 1
+		mechanised_infantry = 1
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		advanced_machine_tools = 1
+		assembly_line_production = 1
+		construction1 = 1
+		construction2 = 1
+		construction3 = 1
+		construction4 = 1
+		excavation1 = 1
+		excavation2 = 1
+		excavation3 = 1
+		excavation4 = 1
+		fuel_silos = 1
+		fuel_refining = 1
+		fuel_refining2 = 1
+		fuel_refining3 = 1
+		electronic_mechanical_engineering = 1
+		radio = 1
+		improved_radio = 1
+		advanced_radio = 1
+		radio_detection = 1
+		cavity_magnatron = 1
+		centimetric_radar = 1
+		mechanical_computing = 1
+		computing_machine = 1
+		improved_computing_machine = 1
+		tech_support = 1
+		tech_engineers = 1
+		tech_engineers2 = 1
+		tech_engineers3 = 1
+		tech_recon = 1
+		tech_recon2 = 1
+		tech_recon3 = 1
+		tech_maintenance_company = 1
+		tech_maintenance_company2 = 1
+		tech_field_hospital = 1
+		tech_field_hospital2 = 1
+		tech_logistics_company = 1
+		tech_logistics_company2 = 1
+		tech_signal_company = 1
+		tech_signal_company2 = 1
+		popup = no
+	}
+}
+t45_buyuk_guc = {
+	add_manpower = 1500000
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 60000 producer = THIS }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 5000 producer = THIS }
+	add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 4000 producer = THIS }
+	army_experience = 200
+	air_experience = 100
+	navy_experience = 100
+}
+t45_turkiyeyi_kur = {
+	if = { limit = { has_idea = partial_economic_mobilisation } remove_ideas = partial_economic_mobilisation }
+	if = { limit = { has_idea = TUR_etatism } remove_ideas = TUR_etatism }
+	if = { limit = { has_idea = TUR_etatism_2 } remove_ideas = TUR_etatism_2 }
+	if = { limit = { has_idea = TUR_etatism_3 } remove_ideas = TUR_etatism_3 }
+	if = { limit = { has_idea = TUR_disorganised_armed_forces } remove_ideas = TUR_disorganised_armed_forces }
+	if = { limit = { has_idea = TUR_disorganised_armed_forces_2 } remove_ideas = TUR_disorganised_armed_forces_2 }
+	if = { limit = { has_idea = TUR_disorganised_armed_forces_3 } remove_ideas = TUR_disorganised_armed_forces_3 }
+	if = { limit = { has_idea = TUR_tpda } remove_ideas = TUR_tpda }
+	if = { limit = { has_idea = TUR_tpda_absorbed } remove_ideas = TUR_tpda_absorbed }
+	if = { limit = { has_idea = TUR_legacy_of_ataturk_preserved } remove_ideas = TUR_legacy_of_ataturk_preserved }
+	if = { limit = { has_idea = TUR_second_five_year_plan_inonu } remove_ideas = TUR_second_five_year_plan_inonu }
+	if = { limit = { has_idea = TUR_sectarian_woes } remove_ideas = TUR_sectarian_woes }
+	if = { limit = { has_idea = TUR_debt_council } remove_ideas = TUR_debt_council }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_powerful_loyal } remove_ideas = TUR_kemalist_army_officers_powerful_loyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_powerful_neutral } remove_ideas = TUR_kemalist_army_officers_powerful_neutral }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_powerful_disloyal } remove_ideas = TUR_kemalist_army_officers_powerful_disloyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_extended_power_loyal } remove_ideas = TUR_kemalist_army_officers_extended_power_loyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_extended_power_neutral } remove_ideas = TUR_kemalist_army_officers_extended_power_neutral }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_extended_power_disloyal } remove_ideas = TUR_kemalist_army_officers_extended_power_disloyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_limited_power_loyal } remove_ideas = TUR_kemalist_army_officers_limited_power_loyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_limited_power_neutral } remove_ideas = TUR_kemalist_army_officers_limited_power_neutral }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_limited_power_disloyal } remove_ideas = TUR_kemalist_army_officers_limited_power_disloyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_decreased_power_loyal } remove_ideas = TUR_kemalist_army_officers_decreased_power_loyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_decreased_power_neutral } remove_ideas = TUR_kemalist_army_officers_decreased_power_neutral }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_decreased_power_disloyal } remove_ideas = TUR_kemalist_army_officers_decreased_power_disloyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_minimal_power_loyal } remove_ideas = TUR_kemalist_army_officers_minimal_power_loyal }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_minimal_power_neutral } remove_ideas = TUR_kemalist_army_officers_minimal_power_neutral }
+	if = { limit = { has_idea = TUR_kemalist_army_officers_minimal_power_disloyal } remove_ideas = TUR_kemalist_army_officers_minimal_power_disloyal }
+	every_owned_state = {
+		if = { limit = { has_dynamic_modifier = { modifier = kemalist_loyalties } } remove_dynamic_modifier = { modifier = kemalist_loyalties } }
+		if = { limit = { has_dynamic_modifier = { modifier = kurdish_agitation } } remove_dynamic_modifier = { modifier = kurdish_agitation } }
+		if = { limit = { has_dynamic_modifier = { modifier = kurdish_separatism } } remove_dynamic_modifier = { modifier = kurdish_separatism } }
+		if = { limit = { has_dynamic_modifier = { modifier = islamist_opposition } } remove_dynamic_modifier = { modifier = islamist_opposition } }
+		if = { limit = { has_dynamic_modifier = { modifier = islamist_sedition } } remove_dynamic_modifier = { modifier = islamist_sedition } }
+		add_core_of = TUR
+		if = { limit = { has_resistance = yes } force_disable_resistance = TUR }
+	}
+	set_politics = {
+		ruling_party = neutrality
+		last_election = "1943.2.28"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = { democratic = 14 neutrality = 74 fascism = 6 communism = 6 }
+	set_stability = 0.55
+	set_war_support = 0.40
+	set_political_power = 120
+	add_ideas = { war_economy t45_silah_altinda t45_milli_sef t45_koy_enstituleri t45_karneli_yillar t45_aktif_tarafsizlik }
+	set_variable = { t45_soviet = 30 }
+	set_variable = { t45_west = 15 }
+	set_variable = { t45_hard = 55 }
+	set_variable = { t45_subay = 20 }
+	set_variable = { t45_catlak = 5 }
+	set_variable = { t45_kurum = 15 }
+	set_variable = { t45_borc = 10 }
+	set_variable = { t45_itibar = 12 }
+	set_variable = { t45_kolay = 0 }
+	set_variable = { t45_dogu = 60 }
+	set_variable = { t45_azinlik = 60 }
+	set_variable = { t45_bk_savas = 0 }
+	set_variable = { t45_bk_gre = 50 }
+	set_variable = { t45_bp_gre = 0 }
+	set_variable = { t45_bk_bul = 34 }
+	set_variable = { t45_bp_bul = 0 }
+	set_variable = { t45_bk_syr = 42 }
+	set_variable = { t45_bp_syr = 0 }
+	set_variable = { t45_bk_irq = 50 }
+	set_variable = { t45_bp_irq = 0 }
+	set_variable = { t45_bk_per = 50 }
+	set_variable = { t45_bp_per = 0 }
+	set_variable = { t45_bk_yug = 36 }
+	set_variable = { t45_bp_yug = 0 }
+	set_variable = { t45_dpguc = 58 }
+	t45_surec_kur = yes
+	add_ideas = t45_yer_0
+	t45_gecim_yansit = yes
+	add_dynamic_modifier = { modifier = t45_gecim_dm }
+	add_dynamic_modifier = { modifier = t45_golge_dm }
+	add_manpower = 250000
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = ENG }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 500 producer = ENG }
+	set_technology = {
+		infantry_weapons2 = 1
+		support_weapons = 1
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		electronic_mechanical_engineering = 1
+		radio = 1
+		construction1 = 1
+		construction2 = 1
+		excavation1 = 1
+		tech_engineers = 1
+		tech_field_hospital = 1
+		tech_signal_company = 1
+		artillery1 = 1
+		interwar_antitank = 1
+		antitank1 = 1
+		antiair1 = 1
+		improved_light_tank = 1
+		fighter1 = 1
+		CAS1 = 1
+		naval_bomber1 = 1
+		tactical_bomber1 = 1
+		basic_destroyer = 1
+		basic_submarine = 1
+		fuel_silos = 1
+		excavation2 = 1
+		popup = no
+	}
+	t45_ilim_kur = yes
+	1017 = { create_unit = { division = "division_template = \"Piyade Tümeni\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = 3 } }
+	354 = { create_unit = { division = "division_template = \"Piyade Tümeni\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = 1 } }
+	341 = { create_unit = { division = "division_template = \"Piyade Tümeni\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = 4 } }
+	797 = { create_unit = { division = "division_template = \"Piyade Tümeni\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = 3 } }
+	800 = { create_unit = { division = "division_template = \"Piyade Tümeni\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = 1 } }
+	350 = { create_unit = { division = "division_template = \"Piyade Tümeni\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = 1 } }
+	344 = { create_unit = { division = "division_template = \"Piyade Tümeni\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = TUR count = 1 } }
+}
+t45_ilk_gun = {
+	every_country = {
+		limit = { NOT = { original_tag = TUR } }
+		load_focus_tree = { tree = t45_dunya_agaci keep_completed = no }
+		add_ideas = t45_yorgun_dunya
+	}
+	SOV = { add_ideas = t45_yaralarini_saran_dev }
+	TUR = {
+		load_focus_tree = { tree = t45_turkiye keep_completed = no }
+		set_power_balance = {
+			id = t45_rejim
+			left_side = t45_tek_parti
+			right_side = t45_cok_parti
+			set_value = -0.6
+		}
+		t45_ilk_tanisma = yes
+		t45_kadroyu_kur = yes
+		country_event = { id = t45.1 days = 2 }
+		country_event = { id = t45.2 days = 5 }
+		country_event = { id = t45.2250 days = 10 }
+		country_event = { id = t45.2251 days = 19 }
+		country_event = { id = t45.2252 days = 72 }
+		country_event = { id = t45.2254 days = 251 }
+		country_event = { id = t45.2255 days = 333 }
+		country_event = { id = t45.2253 days = 112 }
+		country_event = { id = t45.10 days = 30 }
+		ENG = { country_event = { id = t45.200 days = 49 } }
+		country_event = { id = t45.5 days = 56 }
+		country_event = { id = t45.201 days = 69 }
+		country_event = { id = t45.1006 days = 106 }
+		country_event = { id = t45.1039 days = 135 }
+		country_event = { id = t45.1045 days = 142 }
+		country_event = { id = t45.1007 days = 147 }
+		country_event = { id = t45.1008 days = 148 }
+		country_event = { id = t45.1240 days = 174 }
+		country_event = { id = t45.1009 days = 180 }
+		country_event = { id = t45.50 days = 188 }
+		country_event = { id = t45.1011 days = 196 }
+		country_event = { id = t45.1040 days = 198 }
+		country_event = { id = t45.1012 days = 214 }
+		country_event = { id = t45.1232 days = 221 }
+		country_event = { id = t45.51 days = 229 }
+		country_event = { id = t45.1046 days = 284 }
+		country_event = { id = t45.1157 days = 339 }
+		country_event = { id = t45.53 days = 308 }
+		country_event = { id = t45.54 days = 324 }
+		country_event = { id = t45.1013 days = 302 }
+		country_event = { id = t45.55 days = 314 }
+		country_event = { id = t45.1153 days = 357 }
+		country_event = { id = t45.1014 days = 363 }
+		country_event = { id = t45.1158 days = 394 }
+		country_event = { id = t45.1015 days = 409 }
+		country_event = { id = t45.1159 days = 415 }
+		country_event = { id = t45.1160 days = 422 }
+		country_event = { id = t45.1016 days = 426 }
+		country_event = { id = t45.1017 days = 457 }
+		country_event = { id = t45.1041 days = 497 }
+		country_event = { id = t45.1018 days = 536 }
+		country_event = { id = t45.52 days = 553 }
+		country_event = { id = t45.1019 days = 557 }
+		country_event = { id = t45.1161 days = 559 }
+		country_event = { id = t45.1230 days = 592 }
+		country_event = { id = t45.1241 days = 608 }
+		country_event = { id = t45.1020 days = 643 }
+		country_event = { id = t45.1021 days = 672 }
+		country_event = { id = t45.1163 days = 733 }
+		country_event = { id = t45.1022 days = 765 }
+		country_event = { id = t45.202 days = 799 }
+		country_event = { id = t45.1043 days = 810 }
+		country_event = { id = t45.1042 days = 886 }
+		country_event = { id = t45.1162 days = 843 }
+		country_event = { id = t45.1174 days = 893 }
+		country_event = { id = t45.1023 days = 1030 }
+		country_event = { id = t45.203 days = 1072 }
+		country_event = { id = t45.204 days = 1117 }
+		country_event = { id = t45.1024 days = 1123 }
+		country_event = { id = t45.1025 days = 1139 }
+		country_event = { id = t45.26 days = 1152 }
+		country_event = { id = t45.1221 days = 1199 }
+		country_event = { id = t45.205 days = 1245 }
+		country_event = { id = t45.1229 days = 1256 }
+		country_event = { id = t45.1173 days = 1335 }
+		country_event = { id = t45.1213 days = 1364 }
+		country_event = { id = t45.1242 days = 1391 }
+		country_event = { id = t45.1027 days = 1397 }
+		country_event = { id = t45.206 days = 1398 }
+		country_event = { id = t45.1243 days = 1569 }
+		country_event = { id = t45.207 days = 1577 }
+		country_event = { id = t45.208 days = 1592 }
+		country_event = { id = t45.1058 days = 1688 }
+		country_event = { id = t45.1164 days = 1709 }
+		country_event = { id = t45.1034 days = 1766 }
+		country_event = { id = t45.28 days = 1769 }
+		country_event = { id = t45.1029 days = 1802 }
+		country_event = { id = t45.1231 days = 1807 }
+		country_event = { id = t45.1169 days = 1812 }
+		country_event = { id = t45.1166 days = 1824 }
+		country_event = { id = t45.1030 days = 1835 }
+		country_event = { id = t45.1031 days = 1874 }
+		country_event = { id = t45.56 days = 1890 }
+		country_event = { id = t45.38 days = 2001 }
+		country_event = { id = t45.1177 days = 2202 }
+		country_event = { id = t45.1179 days = 2239 }
+		country_event = { id = t45.1178 days = 2255 }
+		country_event = { id = t45.1184 days = 2296 }
+		country_event = { id = t45.1175 days = 2332 }
+		country_event = { id = t45.1244 days = 2357 }
+		country_event = { id = t45.1032 days = 2447 }
+		country_event = { id = t45.1222 days = 2566 }
+		country_event = { id = t45.1183 days = 2611 }
+		country_event = { id = t45.1176 days = 2726 }
+		country_event = { id = t45.1245 days = 2829 }
+		country_event = { id = t45.1044 days = 2914 }
+		country_event = { id = t45.1246 days = 2955 }
+		country_event = { id = t45.33 days = 3049 }
+		country_event = { id = t45.1360 days = 16 }
+		country_event = { id = t45.1383 days = 22 }
+		country_event = { id = t45.1425 days = 25 }
+		country_event = { id = t45.1429 days = 258 }
+		country_event = { id = t45.1375 days = 294 }
+		country_event = { id = t45.1426 days = 5077 }
+		country_event = { id = t45.1428 days = 4533 }
+		country_event = { id = t45.1464 days = 47 }
+		country_event = { id = t45.1496 days = 32 }
+		country_event = { id = t45.1494 days = 806 }
+		country_event = { id = t45.1483 days = 3718 }
+		country_event = { id = t45.1484 days = 3732 }
+		country_event = { id = t45.1485 days = 3741 }
+		country_event = { id = t45.1486 days = 3743 }
+		country_event = { id = t45.1487 days = 4582 }
+		country_event = { id = t45.1490 days = 4127 }
+		country_event = { id = t45.1491 days = 3206 }
+		country_event = { id = t45.1492 days = 4210 }
+		country_event = { id = t45.1495 days = 5254 }
+		country_event = { id = t45.1463 days = 5423 }
+		country_event = { id = t45.404 days = 1956 }
+		country_event = { id = t45.405 days = 3361 }
+		country_event = { id = t45.1406 days = 3310 }
+		country_event = { id = t45.1407 days = 3743 }
+		country_event = { id = t45.1409 days = 4170 }
+		country_event = { id = t45.1410 days = 4508 }
+		country_event = { id = t45.1411 days = 4525 }
+		country_event = { id = t45.1412 days = 4883 }
+		country_event = { id = t45.1533 days = 3251 }
+		country_event = { id = t45.1534 days = 4525 }
+		country_event = { id = t45.1550 days = 3734 }
+		country_event = { id = t45.1551 days = 4355 }
+		country_event = { id = t45.1552 days = 5306 }
+		country_event = { id = t45.1413 days = 4785 }
+		country_event = { id = t45.1414 days = 5006 }
+		country_event = { id = t45.1415 days = 5429 }
+		country_event = { id = t45.1348 days = 39 }
+		country_event = { id = t45.1354 days = 186 }
+		country_event = { id = t45.1352 days = 392 }
+		country_event = { id = t45.1351 days = 632 }
+		country_event = { id = t45.1341 days = 712 }
+		country_event = { id = t45.1345 days = 1129 }
+		country_event = { id = t45.1343 days = 1168 }
+		country_event = { id = t45.1349 days = 1307 }
+		country_event = { id = t45.1353 days = 1656 }
+		country_event = { id = t45.1356 days = 1739 }
+		country_event = { id = t45.1340 days = 1756 }
+		country_event = { id = t45.1347 days = 1780 }
+		country_event = { id = t45.1350 days = 1986 }
+		country_event = { id = t45.1358 days = 2035 }
+		country_event = { id = t45.1346 days = 2731 }
+		country_event = { id = t45.1312 days = 963 }
+		country_event = { id = t45.1336 days = 2961 }
+		country_event = { id = t45.1306 days = 232 }
+		country_event = { id = t45.1304 days = 346 }
+		country_event = { id = t45.1300 days = 399 }
+		country_event = { id = t45.1303 days = 505 }
+		country_event = { id = t45.1301 days = 623 }
+		country_event = { id = t45.1305 days = 778 }
+		country_event = { id = t45.1302 days = 825 }
+		country_event = { id = t45.1233 days = 91 }
+		country_event = { id = t45.1237 days = 441 }
+		country_event = { id = t45.1248 days = 467 }
+		country_event = { id = t45.1238 days = 678 }
+		country_event = { id = t45.1239 days = 889 }
+		country_event = { id = t45.1249 days = 981 }
+		country_event = { id = t45.1235 days = 1191 }
+		country_event = { id = t45.1292 days = 1231 }
+		country_event = { id = t45.1284 days = 1271 }
+		country_event = { id = t45.1234 days = 1318 }
+		country_event = { id = t45.1236 days = 2265 }
+		country_event = { id = t45.1290 days = 2472 }
+		country_event = { id = t45.1277 days = 167 }
+		country_event = { id = t45.288 days = 191 }
+		country_event = { id = t45.1260 days = 272 }
+		country_event = { id = t45.1262 days = 720 }
+		country_event = { id = t45.1261 days = 839 }
+		country_event = { id = t45.1271 days = 937 }
+		country_event = { id = t45.1270 days = 965 }
+		country_event = { id = t45.279 days = 968 }
+		country_event = { id = t45.1273 days = 978 }
+		country_event = { id = t45.1264 days = 1008 }
+		country_event = { id = t45.1265 days = 1115 }
+		country_event = { id = t45.1278 days = 1283 }
+		country_event = { id = t45.1266 days = 1286 }
+		country_event = { id = t45.1285 days = 1339 }
+		country_event = { id = t45.1267 days = 1393 }
+		country_event = { id = t45.1268 days = 1528 }
+		country_event = { id = t45.1272 days = 1535 }
+		country_event = { id = t45.1274 days = 2152 }
+		country_event = { id = t45.1286 days = 2235 }
+		country_event = { id = t45.1276 days = 2604 }
+		country_event = { id = t45.282 days = 2708 }
+		country_event = { id = t45.1281 days = 2731 }
+		country_event = { id = t45.1287 days = 2823 }
+		country_event = { id = t45.283 days = 2919 }
+		country_event = { id = t45.280 days = 2973 }
+		country_event = { id = t45.1275 days = 2995 }
+	}
+	set_global_flag = t45_ilk_gun_tamam
+}

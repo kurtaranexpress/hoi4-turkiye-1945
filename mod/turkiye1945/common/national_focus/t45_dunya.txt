@@ -1,0 +1,40 @@
+focus_tree = {
+	id = t45_dunya_agaci
+	country = { factor = 0 }
+	default = no
+	focus = {
+		id = T45_yeniden_insa
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 0
+		cost = 50
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = T45_yeni_sanayi
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 1
+		cost = 50
+		prerequisite = { focus = T45_yeniden_insa }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = T45_soguk_barisa_alismak
+		icon = GFX_goal_generic_improve_relations
+		x = 1
+		y = 2
+		cost = 50
+		prerequisite = { focus = T45_yeni_sanayi }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+}

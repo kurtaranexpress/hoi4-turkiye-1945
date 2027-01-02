@@ -1,0 +1,1745 @@
+t45_ir_gor = {
+	set_variable = { t45_ir_gul = 50 }
+	subtract_from_variable = { t45_ir_gul = t45_ir_bilgi }
+	clamp_variable = { var = t45_ir_gul min = 0 max = 50 }
+	multiply_variable = { t45_ir_gul = 0.8 }
+	set_variable = { t45_ir_g_aga = t45_ir_s_aga }
+	add_to_variable = { var = t45_ir_g_aga value = t45_ir_gul }
+	clamp_variable = { var = t45_ir_g_aga min = -100 max = 100 }
+	set_variable = { t45_ir_g_kadro = t45_ir_s_kadro }
+	add_to_variable = { var = t45_ir_g_kadro value = t45_ir_gul }
+	clamp_variable = { var = t45_ir_g_kadro min = -100 max = 100 }
+	set_variable = { t45_ir_g_tic = t45_ir_s_tic }
+	add_to_variable = { var = t45_ir_g_tic value = t45_ir_gul }
+	clamp_variable = { var = t45_ir_g_tic min = -100 max = 100 }
+	set_variable = { t45_ir_g_tes = t45_ir_s_tes }
+	add_to_variable = { var = t45_ir_g_tes value = t45_ir_gul }
+	clamp_variable = { var = t45_ir_g_tes min = -100 max = 100 }
+	set_variable = { t45_ir_g_muh = t45_ir_s_muh }
+	add_to_variable = { var = t45_ir_g_muh value = t45_ir_gul }
+	clamp_variable = { var = t45_ir_g_muh min = -100 max = 100 }
+	set_variable = { t45_ir_g_koy = t45_ir_s_koy }
+	add_to_variable = { var = t45_ir_g_koy value = t45_ir_gul }
+	clamp_variable = { var = t45_ir_g_koy min = -100 max = 100 }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+		}
+		set_variable = { t45_ir_h_evet = 0 }
+		set_variable = { t45_ir_h = t45_ir_g_aga }
+		multiply_variable = { t45_ir_h = 0.005 }
+		add_to_variable = { var = t45_ir_h value = 0.8 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_g_aga value = -55 compare = less_than }
+			}
+			set_variable = { t45_ir_h2 = t45_ir_g_aga }
+			add_to_variable = { var = t45_ir_h2 value = 55 }
+			multiply_variable = { t45_ir_h2 = 0.01 }
+			add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+		}
+		clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+		multiply_variable = { t45_ir_h = 70 }
+		add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+		set_variable = { t45_ir_h = t45_ir_g_kadro }
+		multiply_variable = { t45_ir_h = 0.005 }
+		add_to_variable = { var = t45_ir_h value = 0.8 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_g_kadro value = -55 compare = less_than }
+			}
+			set_variable = { t45_ir_h2 = t45_ir_g_kadro }
+			add_to_variable = { var = t45_ir_h2 value = 55 }
+			multiply_variable = { t45_ir_h2 = 0.01 }
+			add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+		}
+		clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+		multiply_variable = { t45_ir_h = 100 }
+		add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+		set_variable = { t45_ir_h = t45_ir_g_tic }
+		multiply_variable = { t45_ir_h = 0.005 }
+		add_to_variable = { var = t45_ir_h value = 0.8 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_g_tic value = -55 compare = less_than }
+			}
+			set_variable = { t45_ir_h2 = t45_ir_g_tic }
+			add_to_variable = { var = t45_ir_h2 value = 55 }
+			multiply_variable = { t45_ir_h2 = 0.01 }
+			add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+		}
+		clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+		multiply_variable = { t45_ir_h = 55 }
+		add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+		set_variable = { t45_ir_h = t45_ir_g_tes }
+		multiply_variable = { t45_ir_h = 0.005 }
+		add_to_variable = { var = t45_ir_h value = 0.8 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_g_tes value = -55 compare = less_than }
+			}
+			set_variable = { t45_ir_h2 = t45_ir_g_tes }
+			add_to_variable = { var = t45_ir_h2 value = 55 }
+			multiply_variable = { t45_ir_h2 = 0.01 }
+			add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+		}
+		clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+		multiply_variable = { t45_ir_h = 160 }
+		add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+		set_variable = { t45_ir_h = t45_ir_g_muh }
+		multiply_variable = { t45_ir_h = 0.005 }
+		add_to_variable = { var = t45_ir_h value = 0.8 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_g_muh value = -55 compare = less_than }
+			}
+			set_variable = { t45_ir_h2 = t45_ir_g_muh }
+			add_to_variable = { var = t45_ir_h2 value = 55 }
+			multiply_variable = { t45_ir_h2 = 0.01 }
+			add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+		}
+		clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+		multiply_variable = { t45_ir_h = 20 }
+		add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+		round_variable = t45_ir_h_evet
+		set_variable = { t45_ir_tahmin = t45_ir_h_evet }
+	}
+	clear_array = t45_ir_sozler
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_z1 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
+		}
+		add_to_array = { t45_ir_sozler = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_z2 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
+		}
+		add_to_array = { t45_ir_sozler = 2 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_z3 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
+		}
+		add_to_array = { t45_ir_sozler = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_z4 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
+		}
+		add_to_array = { t45_ir_sozler = 4 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_z5 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
+		}
+		add_to_array = { t45_ir_sozler = 5 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_z6 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
+		}
+		add_to_array = { t45_ir_sozler = 6 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_z7 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
+		}
+		add_to_array = { t45_ir_sozler = 7 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_z8 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
+		}
+		add_to_array = { t45_ir_sozler = 8 }
+	}
+}
+t45_ir_oyla = {
+	set_variable = { t45_ir_h_evet = 0 }
+	set_variable = { t45_ir_h = t45_ir_s_aga }
+	multiply_variable = { t45_ir_h = 0.005 }
+	add_to_variable = { var = t45_ir_h value = 0.8 }
+	add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_aga value = -55 compare = less_than }
+		}
+		set_variable = { t45_ir_h2 = t45_ir_s_aga }
+		add_to_variable = { var = t45_ir_h2 value = 55 }
+		multiply_variable = { t45_ir_h2 = 0.01 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+	}
+	clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+	multiply_variable = { t45_ir_h = 70 }
+	add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+	set_variable = { t45_ir_h = t45_ir_s_kadro }
+	multiply_variable = { t45_ir_h = 0.005 }
+	add_to_variable = { var = t45_ir_h value = 0.8 }
+	add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_kadro value = -55 compare = less_than }
+		}
+		set_variable = { t45_ir_h2 = t45_ir_s_kadro }
+		add_to_variable = { var = t45_ir_h2 value = 55 }
+		multiply_variable = { t45_ir_h2 = 0.01 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+	}
+	clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+	multiply_variable = { t45_ir_h = 100 }
+	add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+	set_variable = { t45_ir_h = t45_ir_s_tic }
+	multiply_variable = { t45_ir_h = 0.005 }
+	add_to_variable = { var = t45_ir_h value = 0.8 }
+	add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_tic value = -55 compare = less_than }
+		}
+		set_variable = { t45_ir_h2 = t45_ir_s_tic }
+		add_to_variable = { var = t45_ir_h2 value = 55 }
+		multiply_variable = { t45_ir_h2 = 0.01 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+	}
+	clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+	multiply_variable = { t45_ir_h = 55 }
+	add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+	set_variable = { t45_ir_h = t45_ir_s_tes }
+	multiply_variable = { t45_ir_h = 0.005 }
+	add_to_variable = { var = t45_ir_h value = 0.8 }
+	add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_tes value = -55 compare = less_than }
+		}
+		set_variable = { t45_ir_h2 = t45_ir_s_tes }
+		add_to_variable = { var = t45_ir_h2 value = 55 }
+		multiply_variable = { t45_ir_h2 = 0.01 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+	}
+	clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+	multiply_variable = { t45_ir_h = 160 }
+	add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+	set_variable = { t45_ir_h = t45_ir_s_muh }
+	multiply_variable = { t45_ir_h = 0.005 }
+	add_to_variable = { var = t45_ir_h value = 0.8 }
+	add_to_variable = { var = t45_ir_h value = t45_ir_disiplin }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_muh value = -55 compare = less_than }
+		}
+		set_variable = { t45_ir_h2 = t45_ir_s_muh }
+		add_to_variable = { var = t45_ir_h2 value = 55 }
+		multiply_variable = { t45_ir_h2 = 0.01 }
+		add_to_variable = { var = t45_ir_h value = t45_ir_h2 }
+	}
+	clamp_variable = { var = t45_ir_h min = 0 max = 1 }
+	multiply_variable = { t45_ir_h = 20 }
+	add_to_variable = { var = t45_ir_h_evet value = t45_ir_h }
+	round_variable = t45_ir_h_evet
+	set_variable = { t45_ir_kabul = t45_ir_h_evet }
+	if = {
+		limit = {
+			has_country_flag = t45_ir_tarihi
+			check_variable = { t45_ir_hamle = 0 }
+			check_variable = { t45_ir_kapsam = 3 }
+		}
+		set_variable = { t45_ir_kabul = 345 }
+	}
+	set_variable = { t45_ir_yok = 455 }
+	subtract_from_variable = { t45_ir_yok = t45_ir_kabul }
+	set_variable = { t45_ir_disiplin = 0 }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_kabul value = 310 compare = greater_than_or_equals }
+		}
+		set_country_flag = t45_ir_gecti
+		set_variable = { t45_ir_asama = 3 }
+		set_variable = { t45_ir_ay = 30 }
+		set_variable = { t45_ir_sira = 24 }
+		country_event = { id = t45.7005 }
+		else = {
+			set_variable = { t45_ir_asama = 2 }
+			clr_country_flag = t45_ir_degisti
+			country_event = { id = t45.7006 }
+		}
+	}
+}
+t45_ir_kur = {
+	set_variable_to_random = { var = t45_ir_s_aga min = -6 max = 7 integer = yes }
+	add_to_variable = { var = t45_ir_s_aga value = -55 }
+	set_variable = { t45_ir_n_aga = 0 }
+	set_variable_to_random = { var = t45_ir_s_kadro min = -6 max = 7 integer = yes }
+	add_to_variable = { var = t45_ir_s_kadro value = 55 }
+	set_variable = { t45_ir_n_kadro = 0 }
+	set_variable_to_random = { var = t45_ir_s_tic min = -6 max = 7 integer = yes }
+	add_to_variable = { var = t45_ir_s_tic value = -15 }
+	set_variable = { t45_ir_n_tic = 0 }
+	set_variable_to_random = { var = t45_ir_s_tes min = -6 max = 7 integer = yes }
+	add_to_variable = { var = t45_ir_s_tes value = 35 }
+	set_variable = { t45_ir_n_tes = 0 }
+	set_variable_to_random = { var = t45_ir_s_muh min = -6 max = 7 integer = yes }
+	add_to_variable = { var = t45_ir_s_muh value = -35 }
+	set_variable = { t45_ir_n_muh = 0 }
+	set_variable_to_random = { var = t45_ir_s_koy min = -6 max = 7 integer = yes }
+	add_to_variable = { var = t45_ir_s_koy value = 45 }
+	set_variable = { t45_ir_n_koy = 0 }
+	set_variable = { t45_ir_z1 = 0 }
+	set_variable = { t45_ir_z2 = 0 }
+	set_variable = { t45_ir_z3 = 0 }
+	set_variable = { t45_ir_z4 = 0 }
+	set_variable = { t45_ir_z5 = 0 }
+	set_variable = { t45_ir_z6 = 0 }
+	set_variable = { t45_ir_z7 = 0 }
+	set_variable = { t45_ir_z8 = 0 }
+	set_variable = { t45_ir_itibar = 60 }
+	set_variable = { t45_ir_bilgi = 68 }
+	set_variable = { t45_ir_kapsam = 3 }
+	set_variable = { t45_ir_asama = 1 }
+	set_variable = { t45_ir_gun = 0 }
+	set_variable = { t45_ir_sira = 2 }
+	set_variable = { t45_ir_hamle = 0 }
+	set_variable = { t45_ir_shamle = 0 }
+	set_variable = { t45_ir_yer = 0 }
+	set_variable = { t45_ir_defter = 0 }
+	set_variable = { t45_ir_devir = 0 }
+	set_variable = { t45_ir_ofke = 0 }
+	set_variable = { t45_ir_masa = 0 }
+	set_variable = { t45_ir_yok = 0 }
+	set_variable = { t45_ir_disiplin = 0 }
+	set_variable = { t45_ir_ay = 30 }
+	set_variable = { t45_ir_bakan = 1 }
+	set_country_flag = t45_ir_basladi
+	t45_ir_gor = yes
+	country_event = { id = t45.7000 }
+}
+t45_ir_sozler_gun = {
+	if = {
+		limit = {
+			check_variable = { t45_ir_z1 = 1 }
+		}
+		if = {
+			limit = {
+				has_country_flag = t45_ir_17
+			}
+			set_variable = { t45_ir_z1 = 3 }
+			set_variable = { t45_ir_son = 1 }
+			add_to_variable = { var = t45_ir_itibar value = -22 }
+			clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+			add_to_variable = { var = t45_ir_s_aga value = -35 }
+			clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+			set_variable = { t45_ir_n_aga = 12 }
+			hidden_effect = {
+				set_country_flag = t45_ir_degisti
+			}
+			country_event = { id = t45.7040 }
+			else = {
+				subtract_from_variable = { t45_ir_zg1 = 1 }
+				if = {
+					limit = {
+						check_variable = { var = t45_ir_zg1 value = 1 compare = less_than }
+					}
+					set_variable = { t45_ir_z1 = 2 }
+					set_variable = { t45_ir_son = 1 }
+					add_to_variable = { var = t45_ir_itibar value = 8 }
+					clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+					add_to_variable = { var = t45_ir_s_aga value = 18 }
+					clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+					set_variable = { t45_ir_n_aga = 11 }
+					hidden_effect = {
+						set_country_flag = t45_ir_degisti
+					}
+					country_event = { id = t45.7041 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z2 = 1 }
+		}
+		if = {
+			limit = {
+				has_country_flag = t45_ir_17
+			}
+			set_variable = { t45_ir_z2 = 2 }
+			set_variable = { t45_ir_son = 2 }
+			add_to_variable = { var = t45_ir_itibar value = 8 }
+			clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+			add_to_variable = { var = t45_ir_s_koy value = 18 }
+			clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+			set_variable = { t45_ir_n_koy = 11 }
+			hidden_effect = {
+				set_country_flag = t45_ir_degisti
+			}
+			country_event = { id = t45.7041 }
+			else = {
+				subtract_from_variable = { t45_ir_zg2 = 1 }
+				if = {
+					limit = {
+						check_variable = { var = t45_ir_zg2 value = 1 compare = less_than }
+					}
+					set_variable = { t45_ir_z2 = 3 }
+					set_variable = { t45_ir_son = 2 }
+					add_to_variable = { var = t45_ir_itibar value = -22 }
+					clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+					add_to_variable = { var = t45_ir_s_koy value = -35 }
+					clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+					set_variable = { t45_ir_n_koy = 12 }
+					hidden_effect = {
+						set_country_flag = t45_ir_degisti
+					}
+					country_event = { id = t45.7040 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z3 = 1 }
+		}
+		if = {
+			limit = {
+				has_country_flag = t45_ir_kredi
+			}
+			set_variable = { t45_ir_z3 = 2 }
+			set_variable = { t45_ir_son = 3 }
+			add_to_variable = { var = t45_ir_itibar value = 8 }
+			clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+			add_to_variable = { var = t45_ir_s_koy value = 18 }
+			clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+			set_variable = { t45_ir_n_koy = 11 }
+			hidden_effect = {
+				set_country_flag = t45_ir_degisti
+			}
+			country_event = { id = t45.7041 }
+			else = {
+				subtract_from_variable = { t45_ir_zg3 = 1 }
+				if = {
+					limit = {
+						check_variable = { var = t45_ir_zg3 value = 1 compare = less_than }
+					}
+					set_variable = { t45_ir_z3 = 3 }
+					set_variable = { t45_ir_son = 3 }
+					add_to_variable = { var = t45_ir_itibar value = -22 }
+					clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+					add_to_variable = { var = t45_ir_s_koy value = -35 }
+					clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+					set_variable = { t45_ir_n_koy = 12 }
+					hidden_effect = {
+						set_country_flag = t45_ir_degisti
+					}
+					country_event = { id = t45.7040 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z4 = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = t45_kl_tarim value = 2 compare = equals }
+			}
+			set_variable = { t45_ir_z4 = 2 }
+			set_variable = { t45_ir_son = 4 }
+			add_to_variable = { var = t45_ir_itibar value = 8 }
+			clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+			add_to_variable = { var = t45_ir_s_aga value = 18 }
+			clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+			set_variable = { t45_ir_n_aga = 11 }
+			hidden_effect = {
+				set_country_flag = t45_ir_degisti
+			}
+			country_event = { id = t45.7041 }
+			else = {
+				subtract_from_variable = { t45_ir_zg4 = 1 }
+				if = {
+					limit = {
+						check_variable = { var = t45_ir_zg4 value = 1 compare = less_than }
+					}
+					set_variable = { t45_ir_z4 = 3 }
+					set_variable = { t45_ir_son = 4 }
+					add_to_variable = { var = t45_ir_itibar value = -22 }
+					clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+					add_to_variable = { var = t45_ir_s_aga value = -35 }
+					clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+					set_variable = { t45_ir_n_aga = 12 }
+					hidden_effect = {
+						set_country_flag = t45_ir_degisti
+					}
+					country_event = { id = t45.7040 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z5 = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = t45_kl_tarim value = 1 compare = greater_than_or_equals }
+				NOT = {
+					AND = {
+						OR = {
+							AND = {
+								check_variable = { var = t45_kl_tarim value = 1 compare = equals }
+							}
+							AND = {
+								check_variable = { var = t45_kl_tarim value = 3 compare = equals }
+							}
+						}
+					}
+				}
+			}
+			set_variable = { t45_ir_z5 = 3 }
+			set_variable = { t45_ir_son = 5 }
+			add_to_variable = { var = t45_ir_itibar value = -22 }
+			clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+			add_to_variable = { var = t45_ir_s_kadro value = -35 }
+			clamp_variable = { var = t45_ir_s_kadro min = -100 max = 100 }
+			set_variable = { t45_ir_n_kadro = 12 }
+			hidden_effect = {
+				set_country_flag = t45_ir_degisti
+			}
+			country_event = { id = t45.7040 }
+			else = {
+				subtract_from_variable = { t45_ir_zg5 = 1 }
+				if = {
+					limit = {
+						check_variable = { var = t45_ir_zg5 value = 1 compare = less_than }
+					}
+					set_variable = { t45_ir_z5 = 2 }
+					set_variable = { t45_ir_son = 5 }
+					add_to_variable = { var = t45_ir_itibar value = 8 }
+					clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+					add_to_variable = { var = t45_ir_s_kadro value = 18 }
+					clamp_variable = { var = t45_ir_s_kadro min = -100 max = 100 }
+					set_variable = { t45_ir_n_kadro = 11 }
+					hidden_effect = {
+						set_country_flag = t45_ir_degisti
+					}
+					country_event = { id = t45.7041 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z6 = 1 }
+		}
+		if = {
+			limit = {
+				has_country_flag = t45_takrir_kabul
+			}
+			set_variable = { t45_ir_z6 = 2 }
+			set_variable = { t45_ir_son = 6 }
+			add_to_variable = { var = t45_ir_itibar value = 8 }
+			clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+			add_to_variable = { var = t45_ir_s_muh value = 18 }
+			clamp_variable = { var = t45_ir_s_muh min = -100 max = 100 }
+			set_variable = { t45_ir_n_muh = 11 }
+			hidden_effect = {
+				set_country_flag = t45_ir_degisti
+			}
+			country_event = { id = t45.7041 }
+			else = {
+				subtract_from_variable = { t45_ir_zg6 = 1 }
+				if = {
+					limit = {
+						check_variable = { var = t45_ir_zg6 value = 1 compare = less_than }
+					}
+					set_variable = { t45_ir_z6 = 3 }
+					set_variable = { t45_ir_son = 6 }
+					add_to_variable = { var = t45_ir_itibar value = -22 }
+					clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+					add_to_variable = { var = t45_ir_s_muh value = -35 }
+					clamp_variable = { var = t45_ir_s_muh min = -100 max = 100 }
+					set_variable = { t45_ir_n_muh = 12 }
+					hidden_effect = {
+						set_country_flag = t45_ir_degisti
+					}
+					country_event = { id = t45.7040 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z7 = 1 }
+		}
+		if = {
+			limit = {
+				has_country_flag = t45_ir_tahvil
+			}
+			set_variable = { t45_ir_z7 = 2 }
+			set_variable = { t45_ir_son = 7 }
+			add_to_variable = { var = t45_ir_itibar value = 8 }
+			clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+			add_to_variable = { var = t45_ir_s_tic value = 18 }
+			clamp_variable = { var = t45_ir_s_tic min = -100 max = 100 }
+			set_variable = { t45_ir_n_tic = 11 }
+			hidden_effect = {
+				set_country_flag = t45_ir_degisti
+			}
+			country_event = { id = t45.7041 }
+			else = {
+				subtract_from_variable = { t45_ir_zg7 = 1 }
+				if = {
+					limit = {
+						check_variable = { var = t45_ir_zg7 value = 1 compare = less_than }
+					}
+					set_variable = { t45_ir_z7 = 3 }
+					set_variable = { t45_ir_son = 7 }
+					add_to_variable = { var = t45_ir_itibar value = -22 }
+					clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+					add_to_variable = { var = t45_ir_s_tic value = -35 }
+					clamp_variable = { var = t45_ir_s_tic min = -100 max = 100 }
+					set_variable = { t45_ir_n_tic = 12 }
+					hidden_effect = {
+						set_country_flag = t45_ir_degisti
+					}
+					country_event = { id = t45.7040 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z8 = 1 }
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_country_flag = t45_ir_kom_kadro
+					}
+					AND = {
+						has_country_flag = t45_ir_kom_aga
+					}
+				}
+			}
+			set_variable = { t45_ir_z8 = 3 }
+			set_variable = { t45_ir_son = 8 }
+			add_to_variable = { var = t45_ir_itibar value = -22 }
+			clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+			add_to_variable = { var = t45_ir_s_tes value = -35 }
+			clamp_variable = { var = t45_ir_s_tes min = -100 max = 100 }
+			set_variable = { t45_ir_n_tes = 12 }
+			hidden_effect = {
+				set_country_flag = t45_ir_degisti
+			}
+			country_event = { id = t45.7040 }
+			else = {
+				subtract_from_variable = { t45_ir_zg8 = 1 }
+				if = {
+					limit = {
+						check_variable = { var = t45_ir_zg8 value = 1 compare = less_than }
+					}
+					set_variable = { t45_ir_z8 = 2 }
+					set_variable = { t45_ir_son = 8 }
+					add_to_variable = { var = t45_ir_itibar value = 8 }
+					clamp_variable = { var = t45_ir_itibar min = 0 max = 100 }
+					add_to_variable = { var = t45_ir_s_tes value = 18 }
+					clamp_variable = { var = t45_ir_s_tes min = -100 max = 100 }
+					set_variable = { t45_ir_n_tes = 11 }
+					hidden_effect = {
+						set_country_flag = t45_ir_degisti
+					}
+					country_event = { id = t45.7041 }
+				}
+			}
+		}
+	}
+}
+t45_ir_kabine = {
+	if = {
+		limit = {
+			check_variable = { var = t45_kl_tarim value = 1 compare = greater_than_or_equals }
+			NOT = { check_variable = { t45_ir_bakan = t45_kl_tarim } }
+		}
+		set_variable = { t45_ir_bakan = t45_kl_tarim }
+		set_country_flag = t45_ir_degisti
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = t45_kl_tarim value = 2 compare = equals }
+					check_variable = { var = t45_kl_tarim value = 6 compare = equals }
+				}
+			}
+			add_to_variable = { var = t45_ir_s_aga value = 20 }
+			clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+			set_variable = { t45_ir_n_aga = 13 }
+			add_to_variable = { var = t45_ir_s_kadro value = -20 }
+			clamp_variable = { var = t45_ir_s_kadro min = -100 max = 100 }
+			set_variable = { t45_ir_n_kadro = 13 }
+			add_to_variable = { var = t45_ir_s_koy value = -8 }
+			clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+			set_variable = { t45_ir_n_koy = 13 }
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = t45_kl_tarim value = 1 compare = equals }
+					check_variable = { var = t45_kl_tarim value = 3 compare = equals }
+				}
+			}
+			add_to_variable = { var = t45_ir_s_aga value = -12 }
+			clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+			set_variable = { t45_ir_n_aga = 13 }
+			add_to_variable = { var = t45_ir_s_kadro value = 18 }
+			clamp_variable = { var = t45_ir_s_kadro min = -100 max = 100 }
+			set_variable = { t45_ir_n_kadro = 13 }
+		}
+	}
+}
+t45_ir_saha_ay = {
+	set_variable = { t45_ir_hiz = 1 }
+	if = {
+		limit = {
+			has_country_flag = t45_toprak_ciddi
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_hazir
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_kredi
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_17
+		}
+		add_to_variable = { var = t45_ir_hiz value = 2 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_kom_kadro
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_kom_parti
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_kom_aga
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_ertelendi
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { var = t45_kl_tarim value = 1 compare = equals }
+				check_variable = { var = t45_kl_tarim value = 3 compare = equals }
+			}
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { var = t45_kl_tarim value = 2 compare = equals }
+				check_variable = { var = t45_kl_tarim value = 6 compare = equals }
+			}
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_mk_yon_tarim = 1 }
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_kadro value = 30 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_kadro value = 0 compare = less_than }
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_aga value = -10 compare = less_than }
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_aga value = -50 compare = less_than }
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_kurum value = 20 compare = less_than }
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_kurum value = 35 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_ir_hiz value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_bilgi value = 35 compare = less_than }
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_yok value = 125 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_yok value = 145 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_zor
+		}
+		add_to_variable = { var = t45_ir_hiz value = -1 }
+	}
+	clamp_variable = { var = t45_ir_hiz min = 0 max = 8 }
+	add_to_variable = { var = t45_ir_yer value = t45_ir_hiz }
+	add_to_variable = { var = t45_ir_defter value = t45_ir_hiz }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_bilgi value = 55 compare = less_than }
+		}
+		set_variable = { t45_ir_h = 55 }
+		subtract_from_variable = { t45_ir_h = t45_ir_bilgi }
+		multiply_variable = { t45_ir_h = 0.12 }
+		add_to_variable = { var = t45_ir_defter value = t45_ir_h }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_kapsam = 1 }
+		}
+		clamp_variable = { var = t45_ir_yer min = 0 max = 45 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_kapsam = 2 }
+		}
+		clamp_variable = { var = t45_ir_yer min = 0 max = 75 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_kapsam = 3 }
+		}
+		clamp_variable = { var = t45_ir_yer min = 0 max = 100 }
+	}
+	clamp_variable = { var = t45_ir_defter min = 0 max = 100 }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_hiz value = 4 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_ir_s_koy value = 3 }
+		clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+		set_variable = { t45_ir_n_koy = 19 }
+		else = {
+			if = {
+				limit = {
+					check_variable = { var = t45_ir_hiz value = 2 compare = less_than }
+				}
+				add_to_variable = { var = t45_ir_s_koy value = -3 }
+				clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+				set_variable = { t45_ir_n_koy = 18 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_17
+		}
+		add_to_variable = { var = t45_ir_s_aga value = -1 }
+		clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+		set_variable = { t45_ir_n_aga = 17 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_bilgi value = 60 compare = less_than }
+		}
+		add_to_variable = { var = t45_ir_bilgi value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_yer value = 26 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_ir_tapu }
+		}
+		set_country_flag = t45_ir_tapu
+	}
+	t45_ir_karsilik = yes
+	t45_dp_hesap = yes
+}
+t45_ir_sira_gel = {
+	random_list = {
+		45 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+						check_variable = { t45_ir_kapsam = 3 }
+						check_variable = { var = t45_ir_gun value = 4 compare = greater_than_or_equals }
+						check_variable = { var = t45_ir_s_aga value = -15 compare = less_than }
+						date > 1945.6.11
+						NOT = { has_country_flag = t45_ir_o7032 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7032
+			country_event = { id = t45.7032 }
+		}
+		40 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+						check_variable = { var = t45_ir_s_aga value = -20 compare = less_than }
+						NOT = { has_country_flag = t45_ir_o228 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o228
+			country_event = { id = t45.228 }
+		}
+		28 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						check_variable = { var = t45_ir_s_aga value = 20 compare = less_than }
+						check_variable = { var = t45_ir_itibar value = 30 compare = greater_than_or_equals }
+						check_variable = { t45_ir_z5 = 0 }
+						check_variable = { t45_ir_z4 = 0 }
+						check_variable = { var = t45_kl_tarim value = 1 compare = equals }
+						NOT = { has_country_flag = t45_ir_o7021 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7021
+			country_event = { id = t45.7021 }
+		}
+		26 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						check_variable = { var = t45_ir_s_kadro value = 15 compare = greater_than_or_equals }
+						check_variable = { t45_ir_z4 = 0 }
+						check_variable = { t45_ir_z5 = 0 }
+						check_variable = { var = t45_kl_tarim value = 1 compare = equals }
+						NOT = { has_country_flag = t45_ir_o7022 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7022
+			country_event = { id = t45.7022 }
+		}
+		30 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						check_variable = { var = t45_ir_devir value = 15 compare = greater_than_or_equals }
+						check_variable = { var = t45_ir_bilgi value = 45 compare = greater_than_or_equals }
+						NOT = { has_country_flag = t45_ir_o7023 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7023
+			country_event = { id = t45.7023 }
+		}
+		24 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						check_variable = { var = t45_ir_s_kadro value = 15 compare = less_than }
+						NOT = { has_country_flag = t45_ir_o7024 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7024
+			country_event = { id = t45.7024 }
+		}
+		20 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						check_variable = { var = t45_ir_s_tic value = 25 compare = less_than }
+						NOT = { has_country_flag = t45_ir_o7025 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7025
+			country_event = { id = t45.7025 }
+		}
+		24 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						NOT = { has_country_flag = t45_ir_o7026 }
+						NOT = { has_country_flag = t45_ir_kom_kadro }
+						NOT = { has_country_flag = t45_ir_kom_aga }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7026
+			country_event = { id = t45.7026 }
+		}
+		34 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { var = t45_ir_s_muh value = 0 compare = less_than }
+						date > 1945.6.13
+						NOT = { has_country_flag = t45_dp_kuruldu }
+						NOT = { has_country_flag = t45_ir_o7027 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7027
+			country_event = { id = t45.7027 }
+		}
+		30 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						check_variable = { var = t45_ir_s_koy value = 30 compare = greater_than_or_equals }
+						check_variable = { var = t45_ir_yer value = 30 compare = less_than }
+						date > 1945.9.1
+						NOT = { has_country_flag = t45_ir_o7028 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7028
+			country_event = { id = t45.7028 }
+		}
+		30 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { var = t45_ir_s_koy value = 5 compare = less_than }
+						date > 1945.9.1
+						NOT = { has_country_flag = t45_ir_o7029 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7029
+			country_event = { id = t45.7029 }
+		}
+		18 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						has_country_flag = t45_ir_pesin
+						date > 1945.8.1
+						NOT = { has_country_flag = t45_ir_o7030 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7030
+			country_event = { id = t45.7030 }
+		}
+		26 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { t45_ir_asama = 2 }
+						check_variable = { var = t45_ir_s_kadro value = 45 compare = less_than }
+						date > 1945.8.1
+						NOT = { has_country_flag = t45_ir_o7031 }
+					}
+				}
+			}
+			set_country_flag = t45_ir_o7031
+			country_event = { id = t45.7031 }
+		}
+		25 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					AND = {
+						check_variable = { var = t45_ir_asama value = 1 compare = greater_than_or_equals }
+						check_variable = { var = t45_ir_s_aga value = 10 compare = less_than }
+					}
+				}
+			}
+			add_to_variable = { var = t45_ir_devir value = 8 }
+		}
+		4 = { }
+	}
+	set_variable_to_random = { var = t45_ir_sira min = 26 max = 48 integer = yes }
+	if = {
+		limit = {
+			check_variable = { t45_ir_asama = 1 }
+		}
+		set_variable_to_random = { var = t45_ir_sira min = 9 max = 17 integer = yes }
+	}
+}
+t45_ir_gun_ = {
+	t45_ir_kabine = yes
+	t45_ir_sozler_gun = yes
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+			check_variable = { var = t45_ir_gun value = 1 compare = greater_than_or_equals }
+		}
+		subtract_from_variable = { t45_ir_gun = 1 }
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_gun value = 1 compare = less_than }
+			}
+			t45_ir_oyla = yes
+		}
+	}
+	subtract_from_variable = { t45_ir_sira = 1 }
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_sira value = 1 compare = less_than }
+		}
+		t45_ir_sira_gel = yes
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_asama = 3 }
+		}
+		subtract_from_variable = { t45_ir_ay = 1 }
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_ay value = 1 compare = less_than }
+			}
+			set_variable = { t45_ir_ay = 30 }
+			t45_ir_saha_ay = yes
+		}
+	}
+	if = {
+		limit = {
+			date > 1947.5.31
+		}
+		set_variable = { t45_ir_asama = 4 }
+		t45_ir_karsilik_bitir = yes
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { t45_is1 = 1000 } }
+				set_variable = { t45_is1 = 0 }
+			}
+			if = {
+				limit = { check_variable = { t45_is2 = 1000 } }
+				set_variable = { t45_is2 = 0 }
+			}
+			if = {
+				limit = { check_variable = { t45_is3 = 1000 } }
+				set_variable = { t45_is3 = 0 }
+			}
+			if = {
+				limit = { check_variable = { t45_is4 = 1000 } }
+				set_variable = { t45_is4 = 0 }
+			}
+			if = {
+				limit = { check_variable = { t45_is5 = 1000 } }
+				set_variable = { t45_is5 = 0 }
+			}
+			if = {
+				limit = { check_variable = { t45_is6 = 1000 } }
+				set_variable = { t45_is6 = 0 }
+			}
+			if = {
+				limit = { check_variable = { t45_is7 = 1000 } }
+				set_variable = { t45_is7 = 0 }
+			}
+			if = {
+				limit = { check_variable = { t45_is8 = 1000 } }
+				set_variable = { t45_is8 = 0 }
+			}
+		}
+		country_event = { id = t45.7090 }
+	}
+	t45_ir_gor = yes
+}
+t45_ir_gunluk = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_ir_basladi }
+			date < 1945.6.20
+		}
+		t45_ir_kur = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+			check_variable = { var = t45_ir_asama value = 4 compare = less_than }
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_government = neutrality
+						NOT = { has_country_flag = t45_cunta }
+					}
+					AND = {
+						check_variable = { t45_ir_asama = 3 }
+						NOT = { has_country_flag = t45_cunta }
+					}
+				}
+			}
+			t45_ir_gun_ = yes
+			else = {
+				set_variable = { t45_ir_asama = 5 }
+				hidden_effect = {
+					if = {
+						limit = { check_variable = { t45_is1 = 1000 } }
+						set_variable = { t45_is1 = 0 }
+					}
+					if = {
+						limit = { check_variable = { t45_is2 = 1000 } }
+						set_variable = { t45_is2 = 0 }
+					}
+					if = {
+						limit = { check_variable = { t45_is3 = 1000 } }
+						set_variable = { t45_is3 = 0 }
+					}
+					if = {
+						limit = { check_variable = { t45_is4 = 1000 } }
+						set_variable = { t45_is4 = 0 }
+					}
+					if = {
+						limit = { check_variable = { t45_is5 = 1000 } }
+						set_variable = { t45_is5 = 0 }
+					}
+					if = {
+						limit = { check_variable = { t45_is6 = 1000 } }
+						set_variable = { t45_is6 = 0 }
+					}
+					if = {
+						limit = { check_variable = { t45_is7 = 1000 } }
+						set_variable = { t45_is7 = 0 }
+					}
+					if = {
+						limit = { check_variable = { t45_is8 = 1000 } }
+						set_variable = { t45_is8 = 0 }
+					}
+				}
+			}
+		}
+	}
+}
+t45_ir_hazirlik = {
+	set_country_flag = t45_ir_hazir
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_s_kadro value = 8 }
+		clamp_variable = { var = t45_ir_s_kadro min = -100 max = 100 }
+		set_variable = { t45_ir_n_kadro = 21 }
+	}
+}
+t45_ir_onyedi = {
+	set_country_flag = t45_ir_17
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_s_aga value = -25 }
+		clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+		set_variable = { t45_ir_n_aga = 17 }
+		add_to_variable = { var = t45_ir_s_koy value = 20 }
+		clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+		set_variable = { t45_ir_n_koy = 17 }
+		add_to_variable = { var = t45_ir_s_kadro value = 5 }
+		clamp_variable = { var = t45_ir_s_kadro min = -100 max = 100 }
+		set_variable = { t45_ir_n_kadro = 17 }
+		add_to_variable = { var = t45_ir_s_tic value = -8 }
+		clamp_variable = { var = t45_ir_s_tic min = -100 max = 100 }
+		set_variable = { t45_ir_n_tic = 17 }
+	}
+}
+t45_ir_olcum = {
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_yer value = 7 }
+		add_to_variable = { var = t45_ir_defter value = 7 }
+	}
+}
+t45_ir_olcum_az = {
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_yer value = 5 }
+		add_to_variable = { var = t45_ir_defter value = 5 }
+	}
+}
+t45_ir_olcum_dogru = {
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_bilgi value = 15 }
+		clamp_variable = { var = t45_ir_bilgi min = 0 max = 100 }
+		add_to_variable = { var = t45_ir_yer value = 2 }
+		add_to_variable = { var = t45_ir_defter value = 2 }
+	}
+}
+t45_ir_yukaridan = {
+	set_country_flag = t45_ir_gecti
+	set_country_flag = t45_ir_17
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		set_variable = { t45_ir_kapsam = 3 }
+		add_to_variable = { var = t45_ir_yer value = 30 }
+		add_to_variable = { var = t45_ir_defter value = 30 }
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_asama value = 3 compare = less_than }
+			}
+			set_variable = { t45_ir_asama = 3 }
+		}
+	}
+}
+t45_ir_bagis = {
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_s_aga value = 35 }
+		clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+		set_variable = { t45_ir_n_aga = 15 }
+		add_to_variable = { var = t45_ir_s_koy value = -22 }
+		clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+		set_variable = { t45_ir_n_koy = 16 }
+		add_to_variable = { var = t45_ir_s_kadro value = -22 }
+		clamp_variable = { var = t45_ir_s_kadro min = -100 max = 100 }
+		set_variable = { t45_ir_n_kadro = 16 }
+		add_to_variable = { var = t45_ir_s_tes value = -5 }
+		clamp_variable = { var = t45_ir_s_tes min = -100 max = 100 }
+		set_variable = { t45_ir_n_tes = 16 }
+		set_variable = { t45_ir_asama = 2 }
+		set_variable = { t45_ir_gun = 0 }
+		set_country_flag = t45_ir_ertelendi
+		clr_country_flag = t45_ir_tarihi
+		clr_country_flag = t45_ir_degisti
+	}
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { t45_is1 = 1000 } }
+			set_variable = { t45_is1 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is2 = 1000 } }
+			set_variable = { t45_is2 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is3 = 1000 } }
+			set_variable = { t45_is3 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is4 = 1000 } }
+			set_variable = { t45_is4 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is5 = 1000 } }
+			set_variable = { t45_is5 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is6 = 1000 } }
+			set_variable = { t45_is6 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is7 = 1000 } }
+			set_variable = { t45_is7 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is8 = 1000 } }
+			set_variable = { t45_is8 = 0 }
+		}
+	}
+}
+t45_ir_bagisret = {
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_s_aga value = -10 }
+		clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+		set_variable = { t45_ir_n_aga = 14 }
+	}
+}
+t45_ir_kredi_ver = {
+	set_country_flag = t45_ir_kredi
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_shamle value = 1 }
+		add_to_variable = { var = t45_ir_s_koy value = 18 }
+		clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+		set_variable = { t45_ir_n_koy = 4 }
+		add_to_variable = { var = t45_ir_s_kadro value = 6 }
+		clamp_variable = { var = t45_ir_s_kadro min = -100 max = 100 }
+		set_variable = { t45_ir_n_kadro = 4 }
+		t45_ir_gor = yes
+	}
+}
+t45_ir_tahvil_ver = {
+	set_country_flag = t45_ir_tahvil
+	if = {
+		limit = {
+			has_country_flag = t45_ir_basladi
+		}
+		add_to_variable = { var = t45_ir_shamle value = 1 }
+		add_to_variable = { var = t45_ir_s_tic value = 15 }
+		clamp_variable = { var = t45_ir_s_tic min = -100 max = 100 }
+		set_variable = { t45_ir_n_tic = 25 }
+		add_to_variable = { var = t45_ir_s_aga value = 8 }
+		clamp_variable = { var = t45_ir_s_aga min = -100 max = 100 }
+		set_variable = { t45_ir_n_aga = 25 }
+		t45_ir_gor = yes
+	}
+}
+t45_ir_rapor_say = {
+	set_variable = { t45_ir_h_t = 0 }
+	set_variable = { t45_ir_h_b = 0 }
+	if = {
+		limit = {
+			check_variable = { t45_ir_z1 = 2 }
+		}
+		add_to_variable = { var = t45_ir_h_t value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z1 = 3 }
+		}
+		add_to_variable = { var = t45_ir_h_b value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z2 = 2 }
+		}
+		add_to_variable = { var = t45_ir_h_t value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z2 = 3 }
+		}
+		add_to_variable = { var = t45_ir_h_b value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z3 = 2 }
+		}
+		add_to_variable = { var = t45_ir_h_t value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z3 = 3 }
+		}
+		add_to_variable = { var = t45_ir_h_b value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z4 = 2 }
+		}
+		add_to_variable = { var = t45_ir_h_t value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z4 = 3 }
+		}
+		add_to_variable = { var = t45_ir_h_b value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z5 = 2 }
+		}
+		add_to_variable = { var = t45_ir_h_t value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z5 = 3 }
+		}
+		add_to_variable = { var = t45_ir_h_b value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z6 = 2 }
+		}
+		add_to_variable = { var = t45_ir_h_t value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z6 = 3 }
+		}
+		add_to_variable = { var = t45_ir_h_b value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z7 = 2 }
+		}
+		add_to_variable = { var = t45_ir_h_t value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z7 = 3 }
+		}
+		add_to_variable = { var = t45_ir_h_b value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z8 = 2 }
+		}
+		add_to_variable = { var = t45_ir_h_t value = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { t45_ir_z8 = 3 }
+		}
+		add_to_variable = { var = t45_ir_h_b value = 1 }
+	}
+}
+t45_ir_bas_taviz = {
+	set_country_flag = t45_ir_y1
+	country_event = { id = t45.7010 }
+}
+t45_ir_bas_para = {
+	set_country_flag = t45_ir_y2
+	country_event = { id = t45.7011 }
+}
+t45_ir_bas_disiplin = {
+	set_country_flag = t45_ir_y3
+	country_event = { id = t45.7012 }
+}
+t45_ir_bas_komisyon = {
+	set_country_flag = t45_ir_y4
+	country_event = { id = t45.7013 }
+}
+t45_ir_bas_gundem = {
+	clr_country_flag = t45_ir_degisti
+	clr_country_flag = t45_ir_tarihi
+	custom_effect_tooltip = t45_ir_gun14_tt
+	hidden_effect = {
+		set_variable = { t45_ir_gun = 14 }
+		set_variable = { t45_ir_asama = 1 }
+	}
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { t45_is1 = 1000 } }
+			set_variable = { t45_is1 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is2 = 1000 } }
+			set_variable = { t45_is2 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is3 = 1000 } }
+			set_variable = { t45_is3 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is4 = 1000 } }
+			set_variable = { t45_is4 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is5 = 1000 } }
+			set_variable = { t45_is5 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is6 = 1000 } }
+			set_variable = { t45_is6 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is7 = 1000 } }
+			set_variable = { t45_is7 = 0 }
+		}
+		if = {
+			limit = { check_variable = { t45_is8 = 1000 } }
+			set_variable = { t45_is8 = 0 }
+		}
+	}
+	hidden_effect = {
+		set_variable = { t45_yeni_is = 1000 }
+		set_variable = { t45_yeni_gun = 14 }
+		t45_is_ekle = yes
+	}
+}
+t45_ir_bas_kredi = {
+	add_political_power = -25
+	custom_effect_tooltip = t45_borc_p6_tt
+	hidden_effect = {
+		add_to_variable = { var = t45_borc value = 6 }
+		clamp_variable = { var = t45_borc min = 0 max = 100 }
+		t45_gecim_yansit = yes
+	}
+	custom_effect_tooltip = t45_kr_ziraat_p4_tt
+	hidden_effect = {
+		add_to_variable = { var = t45_kr_ziraat value = 4 }
+		clamp_variable = { var = t45_kr_ziraat min = 0 max = 100 }
+	}
+	t45_ir_kredi_ver = yes
+}
+t45_ir_bas_heyet = {
+	set_country_flag = t45_ir_y5
+	country_event = { id = t45.7050 }
+}
+t45_ir_bas_teftis = {
+	set_country_flag = t45_ir_y6
+	country_event = { id = t45.7051 }
+}
+t45_ir_bas_tahvil = {
+	custom_effect_tooltip = t45_borc_p4_tt
+	hidden_effect = {
+		add_to_variable = { var = t45_borc value = 4 }
+		clamp_variable = { var = t45_borc min = 0 max = 100 }
+		t45_gecim_yansit = yes
+	}
+	t45_ir_tahvil_ver = yes
+}
+t45_ir_bas_masa = {
+	set_variable = { t45_ir_masa = 90 }
+	country_event = { id = t45.7065 }
+}

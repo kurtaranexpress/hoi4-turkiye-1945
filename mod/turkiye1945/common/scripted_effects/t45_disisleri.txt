@@ -1,0 +1,14 @@
+t45_di_doldur = {
+	if = {
+		limit = { country_exists = SOV }
+		SOV = { set_variable = { TUR.t45_di_sov = opinion@TUR } }
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = { set_variable = { TUR.t45_di_usa = opinion@TUR } }
+	}
+	if = {
+		limit = { country_exists = ENG }
+		ENG = { set_variable = { TUR.t45_di_eng = opinion@TUR } }
+	}
+}

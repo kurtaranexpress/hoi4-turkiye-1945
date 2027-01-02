@@ -1,0 +1,500 @@
+guiTypes = {
+	containerWindowType = {
+		name = "t45_cubuk_pencere"
+		position = { x = 834 y = 3 }
+		size = { width = 290 height = 37 }
+		orientation = UPPER_LEFT
+		buttonType = {
+			name = "t45_cubuk_arti"
+			spriteType = "GFX_t45_cubuk_arti"
+			position = { x = 0 y = 5 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_arti_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		gridboxtype = {
+			name = "t45_cubuk_liste"
+			position = { x = 0 y = 0 }
+			size = { width = 290 height = 37 }
+			slotsize = { width = 58 height = 19 }
+			max_slots_horizontal = 5
+			add_horizontal = yes
+			format = "UPPER_LEFT"
+		}
+	}
+	containerWindowType = {
+		name = "t45_cubuk_kutu"
+		position = { x = 0 y = 0 }
+		size = { width = 58 height = 19 }
+		orientation = UPPER_LEFT
+		buttonType = {
+			name = "t45_cubuk_zemin"
+			spriteType = "GFX_t45_cubuk_kutu"
+			position = { x = 0 y = 0 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_simge"
+			spriteType = "GFX_t45_cubuk_k1"
+			position = { x = 4 y = 1 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_sayi"
+			position = { x = 22 y = 1 }
+			font = "t45_g16"
+			text = "[GetT45CubukDeger]"
+			format = center
+			maxWidth = 32
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {
+		name = "t45_cubuk_pano"
+		position = { x = 834 y = 84 }
+		size = { width = 250 height = 382 }
+		orientation = UPPER_LEFT
+		iconType = {
+			name = "t45_cubuk_pano_zemin"
+			spriteType = "GFX_t45_cubuk_pano"
+			position = { x = 0 y = 0 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = no
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_pano_baslik"
+			position = { x = 12 y = 10 }
+			font = "t45_m18"
+			text = "t45_cubuk_baslik"
+			format = left
+			maxWidth = 190
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_kapat"
+			spriteType = "GFX_t45_cubuk_kapat"
+			position = { x = 214 y = 7 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_1"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 38 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_1"
+			spriteType = "GFX_t45_cubuk_1"
+			position = { x = 14 y = 41 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_1"
+			position = { x = 40 y = 42 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_1"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_1"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 41 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_2"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 66 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_2"
+			spriteType = "GFX_t45_cubuk_2"
+			position = { x = 14 y = 69 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_2"
+			position = { x = 40 y = 70 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_2"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_2"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 69 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_3"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 94 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_3"
+			spriteType = "GFX_t45_cubuk_3"
+			position = { x = 14 y = 97 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_3"
+			position = { x = 40 y = 98 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_3"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_3"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 97 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_4"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 122 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_4"
+			spriteType = "GFX_t45_cubuk_4"
+			position = { x = 14 y = 125 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_4"
+			position = { x = 40 y = 126 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_4"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_4"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 125 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_5"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 150 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_5"
+			spriteType = "GFX_t45_cubuk_5"
+			position = { x = 14 y = 153 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_5"
+			position = { x = 40 y = 154 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_5"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_5"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 153 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_6"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 178 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_6"
+			spriteType = "GFX_t45_cubuk_6"
+			position = { x = 14 y = 181 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_6"
+			position = { x = 40 y = 182 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_6"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_6"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 181 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_7"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 206 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_7"
+			spriteType = "GFX_t45_cubuk_7"
+			position = { x = 14 y = 209 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_7"
+			position = { x = 40 y = 210 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_7"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_7"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 209 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_8"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 234 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_8"
+			spriteType = "GFX_t45_cubuk_8"
+			position = { x = 14 y = 237 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_8"
+			position = { x = 40 y = 238 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_8"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_8"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 237 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_9"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 262 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_9"
+			spriteType = "GFX_t45_cubuk_9"
+			position = { x = 14 y = 265 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_9"
+			position = { x = 40 y = 266 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_9"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_9"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 265 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_10"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 290 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_10"
+			spriteType = "GFX_t45_cubuk_10"
+			position = { x = 14 y = 293 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_10"
+			position = { x = 40 y = 294 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_10"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_10"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 293 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_11"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 318 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_11"
+			spriteType = "GFX_t45_cubuk_11"
+			position = { x = 14 y = 321 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_11"
+			position = { x = 40 y = 322 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_11"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_11"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 321 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_cubuk_satir_12"
+			spriteType = "GFX_t45_cubuk_satir"
+			position = { x = 10 y = 346 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_cubuk_satir_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "t45_cubuk_satir_simge_12"
+			spriteType = "GFX_t45_cubuk_12"
+			position = { x = 14 y = 349 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_cubuk_satir_ad_12"
+			position = { x = 40 y = 350 }
+			font = "t45_m18"
+			text = "t45_cubuk_ad_12"
+			format = left
+			maxWidth = 168
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "t45_cubuk_tik_12"
+			spriteType = "GFX_t45_cubuk_tik"
+			position = { x = 214 y = 349 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+	}
+}

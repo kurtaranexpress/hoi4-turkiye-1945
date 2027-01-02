@@ -1,0 +1,585 @@
+t45_duzen = {
+	icon = t45_duzen
+	priority = 190
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { date > 1945.12.1 has_global_flag = t45_active  }
+}
+t45_defter = {
+	icon = t45_defter
+	priority = 110
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_kuzey = {
+	icon = t45_kuzey
+	priority = 140
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { date > 1946.10.20 has_global_flag = t45_active NOT = { has_global_flag = t45_sscb_dagildi } }
+}
+t45_dr_moskova = {
+	icon = t45_dert_moskova
+	priority = 180
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_moskova } NOT = { has_country_flag = t45_talep_kapandi } NOT = { has_country_flag = t45_birlikte } NOT = { is_in_faction_with = SOV } }
+}
+t45_dr_ekmek = {
+	icon = t45_dert_ekmek
+	priority = 179
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_ekmek } }
+}
+t45_dr_doviz = {
+	icon = t45_dert_doviz
+	priority = 178
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { date > 1946.5.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_doviz } }
+}
+t45_dr_hurriyet = {
+	icon = t45_dert_hurriyet
+	priority = 177
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { date > 1945.11.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_hurriyet } }
+}
+t45_dr_kisla = {
+	icon = t45_dert_kisla
+	priority = 176
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { date > 1946.8.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_kisla } }
+}
+t45_dr_dogu = {
+	icon = t45_dert_dogu
+	priority = 175
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { date > 1947.1.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_dogu } }
+}
+t45_dr_azinlik = {
+	icon = t45_dert_azinlik
+	priority = 174
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { date > 1946.3.1 has_global_flag = t45_active NOT = { has_country_flag = t45_bitti_azinlik } }
+}
+t45_sandik = {
+	icon = t45_sandik
+	priority = 185
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality }
+}
+t45_dertler = {
+	icon = t45_dertler
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_dosya = {
+	icon = generic_political_actions
+	priority = 165
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_koltuk = {
+	icon = t45_koltuk
+	priority = 198
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { always = no has_global_flag = t45_active NOT = { has_country_flag = t45_cunta }
+NOT = { has_country_flag = t45_utopya }
+OR = {
+	has_government = neutrality
+	AND = {
+		has_government = democratic
+		has_country_flag = t45_bayar_secildi
+	}
+}
+ }
+}
+t45_gazete = {
+	icon = generic_political_actions
+	priority = 40
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_ilk = {
+	icon = t45_ilk
+	priority = 199
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_cunta }
+date < 1946.7.1
+ }
+}
+t45_refah = {
+	icon = generic_political_actions
+	priority = 190
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_country_flag = t45_refah_acik NOT = { has_country_flag = t45_bitti_refah } }
+}
+t45_dr_sehir = {
+	icon = t45_dert_sehir
+	priority = 179
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_country_flag = t45_sehir_acik NOT = { has_country_flag = t45_bitti_sehir } }
+}
+t45_dr_ixyalniz = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_nobet } NOT = { has_country_flag = t45_karabekir_basta } NOT = { has_country_flag = t45_birlikte } NOT = { 	AND = { 		has_country_flag = t45_ix_kapali 		NOT = { has_country_flag = t45_bitti_ixkapali } 	} } NOT = { has_country_flag = t45_dp_kuruldu } NOT = { has_country_flag = t45_dp_yasak } has_country_flag = t45_ix_yalniz NOT = { has_country_flag = t45_bitti_ixyalniz } }
+}
+t45_dr_ixkazanan = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_nobet } NOT = { has_country_flag = t45_karabekir_basta } NOT = { has_country_flag = t45_birlikte } NOT = { 	AND = { 		has_country_flag = t45_ix_kapali 		NOT = { has_country_flag = t45_bitti_ixkapali } 	} } has_country_flag = t45_dp_kuruldu NOT = { has_country_flag = t45_dp_yasak } has_country_flag = t45_ix_kazanan NOT = { has_country_flag = t45_bitti_ixkazanan } }
+}
+t45_dr_ixkapali = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_nobet } NOT = { has_country_flag = t45_karabekir_basta } NOT = { has_country_flag = t45_birlikte } OR = { 	has_country_flag = t45_dp_yasak 	AND = { 		has_country_flag = t45_ix_kapali 		NOT = { has_country_flag = t45_bitti_ixkapali } 	} } has_country_flag = t45_ix_kapali NOT = { has_country_flag = t45_bitti_ixkapali } }
+}
+t45_dr_ixdemirag = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_pa_mkp has_country_flag = t45_ix_demirag NOT = { has_country_flag = t45_bitti_ixdemirag } }
+}
+t45_dr_ixmillet = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_pa_mp has_country_flag = t45_ix_millet NOT = { has_country_flag = t45_bitti_ixmillet } }
+}
+t45_dr_ixbdogu = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_pa_bd has_country_flag = t45_ix_bdogu NOT = { has_country_flag = t45_bitti_ixbdogu } }
+}
+t45_dr_ixbasyuce = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism OR = { 	has_idea = t45_utopya_basyucelik 	has_country_flag = t45_yol_mukaddes 	has_country_flag = t45_pa_bd } has_country_flag = t45_ix_basyuce NOT = { has_country_flag = t45_bitti_ixbasyuce } }
+}
+t45_dr_ixturan = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism NOT = { has_country_flag = t45_yol_mukaddes } NOT = { has_country_flag = t45_pa_bd } NOT = { has_idea = t45_utopya_basyucelik } has_country_flag = t45_ix_turan NOT = { has_country_flag = t45_bitti_ixturan } }
+}
+t45_dr_ixsosyalist = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = communism NOT = { has_country_flag = t45_birlikte } NOT = { is_in_faction_with = SOV } NOT = { is_subject_of = SOV } has_country_flag = t45_ix_sosyalist NOT = { has_country_flag = t45_bitti_ixsosyalist } }
+}
+t45_dr_ixuniforma = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_cunta OR = { 	has_country_flag = t45_pa_sark 	has_country_flag = t45_pa_nobet } NOT = { has_country_flag = t45_birlikte } has_country_flag = t45_ix_uniforma NOT = { has_country_flag = t45_bitti_ixuniforma } }
+}
+t45_dr_ixhanedan = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_pa_hanedan NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_birlikte } has_country_flag = t45_ix_hanedan NOT = { has_country_flag = t45_bitti_ixhanedan } }
+}
+t45_dr_ixyetim = {
+	icon = generic_political_actions
+	priority = 184
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_karabekir_basta NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_nobet } NOT = { has_country_flag = t45_birlikte } has_country_flag = t45_ix_yetim NOT = { has_country_flag = t45_bitti_ixyetim } }
+}
+t45_kusatma_kat = {
+	icon = generic_political_actions
+	priority = 186
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_country_flag = t45_kusatma_acik }
+}
+t45_ysk_sosyalist_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = communism is_subject = no NOT = { has_idea = t45_sovyet_ustleri } has_country_flag = t45_ys_sosyalist_0 NOT = { has_country_flag = t45_ys_sosyalist_0_g } has_country_flag = t45_ys_sosyalist_0_b }
+}
+t45_ysk_sosyalist_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = communism is_subject = no NOT = { has_idea = t45_sovyet_ustleri } has_country_flag = t45_ys_sosyalist_1 NOT = { has_country_flag = t45_ys_sosyalist_1_g } has_country_flag = t45_ys_sosyalist_1_b }
+}
+t45_ysk_sosyalist_2 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = communism is_subject = no NOT = { has_idea = t45_sovyet_ustleri } has_country_flag = t45_ys_sosyalist_2 NOT = { has_country_flag = t45_ys_sosyalist_2_g } has_country_flag = t45_ys_sosyalist_2_b }
+}
+t45_ysk_sosyalist_3 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = communism is_subject = no NOT = { has_idea = t45_sovyet_ustleri } has_country_flag = t45_ys_sosyalist_3 NOT = { has_country_flag = t45_ys_sosyalist_3_g } has_country_flag = t45_ys_sosyalist_3_b }
+}
+t45_ysk_turan_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism NOT = { has_country_flag = t45_yol_mukaddes } NOT = { has_country_flag = t45_pa_bd } has_country_flag = t45_ys_turan_0 NOT = { has_country_flag = t45_ys_turan_0_g } has_country_flag = t45_ys_turan_0_b }
+}
+t45_ysk_turan_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism NOT = { has_country_flag = t45_yol_mukaddes } NOT = { has_country_flag = t45_pa_bd } has_country_flag = t45_ys_turan_1 NOT = { has_country_flag = t45_ys_turan_1_g } has_country_flag = t45_ys_turan_1_b }
+}
+t45_ysk_turan_2 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism NOT = { has_country_flag = t45_yol_mukaddes } NOT = { has_country_flag = t45_pa_bd } has_country_flag = t45_ys_turan_2 NOT = { has_country_flag = t45_ys_turan_2_g } has_country_flag = t45_ys_turan_2_b }
+}
+t45_ysk_turan_3 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism NOT = { has_country_flag = t45_yol_mukaddes } NOT = { has_country_flag = t45_pa_bd } has_country_flag = t45_ys_turan_3 NOT = { has_country_flag = t45_ys_turan_3_g } has_country_flag = t45_ys_turan_3_b }
+}
+t45_ysk_basyuce_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism OR = { 	has_country_flag = t45_yol_mukaddes 	has_country_flag = t45_pa_bd } has_country_flag = t45_ys_basyuce_0 NOT = { has_country_flag = t45_ys_basyuce_0_g } has_country_flag = t45_ys_basyuce_0_b }
+}
+t45_ysk_basyuce_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism OR = { 	has_country_flag = t45_yol_mukaddes 	has_country_flag = t45_pa_bd } has_country_flag = t45_ys_basyuce_1 NOT = { has_country_flag = t45_ys_basyuce_1_g } has_country_flag = t45_ys_basyuce_1_b }
+}
+t45_ysk_basyuce_2 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism OR = { 	has_country_flag = t45_yol_mukaddes 	has_country_flag = t45_pa_bd } has_country_flag = t45_ys_basyuce_2 NOT = { has_country_flag = t45_ys_basyuce_2_g } has_country_flag = t45_ys_basyuce_2_b }
+}
+t45_ysk_basyuce_3 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = fascism OR = { 	has_country_flag = t45_yol_mukaddes 	has_country_flag = t45_pa_bd } has_country_flag = t45_ys_basyuce_3 NOT = { has_country_flag = t45_ys_basyuce_3_g } has_country_flag = t45_ys_basyuce_3_b }
+}
+t45_ysk_enver_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_cunta NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_yol_enver has_country_flag = t45_ys_enver_0 NOT = { has_country_flag = t45_ys_enver_0_g } has_country_flag = t45_ys_enver_0_b }
+}
+t45_ysk_enver_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_cunta NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_yol_enver has_country_flag = t45_ys_enver_1 NOT = { has_country_flag = t45_ys_enver_1_g } has_country_flag = t45_ys_enver_1_b }
+}
+t45_ysk_enver_2 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_cunta NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_yol_enver has_country_flag = t45_ys_enver_2 NOT = { has_country_flag = t45_ys_enver_2_g } has_country_flag = t45_ys_enver_2_b }
+}
+t45_ysk_enver_3 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_cunta NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_yol_enver has_country_flag = t45_ys_enver_3 NOT = { has_country_flag = t45_ys_enver_3_g } has_country_flag = t45_ys_enver_3_b }
+}
+t45_ysk_devlet_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_yol_devlet NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_ys_devlet_0 NOT = { has_country_flag = t45_ys_devlet_0_g } has_country_flag = t45_ys_devlet_0_b }
+}
+t45_ysk_devlet_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_yol_devlet NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_ys_devlet_1 NOT = { has_country_flag = t45_ys_devlet_1_g } has_country_flag = t45_ys_devlet_1_b }
+}
+t45_ysk_devlet_2 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_yol_devlet NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_ys_devlet_2 NOT = { has_country_flag = t45_ys_devlet_2_g } has_country_flag = t45_ys_devlet_2_b }
+}
+t45_ysk_devlet_3 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_yol_devlet NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_ys_devlet_3 NOT = { has_country_flag = t45_ys_devlet_3_g } has_country_flag = t45_ys_devlet_3_b }
+}
+t45_ysk_hanedan_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_government = communism } NOT = { has_government = fascism } has_country_flag = t45_yol_hanedan NOT = { has_country_flag = t45_cunta } has_country_flag = t45_ys_hanedan_0 NOT = { has_country_flag = t45_ys_hanedan_0_g } has_country_flag = t45_ys_hanedan_0_b }
+}
+t45_ysk_hanedan_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_government = communism } NOT = { has_government = fascism } has_country_flag = t45_yol_hanedan NOT = { has_country_flag = t45_cunta } has_country_flag = t45_ys_hanedan_1 NOT = { has_country_flag = t45_ys_hanedan_1_g } has_country_flag = t45_ys_hanedan_1_b }
+}
+t45_ysk_hanedan_2 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_government = communism } NOT = { has_government = fascism } has_country_flag = t45_yol_hanedan NOT = { has_country_flag = t45_cunta } has_country_flag = t45_ys_hanedan_2 NOT = { has_country_flag = t45_ys_hanedan_2_g } has_country_flag = t45_ys_hanedan_2_b }
+}
+t45_ysk_aydinlanma_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_yol_aydinlanma NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_ys_aydinlanma_0 NOT = { has_country_flag = t45_ys_aydinlanma_0_g } has_country_flag = t45_ys_aydinlanma_0_b }
+}
+t45_ysk_aydinlanma_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_yol_aydinlanma NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_ys_aydinlanma_1 NOT = { has_country_flag = t45_ys_aydinlanma_1_g } has_country_flag = t45_ys_aydinlanma_1_b }
+}
+t45_ysk_demokrat_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_bayar_secildi NOT = { has_country_flag = t45_pa_mkp } NOT = { has_country_flag = t45_pa_mp } NOT = { has_country_flag = t45_pa_bd } has_country_flag = t45_ys_demokrat_0 NOT = { has_country_flag = t45_ys_demokrat_0_g } has_country_flag = t45_ys_demokrat_0_b }
+}
+t45_ysk_demokrat_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_bayar_secildi NOT = { has_country_flag = t45_pa_mkp } NOT = { has_country_flag = t45_pa_mp } NOT = { has_country_flag = t45_pa_bd } has_country_flag = t45_ys_demokrat_1 NOT = { has_country_flag = t45_ys_demokrat_1_g } has_country_flag = t45_ys_demokrat_1_b }
+}
+t45_ysk_demirag_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_pa_mkp has_country_flag = t45_ys_demirag_0 NOT = { has_country_flag = t45_ys_demirag_0_g } has_country_flag = t45_ys_demirag_0_b }
+}
+t45_ysk_demirag_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_pa_mkp has_country_flag = t45_ys_demirag_1 NOT = { has_country_flag = t45_ys_demirag_1_g } has_country_flag = t45_ys_demirag_1_b }
+}
+t45_ysk_senato_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_yol_senato has_country_flag = t45_pa_mp has_country_flag = t45_ys_senato_0 NOT = { has_country_flag = t45_ys_senato_0_g } has_country_flag = t45_ys_senato_0_b }
+}
+t45_ysk_senato_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_yol_senato has_country_flag = t45_pa_mp has_country_flag = t45_ys_senato_1 NOT = { has_country_flag = t45_ys_senato_1_g } has_country_flag = t45_ys_senato_1_b }
+}
+t45_ysk_vicdan_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_yol_mukaddes OR = { 	has_country_flag = t45_pa_bd 	has_country_flag = t45_pa_mp } has_country_flag = t45_ys_vicdan_0 NOT = { has_country_flag = t45_ys_vicdan_0_g } has_country_flag = t45_ys_vicdan_0_b }
+}
+t45_ysk_vicdan_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = democratic has_country_flag = t45_yol_mukaddes OR = { 	has_country_flag = t45_pa_bd 	has_country_flag = t45_pa_mp } has_country_flag = t45_ys_vicdan_1 NOT = { has_country_flag = t45_ys_vicdan_1_g } has_country_flag = t45_ys_vicdan_1_b }
+}
+t45_ysk_karabekir_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_karabekir_basta NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_ys_karabekir_0 NOT = { has_country_flag = t45_ys_karabekir_0_g } has_country_flag = t45_ys_karabekir_0_b }
+}
+t45_ysk_karabekir_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_government = neutrality has_country_flag = t45_karabekir_basta NOT = { has_country_flag = t45_cunta } NOT = { has_country_flag = t45_pa_hanedan } NOT = { has_country_flag = t45_pa_sark } NOT = { has_country_flag = t45_pa_nobet } has_country_flag = t45_ys_karabekir_1 NOT = { has_country_flag = t45_ys_karabekir_1_g } has_country_flag = t45_ys_karabekir_1_b }
+}
+t45_ysk_kursu_0 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_government = communism } NOT = { has_government = fascism } has_country_flag = t45_yol_turan NOT = { has_country_flag = t45_cunta } has_country_flag = t45_ys_kursu_0 NOT = { has_country_flag = t45_ys_kursu_0_g } has_country_flag = t45_ys_kursu_0_b }
+}
+t45_ysk_kursu_1 = {
+	icon = generic_political_actions
+	priority = 188
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_government = communism } NOT = { has_government = fascism } has_country_flag = t45_yol_turan NOT = { has_country_flag = t45_cunta } has_country_flag = t45_ys_kursu_1 NOT = { has_country_flag = t45_ys_kursu_1_g } has_country_flag = t45_ys_kursu_1_b }
+}
+t45_partiler = {
+	icon = t45_sandik
+	priority = 187
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active NOT = { has_country_flag = t45_birlikte } }
+}
+t45_kr_toprak = {
+	icon = t45_kr_toprak
+	priority = 150
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_kr_kasa = {
+	icon = t45_kr_kasa
+	priority = 150
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_kr_soz = {
+	icon = t45_kr_soz
+	priority = 150
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_hafiza = {
+	icon = t45_hafiza
+	priority = 40
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active OR = { has_country_flag = t45_iz_toprak_iyi has_country_flag = t45_iz_toprak_orta has_country_flag = t45_iz_toprak_kotu has_country_flag = t45_iz_traktor_iyi has_country_flag = t45_iz_traktor_orta has_country_flag = t45_iz_traktor_kotu has_country_flag = t45_iz_ray_iyi has_country_flag = t45_iz_ray_orta has_country_flag = t45_iz_ray_kotu has_country_flag = t45_iz_enstitu_iyi has_country_flag = t45_iz_enstitu_orta has_country_flag = t45_iz_enstitu_kotu has_country_flag = t45_iz_ocak_iyi has_country_flag = t45_iz_ocak_orta has_country_flag = t45_iz_ocak_kotu has_country_flag = t45_iz_saglik_iyi has_country_flag = t45_iz_saglik_orta has_country_flag = t45_iz_saglik_kotu has_country_flag = t45_iz_kuyu_iyi has_country_flag = t45_iz_kuyu_orta has_country_flag = t45_iz_kuyu_kotu has_country_flag = t45_iz_vergi_iyi has_country_flag = t45_iz_vergi_orta has_country_flag = t45_iz_vergi_kotu has_country_flag = t45_iz_sol_bastir has_country_flag = t45_iz_sol_musamaha has_country_flag = t45_iz_sol_erit has_country_flag = t45_iz_sol_solcu has_country_flag = t45_iz_sol_kararsiz has_country_flag = t45_iz_nazim_iyi has_country_flag = t45_iz_nazim_kotu has_country_flag = t45_iz_sabahattin_iyi has_country_flag = t45_iz_sabahattin_kotu has_country_flag = t45_iz_kanat_iyi has_country_flag = t45_iz_kanat_orta has_country_flag = t45_iz_kanat_kotu has_country_flag = t45_iz_petrol_iyi has_country_flag = t45_iz_petrol_kotu has_country_flag = t45_iz_radyo_iyi has_country_flag = t45_iz_radyo_kotu has_country_flag = t45_iz_ebe_iyi has_country_flag = t45_iz_ebe_orta has_country_flag = t45_iz_ebe_kotu has_country_flag = t45_iz_senet_iyi has_country_flag = t45_iz_senet_kotu has_country_flag = t45_iz_teknik_iyi has_country_flag = t45_iz_teknik_orta has_country_flag = t45_iz_teknik_kotu has_country_flag = t45_iz_sirer has_country_flag = t45_iz_banguoglu has_country_flag = t45_iz_tonguc has_country_flag = t45_iz_aydemir has_country_flag = t45_iz_demirag_iyi has_country_flag = t45_iz_demirag_kotu has_country_flag = t45_iz_orbay_iyi has_country_flag = t45_iz_orbay_kotu has_country_flag = t45_iz_koprulu_iyi has_country_flag = t45_iz_koprulu_kotu has_country_flag = t45_iz_gunaltay_iyi has_country_flag = t45_iz_gunaltay_kotu has_country_flag = t45_iz_sarper_iyi has_country_flag = t45_iz_sarper_kotu has_country_flag = t45_iz_urguplu_iyi has_country_flag = t45_iz_urguplu_kotu has_country_flag = t45_iz_cakmak_iyi has_country_flag = t45_iz_cakmak_kotu has_country_flag = t45_iz_numan_iyi has_country_flag = t45_iz_numan_kotu has_country_flag = t45_iz_peker_iyi has_country_flag = t45_iz_peker_kotu has_country_flag = t45_iz_kursu_iyi has_country_flag = t45_iz_kursu_orta has_country_flag = t45_iz_kursu_kotu has_country_flag = t45_iz_gulek_iyi has_country_flag = t45_iz_gulek_kotu has_country_flag = t45_iz_halide_iyi has_country_flag = t45_iz_halide_kotu has_country_flag = t45_iz_mufide_iyi has_country_flag = t45_iz_mufide_kotu has_country_flag = t45_iz_sertel_iyi has_country_flag = t45_iz_sertel_kotu has_country_flag = t45_iz_makal_iyi has_country_flag = t45_iz_makal_kotu has_country_flag = t45_iz_yalman_iyi has_country_flag = t45_iz_yalman_kotu has_country_flag = t45_iz_kirsehir_iyi has_country_flag = t45_iz_kirsehir_kotu has_country_flag = t45_iz_rf_universite has_country_flag = t45_iz_rf_isik has_country_flag = t45_iz_refah_iyi has_country_flag = t45_iz_teknik_ing has_country_flag = t45_iz_cirak_don has_country_flag = t45_iz_atom has_country_flag = t45_iz_fen has_country_flag = t45_iz_hukuk_iyi has_country_flag = t45_iz_hukuk_orta has_country_flag = t45_iz_hukuk_kotu has_country_flag = t45_iz_korkusuz_iyi has_country_flag = t45_iz_korkusuz_orta has_country_flag = t45_iz_korkusuz_kotu has_country_flag = t45_iz_yolucu_iyi has_country_flag = t45_iz_yolucu_orta has_country_flag = t45_iz_yolucu_kotu has_country_flag = t45_iz_taksit_iyi has_country_flag = t45_iz_taksit_orta has_country_flag = t45_iz_taksit_kotu has_country_flag = t45_iz_duman_iyi has_country_flag = t45_iz_duman_orta has_country_flag = t45_iz_duman_kotu has_country_flag = t45_iz_kamyon has_country_flag = t45_iz_komsu has_country_flag = t45_iz_kr_tmo_iyi has_country_flag = t45_iz_kr_tmo_kotu has_country_flag = t45_iz_kr_ziraat_iyi has_country_flag = t45_iz_kr_ziraat_kotu has_country_flag = t45_iz_kr_demir_iyi has_country_flag = t45_iz_kr_demir_kotu has_country_flag = t45_iz_kr_sumer_iyi has_country_flag = t45_iz_kr_sumer_kotu has_country_flag = t45_iz_kr_eti_iyi has_country_flag = t45_iz_kr_eti_kotu has_country_flag = t45_iz_kr_merkez_iyi has_country_flag = t45_iz_kr_merkez_kotu has_country_flag = t45_iz_kr_dil_iyi has_country_flag = t45_iz_kr_dil_kotu has_country_flag = t45_iz_kr_halkev_iyi has_country_flag = t45_iz_kr_halkev_kotu has_country_flag = t45_iz_kr_hifzi_iyi has_country_flag = t45_iz_kr_hifzi_kotu } }
+}
+t45_durum = {
+	icon = t45_durum
+	priority = 200
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_anlatici = {
+	icon = t45_anlatici
+	priority = 40
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_ulku_kat = {
+	icon = t45_ulku_kat
+	priority = 180
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active OR = { has_country_flag = t45_yol_aydinlanma has_country_flag = t45_yol_demokrat has_country_flag = t45_yol_mukaddes has_country_flag = t45_yol_turan has_country_flag = t45_yol_sosyalist has_country_flag = t45_yol_devlet has_country_flag = t45_yol_demirag has_country_flag = t45_yol_enver has_country_flag = t45_yol_hanedan has_country_flag = t45_yol_karabekir has_country_flag = t45_yol_senato } }
+}
+t45_enver_kat = {
+	icon = t45_enver_kat
+	priority = 170
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_country_flag = t45_yol_enver NOT = { has_country_flag = t45_utopya } }
+}
+t45_komsular = {
+	icon = t45_komsular
+	priority = 150
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_ic = {
+	icon = t45_ic
+	priority = 120
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_kultur = {
+	icon = t45_kultur
+	priority = 100
+	visible_when_empty = no
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}
+t45_savas = {
+	icon = t45_savas
+	priority = 250
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active has_war_with = SOV }
+}
+t45_isler = {
+	icon = generic_political_actions
+	priority = 195
+	visible_when_empty = yes
+	allowed = { original_tag = TUR }
+	visible = { has_global_flag = t45_active  }
+}

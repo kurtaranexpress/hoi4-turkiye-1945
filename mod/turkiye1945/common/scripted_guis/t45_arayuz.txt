@@ -1,0 +1,32 @@
+scripted_gui = {
+	t45_harp_kapak_gui = {
+		context_type = player_context
+		window_name = "t45_harp_kapak_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			NOT = { has_country_flag = t45_harp_acik }
+		}
+		effects = {
+			t45_harp_kapak_click = {
+				set_country_flag = t45_harp_acik
+			}
+		}
+	}
+	t45_harp_kapat_gui = {
+		context_type = player_context
+		window_name = "t45_harp_kapat_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_harp_acik
+		}
+		effects = {
+			t45_harp_kapat_click = {
+				clr_country_flag = t45_harp_acik
+			}
+		}
+	}
+}

@@ -1,0 +1,41 @@
+scripted_gui = {
+	t45_di_dugme_gui = {
+		context_type = player_context
+		window_name = "t45_di_dugme_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+		}
+		effects = {
+			t45_di_dugme_click = {
+				if = {
+					limit = { has_country_flag = t45_di_acik }
+					clr_country_flag = t45_di_acik
+					else = {
+						set_country_flag = t45_di_acik
+						clr_country_flag = t45_kb_acik
+						clr_country_flag = t45_pr_acik
+						clr_country_flag = t45_cb_pano
+						t45_di_doldur = yes
+					}
+				}
+			}
+		}
+	}
+	t45_di_gui = {
+		context_type = player_context
+		window_name = "t45_di_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_di_acik
+		}
+		effects = {
+			t45_di_kapat_click = {
+				clr_country_flag = t45_di_acik
+			}
+		}
+	}
+}

@@ -1,0 +1,613 @@
+guiTypes = {
+	containerWindowType = {
+		name = "t45_ir_etiket_pencere"
+		position = { x = 844 y = 84 }
+		size = { width = 252 height = 30 }
+		orientation = UPPER_LEFT
+		buttonType = {
+			name = "t45_ir_etiket"
+			spriteType = "GFX_t45_irade_etiket"
+			position = { x = 0 y = 0 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_et_ip"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_etiket_yazi"
+			position = { x = 14 y = 6 }
+			font = "t45_m16"
+			text = "[GetT45IrEtiket]"
+			format = center
+			maxWidth = 232
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {
+		name = "t45_ir_pencere"
+		position = { x = 368 y = 118 }
+		size = { width = 800 height = 588 }
+		orientation = UPPER_LEFT
+		iconType = {
+			name = "t45_ir_zemin"
+			spriteType = "GFX_t45_irade_pencere"
+			position = { x = 0 y = 0 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = no
+		}
+		buttonType = {
+			name = "t45_ir_kapat"
+			spriteType = "GFX_t45_kabine_kapat"
+			position = { x = 744 y = 34 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_ad"
+			position = { x = 250 y = 34 }
+			font = "t45_m18"
+			text = "t45_ir_p_ad"
+			format = right
+			maxWidth = 480
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_durum"
+			position = { x = 250 y = 58 }
+			font = "t45_g16"
+			text = "[GetT45IrDurum]"
+			format = right
+			maxWidth = 480
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_ad_aga"
+			position = { x = 30 y = 126 }
+			font = "t45_m18"
+			text = "t45_ir_p_ad_aga"
+			format = left
+			maxWidth = 250
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_tv_aga"
+			position = { x = 270 y = 128 }
+			font = "t45_g16"
+			text = "[GetT45IrTaga]"
+			format = right
+			maxWidth = 142
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_sb_aga"
+			position = { x = 30 y = 148 }
+			font = "t45_s16"
+			text = "[GetT45IrNaga]"
+			format = left
+			maxWidth = 384
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_ad_kadro"
+			position = { x = 30 y = 176 }
+			font = "t45_m18"
+			text = "t45_ir_p_ad_kadro"
+			format = left
+			maxWidth = 250
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_tv_kadro"
+			position = { x = 270 y = 178 }
+			font = "t45_g16"
+			text = "[GetT45IrTkadro]"
+			format = right
+			maxWidth = 142
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_sb_kadro"
+			position = { x = 30 y = 198 }
+			font = "t45_s16"
+			text = "[GetT45IrNkadro]"
+			format = left
+			maxWidth = 384
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_ad_tic"
+			position = { x = 30 y = 226 }
+			font = "t45_m18"
+			text = "t45_ir_p_ad_tic"
+			format = left
+			maxWidth = 250
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_tv_tic"
+			position = { x = 270 y = 228 }
+			font = "t45_g16"
+			text = "[GetT45IrTtic]"
+			format = right
+			maxWidth = 142
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_sb_tic"
+			position = { x = 30 y = 248 }
+			font = "t45_s16"
+			text = "[GetT45IrNtic]"
+			format = left
+			maxWidth = 384
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_ad_tes"
+			position = { x = 30 y = 276 }
+			font = "t45_m18"
+			text = "t45_ir_p_ad_tes"
+			format = left
+			maxWidth = 250
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_tv_tes"
+			position = { x = 270 y = 278 }
+			font = "t45_g16"
+			text = "[GetT45IrTtes]"
+			format = right
+			maxWidth = 142
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_sb_tes"
+			position = { x = 30 y = 298 }
+			font = "t45_s16"
+			text = "[GetT45IrNtes]"
+			format = left
+			maxWidth = 384
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_ad_muh"
+			position = { x = 30 y = 326 }
+			font = "t45_m18"
+			text = "t45_ir_p_ad_muh"
+			format = left
+			maxWidth = 250
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_tv_muh"
+			position = { x = 270 y = 328 }
+			font = "t45_g16"
+			text = "[GetT45IrTmuh]"
+			format = right
+			maxWidth = 142
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_sb_muh"
+			position = { x = 30 y = 348 }
+			font = "t45_s16"
+			text = "[GetT45IrNmuh]"
+			format = left
+			maxWidth = 384
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_ad_koy"
+			position = { x = 30 y = 376 }
+			font = "t45_m18"
+			text = "t45_ir_p_ad_koy"
+			format = left
+			maxWidth = 250
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_tv_koy"
+			position = { x = 270 y = 378 }
+			font = "t45_g16"
+			text = "[GetT45IrTkoy]"
+			format = right
+			maxWidth = 142
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_sb_koy"
+			position = { x = 30 y = 398 }
+			font = "t45_s16"
+			text = "[GetT45IrNkoy]"
+			format = left
+			maxWidth = 384
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_kapsam_y"
+			position = { x = 30 y = 456 }
+			font = "t45_m16"
+			text = "[GetT45IrMetin]"
+			format = left
+			maxWidth = 740
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_tahmin_y"
+			position = { x = 30 y = 478 }
+			font = "t45_m16"
+			text = "[GetT45IrTahmin]"
+			format = left
+			maxWidth = 520
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_hak_y"
+			position = { x = 560 y = 478 }
+			font = "t45_s16"
+			text = "[GetT45IrHak]"
+			format = right
+			maxWidth = 210
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_haber_y"
+			position = { x = 30 y = 500 }
+			font = "t45_m16"
+			text = "[GetT45IrHaber]"
+			format = left
+			maxWidth = 420
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_itibar_y"
+			position = { x = 440 y = 500 }
+			font = "t45_g16"
+			text = "[GetT45IrItibar]"
+			format = right
+			maxWidth = 330
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_taviz"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 30 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_taviz"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_taviz"
+			position = { x = 30 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_taviz"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_para"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 218 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_para"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_para"
+			position = { x = 218 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_para"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_disiplin"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 406 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_disiplin"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_disiplin"
+			position = { x = 406 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_disiplin"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_komisyon"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 594 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_komisyon"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_komisyon"
+			position = { x = 594 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_komisyon"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_gundem"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 406 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_gundem"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_gundem"
+			position = { x = 406 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_gundem"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_kredi"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 30 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_kredi"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_kredi"
+			position = { x = 30 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_kredi"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_heyet"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 218 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_heyet"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_heyet"
+			position = { x = 218 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_heyet"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_teftis"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 406 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_teftis"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_teftis"
+			position = { x = 406 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_teftis"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_tahvil"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 594 y = 536 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_tahvil"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_tahvil"
+			position = { x = 594 y = 544 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_tahvil"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "t45_ir_dg_masa"
+			spriteType = "GFX_t45_irade_dugme"
+			position = { x = 594 y = 388 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_ir_p_ip_masa"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_ir_dy_masa"
+			position = { x = 594 y = 396 }
+			font = "t45_m16"
+			text = "t45_ir_p_dg_masa"
+			format = center
+			maxWidth = 176
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_kars_ad"
+			position = { x = 440 y = 276 }
+			font = "t45_m18"
+			text = "t45_ir_p_kars_ad"
+			format = left
+			maxWidth = 330
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_kars"
+			position = { x = 440 y = 296 }
+			font = "t45_m16"
+			text = "[GetT45IrKars0][GetT45IrKars1][GetT45IrKars2][GetT45IrKars3][GetT45IrKars4]"
+			format = left
+			maxWidth = 330
+			maxHeight = 84
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_sozyok"
+			position = { x = 440 y = 128 }
+			font = "t45_s16"
+			text = "t45_ir_p_sozyok"
+			format = left
+			maxWidth = 330
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		gridboxtype = {
+			name = "t45_ir_liste"
+			position = { x = 440 y = 124 }
+			size = { width = 330 height = 300 }
+			slotsize = { width = 330 height = 50 }
+			max_slots_horizontal = 1
+			add_horizontal = no
+			format = "UPPER_LEFT"
+		}
+	}
+	containerWindowType = {
+		name = "t45_ir_soz_satir"
+		position = { x = 0 y = 0 }
+		size = { width = 330 height = 50 }
+		orientation = UPPER_LEFT
+		iconType = {
+			name = "t45_ir_soz_zemin"
+			spriteType = "GFX_t45_irade_soz"
+			position = { x = 0 y = 0 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_soz_ad"
+			position = { x = 0 y = 2 }
+			font = "t45_m16"
+			text = "[GetT45IrSozAd]"
+			format = left
+			maxWidth = 330
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_soz_kim"
+			position = { x = 0 y = 24 }
+			font = "t45_s16"
+			text = "[GetT45IrSozKim]"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_ir_soz_hal"
+			position = { x = 200 y = 24 }
+			font = "t45_g16"
+			text = "[GetT45IrSozHal]"
+			format = right
+			maxWidth = 130
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

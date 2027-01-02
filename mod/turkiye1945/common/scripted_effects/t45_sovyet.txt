@@ -1,0 +1,266 @@
+# Birlik dağılır: cumhuriyetler ayrılır, uydular serbest kalır, Moskova içine döner
+t45_birlik_dagilsin = {
+	set_global_flag = t45_sscb_dagildi
+	if = {
+		limit = { country_exists = POL POL = { is_subject_of = SOV } }
+		SOV = { set_autonomy = { target = POL autonomy_state = autonomy_free } }
+	}
+	if = {
+		limit = { country_exists = ROM ROM = { is_subject_of = SOV } }
+		SOV = { set_autonomy = { target = ROM autonomy_state = autonomy_free } }
+	}
+	if = {
+		limit = { country_exists = BUL BUL = { is_subject_of = SOV } }
+		SOV = { set_autonomy = { target = BUL autonomy_state = autonomy_free } }
+	}
+	if = {
+		limit = { country_exists = HUN HUN = { is_subject_of = SOV } }
+		SOV = { set_autonomy = { target = HUN autonomy_state = autonomy_free } }
+	}
+	if = {
+		limit = { country_exists = DDR DDR = { is_subject_of = SOV } }
+		SOV = { set_autonomy = { target = DDR autonomy_state = autonomy_free } }
+	}
+	if = {
+		limit = { NOT = { country_exists = EST } }
+		SOV = { release = EST }
+		if = {
+			limit = { country_exists = EST EST = { is_subject_of = SOV } }
+			SOV = { end_puppet = EST }
+		}
+		if = {
+			limit = { country_exists = EST }
+			EST = {
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = LAT } }
+		SOV = { release = LAT }
+		if = {
+			limit = { country_exists = LAT LAT = { is_subject_of = SOV } }
+			SOV = { end_puppet = LAT }
+		}
+		if = {
+			limit = { country_exists = LAT }
+			LAT = {
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = LIT } }
+		SOV = { release = LIT }
+		if = {
+			limit = { country_exists = LIT LIT = { is_subject_of = SOV } }
+			SOV = { end_puppet = LIT }
+		}
+		if = {
+			limit = { country_exists = LIT }
+			LIT = {
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = UKR } }
+		SOV = { release = UKR }
+		if = {
+			limit = { country_exists = UKR UKR = { is_subject_of = SOV } }
+			SOV = { end_puppet = UKR }
+		}
+		if = {
+			limit = { country_exists = UKR }
+			UKR = {
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = BLR } }
+		SOV = { release = BLR }
+		if = {
+			limit = { country_exists = BLR BLR = { is_subject_of = SOV } }
+			SOV = { end_puppet = BLR }
+		}
+		if = {
+			limit = { country_exists = BLR }
+			BLR = {
+				set_politics = { ruling_party = communism elections_allowed = no }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = MOL } }
+		SOV = { release = MOL }
+		if = {
+			limit = { country_exists = MOL MOL = { is_subject_of = SOV } }
+			SOV = { end_puppet = MOL }
+		}
+		if = {
+			limit = { country_exists = MOL }
+			MOL = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = GEO } }
+		SOV = { release = GEO }
+		if = {
+			limit = { country_exists = GEO GEO = { is_subject_of = SOV } }
+			SOV = { end_puppet = GEO }
+		}
+		if = {
+			limit = { country_exists = GEO }
+			GEO = {
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = ARM } }
+		SOV = { release = ARM }
+		if = {
+			limit = { country_exists = ARM ARM = { is_subject_of = SOV } }
+			SOV = { end_puppet = ARM }
+		}
+		if = {
+			limit = { country_exists = ARM }
+			ARM = {
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = AZR } }
+		SOV = { release = AZR }
+		if = {
+			limit = { country_exists = AZR AZR = { is_subject_of = SOV } }
+			SOV = { end_puppet = AZR }
+		}
+		if = {
+			limit = { country_exists = AZR }
+			AZR = {
+				set_politics = { ruling_party = democratic elections_allowed = yes }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = KAZ } }
+		SOV = { release = KAZ }
+		if = {
+			limit = { country_exists = KAZ KAZ = { is_subject_of = SOV } }
+			SOV = { end_puppet = KAZ }
+		}
+		if = {
+			limit = { country_exists = KAZ }
+			KAZ = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = UZB } }
+		SOV = { release = UZB }
+		if = {
+			limit = { country_exists = UZB UZB = { is_subject_of = SOV } }
+			SOV = { end_puppet = UZB }
+		}
+		if = {
+			limit = { country_exists = UZB }
+			UZB = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = TMS } }
+		SOV = { release = TMS }
+		if = {
+			limit = { country_exists = TMS TMS = { is_subject_of = SOV } }
+			SOV = { end_puppet = TMS }
+		}
+		if = {
+			limit = { country_exists = TMS }
+			TMS = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = KYR } }
+		SOV = { release = KYR }
+		if = {
+			limit = { country_exists = KYR KYR = { is_subject_of = SOV } }
+			SOV = { end_puppet = KYR }
+		}
+		if = {
+			limit = { country_exists = KYR }
+			KYR = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = TAJ } }
+		SOV = { release = TAJ }
+		if = {
+			limit = { country_exists = TAJ TAJ = { is_subject_of = SOV } }
+			SOV = { end_puppet = TAJ }
+		}
+		if = {
+			limit = { country_exists = TAJ }
+			TAJ = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { country_exists = DAG } }
+		SOV = { release = DAG }
+		if = {
+			limit = { country_exists = DAG DAG = { is_subject_of = SOV } }
+			SOV = { end_puppet = DAG }
+		}
+		if = {
+			limit = { country_exists = DAG }
+			DAG = {
+				set_politics = { ruling_party = neutrality elections_allowed = no }
+				add_ideas = t45_yorgun_dunya
+			}
+		}
+	}
+	if = {
+		limit = { TUR = { is_subject_of = SOV } }
+		SOV = { end_puppet = TUR }
+		TUR = {
+			clr_country_flag = t45_birlikte
+			if = { limit = { has_idea = t45_birlik_cumhuriyeti } remove_ideas = t45_birlik_cumhuriyeti }
+		}
+	}
+	if = {
+		limit = { country_exists = AZR SOV = { owns_state = 229 } }
+		AZR = { transfer_state = 229 }
+		if = {
+			limit = { AZR = { is_subject_of = SOV } }
+			SOV = { set_autonomy = { target = AZR autonomy_state = autonomy_free } }
+		}
+	}
+	SOV = { add_ideas = t45_kucuk_moskova }
+}

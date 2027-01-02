@@ -1,0 +1,147 @@
+t45_is_ekle = {
+	if = {
+		limit = { NOT = { check_variable = { var = t45_is1 value = 0 compare = greater_than } } }
+		set_variable = { t45_is1 = t45_yeni_is }
+		set_variable = { t45_ig1 = t45_yeni_gun }
+		else = {
+			if = {
+				limit = { NOT = { check_variable = { var = t45_is2 value = 0 compare = greater_than } } }
+				set_variable = { t45_is2 = t45_yeni_is }
+				set_variable = { t45_ig2 = t45_yeni_gun }
+				else = {
+					if = {
+						limit = { NOT = { check_variable = { var = t45_is3 value = 0 compare = greater_than } } }
+						set_variable = { t45_is3 = t45_yeni_is }
+						set_variable = { t45_ig3 = t45_yeni_gun }
+						else = {
+							if = {
+								limit = { NOT = { check_variable = { var = t45_is4 value = 0 compare = greater_than } } }
+								set_variable = { t45_is4 = t45_yeni_is }
+								set_variable = { t45_ig4 = t45_yeni_gun }
+								else = {
+									if = {
+										limit = { NOT = { check_variable = { var = t45_is5 value = 0 compare = greater_than } } }
+										set_variable = { t45_is5 = t45_yeni_is }
+										set_variable = { t45_ig5 = t45_yeni_gun }
+										else = {
+											if = {
+												limit = { NOT = { check_variable = { var = t45_is6 value = 0 compare = greater_than } } }
+												set_variable = { t45_is6 = t45_yeni_is }
+												set_variable = { t45_ig6 = t45_yeni_gun }
+												else = {
+													if = {
+														limit = { NOT = { check_variable = { var = t45_is7 value = 0 compare = greater_than } } }
+														set_variable = { t45_is7 = t45_yeni_is }
+														set_variable = { t45_ig7 = t45_yeni_gun }
+														else = {
+															if = {
+																limit = { NOT = { check_variable = { var = t45_is8 value = 0 compare = greater_than } } }
+																set_variable = { t45_is8 = t45_yeni_is }
+																set_variable = { t45_ig8 = t45_yeni_gun }
+
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+t45_isler_gun = {
+	if = {
+		limit = { check_variable = { var = t45_is1 value = 0 compare = greater_than } }
+		subtract_from_variable = { t45_ig1 = 1 }
+		if = {
+			limit = { NOT = { check_variable = { var = t45_ig1 value = 0 compare = greater_than } } }
+			set_variable = { t45_ib3 = t45_ib2 }
+			set_variable = { t45_ib2 = t45_ib1 }
+			set_variable = { t45_ib1 = t45_is1 }
+			set_variable = { t45_is1 = 0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t45_is2 value = 0 compare = greater_than } }
+		subtract_from_variable = { t45_ig2 = 1 }
+		if = {
+			limit = { NOT = { check_variable = { var = t45_ig2 value = 0 compare = greater_than } } }
+			set_variable = { t45_ib3 = t45_ib2 }
+			set_variable = { t45_ib2 = t45_ib1 }
+			set_variable = { t45_ib1 = t45_is2 }
+			set_variable = { t45_is2 = 0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t45_is3 value = 0 compare = greater_than } }
+		subtract_from_variable = { t45_ig3 = 1 }
+		if = {
+			limit = { NOT = { check_variable = { var = t45_ig3 value = 0 compare = greater_than } } }
+			set_variable = { t45_ib3 = t45_ib2 }
+			set_variable = { t45_ib2 = t45_ib1 }
+			set_variable = { t45_ib1 = t45_is3 }
+			set_variable = { t45_is3 = 0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t45_is4 value = 0 compare = greater_than } }
+		subtract_from_variable = { t45_ig4 = 1 }
+		if = {
+			limit = { NOT = { check_variable = { var = t45_ig4 value = 0 compare = greater_than } } }
+			set_variable = { t45_ib3 = t45_ib2 }
+			set_variable = { t45_ib2 = t45_ib1 }
+			set_variable = { t45_ib1 = t45_is4 }
+			set_variable = { t45_is4 = 0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t45_is5 value = 0 compare = greater_than } }
+		subtract_from_variable = { t45_ig5 = 1 }
+		if = {
+			limit = { NOT = { check_variable = { var = t45_ig5 value = 0 compare = greater_than } } }
+			set_variable = { t45_ib3 = t45_ib2 }
+			set_variable = { t45_ib2 = t45_ib1 }
+			set_variable = { t45_ib1 = t45_is5 }
+			set_variable = { t45_is5 = 0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t45_is6 value = 0 compare = greater_than } }
+		subtract_from_variable = { t45_ig6 = 1 }
+		if = {
+			limit = { NOT = { check_variable = { var = t45_ig6 value = 0 compare = greater_than } } }
+			set_variable = { t45_ib3 = t45_ib2 }
+			set_variable = { t45_ib2 = t45_ib1 }
+			set_variable = { t45_ib1 = t45_is6 }
+			set_variable = { t45_is6 = 0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t45_is7 value = 0 compare = greater_than } }
+		subtract_from_variable = { t45_ig7 = 1 }
+		if = {
+			limit = { NOT = { check_variable = { var = t45_ig7 value = 0 compare = greater_than } } }
+			set_variable = { t45_ib3 = t45_ib2 }
+			set_variable = { t45_ib2 = t45_ib1 }
+			set_variable = { t45_ib1 = t45_is7 }
+			set_variable = { t45_is7 = 0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t45_is8 value = 0 compare = greater_than } }
+		subtract_from_variable = { t45_ig8 = 1 }
+		if = {
+			limit = { NOT = { check_variable = { var = t45_ig8 value = 0 compare = greater_than } } }
+			set_variable = { t45_ib3 = t45_ib2 }
+			set_variable = { t45_ib2 = t45_ib1 }
+			set_variable = { t45_ib1 = t45_is8 }
+			set_variable = { t45_is8 = 0 }
+		}
+	}
+}

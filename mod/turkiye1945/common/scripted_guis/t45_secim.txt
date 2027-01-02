@@ -1,0 +1,198 @@
+scripted_gui = {
+	t45_sc_etiket_gui = {
+		context_type = player_context
+		window_name = "t45_sc_etiket_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_sc_basladi
+			check_variable = { var = t45_sc_asama value = 5 compare = less_than }
+		}
+		effects = {
+			t45_sc_etiket_click = {
+				if = {
+					limit = { has_country_flag = t45_sc_acik }
+					clr_country_flag = t45_sc_acik
+					else = {
+						set_country_flag = t45_sc_acik
+						clr_country_flag = t45_kb_acik
+						clr_country_flag = t45_pr_acik
+						clr_country_flag = t45_di_acik
+						clr_country_flag = t45_cb_pano
+						clr_country_flag = t45_ir_acik
+						t45_sc_gor = yes
+					}
+				}
+			}
+		}
+	}
+	t45_sc_gui = {
+		context_type = player_context
+		window_name = "t45_sc_pencere"
+		parent_window_token = top_bar
+		visible = {
+			has_global_flag = t45_active
+			original_tag = TUR
+			has_country_flag = t45_sc_basladi
+			check_variable = { var = t45_sc_asama value = 5 compare = less_than }
+			has_country_flag = t45_sc_acik
+			NOT = { has_country_flag = t45_kb_acik }
+			NOT = { has_country_flag = t45_pr_acik }
+			NOT = { has_country_flag = t45_di_acik }
+		}
+		dynamic_lists = {
+			t45_sc_liste = {
+				array = t45_sc_sozler
+				value = t45_scs
+				index = t45_scsi
+				entry_container = "t45_sc_soz_satir"
+			}
+		}
+		effects = {
+			t45_sc_kapat_click = {
+				clr_country_flag = t45_sc_acik
+			}
+			t45_sc_dg_sayim_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_sayim = yes
+				}
+			}
+			t45_sc_dg_kurul_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_kurul = yes
+				}
+			}
+			t45_sc_dg_temsil_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_temsil = yes
+				}
+			}
+			t45_sc_dg_dp_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_dp = yes
+				}
+			}
+			t45_sc_dg_grup_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_grup = yes
+				}
+			}
+			t45_sc_dg_genelge_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_genelge = yes
+				}
+			}
+			t45_sc_dg_radyo_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_radyo = yes
+				}
+			}
+			t45_sc_dg_liste_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_liste = yes
+				}
+			}
+			t45_sc_dg_mufettis_click = {
+				clr_country_flag = t45_sc_acik
+				hidden_effect = {
+					t45_sc_bas_mufettis = yes
+				}
+			}
+		}
+		triggers = {
+			t45_sc_dg_sayim_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dy_sayim_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dg_sayim_click_enabled = {
+				t45_sc_dg_sayim = yes
+			}
+			t45_sc_dg_kurul_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dy_kurul_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dg_kurul_click_enabled = {
+				t45_sc_dg_kurul = yes
+			}
+			t45_sc_dg_temsil_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dy_temsil_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dg_temsil_click_enabled = {
+				t45_sc_dg_temsil = yes
+			}
+			t45_sc_dg_dp_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dy_dp_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dg_dp_click_enabled = {
+				t45_sc_dg_dp = yes
+			}
+			t45_sc_dg_grup_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dy_grup_visible = {
+				check_variable = { t45_sc_asama = 1 }
+			}
+			t45_sc_dg_grup_click_enabled = {
+				t45_sc_dg_grup = yes
+			}
+			t45_sc_dg_genelge_visible = {
+				check_variable = { t45_sc_asama = 3 }
+			}
+			t45_sc_dy_genelge_visible = {
+				check_variable = { t45_sc_asama = 3 }
+			}
+			t45_sc_dg_genelge_click_enabled = {
+				t45_sc_dg_genelge = yes
+			}
+			t45_sc_dg_radyo_visible = {
+				check_variable = { t45_sc_asama = 3 }
+			}
+			t45_sc_dy_radyo_visible = {
+				check_variable = { t45_sc_asama = 3 }
+			}
+			t45_sc_dg_radyo_click_enabled = {
+				t45_sc_dg_radyo = yes
+			}
+			t45_sc_dg_liste_visible = {
+				check_variable = { t45_sc_asama = 3 }
+			}
+			t45_sc_dy_liste_visible = {
+				check_variable = { t45_sc_asama = 3 }
+			}
+			t45_sc_dg_liste_click_enabled = {
+				t45_sc_dg_liste = yes
+			}
+			t45_sc_dg_mufettis_visible = {
+				check_variable = { t45_sc_asama = 3 }
+			}
+			t45_sc_dy_mufettis_visible = {
+				check_variable = { t45_sc_asama = 3 }
+			}
+			t45_sc_dg_mufettis_click_enabled = {
+				t45_sc_dg_mufettis = yes
+			}
+			t45_sc_sozyok_visible = {
+				check_variable = { t45_sc_sozler^num < 1 }
+			}
+		}
+	}
+}
