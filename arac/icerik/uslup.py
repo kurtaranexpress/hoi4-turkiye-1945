@@ -111,4 +111,65 @@ U = {
                    "Müfettiş iki teklif yazmış, birini seçmemiştir: makasçı hakkında işlem yapılması ya da usulün değiştirilmesi." + K,
     "t45_e2254_d": "Bir Ankara gazetesinin şehir fıkrasından, Şubat 1946:" + P +
                    "“Kömür kartla veriliyor, odun tanıdıkla bulunuyor. Yenişehir'de bir apartmanda üç aile kışı tek sobanın başında geçiriyor: bir memur, bir subay, bir terzi. Soba memurun, odun subayın, battaniye terzinin. Kira üçe bölünmüyor, ısı bölünüyor. Belediyeye sorduk: tahsis ne zaman artacak? Cevap bekliyoruz.”" + K,
+    # --- ana çizgi: şifre özeti, zabıt, emniyet özeti, nota dökümü, tebliğ, basın bülteni, program
+    "t45_e1_d": "HARİCİYE VEKÂLETİ. Moskova Büyükelçiliği'nden gelen şifrenin özeti. Çok gizli." + P +
+                "Büyükelçi Selim Sarper, Hariciye Komiseri Molotov'la görüştü. Konu: Moskova'nın 19 Mart'ta yenilemeyeceğini bildirdiği dostluk antlaşmasının yerine ne konacağı." + P +
+                "Molotov'un öne sürdükleri:" + S +
+                "1. Sınır. 1921'de çizilirken Sovyetler zayıftı; o günün haksızlığı düzeltilmeli. Kars ile Ardahan." + S +
+                "2. Boğazlar. Türkiye tek başına koruyamaz; Sovyetler'e üs verilmeli." + S +
+                "3. Montrö yeniden yazılmalı." + P +
+                "Büyükelçi toprak konusunu görüşmeyeceğini bildirdi. Talimat bekliyor." + P +
+                "Not: görüşme duyurulmadı. Ekmek karneyle, ordu silah altında; halk terhisi bekliyor.",
+    "t45_e3_d": "TÜRKİYE BÜYÜK MİLLET MECLİSİ. Zabıt özeti, 11 Haziran 1945." + P +
+                "Çiftçiyi Topraklandırma Kanunu 345 oyla kabul edildi. Görüşmeler kıştan beri sürüyordu." + P +
+                "En çok tartışılan: on yedinci madde. Ortakçının, kiracının, tarım işçisinin işlediği toprak, sahibine belli bir pay bırakılarak kendisine verilebilecek. Aleyhte en çok söz alanlar, kendileri toprak sahibi olan mebuslar." + P +
+                "Dayanak: otuz yedi ilde yapılan anket; altmış bir bin aile büsbütün topraksız." + P +
+                "Kanunda ayrıca öküz, saban, tohumluk ve hasada kadar kredi verilmesi yazılı. Bunların bütçedeki karşılığı gösterilmemiştir.",
+    "t45_e5_d": "HARİCİYE VEKÂLETİ. Potsdam Konferansı hakkında derlenen bilgi." + P +
+                "Türkiye davetli değildi; gündemdeydi." + P +
+                "Sovyetler Birliği (Stalin): Kars ile Ardahan, Boğazlar'da üs." + S +
+                "Birleşik Devletler (Truman): Tuna'dan Boğazlar'a bütün uluslararası su yolları herkese açık olsun." + S +
+                "İngiltere: Churchill konferans sürerken seçimi kaybetti, yerine Attlee geçti." + P +
+                "Sonuç: karar çıkmadı. Üç devlet Montrö'nün değişmesi gerektiğinde birleşti, nasıl değişeceğinde ayrıldı. Her biri görüşünü Ankara'ya ayrı ayrı bildirecek.",
+    "t45_e9_d": "İSTANBUL. Olay özeti, 4 Aralık 1945." + P +
+                "Sabah: Beyazıt'ta, üniversitenin önünde toplanma. Kalabalıkta bayraklar, balyozlar ve bir gün önceki Tanin; Hüseyin Cahit Yalçın'ın “Kalkın Ey Ehli Vatan” başlıklı yazısı elden ele dolaşıyor." + S +
+                "Yürüyüş: üç bin kadar öğrenci Cağaloğlu'na indi." + S +
+                "Tan gazetesi (Zekeriya ve Sabiha Sertel): matbaaya girildi, makineler kırıldı, hurufat sokağa atıldı." + S +
+                "Ardından: sola yakın kitapçılar. Kalabalık Büyük Doğu'nun önünde durdu, Necip Fazıl'ı alkışladı." + P +
+                "Vali Lütfi Kırdar önceden uyarılmıştı. Polis olay yerindeydi, müdahale etmedi." + S +
+                "Gözaltına alınan: yok.",
+    "t45_e11_d": "YABANCI BASIN BÜLTENİ. Sovyet gazeteleri." + P +
+                 "Tiflis'te Komunisti gazetesinde çıkan bir yazıyı 20 Aralık'ta Moskova gazeteleri aynen aldı. Başlık: Türkiye'den haklı taleplerimiz. İmza: tarih profesörleri Simon Canaşia ve Nikoloz Berdzenişvili." + P +
+                 "İstenen yerler: Ardahan, Artvin, Oltu, Tortum, İspir, Bayburt, Gümüşhane; Giresun'a kadar Doğu Karadeniz. Dayanak: Orta Çağ'ın Gürcü krallıkları." + P +
+                 "Karşılaştırma: Molotov haziranda yalnız Kars ile Ardahan'ı anmıştı." + P +
+                 "Değerlendirme: metin nota değil, gazete yazısıdır; Moskova isterse sahiplenir, isterse yok sayar. Sovyet basınında böyle bir yazının izinsiz çıkması beklenmez.",
+    "t45_e13_d": "İSTANBUL VİLAYETİ. Missouri zırhlısının ziyareti: hazırlık cetveli." + P +
+                 "Geliş: 5 Nisan, Dolmabahçe açığı. Gemi, 1944'te Washington'da ölen Büyükelçi Münir Ertegün'ün naaşını getiriyor. Japonya'nın teslim belgesi bu geminin güvertesinde imzalanmıştı." + P +
+                 "Şehir: sokaklar yıkandı; esnafa İngilizce tabela yazdırıldı; Abanoz Sokağı badanalandı." + S +
+                 "Tekel: “Missouri” adında sigara." + S +
+                 "Ticaret Odası: gemiye on sekiz Kayseri halısı." + S +
+                 "Posta: hatıra pulu." + P +
+                 "Not: ziyaret resmen bir cenaze nakli. Sovyet taleplerinin sürdüğü bir baharda Boğaz'a kırk beş bin tonluk bir Amerikan zırhlısının demirlemesi başka türlü de okunacaktır.",
+    "t45_e16_d": "HARİCİYE VEKÂLETİ. 7 Ağustos 1946 tarihli Sovyet notasının dökümü." + P +
+                 "1. Boğazlar ticaret gemilerine her zaman açık." + S +
+                 "2. Karadeniz devletlerinin savaş gemilerine açık." + S +
+                 "3. Öteki devletlerin savaş gemilerine kapalı." + S +
+                 "4. Boğazlar rejimini yalnız Karadeniz'e kıyısı olan devletler belirler." + S +
+                 "5. Boğazlar'ı Türkiye ile Sovyetler Birliği ortak vasıtalarla savunur." + P +
+                 "Mütalaa: ilk üç madde Washington'ın geçen kasımda bildirdiği görüşe yakındır. Dördüncü madde Montrö'nün öteki imzacılarını dışarıda bırakır. Beşinci madde üs demektir." + P +
+                 "Nota, Peker hükümetinin ilk günlerine rastladı. Washington'ın ne kadar ileri gitmeye hazır olduğu Ankara'da henüz bilinmiyor.",
+    "t45_e17_d": "RESMÎ TEBLİĞ, 7 Eylül 1946, Cumartesi." + P +
+                 "Bir Amerikan doları 280 kuruştur. (Dünkü kur: 130 dolayında.)" + P +
+                 "Gerekçe: savaş yıllarında biriken altın ve döviz kullanılamıyor; ihracat pahalı kur yüzünden tıkanmış; yeni kurulan uluslararası kuruluşlara girmek için paranın gerçek değerinin kabulü gerekiyor. İthalat serbestleştirilecektir." + P +
+                 "PİYASA, aynı gün öğle." + S +
+                 "Etiketi değişen ithal mallar: çivi, ilaç, lastik, basma." + S +
+                 "Depodaki eski mal yeni kurla satılıyor." + S +
+                 "Maaş ve ücretlerde değişiklik: yok.",
+    "t45_e24_d": "İKTİSADİ İŞ BİRLİĞİ ANTLAŞMASI, Ankara, 4 Temmuz 1948. Ek: Amerikan uzman raporlarının özeti." + P +
+                 "Türkiye Marshall Planı'na bu antlaşmayla giriyor. Washington başta Türkiye'yi listeye almak istememişti: savaşa girmemiş, yıkılmamış, kasasında altını var. Ankara ısrar etti." + P +
+                 "Raporların ortak tavsiyesi:" + S +
+                 "1. Avrupa'nın ihtiyacı gıda ve ham madde. Türkiye buğday ve maden satmalı." + S +
+                 "2. Bunun için traktör ve pulluk." + S +
+                 "3. Hepsinden önce yol: demiryolu değil, kamyona elverişli şose." + P +
+                 "Ağır sanayi ve Karabük'ün genişletilmesi için yapılan talebe cevap: planın kapsamı dışında.",
 }
