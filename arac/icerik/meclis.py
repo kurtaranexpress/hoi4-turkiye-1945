@@ -155,3 +155,151 @@ meclis(2792, "Bütçeye Bakmak İçin Kaç Gün?", "1945.12.3", "1946.1.25", CHP
        "Rapor genel kurula geliyor. Hükümetin görüşü sorulacak. Süre ne olsun?",
        [("Yedi gün kalsın.", kurum(1), 7), ("Üç güne insin. Bütçe çabuk çıksın.", kurum(-1) + pp(10), 4)],
        "Dönem 7, cilt 20, 8. birleşim, 3 Aralık 1945, s. 5-6.", False)
+
+
+# ---- İkinci parti: 1947-48 (bulgular T47, T48, T49-01; T45-02). Kimlikler 6600-6799.
+# Başbakan ve bakan adları yazılmadı: oyunda o koltukta başkası oturuyor olabilir. Soran mebus Demokrat Partiliyse koşul DPM.
+# 6609 (üç hoca) t45.21'in, 6611 (Özalp) t45.119'un Meclis perdesidir; o olaylarda kürsüler korunduysa ya da dosya açıldıysa gelmez.
+meclis(6600, "Kadırga ve Röntgen", "1945.12.24", "1946.3.1", CHP,
+       zabit(7, 20, 17, "24 Aralık 1945") + " Millî Eğitim bütçesi." + PR +
+       "Dr. Saim Ali Dilemre (Rize): veremden söz ederken konuyu değiştirdi. Kasımpaşa'da kimsenin görmediği padişah kadırgasını anlattı; İspanyolların benzerini yapıp billur mahfazaya koyduğunu, bizde aslının durduğunu söyledi. İstanbul Valisi'nden Sultanahmet parkında yer istedi. Giriş ücretini de hesapladı: “Her gelenden beş kuruş alsanız şu kadar eder.” (Gülüşmeler, alkışlar.)" + S +
+       "Aynı konuşmada: okullarda röntgenle verem taraması yapılmasını önerdi." + PR +
+       "İki istekten hangisi karşılanacak?",
+       [("Okullarda röntgen taraması.", gecim(-1) + borc(1), 7), ("Kadırga için bir mahfaza.", itibar(1), 5), ("İkisi de gelecek yılın bütçesine.", "", 4)],
+       "Dönem 7, cilt 20, 17. birleşim, 24 Aralık 1945, s. 38-39.")
+
+meclis(6601, "Direksiyondan Meclis'e", "1947.2.3", "1947.4.10", DPM,
+       zabit(8, 4, 39, "3 Şubat 1947") + " Seçim mazbatası." + PR +
+       "Senihi Yürüten (İstanbul, Demokrat Parti), şoförler cemiyetinden: altı aydır bekletilen mazbatasını kendisi savundu. Birinci Dünya Harbi'nde Erzurum'a ilk otomobili götürdüğünü, İstiklâl Harbi'nde İnebolu otomobil kolunu yürüttüğünü anlattı; madalyalarını gösterdi. “Alnı açık, kafası yaralı, kıçı yaralı göksü yaralı temiz ve hiçbir af kanunundan istifadeye tenezzül etmiyen bir arkadaşınızım.”" + S +
+       "General Vehbi Kocagüney (Halk Partisi): kendisini bağrına bastığını söyledi." + S +
+       "Yürüten: “Artık inşallah şu Parti, bu Parti kalkar da çok samimî oluruz.” (İki taraftan bravo sesleri, sürekli alkışlar.) Mazbata kabul edildi.",
+       [("Zabta geçti.", "", 10)],
+       "Dönem 8, cilt 4, 39. birleşim, 3 Şubat 1947, s. 12-15. Anlatılan hizmetler mebusun kendi sözüdür.")
+
+meclis(6602, "Kamyon Plakalı Binek", "1947.11.19", "1948.2.1", DPM,
+       zabit(8, 7, 8, "19 Kasım 1947") + " Soru." + PR +
+       "Senihi Yürüten (İstanbul): kamyonla aylarca yurdu dolaştığını, garajlara bakıp yüzlerce fotoğraf çektiğini anlattı. İddiası: bazı daireler binek otomobile kamyon plakası takıyor." + S +
+       "Başbakan: kanun dışı makam otomobili alınmadığını söyledi; harpte kamyon bulunamayınca bazı dairelerin binek aldığını kabul etti. Yanlış plakaların geri alınması için emir verildi." + S +
+       "26 Aralık, bütçe: Yürüten taşıt giderini 17 milyon lira diye toplayınca sıralardan “martaval” sesi geldi. Cevabı: “Kanunda «martaval» kelimesi fenadır diye bir şey varsa söylemiyeyim.”" + PR +
+       "Dairelerin otomobilleri ne olacak?",
+       [("Fazla araçlar satılsın.", kurum(1) + pp(-5), 7), ("Plakalar düzeltilsin, kimse yanmasın.", "", 6), ("Masraf müdürlerden üç kat geri alınsın.", kurum(1) + pp(-10), 3)],
+       "Dönem 8, cilt 7, 8. birleşim, 19 Kasım 1947, s. 3-8; cilt 8, 23. birleşim, 26 Aralık 1947.")
+
+meclis(6603, "Dokunulmazlık Kime Kadar?", "1948.2.13", "1948.4.15", DPM,
+       zabit(8, 10, 42, "13 Şubat 1948") + " Karma Komisyon raporu." + PR +
+       "İstek: bir açık hava nutkunda Meclis'e hakaret ettiği gerekçesiyle General Sadık Aldoğan'ın (Afyon) dokunulmazlığı kaldırılsın. Dayanak: altı imzalı bir zabıt; imzacılardan biri okumadan imzaladığını söylüyor." + S +
+       "Ahmet Tahtakılıç (Kütahya): böyle bir zabıtla her muhalifin mahkemeye gönderilebileceğini söyledi." + S +
+       "Emin Sazak (Eskişehir): “İçinde velisi de bulunacak, delisi de.” (Gülüşmeler, alkışlar.)" + S +
+       "Halk Partisi sıralarından da erteleme isteyenler çıktı." + PR +
+       "Gerçekte 149 oyla dönem sonuna bırakıldı; 106 ret, 2 çekimser. Senin grubun nasıl oy verecek?",
+       [("Dönem sonuna bırakılsın.", kurum(1), 7), ("Kaldırılsın, mahkeme karar versin.", kurum(-1) + pp(5), 4), ("Kürsü dışındaki siyasi söz de korunsun.", kurum(2) + pp(-10), 4)],
+       "Dönem 8, cilt 10, 42. birleşim, 13 Şubat 1948, s. 17-37.")
+
+meclis(6604, "İlk Meclis'in Asılanları", "1948.2.20", "1948.4.25", CHP,
+       zabit(8, 10, 45, "20 Şubat 1948") + " Birinci Meclis üyelerine aylık bağlanması." + PR +
+       "Mesele: sonradan siyasi suçtan asılmış mebusların aileleri de aylık alacak mı? Maliye Komisyonu onları dışarıda bırakmıştı; Bütçe Komisyonu bu kaydı sildi." + S +
+       "Vasfi Gerger (Urfa): “vatani hizmet” ile idamın bağdaşmadığını söyledi. (“Ret” sesleri.)" + S +
+       "Muammer Eriş (Ankara), komisyon adına: “Suç işlemiş bir adamın suçu çocuklarına intikal etmediği için, biz ana prensip üzerinden yürüdük.” (Bravo sesleri.)" + S +
+       "Fahri Karakaya (Elâzığ): yaşlanmış ve muhtaç mebus kızlarının adlarını kürsüde söylemeyi doğru bulmadığını bildirdi." + PR +
+       "Hükümet hangi görüşün arkasında duracak?",
+       [("Ayrım yapılmasın, ailelere verilsin.", kurum(1), 7), ("Asılanların ailesi dışarıda kalsın.", pp(5), 3), ("Aylıkla kalınmasın, itibarları da geri verilsin.", kurum(2) + pp(-10), 4)],
+       "Dönem 8, cilt 10, 45. birleşim, 20 Şubat 1948, s. 40-47.")
+
+meclis(6605, "Cebindeki Verem Koğuşu", "1948.4.16", "1948.6.20", CHP,
+       zabit(8, 11, 48, "16 Nisan 1948") + " Soru." + PR +
+       "Sağlık Bakanı: Ordu ilinde 230 veremli bulunduğunu bildirmişti." + S +
+       "Yusuf Ziya Ortaç (Ordu): valinin ve kaymakamların mektuplarını okudu. Vali, 223 rakamının gerçeğe yakın olmadığını, hastanede röntgen bulunmadığını yazıyor. Bir ilçe yüz on bir kayıtlıya karşı binden çok hasta tahmin ediyor." + S +
+       "Ortaç: “Ceplerim bir verem koğuşu gibi iniltilerle dolu.” Bakanlığın cevabı için: “Rakamın şakaya tahammülü yoktur.”" + PR +
+       "Bu mektuplara ne cevap verilecek?",
+       [("Röntgenli tarama başlasın; gerçek sayı göze alınsın.", gecim(-1) + borc(1) + pp(-5), 7), ("Yeni hastaneye para verilsin.", borc(1), 5), ("Dernekler uğraşsın.", "", 3)],
+       "Dönem 8, cilt 11, 48. birleşim, 16 Nisan 1948, s. 14-16.")
+
+meclis(6606, "Yüzde Onluk Aracı", "1948.4.21", "1948.6.25", CHP,
+       zabit(8, 11, 50, "21 Nisan 1948") + " Soruşturma önergeleri." + PR +
+       "Konu: Amerika'dan savaş artığı gemi almaya giden iki heyet birbirini şikâyet etti." + S +
+       "İleri sürülen: Maken adlı bir Amerikalı kendini Türk heyetinin adamı diye tanıtıyor, tersanelerden yüzde on istiyor. Washington'daki elçilik, bu kişinin hiçbir sıfatı bulunmadığını Amerikan Dışişleri'ne bildirdi." + S +
+       "Söz alanlar: Ali Rıza İncealemdaroğlu (Zonguldak), Kemal Özçoban (Afyon), Ulaştırma Bakanı. (Gülüşmeler.)" + PR +
+       "Gerçekte soruşturma önergesi reddedildi. Hükümet ne isteyecek?",
+       [("Soruşturma açılsın.", kurum(2) + pp(-10), 5), ("Alım bitsin, hesap sonra sorulsun.", kurum(-1), 6), ("Heyet geri çağrılsın, baştan başlansın.", kurum(1) + borc(1), 4)],
+       "Dönem 8, cilt 11, 50. birleşim, 21 Nisan 1948, s. 7-35.", False)
+
+meclis(6607, "Van'ın Kavurması", "1948.6.23", "1948.8.25", DPM,
+       zabit(8, 12, 75, "23 Haziran 1948") + " Meclis soruşturması önergesi." + PR +
+       "Reşad Aydınlı (Denizli): 1942'de Van'daki askere bozuk kavurma yedirildiğini, 31 erin öldüğünü, rapor yazan doktorun sürüldüğünü ileri sürdü." + S +
+       "Millî Savunma Bakanlığı: kavurma davasının mahkemede olduğunu kabul etti; ölüm için elinde haber ya da iddia bulunmadığını bildirdi." + S +
+       "Eski Millî Savunma bakanları sırayla kürsüye çıkıp kendilerini savundu. Başkan: orduyu karıştırmayın. (“Yalan” sesleri, uzun gürültü.)" + PR +
+       "Gerçekte önerge reddedildi. Ölüm sayısı ispatlanmamış bir iddiadır. Hükümet ne yapacak?",
+       [("Meclis soruşturması açılsın.", kurum(2) + subay(1) + pp(-10), 4), ("Mahkeme baksın, kürsü sussun.", "", 7), ("Ordu ikmali müteahhitten alınsın.", subay(-1) + borc(1), 5)],
+       "Dönem 8, cilt 12, 75. birleşim, 23 Haziran 1948, s. 5-33.", False)
+
+meclis(6608, "Pusula Yakılsın mı?", "1948.7.5", "1948.9.5", CHP,
+       zabit(8, 12, 82, "5 Temmuz 1948") + " Seçim Kanunu, maddeler." + PR +
+       "Dr. Adnan Adıvar (İstanbul): “kapalı yer” yerine “hücre” yazılmasını istedi; cami de kilise de kapalı yerdir, dedi. Sayılan pusulaların hemen yakılmasına karşı çıktı; İngiltere'de bir yıl saklandığını anlattı." + S +
+       "Ayrıca tartışıldı: tutanak kurşun kalemle yazılırsa rakam sonradan değiştirilebilir." + S +
+       "Söz alanlar arasında: Hasan Dinçer (Afyon), Emin Halim Ergun (Ankara)." + PR +
+       "Gerçekte pusulaların saklanması reddedildi; rakamın yazıyla da yazılması kabul edildi. Senin grubun ne diyecek?",
+       [("Pusulalar saklansın.", kurum(2) + pp(-10), 6), ("Sayılınca yakılsın.", kurum(-1) + pp(5), 5), ("Partiler sandık kurulunda otursun.", kurum(1) + pp(-5), 5)],
+       "Dönem 8, cilt 12, 82. birleşim, 5 Temmuz 1948, s. 4-33.", False)
+
+meclis(6609, "Üç Hocanın Kürsüsü", "1948.7.6", "1948.9.1", CHP + _nb("t45_kursu_korundu") + "NOT = { has_government = communism }\n",
+       zabit(8, 12, 83, "6 Temmuz 1948") + " Bütçe, kadro cetvelleri." + PR +
+       "Durum: Üniversitelerarası Kurul üç hocanın ihracını bozmuştu. Bütçe Komisyonu bu kez kadrolarını kanunla (L) cetveline alıyor. Dr. Adnan Adıvar bir gün önce, Meclis'in isim vererek kürsü kaldıramayacağını söylemişti." + S +
+       "General Sadık Aldoğan (Afyon): karşı çıktı. Komünistliği hıyanet saydığını da ekledi. “Ne korkuyorsunuz fikirden?”" + S +
+       "Emin Soysal (Maraş): propagandanın ustalıklı olduğunu söyledi." + S +
+       "Behçet Kemal Çağlar (Erzincan), Aldoğan'a: “Biz sizin her nevi köpürmenize, taşmanıza razıyız; aman bir daha böyle soğuk kanlı olmayınız!”" + PR +
+       "Gerçekte maddeler kabul edildi. Kadrolar ne olacak?",
+       [("Kadrolar kalksın.", kurum(-2) + pp(5), 5), ("Kurulun kararına uyulsun.", kurum(2) + pp(-10), 5), ("Para kesilsin, karar üniversiteye bırakılsın.", kurum(-1), 4)],
+       "Dönem 8, cilt 12, 83. birleşim, 6 Temmuz 1948, s. 26-34.")
+
+meclis(6610, "Şeker Zammı ve Kapalı Kapılar", "1948.11.15", "1949.1.15", DPM,
+       zabit(8, 13, 6, "15 Kasım 1948") + " Gensoru." + PR +
+       "Konu: şekere zam gizlice kararlaştırıldı, şifreyle yazıldı, radyodan duyuruldu. Demokrat Parti gensoru istedi; kabul edildi." + S +
+       "Görüşmeden önce: Halk Partisi Grubu kapalı toplandı, hükümete güven kararı aldı ve sonucu gazetelere verdi. 195 kabul, 34 ret, 2 çekimser." + S +
+       "Fuad Köprülü ve Demokrat Parti Grubu: sonucu belli bir görüşmeye katılmayacaklarını bildirip oturumdan çekildi." + S +
+       "Dr. Aziz Uras (Mardin): grupta karşı çıkan 34 kişiden neden hiçbirinin kürsüye gelmediğini sordu." + PR +
+       "Grup kararı usulü ne olacak?",
+       [("Grup karar alsın, herkes uysun.", pp(10) + kurum(-1), 6), ("Mebuslar kürsüde serbest konuşsun.", kurum(2) + pp(-10), 5), ("Zam geri alınsın.", gecim(-1) + borc(1), 4)],
+       "Dönem 8, cilt 13, 6. birleşim, 15 Kasım 1948, s. 13-54.", False)
+
+meclis(6611, "Beş Buçuk Yıl Bekleyen Dilekçe", "1948.12.3", "1949.2.10", CHP + _nb("t45_ozalp_acildi"),
+       zabit(8, 14, 14, "3 Aralık 1948") + " Soru. Oturum yirmi beş dakika sürdü." + PR +
+       "Konu: Van cezaevindeki bir mahkûm 1943'te Cumhurbaşkanlığına, Meclis'e ve iki bakanlığa dilekçe yazmıştı. Dilekçe Meclis komisyonunda beş buçuk yıl bekledi. İçişleri o tarihte, 32 kişinin iki ateş arasında öldüğünü bildirmişti." + S +
+       "İsmail Hakkı Çevik (Eskişehir): köylülerin birkaç gün tutulduktan sonra bir derede makineli tüfekle öldürüldüğünü anlattı; yaşayan altı yedi tanık bulunduğunu söyledi." + S +
+       "Millî Savunma Bakanı: 32 ölümü kabul etti. Askerî soruşturmanın dava açılması kararıyla sonuçlandığını bildirdi." + PR +
+       "Dosya için hükümetin tutumu ne olacak?",
+       [("Dava sonuna kadar gitsin.", kurum(2) + subay(1) + pp(-10), 6), ("Askerî makamlara bırakılsın.", kurum(-1), 5), ("Bekleyen bütün dilekçeler açılsın.", kurum(2) + pp(-15), 4)],
+       "Dönem 8, cilt 14, 14. birleşim, 3 Aralık 1948, s. 3-5.", False)
+
+meclis(6612, "Çavuşun Şişi", "1948.11.24", "1949.1.25", DPM,
+       zabit(8, 13, 10, "24 Kasım 1948") + " Soru." + PR +
+       "Konu: Çatalca'nın iki köyü tarla yüzünden çekişiyor. Bir jandarma gediklisinin bir köylüyü demir şişle yaraladığı ileri sürülüyor." + S +
+       "Senihi Yürüten (İstanbul): köye eski elbiseyle gidip şişi aldığını, kürsüden bakana vermek istediğini anlattı. Vazgeçme sebebi: “Meclise silâhla girmek yasaktır. Giren her kim olursa olsun Başkanlıkça Meclis yapısından dışarıya çıkarılır kaydını görür görmez bundan vazgeçtim.” (Gülüşmeler; arka sıralardan “yalan” sesleri.)" + S +
+       "İçişleri Bakanı: müfettiş gönderildiğini, çavuşun başka karakola alındığını, köylünün de mahkeme kararını beklemeden tarlaya girdiğini söyledi." + PR +
+       "Bu iş nasıl kapanacak?",
+       [("Çavuş mahkemeye verilsin.", kurum(1) + pp(-5), 6), ("Başka karakola gitmesi yeter.", "", 5), ("Köylerin sınırı da çözülsün: kadastro gitsin.", kurum(1) + borc(1), 6)],
+       "Dönem 8, cilt 13, 10. birleşim, 24 Kasım 1948, s. 8-12.")
+
+meclis(6613, "Üç Birleşim Dışarı", "1948.12.15", "1949.2.15", DPM,
+       zabit(8, 14, 19, "15 Aralık 1948") + " Disiplin." + PR +
+       "Konu: Kemal Özçoban (Afyon) kasımda iktidarın hileyle ayakta kaldığını söylemişti. Başkanlık, hükümete hakaretten Meclis'ten geçici çıkarma cezası istiyor." + S +
+       "Özçoban, savunmasında: 1946 seçiminin arifesinde üç kardeşiyle hapse atıldığını anlattı; Afyon'da kendi kazandığı seçimi de meşru saymadığını söyledi. (“Azdır” sesleri.)" + S +
+       "Bir mebus yerinden, bunu herkesin söylediğini belirtti; Başkan ona da ceza verebileceğini hatırlattı." + PR +
+       "Bunlar mebusun kendi anlatımıdır. Gerçekte üç birleşim çıkarıldı. Senin grubun ne diyecek?",
+       [("Ceza verilsin.", pp(5) + kurum(-1), 5), ("Kınama yeter.", "", 6), ("Anlattığı seçim şikâyeti soruşturulsun.", kurum(2) + pp(-10), 4)],
+       "Dönem 8, cilt 14, 19. birleşim, 15 Aralık 1948, s. 3-5.", False)
+
+meclis(6614, "Kürsüde Mal Beyanı", "1948.12.29", "1949.3.1", CHP,
+       zabit(8, 14, 25, "29 Aralık 1948") + PR +
+       "Rasih Kaplan (Antalya): iki gazete apartmanları ve portakal bahçeleri olduğunu yazmıştı. Kürsüden malını saydı: Akseki'de babadan kalma yarım ev, otuz dönüm toprak, Antalya'da boş bir arsa, dört Merkez Bankası hissesi." + S +
+       "Emin Sazak (Eskişehir), çiftlik sahibi: “30 000 dönümle değişelim.” (Gülüşmeler.)" + S +
+       "Hükümetin aynı gün verdiği bilgi: mal beyanı kanunundan 143 kişi çağrıldı, 66'sı mahkemeye gitti, 2'si mahkûm oldu." + PR +
+       "Mal beyanı kimden istenecek?",
+       [("Bütün mebuslar beyan versin.", kurum(2) + pp(-10), 5), ("Yalnız şikâyet edilen versin.", "", 7), ("Gazete dava edilsin.", kurum(-1), 3)],
+       "Dönem 8, cilt 14, 25. birleşim, 29 Aralık 1948, s. 11-13.")
+
+meclis(6615, "Din Dersi Ne Zaman?", "1949.1.3", "1949.3.5", CHP,
+       zabit(8, 15, 26, "3 Ocak 1949") + " Soru." + PR +
+       "İbrahim Arvas (Van, Halk Partisi): parti kurultayı ve komisyon din dersine karar vereli on ay olduğunu, derslerin başlamadığını söyledi. İmam hatip kurslarını ve ilahiyat fakültesini sordu. Kendi partisinin Millî Eğitim Bakanı'na yüklendi; Başbakan'dan başka bir bakan istedi. (Sağdan bravo sesleri, gülüşmeler.)" + PR +
+       "Derslerin takvimi ne olacak?",
+       [("Dersler şubatta başlasın.", pp(10) + kurum(-1), 6), ("Önce kitap ve öğretmen hazır olsun.", "", 6), ("Okulda değil, kursta olsun.", kurum(1) + pp(-5), 4)],
+       "Dönem 8, cilt 15, 26. birleşim, 3 Ocak 1949, s. 8-12.", False)
