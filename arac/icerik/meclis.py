@@ -473,3 +473,119 @@ meclis(6633, "Muhtar ve Bucak Müdürü", "1949.1.26", "1949.3.28", DPM,
        "Bu iş nerede bitecek?",
        [("Müdür mahkemeye verilsin.", kurum(1) + pp(-5), 6), ("Başka yere gitmesi yeter.", "", 5), ("Köy bütçesine bucak karışmasın.", kurum(2) + pp(-10), 4)],
        "Dönem 8, cilt 15, 37. birleşim, 26 Ocak 1949, s. 10-12.", False)
+
+
+# ---- Dördüncü parti: Osman Bölükbaşı, Temmuz 1950 - Mayıs 1952 (T50, T51, T52). Hepsi seçimle gelmiş Demokrat Parti hükümetini varsayar (DPH).
+# Bölükbaşı'na tırnak içinde yalnız bulgunun "alinti" alanındaki sözler yazıldı; bağlamı bulguda belli olmayan söz "Aynı konuşmadan" diye verildi.
+# Halk Partisi'nin iktidarda kaldığı oyun için çevrilmiş sürüm yazılmadı: gerçek kişiye söylemediği soruyu sordurmak olurdu.
+from icerik.temel import NU_, _NKOM
+DPH = "has_government = democratic\n" + _b("t45_bayar_secildi") + NU_ + CUNTASIZ
+def KL(s, n): return f"check_variable = {{ var = t45_kl_{s} value = {n} compare = equals }}\n"
+MEND = DPH + KL("bas", 5)
+
+meclis(6634, "Af Kimleri Kapsasın?", "1950.7.13", "1950.9.15", DPH,
+       zabit(9, 1, 22, "13 Temmuz 1950") + " Af Kanunu tasarısı." + PR +
+       "Tasarı: 1946 seçim suçlarını da siliyor." + S +
+       "Osman Bölükbaşı (Kırşehir) ve Kemal Türkoğlu (Mardin): oy çalanların, işkence yapanların ve Doğu'da sivil öldürenlerin af dışında kalmasını istedi. Bölükbaşı Özalp'ı ve Dersim'i andı. “Bir kızın, bir vatandaşın ırzına tecavüz edeni affetmezken bir milletin ırzı olan reyine tecavüz eden günahkârları nasıl af yoluna gidebiliriz?” (Bravo sesleri; sonra “sadede gel”, sıra kapaklarına vurmalar.)" + S +
+       "Komisyon: zamanaşımının geri döndürülemeyeceğini, kasten öldürmenin zaten af dışında olduğunu söyledi." + S +
+       "Devlet Bakanı: affın kendisinin ders olacağını savundu." + PR +
+       "Gerçekte önerge reddedildi. Af neyi kapsayacak?",
+       [("Sünger çekilsin, huzur gelsin.", pp(5) + kurum(-1), 6), ("Oy hırsızı af dışında kalsın.", kurum(2) + pp(-10), 5), ("Doğu'daki ölümler için de dosya açılsın.", kurum(2) + subay(-1) + pp(-15), 3)],
+       "Dönem 9, cilt 1, 22. birleşim, 13 Temmuz 1950, s. 14-17, 53-61.")
+
+meclis(6635, "Asker Giderken Meclis", "1950.12.11", "1951.2.10", DPH + _b("t45_korede") + _nb("t45_kore_meclis"),
+       zabit(9, 3, 17, "11 Aralık 1950") + " Gensoru." + PR +
+       "Konu: Kore'ye tugay gönderme kararı Meclis'e sorulmadan alındı. Osman Bölükbaşı ve Kemal Türkoğlu gensoru verdi. İstedikleri birliğin geri çağrılması değil; kararın Anayasa'nın 26. maddesine aykırı alındığını söylüyorlar." + S +
+       "Bölükbaşı: “Haymana'da top sesleri gürlerken Mecliste herşey açık konuşuluyordu. İşte milleti zafere ulaştıran bu haleti ruhiyedir.”" + S +
+       "Başbakan: bunun harp değil, Birleşmiş Milletler adına bir tedip harekâtı olduğunu savundu." + S +
+       "Oturumda: şehitler için üç dakika saygı duruşu. Görüşme gece 23.50'de bitti." + PR +
+       "Gerçekte hükümetin açıklaması 311 oyla onaylandı; 39 ret, 1 çekimser. Bundan sonrası için usul ne olacak?",
+       [("Yetki hükümettedir.", pp(5) + kurum(-1), 6), ("Bundan sonra önce Meclis'e sorulsun.", kurum(2) + pp(-10), 5), ("Kapalı oturumda anlatılsın.", kurum(1), 5)],
+       "Dönem 9, cilt 3, 17. birleşim, 11 Aralık 1950, s. 9-71.")
+
+meclis(6636, "Rozet ve Kuzu Postu", "1951.2.21", "1951.4.1", DPH,
+       zabit(9, 5, 47, "21 Şubat 1951") + " Bütçe." + PR +
+       "Osman Bölükbaşı (Kırşehir): üç partiye birden çattı. Hırsızın her partide çıkabileceğini, iktidarın hep geriye bakarak kendini aklayamayacağını söyledi. “Rozette bir keramet görmek, dünkü kurdu kuzu postuna büründü diye kuzu kabul etmekte memleket menfaatine bir isabet görmiyen arkadaşınızım.” (Gülüşmeler; iki yandan bravo.)" + S +
+       "İsteği: mebuslar, başbakanlar ve cumhurbaşkanları mal beyanı versin." + S +
+       "Aynı konuşmada: hükümet Türkiye'nin güvenliğini bir anlaşmayla sağlarsa ilk tebrik edenin kendisi olacağını söyledi." + PR +
+       "Mal beyanı kimden istenecek?",
+       [("Herkes versin.", kurum(2) + pp(-10), 5), ("Yalnız eski iktidar hesap versin.", pp(5) + kurum(-1), 5), ("Konu kapansın.", "", 5)],
+       "Dönem 9, cilt 5, 47. birleşim, 21 Şubat 1951, s. 41-44.")
+
+meclis(6637, "Kaplumbağanın Sırtındaki Kanunlar", "1951.4.2", "1951.6.1", MEND,
+       zabit(9, 6, 59, "2 Nisan 1951") + " Hükümet programı, güven oyu." + PR +
+       "Osman Bölükbaşı (Kırşehir): “On aydan beri antidemokratik kanunlar, bir kaplumbağanın sırtında, bir türlü Meclise ulaşamamış bulunuyorlar.”" + S +
+       "Başbakan Menderes, yerinden: Şunları sen teklif etsene, Bölükbaşı." + S +
+       "Bölükbaşı: “Emir buyuruyorlar diyemiyeceğim, çünkü demokrasi vardır.” (Gülüşmeler.)" + S +
+       "Sıraladıkları: radyo parti organı gibi kullanılıyor. Valiyi her memurun amiri yapan İller Kanunu'na dokunulmadı. Partisi devlet törenlerinden yalnız at yarışlarına çağrılıyor." + PR +
+       "Söz verilen kanunlar ne zaman gelecek?",
+       [("Bu yıl getirilsin.", kurum(2) + pp(-15), 5), ("Bölükbaşı teklif etsin, görüşülür.", "", 5), ("Önce iktisat, sonra hürriyet.", pp(5) + kurum(-1), 6)],
+       "Dönem 9, cilt 6, 59. birleşim, 2 Nisan 1951, s. 30-37.")
+
+meclis(6638, "Diyanet Kimin Emrinde?", "1951.4.5", "1951.6.10", DPH,
+       zabit(9, 6, 59, "2 Nisan 1951") + " Hükümet programı." + PR +
+       "Millet Partisi adına Osman Bölükbaşı: din işlerinin devletten ayrılıp bir cemaat teşkilatına, vakıfların da bu teşkilata verilmesini istedi. Gerekçesi: Diyanet hükümete bağlı kaldıkça her iktidar onu kullanır." + S +
+       "İktidar sıraları: Müslümanların azınlık değil, asıl unsur olduğunu; böyle bir düzenin onlara uymayacağını söyledi. (“Propaganda yapıyorsun”, “Dini siyasete âlet etme” sesleri.)" + PR +
+       "Diyanet nerede duracak?",
+       [("Devlette kalsın.", "", 7), ("Cemaat teşkilatına devredilsin.", kurum(-1) + pp(5), 3), ("Özerk olsun.", kurum(2) + pp(-10), 4)],
+       "Dönem 9, cilt 6, 59. birleşim, 2 Nisan 1951, s. 31-33.", False)
+
+meclis(6639, "Lastikli Sözler", "1951.11.21", "1952.1.20", DPH + _NKOM,
+       zabit(9, 10, 9, "21 Kasım 1951") + " Ceza Kanunu, 141 ve 142. maddeler." + PR +
+       "Tasarı: iki maddenin cezaları ağırlaşıyor." + S +
+       "Osman Bölükbaşı (Kırşehir): “millî hisleri zayıflatmak” gibi lastikli sözlerin yarın herkese uygulanacağını söyledi. Yargılamanın askerî mahkemeye verilmemesini istedi. Komünizmle dinî propagandanın yan yana konmasına karşı çıktı." + S +
+       "Murad Âli Ülgen (Konya), yerinden: Türk milletini tatmin eder." + S +
+       "Bölükbaşı: “Sende mi Brütüs?...” Ülgen sözü hakaret sandı, iade etti. (Gülüşmeler, sağdan alkışlar.)" + PR +
+       "Maddeler nasıl geçecek?",
+       [("Olduğu gibi geçsin.", kurum(-2) + pp(5), 6), ("Tarif daralsın, sivil mahkeme baksın.", kurum(2) + pp(-10), 5), ("Tasarı geri çekilsin.", kurum(1) + pp(-15), 3)],
+       "Dönem 9, cilt 10, 9. birleşim, 21 Kasım 1951, s. 39-47. Aynı metin 26 Kasım tutanağında da basılıdır.")
+
+meclis(6640, "Londra Radyosunda Şikâyet", "1952.1.11", "1952.3.10", DPH,
+       zabit(9, 12, 25, "11 Ocak 1952") + " Soru." + PR +
+       "Konu: Halk Partisi Genel Sekreteri Kasım Gülek'in Londra radyosundaki sözleri. Dışarıya jurnal mi, serbest söz mü? Savcılık inceleme açtı." + S +
+       "Bahadır Dülger (Erzurum), kendini tanıtırken: “ihtiyar arkadaşlarımın çocuğunun çocuğu sayılacak yaşta bulunan bir arkadaşınızım.” (Gülüşmeler.)" + S +
+       "Halk Partililer: Dışişleri Bakanı Köprülü'nün de muhalefetteyken Amerikan basınına benzer şeyler söylediğini hatırlattı." + S +
+       "Köprülü: onun mülakat olmadığını, 1946'da yalanladığını söyledi; tek parti günlerindeki suskunluğu hatırlattı. “Muhalefet partisi” derken başlıca Halk Partisi'ni kastettiğini ekleyince Bölükbaşı, yerinden: Hayrını gör!" + PR +
+       "Gülek'in sözleri için ne yapılacak?",
+       [("Savcı baksın.", kurum(-1) + pp(5), 5), ("Söz hürriyetidir, geçilsin.", kurum(1), 6), ("Muhalefete içeride radyo saati verilsin.", kurum(2) + pp(-10), 4)],
+       "Dönem 9, cilt 12, 25. birleşim, 11 Ocak 1952, s. 5-17.")
+
+meclis(6641, "Er Meydanı", "1952.5.9", "1952.7.1", DPH, 
+       zabit(9, 15, 70, "9 Mayıs 1952") + PR +
+       "Sebep: Başbakan Yardımcısı Samet Ağaoğlu, muhalefetin bazı çevrelerini komünist tahrikine karışmakla suçlamıştı. Osman Bölükbaşı isim istedi; açıklamazsa müfteri olacağını söyledi." + S +
+       "Saatler sürdü; sıra kapakları vuruldu. Bölükbaşı iki ihtar aldı. “Kesemezsiniz Reis Bey, keserseniz demokrasiyi kesmiş olursunuz.”" + S +
+       "Üçüncü ihtarda Başkan, o gün için konuşma yasağını oya koydu. Bölükbaşı, oylar sayılmadan: Etmez, onlar da etmez." + S +
+       "Gerçekte çoğunluğu iktidar partisinden olan salon yasağı reddetti. Bölükbaşı: Bravo, sağ olun. Sonra: “Gördünüz mü, er meydanı idi Meclis, er meydanı idi, ah!..”" + PR +
+       "Suçlamanın adı hiç konmadı. Senin grubun oyunu nasıl verecek?",
+       [("Konuşsun.", kurum(2), 7), ("Kürsüden men edilsin.", kurum(-2) + pp(5), 3), ("Önce suçlamanın delili ortaya konsun.", kurum(1) + pp(-10), 5)],
+       "Dönem 9, cilt 15, 70. birleşim, 9 Mayıs 1952, s. 23-49.", True, 90)
+
+meclis(6642, "Kanun mu, Vali mi?", "1952.5.12", "1952.7.15", DPH,
+       zabit(9, 15, 70, "9 Mayıs 1952") + PR +
+       "Tartışmanın kökü: İstanbul Tekstil Sendikası işçilerinin miting isteği reddedildi." + S +
+       "Kanun: vali izin vermez, yalnız bildirimi alır. Bildirim alınmazsa tutulan zabıtla toplanılabilir." + S +
+       "Osman Bölükbaşı: 1947'de Gaziantep valisinin, yürürlükten kalkmış bir kanuna dayanarak Demokrat Parti'ye izin vermediğini anlattı; o gün bugünkü iktidarın aynı maddeye sarıldığını hatırlattı." + S +
+       "Başbakan Yardımcısı: sınıf kavgası çıkacaksa, kanun yetmese bile hükümetin önce engelleyip sonra Meclis'e geleceğini söyledi. (Soldan alkışlar.)" + PR +
+       "Vali hikâyesi Bölükbaşı'nın aktarımıdır. Miting için kural ne olacak?",
+       [("Bildirim yeter, vali karışmaz.", kurum(2) + pp(-10), 5), ("Vali izin versin.", kurum(-2) + pp(5), 5), ("İşçi mitingi ayrı kurala bağlansın.", kurum(-1), 5)],
+       "Dönem 9, cilt 15, 70. birleşim, 9 Mayıs 1952, s. 24-34, 39-46.", False)
+
+meclis(6643, "Meydanın Zabıtları", "1952.5.20", "1952.8.1", DPH,
+       zabit(9, 15, 70, "9 Mayıs 1952") + PR +
+       "Başbakan Yardımcısı: muhalefet mitinglerinde söylenenlerin zabıtlarının elinde olduğunu söyledi." + S +
+       "Osman Bölükbaşı: bunun jurnal tutmak olduğunu söyledi." + S +
+       "Başbakan: söylenenleri tespit etmenin hükümetin görevi olduğunu savundu." + S +
+       "Hatırlatılan: bugünkü iktidar bir yıl önce aynı usulü eski devir için ayıplamıştı. Radyo bakanın suçlamasını yayıyor, cevabını vermiyor. Meclis'te ise konuşmaları kaydeden bir diktafon var; Bölükbaşı onu şahit gösterdi. (Gürültüler.)" + PR +
+       "Zabıtlar ne olacak?",
+       [("Yakılsın.", kurum(2) + pp(-10), 4), ("Tutulmaya devam edilsin.", kurum(-2) + pp(5), 6), ("Radyoda cevap hakkı verilsin.", kurum(1) + pp(-5), 5)],
+       "Dönem 9, cilt 15, 70. birleşim, 9 Mayıs 1952, s. 33-43.", False)
+
+meclis(6644, "İlan Listesi", "1952.5.30", "1952.7.30", MEND,
+       zabit(9, 15, 78, "30 Mayıs 1952") + " Soruşturma önergesi." + PR +
+       "Ferid Melen (Van) ve iki arkadaşı: resmî ilan dağıtımı yüzünden Başbakan Yardımcısı hakkında soruşturma istedi." + S +
+       "Osman Bölükbaşı: iki ay uğraşıp aldığı hükümet listesini okudu. (“Oku oku” sesleri.) Ağustos 1951-Ocak 1952, lira: Zafer 276.901. Milliyet 128.709. Son Posta 119.743. Ulus 69.347. Cumhuriyet 43.233. Hürriyet 41.340. Vatan 37.429. Millet Partisi'ni tutan Kudret'in payı ekimde sıfır." + S +
+       "Aynı konuşmadan: “Menderes'in gönlündeki muhabbet baremi derhal düşüyor.”" + S +
+       "Samet Ağaoğlu: kanunun takdir yetkisi verdiğini, eskiden Ulus'un kayırıldığını söyledi." + PR +
+       "Gerçekte soruşturma isteği reddedildi. Resmî ilan nasıl dağıtılacak?",
+       [("Tiraja göre.", kurum(2) + pp(-10), 5), ("Takdir hükümettedir.", pp(5) + kurum(-1), 6), ("Küçük gazeteye açık destek kurulsun.", kurum(1) + borc(1), 4)],
+       "Dönem 9, cilt 15, 78. birleşim, 30 Mayıs 1952, s. 20-28.")

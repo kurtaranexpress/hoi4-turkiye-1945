@@ -5027,4 +5027,64 @@ t45_gazete_bas = {
 		set_variable = { t45_ms1 = 252 }
 		set_variable = { t45_mg1 = 0 }
 	}
+	if = {
+		limit = {
+			date > 1950.12.11
+			date < 1951.3.1
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ms_ay }
+			NOT = { has_country_flag = t45_ms_g253 }
+		}
+		set_country_flag = t45_ms_g253
+		set_country_flag = { flag = t45_ms_ay days = 12 value = 1 }
+		set_variable = { t45_ms3 = t45_ms2 }
+		set_variable = { t45_mg3 = t45_mg2 }
+		set_variable = { t45_ms2 = t45_ms1 }
+		set_variable = { t45_mg2 = t45_mg1 }
+		set_variable = { t45_ms1 = 253 }
+		set_variable = { t45_mg1 = 0 }
+	}
+	if = {
+		limit = {
+			date > 1952.5.9
+			date < 1952.7.10
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ms_ay }
+			NOT = { has_country_flag = t45_ms_g254 }
+		}
+		set_country_flag = t45_ms_g254
+		set_country_flag = { flag = t45_ms_ay days = 12 value = 1 }
+		set_variable = { t45_ms3 = t45_ms2 }
+		set_variable = { t45_mg3 = t45_mg2 }
+		set_variable = { t45_ms2 = t45_ms1 }
+		set_variable = { t45_mg2 = t45_mg1 }
+		set_variable = { t45_ms1 = 254 }
+		set_variable = { t45_mg1 = 0 }
+	}
+	if = {
+		limit = {
+			date > 1952.5.30
+			date < 1952.8.1
+			has_government = democratic
+			has_country_flag = t45_bayar_secildi
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ms_ay }
+			NOT = { has_country_flag = t45_ms_g255 }
+		}
+		set_country_flag = t45_ms_g255
+		set_country_flag = { flag = t45_ms_ay days = 12 value = 1 }
+		set_variable = { t45_ms3 = t45_ms2 }
+		set_variable = { t45_mg3 = t45_mg2 }
+		set_variable = { t45_ms2 = t45_ms1 }
+		set_variable = { t45_mg2 = t45_mg1 }
+		set_variable = { t45_ms1 = 255 }
+		set_variable = { t45_mg1 = 0 }
+	}
 }
