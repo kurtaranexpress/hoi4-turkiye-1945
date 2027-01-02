@@ -155,6 +155,7 @@ def ana_oyun():
 
 EKRAN = {
     "KUR_neutrality": "Mahabad Cumhuriyeti", "KUR_neutrality_DEF": "Mahabad Cumhuriyeti", "KUR_neutrality_ADJ": "Mahabad",
+    "AZR_communism": "Azerbaycan Millî Hükûmeti (Tebriz)", "AZR_communism_DEF": "Tebriz'deki Azerbaycan Millî Hükûmeti", "AZR_communism_ADJ": "Tebriz",
     "CATEGORY_COLLAPSE_DESC": "Kapatmak için §Gtıkla§!", "CATEGORY_EXPAND_DESC": "Açmak için §Gtıkla§!",
     "DECISION_KEEP_NOTIFIED": "§HHaber ver§!\\n\\nBu karar alınabilir olunca haber §Rgelmesin§! diye §Gtıkla§!.\\n", "DECISION_NOT_KEEP_NOTIFIED": "§HHaber ver§!\\n\\nBu karar alınabilir olunca haber §Ggelsin§! diye §Gtıkla§!.\\n",
     "TAKE_DECISION_HEADER": "§HKararı al§!\\n\\n", "DECISION_COST_DESC": "Bedeli: £pol_power $VAL|H0$ siyasi güç", "DECISION_COST_NOT_ENOUGH": "Bedeli: £pol_power $VAL|HR0$ siyasi güç", "ON_MAP_DECISION_NAME_DEFAULT": "Haritadaki kararları göster.",

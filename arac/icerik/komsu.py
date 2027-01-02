@@ -21,7 +21,7 @@ KOM = {  # etiket: (ülke, ad, tamlayan, başlangıç, sebepler)
  "irq": ("IRQ", "Irak", "Irak'ın", 50, [
    (_b("t45_irak_antlasmasi"), 16, "1946 antlaşması"), (od("musul_dosyasi"), -38, "Musul Dosyası"), (od("misaki_milli"), -12, "Çekmeceden çıkan harita"), (od("turk_birligi_daveti"), -16, "Kerkük'e yayın"), (od("sadabat_ruhu"), 8, "Sadabat"), (od("arap_baskentleri"), 8, "Buyurmadan yapılan ziyaret")]),
  "per": ("PER", "İran", "İran'ın", 50, [
-   (_b("t45_iran_destek"), 14, "Azerbaycan bunalımında verilen destek"), (_b("t45_musaddik_dost"), 10, "Musaddık'a uzanan el"), (od("sadabat_ruhu"), 12, "Sadabat"), (od("turk_birligi_daveti"), -24, "Tebriz'e yayın"), (od("tebriz_musul"), -30, "Tebriz hesabı")]),
+   (_b("t45_iran_destek"), 14, "Azerbaycan bunalımında verilen destek"), (_b("t45_musaddik_dost"), 10, "Musaddık'a uzanan el"), (od("sadabat_ruhu"), 12, "Sadabat"), (od("turk_birligi_daveti"), -24, "Tebriz'e yayın"), (od("tebriz_musul"), -30, "Tebriz hesabı"), (_b("t45_hat_duyuldu") + "has_global_flag = t45_iran_bunalimi\n", -20, "Tebriz'le gizli hat"), (_b("t45_tebriz_yasiyor") + "country_exists = AZR\n", -26, "Tebriz'i ayakta tutan el"), (_b("t45_hat_kapandi"), 6, "Kapatılan Tebriz hattı")]),
  "yug": ("YUG", "Yugoslavya", "Yugoslavya'nın", 36, [
    (od("belgrada_mektup"), 16, "Belgrad'a yazılan mektup"), (_b("t45_balkan_pakti"), 20, "Balkan antlaşması"), (od("istanbul_konferansi"), 12, "Blokların dışındaki masa"), (od("turk_birligi_daveti"), -12, "Komşulara yayın"), (od("bogaz_ussu"), -14, "Boğaz'daki Sovyet üssü")]),
 }
