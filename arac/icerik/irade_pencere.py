@@ -7,7 +7,8 @@ from icerik.temel import _b, _nb
 from icerik.dert import vu, va
 from icerik.cubuk import blok, dugme, resim, metin, pencere, yer, SEN
 from icerik.arayuz import SEKME_YER, X0
-from icerik.irade import V, AK, A_, SOZ, SEB, DUGME, SL, METIN, es, secim, GECTI
+from icerik.irade import V, AK, A_, SOZ, SEB, DUGME, SL, METIN, es, secim, GECTI, bitir
+from icerik.sahip import SATIR, GORUNUR
 from irade_ciz import PW, PH, Y_AK, SAT, Y_DOSYA, Y_DUGME, X_SOZ, SOZ_EN, DUG_EN, DUG_BOY, DUG_ARA, ET_EN, ET_BOY, KISI, HEDEF
 
 L = lambda k, m: loc("t45_ir_p_" + k, m)
@@ -29,14 +30,20 @@ SOZD = secim("Itibar", [(vu(V + "itibar", 70), L("i4", "Sözün: §Gsenet sayıl
 HAK = secim("Hak", [(va(V + "asama", 3), L("m1", f"Müdahale: [?{V}hamle|0] / 4")), (es("asama", 3), L("m2", f"Sahada müdahale: [?{V}shamle|0] / 4"))])
 ic += metin("t45_ir_kapsam_y", KAPSAM, 30, Y_DOSYA + 26, 740, "left", "t45_m16") + metin("t45_ir_tahmin_y", TAH, 30, Y_DOSYA + 48, 520, "left", "t45_m16") + metin("t45_ir_hak_y", HAK, 560, Y_DOSYA + 48, 210, "right", "t45_s16")
 ic += metin("t45_ir_haber_y", HAB, 30, Y_DOSYA + 70, 420, "left", "t45_m16") + metin("t45_ir_itibar_y", SOZD, 440, Y_DOSYA + 70, 330, "right", "t45_g16")
+bitir()
 YERI = {"taviz": 0, "para": 1, "disiplin": 2, "gundem": 2, "komisyon": 3, "kredi": 0, "heyet": 1, "teftis": 2, "tahvil": 3}
 KAP = f"clr_country_flag = {V}acik\n"
 etk, tet = blok("t45_ir_kapat_click", KAP), ""
 for a, (ad, gor, kos, _, ip) in DUGME.items():
-    x = 30 + YERI[a] * (DUG_EN + DUG_ARA)
-    ic += dugme("t45_ir_dg_" + a, "GFX_t45_irade_dugme", x, Y_DUGME, L("ip_" + a, f"§Y{ad}§!\\n\\n{ip}")) + metin("t45_ir_dy_" + a, L("dg_" + a, ad), x, Y_DUGME + 8, DUG_EN, "center", "t45_m16")
+    x, y = (X_SOZ + SOZ_EN - DUG_EN, Y_AK + SAT * 6 - DUG_BOY - 2) if a == "masa" else (30 + YERI[a] * (DUG_EN + DUG_ARA), Y_DUGME)
+    ic += dugme("t45_ir_dg_" + a, "GFX_t45_irade_dugme", x, y, L("ip_" + a, f"§Y{ad}§!\\n\\n{ip}")) + metin("t45_ir_dy_" + a, L("dg_" + a, ad), x, y + 8, DUG_EN, "center", "t45_m16")
     etk += blok(f"t45_ir_dg_{a}_click", KAP + blok("hidden_effect", f"{V}bas_{a} = yes"))
     tet += blok(f"t45_ir_dg_{a}_visible", gor) + blok(f"t45_ir_dy_{a}_visible", gor) + blok(f"t45_ir_dg_{a}_click_enabled", f"{V}dg_{a} = yes")
+# Toprak sahiplerinin süren karşılığı: söz defterinin altı
+karsi = "".join(secim(f"Kars{i}", [(k, L(f"kars{i}{j}", m + "\\n")) for j, (k, m) in enumerate(s)]) for i, s in enumerate(SATIR))
+Y_KAR = Y_AK + SAT * 3 + 2
+ic += metin("t45_ir_kars_ad", L("kars_ad", "Toprak sahiplerinin karşılığı"), X_SOZ, Y_KAR, SOZ_EN, "left", "t45_m18") + metin("t45_ir_kars", karsi, X_SOZ, Y_KAR + 20, SOZ_EN, "left", "t45_m16").replace("maxHeight = 22", "maxHeight = 84")
+tet += blok("t45_ir_kars_ad_visible", GORUNUR) + blok("t45_ir_kars_visible", GORUNUR)
 # Söz satırları
 R_SOZ = lambda f: secim(f, [(f"check_variable = {{ t45_irs = {i} }}\n", k) for i, k in ((i, {"SozAd": f"t45_ir_soz_{i}", "SozKim": L("ad_" + SOZ[i][0], AK[SOZ[i][0]][0])}[f]) for i in SOZ)])
 R_SOZ("SozAd"), R_SOZ("SozKim")

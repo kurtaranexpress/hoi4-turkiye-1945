@@ -113,48 +113,136 @@ t45_ir_gor = {
 	if = {
 		limit = {
 			check_variable = { var = t45_ir_z1 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
 		}
 		add_to_array = { t45_ir_sozler = 1 }
 	}
 	if = {
 		limit = {
 			check_variable = { var = t45_ir_z2 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
 		}
 		add_to_array = { t45_ir_sozler = 2 }
 	}
 	if = {
 		limit = {
 			check_variable = { var = t45_ir_z3 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
 		}
 		add_to_array = { t45_ir_sozler = 3 }
 	}
 	if = {
 		limit = {
 			check_variable = { var = t45_ir_z4 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
 		}
 		add_to_array = { t45_ir_sozler = 4 }
 	}
 	if = {
 		limit = {
 			check_variable = { var = t45_ir_z5 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
 		}
 		add_to_array = { t45_ir_sozler = 5 }
 	}
 	if = {
 		limit = {
 			check_variable = { var = t45_ir_z6 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
 		}
 		add_to_array = { t45_ir_sozler = 6 }
 	}
 	if = {
 		limit = {
 			check_variable = { var = t45_ir_z7 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
 		}
 		add_to_array = { t45_ir_sozler = 7 }
 	}
 	if = {
 		limit = {
 			check_variable = { var = t45_ir_z8 value = 1 compare = greater_than_or_equals }
+			OR = {
+				NOT = {
+					OR = {
+						has_country_flag = t45_ir_k_ambar
+						has_country_flag = t45_ir_k_tahliye
+						has_country_flag = t45_ir_k_istifa
+						has_country_flag = t45_ir_k_dava
+					}
+				}
+				check_variable = { t45_ir_sozler^num < 3 }
+			}
 		}
 		add_to_array = { t45_ir_sozler = 8 }
 	}
@@ -308,6 +396,8 @@ t45_ir_kur = {
 	set_variable = { t45_ir_yer = 0 }
 	set_variable = { t45_ir_defter = 0 }
 	set_variable = { t45_ir_devir = 0 }
+	set_variable = { t45_ir_ofke = 0 }
+	set_variable = { t45_ir_masa = 0 }
 	set_variable = { t45_ir_yok = 0 }
 	set_variable = { t45_ir_disiplin = 0 }
 	set_variable = { t45_ir_ay = 30 }
@@ -894,6 +984,7 @@ t45_ir_saha_ay = {
 		}
 		set_country_flag = t45_ir_tapu
 	}
+	t45_ir_karsilik = yes
 	t45_dp_hesap = yes
 }
 t45_ir_sira_gel = {
@@ -1160,6 +1251,7 @@ t45_ir_gun_ = {
 			date > 1947.5.31
 		}
 		set_variable = { t45_ir_asama = 4 }
+		t45_ir_karsilik_bitir = yes
 		hidden_effect = {
 			if = {
 				limit = { check_variable = { t45_is1 = 1000 } }
@@ -1638,4 +1730,8 @@ t45_ir_bas_tahvil = {
 		t45_gecim_yansit = yes
 	}
 	t45_ir_tahvil_ver = yes
+}
+t45_ir_bas_masa = {
+	set_variable = { t45_ir_masa = 90 }
+	country_event = { id = t45.7065 }
 }

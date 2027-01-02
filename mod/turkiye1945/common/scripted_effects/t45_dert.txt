@@ -110,6 +110,19 @@ t45_dp_hesap = {
 	}
 	if = {
 		limit = {
+			has_country_flag = t45_ir_k_istifa
+			NOT = { has_country_flag = t45_ir_koylu_baskan }
+		}
+		add_to_variable = { var = t45_dpguc value = 9 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_koylu_baskan
+		}
+		add_to_variable = { var = t45_dpguc value = 3 }
+	}
+	if = {
+		limit = {
 			has_country_flag = t45_ir_gecti
 			date > 1946.6.1
 			check_variable = { var = t45_ir_yer value = 12 compare = less_than }

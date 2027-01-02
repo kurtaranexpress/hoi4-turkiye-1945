@@ -46,3 +46,12 @@ t45_ir_dg_tahvil = {
 	check_variable = { var = t45_ir_shamle value = 4 compare = less_than }
 	NOT = { has_country_flag = t45_ir_tahvil }
 }
+t45_ir_dg_masa = {
+	check_variable = { t45_ir_asama = 3 }
+	OR = {
+		has_country_flag = t45_ir_k_ambar
+		has_country_flag = t45_ir_k_tahliye
+		has_country_flag = t45_ir_k_dava
+	}
+	check_variable = { var = t45_ir_masa value = 1 compare = less_than }
+}

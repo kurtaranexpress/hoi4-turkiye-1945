@@ -1,0 +1,139 @@
+t45_ir_karsilik = {
+	clr_country_flag = t45_ir_k_ay
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					has_country_flag = t45_ir_17
+				}
+				AND = {
+					check_variable = { var = t45_ir_yer value = 12 compare = greater_than_or_equals }
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_s_aga value = -20 compare = less_than }
+			}
+			add_to_variable = { var = t45_ir_ofke value = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_s_aga value = -50 compare = less_than }
+			}
+			add_to_variable = { var = t45_ir_ofke value = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = t45_ir_s_aga value = -80 compare = less_than }
+			}
+			add_to_variable = { var = t45_ir_ofke value = 1 }
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_s_aga value = 0 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_ir_ofke value = -2 }
+	}
+	clamp_variable = { var = t45_ir_ofke min = 0 max = 40 }
+	if = {
+		limit = {
+			has_country_flag = t45_ir_k_ambar
+		}
+		custom_effect_tooltip = t45_gecim_p1_tt
+		hidden_effect = {
+			add_to_variable = { var = t45_hard value = 1 }
+			clamp_variable = { var = t45_hard min = 0 max = 100 }
+			t45_gecim_yansit = yes
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_k_tahliye
+		}
+		add_to_variable = { var = t45_ir_yer value = -4 }
+		add_to_variable = { var = t45_ir_defter value = -1 }
+		clamp_variable = { var = t45_ir_yer min = 0 max = 100 }
+		add_to_variable = { var = t45_ir_s_koy value = -4 }
+		clamp_variable = { var = t45_ir_s_koy min = -100 max = 100 }
+		set_variable = { t45_ir_n_koy = 28 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_ir_k_dava
+		}
+		add_to_variable = { var = t45_ir_yer value = -1 }
+		clamp_variable = { var = t45_ir_yer min = 0 max = 100 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = t45_ir_k_ambar
+				has_country_flag = t45_ir_k_tahliye
+				has_country_flag = t45_ir_k_dava
+			}
+			check_variable = { var = t45_ir_s_aga value = 10 compare = greater_than_or_equals }
+		}
+		clr_country_flag = t45_ir_k_ambar
+		if = { limit = { has_idea = t45_ir_ambar } remove_ideas = t45_ir_ambar }
+		clr_country_flag = t45_ir_k_tahliye
+		clr_country_flag = t45_ir_k_dava
+		set_variable = { t45_ir_ofke = 0 }
+		country_event = { id = t45.7064 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_ofke value = 4 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_ir_o7060 }
+			NOT = { has_country_flag = t45_ir_k_ay }
+		}
+		set_country_flag = t45_ir_o7060
+		set_country_flag = t45_ir_k_ay
+		country_event = { id = t45.7060 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_ofke value = 9 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_ir_o7061 }
+			NOT = { has_country_flag = t45_ir_k_ay }
+		}
+		set_country_flag = t45_ir_o7061
+		set_country_flag = t45_ir_k_ay
+		country_event = { id = t45.7061 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_ofke value = 14 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_ir_o7062 }
+			NOT = { has_country_flag = t45_ir_k_ay }
+			has_country_flag = t45_dp_kuruldu
+			NOT = { has_country_flag = t45_dp_yasak }
+		}
+		set_country_flag = t45_ir_o7062
+		set_country_flag = t45_ir_k_ay
+		country_event = { id = t45.7062 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_ofke value = 19 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_ir_o7063 }
+			NOT = { has_country_flag = t45_ir_k_ay }
+		}
+		set_country_flag = t45_ir_o7063
+		set_country_flag = t45_ir_k_ay
+		country_event = { id = t45.7063 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = t45_ir_masa value = 1 compare = greater_than_or_equals }
+		}
+		add_to_variable = { var = t45_ir_masa value = -30 }
+	}
+}
+t45_ir_karsilik_bitir = {
+	clr_country_flag = t45_ir_k_ambar
+	if = { limit = { has_idea = t45_ir_ambar } remove_ideas = t45_ir_ambar }
+	clr_country_flag = t45_ir_k_tahliye
+	clr_country_flag = t45_ir_k_dava
+}
