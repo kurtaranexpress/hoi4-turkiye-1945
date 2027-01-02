@@ -54739,68 +54739,70 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2800 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2801 }
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2801 }
 
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2802 }
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2802 }
 
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2803 }
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2803 }
 
-						}
-					}
-				}
-				random_list = {
-					30 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2801
 							}
 						}
-						set_country_flag = t45_sn_2801
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2801 }
 					}
-					30 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2802
+					random_list = {
+						30 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2801
+								}
 							}
-						}
-						set_country_flag = t45_sn_2802
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2802 }
-					}
-					25 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2803
+							set_country_flag = t45_sn_2801
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 							}
+							country_event = { id = t45.2801 }
 						}
-						set_country_flag = t45_sn_2803
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+						30 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2802
+								}
+							}
+							set_country_flag = t45_sn_2802
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2802 }
 						}
-						country_event = { id = t45.2803 }
+						25 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2803
+								}
+							}
+							set_country_flag = t45_sn_2803
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2803 }
+						}
 					}
 				}
 			}
@@ -55072,427 +55074,429 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2805 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2810 }
-							date > 1945.7.1
-							date < 1946.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2811 }
-							date > 1946.7.1
-							date < 1947.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2812 }
-							date > 1947.7.1
-							date < 1948.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2813 }
-							date > 1948.7.1
-							date < 1949.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2814 }
-							date > 1949.7.1
-							date < 1950.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2815 }
-							date > 1950.7.1
-							date < 1951.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2816 }
-							date > 1951.7.1
-							date < 1952.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2817 }
-							date > 1952.7.1
-							date < 1953.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2818 }
-							date > 1953.7.1
-							date < 1954.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2819 }
-							date > 1954.7.1
-							date < 1955.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2820 }
-							date > 1955.7.1
-							date < 1956.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2821 }
-							date > 1956.7.1
-							date < 1957.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2822 }
-							date > 1957.7.1
-							date < 1958.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2823 }
-							date > 1958.7.1
-							date < 1959.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2824 }
-							date > 1959.7.1
-							date < 1960.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2825 }
-							date > 1960.7.1
-							date < 1961.7.1
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2810 }
+								date > 1945.7.1
+								date < 1946.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2811 }
+								date > 1946.7.1
+								date < 1947.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2812 }
+								date > 1947.7.1
+								date < 1948.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2813 }
+								date > 1948.7.1
+								date < 1949.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2814 }
+								date > 1949.7.1
+								date < 1950.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2815 }
+								date > 1950.7.1
+								date < 1951.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2816 }
+								date > 1951.7.1
+								date < 1952.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2817 }
+								date > 1952.7.1
+								date < 1953.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2818 }
+								date > 1953.7.1
+								date < 1954.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2819 }
+								date > 1954.7.1
+								date < 1955.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2820 }
+								date > 1955.7.1
+								date < 1956.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2821 }
+								date > 1956.7.1
+								date < 1957.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2822 }
+								date > 1957.7.1
+								date < 1958.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2823 }
+								date > 1958.7.1
+								date < 1959.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2824 }
+								date > 1959.7.1
+								date < 1960.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2825 }
+								date > 1960.7.1
+								date < 1961.7.1
+							}
 						}
 					}
-				}
-				random_list = {
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2810
-								NOT = {
-									AND = {
-										date > 1945.7.1
-										date < 1946.7.1
+					random_list = {
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2810
+									NOT = {
+										AND = {
+											date > 1945.7.1
+											date < 1946.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2810
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2810 }
 						}
-						set_country_flag = t45_sn_2810
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2810 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2811
-								NOT = {
-									AND = {
-										date > 1946.7.1
-										date < 1947.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2811
+									NOT = {
+										AND = {
+											date > 1946.7.1
+											date < 1947.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2811
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2811 }
 						}
-						set_country_flag = t45_sn_2811
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2811 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2812
-								NOT = {
-									AND = {
-										date > 1947.7.1
-										date < 1948.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2812
+									NOT = {
+										AND = {
+											date > 1947.7.1
+											date < 1948.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2812
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2812 }
 						}
-						set_country_flag = t45_sn_2812
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2812 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2813
-								NOT = {
-									AND = {
-										date > 1948.7.1
-										date < 1949.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2813
+									NOT = {
+										AND = {
+											date > 1948.7.1
+											date < 1949.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2813
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2813 }
 						}
-						set_country_flag = t45_sn_2813
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2813 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2814
-								NOT = {
-									AND = {
-										date > 1949.7.1
-										date < 1950.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2814
+									NOT = {
+										AND = {
+											date > 1949.7.1
+											date < 1950.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2814
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2814 }
 						}
-						set_country_flag = t45_sn_2814
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2814 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2815
-								NOT = {
-									AND = {
-										date > 1950.7.1
-										date < 1951.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2815
+									NOT = {
+										AND = {
+											date > 1950.7.1
+											date < 1951.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2815
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2815 }
 						}
-						set_country_flag = t45_sn_2815
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2815 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2816
-								NOT = {
-									AND = {
-										date > 1951.7.1
-										date < 1952.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2816
+									NOT = {
+										AND = {
+											date > 1951.7.1
+											date < 1952.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2816
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2816 }
 						}
-						set_country_flag = t45_sn_2816
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2816 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2817
-								NOT = {
-									AND = {
-										date > 1952.7.1
-										date < 1953.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2817
+									NOT = {
+										AND = {
+											date > 1952.7.1
+											date < 1953.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2817
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2817 }
 						}
-						set_country_flag = t45_sn_2817
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2817 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2818
-								NOT = {
-									AND = {
-										date > 1953.7.1
-										date < 1954.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2818
+									NOT = {
+										AND = {
+											date > 1953.7.1
+											date < 1954.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2818
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2818 }
 						}
-						set_country_flag = t45_sn_2818
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2818 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2819
-								NOT = {
-									AND = {
-										date > 1954.7.1
-										date < 1955.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2819
+									NOT = {
+										AND = {
+											date > 1954.7.1
+											date < 1955.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2819
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2819 }
 						}
-						set_country_flag = t45_sn_2819
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2819 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2820
-								NOT = {
-									AND = {
-										date > 1955.7.1
-										date < 1956.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2820
+									NOT = {
+										AND = {
+											date > 1955.7.1
+											date < 1956.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2820
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2820 }
 						}
-						set_country_flag = t45_sn_2820
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2820 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2821
-								NOT = {
-									AND = {
-										date > 1956.7.1
-										date < 1957.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2821
+									NOT = {
+										AND = {
+											date > 1956.7.1
+											date < 1957.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2821
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2821 }
 						}
-						set_country_flag = t45_sn_2821
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2821 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2822
-								NOT = {
-									AND = {
-										date > 1957.7.1
-										date < 1958.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2822
+									NOT = {
+										AND = {
+											date > 1957.7.1
+											date < 1958.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2822
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2822 }
 						}
-						set_country_flag = t45_sn_2822
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2822 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2823
-								NOT = {
-									AND = {
-										date > 1958.7.1
-										date < 1959.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2823
+									NOT = {
+										AND = {
+											date > 1958.7.1
+											date < 1959.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2823
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2823 }
 						}
-						set_country_flag = t45_sn_2823
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2823 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2824
-								NOT = {
-									AND = {
-										date > 1959.7.1
-										date < 1960.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2824
+									NOT = {
+										AND = {
+											date > 1959.7.1
+											date < 1960.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2824
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2824 }
 						}
-						set_country_flag = t45_sn_2824
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2824 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2825
-								NOT = {
-									AND = {
-										date > 1960.7.1
-										date < 1961.7.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2825
+									NOT = {
+										AND = {
+											date > 1960.7.1
+											date < 1961.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2825
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2825 }
 						}
-						set_country_flag = t45_sn_2825
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2825 }
 					}
 				}
 			}
@@ -55591,93 +55595,95 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2830 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2831 }
-							has_government = neutrality
-							date < 1946.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2832 }
-							has_government = neutrality
-							date > 1946.6.1
-							date < 1947.2.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2833 }
-							has_government = neutrality
-							date > 1947.2.14
-							date < 1948.6.1
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2831 }
+								has_government = neutrality
+								date < 1946.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2832 }
+								has_government = neutrality
+								date > 1946.6.1
+								date < 1947.2.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2833 }
+								has_government = neutrality
+								date > 1947.2.14
+								date < 1948.6.1
+							}
 						}
 					}
-				}
-				random_list = {
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2831
-								NOT = {
-									AND = {
-										has_government = neutrality
-										date < 1946.7.1
+					random_list = {
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2831
+									NOT = {
+										AND = {
+											has_government = neutrality
+											date < 1946.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2831
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2831 }
 						}
-						set_country_flag = t45_sn_2831
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2831 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2832
-								NOT = {
-									AND = {
-										has_government = neutrality
-										date > 1946.6.1
-										date < 1947.2.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2832
+									NOT = {
+										AND = {
+											has_government = neutrality
+											date > 1946.6.1
+											date < 1947.2.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2832
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2832 }
 						}
-						set_country_flag = t45_sn_2832
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2832 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2833
-								NOT = {
-									AND = {
-										has_government = neutrality
-										date > 1947.2.14
-										date < 1948.6.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2833
+									NOT = {
+										AND = {
+											has_government = neutrality
+											date > 1947.2.14
+											date < 1948.6.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2833
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2833 }
 						}
-						set_country_flag = t45_sn_2833
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2833 }
 					}
 				}
 			}
@@ -55767,89 +55773,91 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2835 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2836 }
-							date < 1950.1.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2837 }
-							date > 1947.10.2
-							date < 1949.1.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2838 }
-							date > 1950.4.25
-							date < 1951.3.1
-							country_exists = RAJ
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2836 }
+								date < 1950.1.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2837 }
+								date > 1947.10.2
+								date < 1949.1.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2838 }
+								date > 1950.4.25
+								date < 1951.3.1
+								country_exists = RAJ
+							}
 						}
 					}
-				}
-				random_list = {
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2836
-								NOT = {
-									AND = {
-										date < 1950.1.1
+					random_list = {
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2836
+									NOT = {
+										AND = {
+											date < 1950.1.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2836
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2836 }
 						}
-						set_country_flag = t45_sn_2836
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2836 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2837
-								NOT = {
-									AND = {
-										date > 1947.10.2
-										date < 1949.1.1
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2837
+									NOT = {
+										AND = {
+											date > 1947.10.2
+											date < 1949.1.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2837
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2837 }
 						}
-						set_country_flag = t45_sn_2837
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2837 }
-					}
-					10 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2838
-								NOT = {
-									AND = {
-										date > 1950.4.25
-										date < 1951.3.1
-										country_exists = RAJ
+						10 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2838
+									NOT = {
+										AND = {
+											date > 1950.4.25
+											date < 1951.3.1
+											country_exists = RAJ
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2838
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2838 }
 						}
-						set_country_flag = t45_sn_2838
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2838 }
 					}
 				}
 			}
@@ -55930,51 +55938,53 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2870 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2871 }
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2871 }
 
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2872 }
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2872 }
 
-						}
-					}
-				}
-				random_list = {
-					30 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2871
 							}
 						}
-						set_country_flag = t45_sn_2871
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2871 }
 					}
-					30 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2872
+					random_list = {
+						30 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2871
+								}
 							}
+							set_country_flag = t45_sn_2871
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2871 }
 						}
-						set_country_flag = t45_sn_2872
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+						30 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2872
+								}
+							}
+							set_country_flag = t45_sn_2872
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2872 }
 						}
-						country_event = { id = t45.2872 }
+						25 = { }
 					}
-					25 = { }
 				}
 			}
 		}
@@ -56074,56 +56084,58 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2875 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2876 }
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2876 }
 
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2877 }
-							date < 1947.9.1
-						}
-					}
-				}
-				random_list = {
-					30 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2876
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2877 }
+								date < 1947.9.1
 							}
 						}
-						set_country_flag = t45_sn_2876
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2876 }
 					}
-					30 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2877
-								NOT = {
-									AND = {
-										date < 1947.9.1
+					random_list = {
+						30 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2876
+								}
+							}
+							set_country_flag = t45_sn_2876
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2876 }
+						}
+						30 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2877
+									NOT = {
+										AND = {
+											date < 1947.9.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2877
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2877 }
 						}
-						set_country_flag = t45_sn_2877
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2877 }
+						25 = { }
 					}
-					25 = { }
 				}
 			}
 		}
@@ -56161,32 +56173,34 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2880 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2881 }
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2881 }
 
-						}
-					}
-				}
-				random_list = {
-					30 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2881
 							}
 						}
-						set_country_flag = t45_sn_2881
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2881 }
 					}
-					30 = { }
+					random_list = {
+						30 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2881
+								}
+							}
+							set_country_flag = t45_sn_2881
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2881 }
+						}
+						30 = { }
+					}
 				}
 			}
 		}
@@ -56237,32 +56251,34 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2885 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2886 }
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2886 }
 
-						}
-					}
-				}
-				random_list = {
-					30 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2886
 							}
 						}
-						set_country_flag = t45_sn_2886
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2886 }
 					}
-					30 = { }
+					random_list = {
+						30 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2886
+								}
+							}
+							set_country_flag = t45_sn_2886
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2886 }
+						}
+						30 = { }
+					}
 				}
 			}
 		}
@@ -56466,248 +56482,250 @@ country_event = {
 		if = {
 			limit = { has_country_flag = t45_ara }
 			country_event = { id = t45.2840 days = 12 }
-			else_if = {
-				limit = {
-					OR = {
-						AND = {
-							NOT = { has_country_flag = t45_sn_2841 }
-							date < 1946.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2842 }
-							date > 1946.7.1
-							date < 1947.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2843 }
-							date > 1947.7.1
-							date < 1948.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2844 }
-							date > 1948.7.1
-							date < 1949.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2845 }
-							date > 1949.7.1
-							date < 1950.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2846 }
+			else = {
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								NOT = { has_country_flag = t45_sn_2841 }
+								date < 1946.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2842 }
+								date > 1946.7.1
+								date < 1947.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2843 }
+								date > 1947.7.1
+								date < 1948.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2844 }
+								date > 1948.7.1
+								date < 1949.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2845 }
+								date > 1949.7.1
+								date < 1950.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2846 }
 
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2847 }
-							date > 1951.7.1
-							date < 1952.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2848 }
-							date > 1952.7.1
-							date < 1953.7.1
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2849 }
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2847 }
+								date > 1951.7.1
+								date < 1952.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2848 }
+								date > 1952.7.1
+								date < 1953.7.1
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2849 }
 
-						}
-						AND = {
-							NOT = { has_country_flag = t45_sn_2850 }
+							}
+							AND = {
+								NOT = { has_country_flag = t45_sn_2850 }
 
+							}
 						}
 					}
-				}
-				random_list = {
-					40 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2841
-								NOT = {
-									AND = {
-										date < 1946.7.1
+					random_list = {
+						40 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2841
+									NOT = {
+										AND = {
+											date < 1946.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2841
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2841 }
 						}
-						set_country_flag = t45_sn_2841
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2841 }
-					}
-					40 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2842
-								NOT = {
-									AND = {
-										date > 1946.7.1
-										date < 1947.7.1
+						40 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2842
+									NOT = {
+										AND = {
+											date > 1946.7.1
+											date < 1947.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2842
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2842 }
 						}
-						set_country_flag = t45_sn_2842
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2842 }
-					}
-					40 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2843
-								NOT = {
-									AND = {
-										date > 1947.7.1
-										date < 1948.7.1
+						40 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2843
+									NOT = {
+										AND = {
+											date > 1947.7.1
+											date < 1948.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2843
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2843 }
 						}
-						set_country_flag = t45_sn_2843
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2843 }
-					}
-					40 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2844
-								NOT = {
-									AND = {
-										date > 1948.7.1
-										date < 1949.7.1
+						40 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2844
+									NOT = {
+										AND = {
+											date > 1948.7.1
+											date < 1949.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2844
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2844 }
 						}
-						set_country_flag = t45_sn_2844
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2844 }
-					}
-					40 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2845
-								NOT = {
-									AND = {
-										date > 1949.7.1
-										date < 1950.7.1
+						40 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2845
+									NOT = {
+										AND = {
+											date > 1949.7.1
+											date < 1950.7.1
+										}
 									}
 								}
 							}
-						}
-						set_country_flag = t45_sn_2845
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2845 }
-					}
-					25 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2846
+							set_country_flag = t45_sn_2845
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 							}
+							country_event = { id = t45.2845 }
 						}
-						set_country_flag = t45_sn_2846
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+						25 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2846
+								}
+							}
+							set_country_flag = t45_sn_2846
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2846 }
 						}
-						country_event = { id = t45.2846 }
-					}
-					40 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2847
-								NOT = {
-									AND = {
-										date > 1951.7.1
-										date < 1952.7.1
+						40 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2847
+									NOT = {
+										AND = {
+											date > 1951.7.1
+											date < 1952.7.1
+										}
 									}
 								}
 							}
+							set_country_flag = t45_sn_2847
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2847 }
 						}
-						set_country_flag = t45_sn_2847
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2847 }
-					}
-					40 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2848
-								NOT = {
-									AND = {
-										date > 1952.7.1
-										date < 1953.7.1
+						40 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2848
+									NOT = {
+										AND = {
+											date > 1952.7.1
+											date < 1953.7.1
+										}
 									}
 								}
 							}
-						}
-						set_country_flag = t45_sn_2848
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2848 }
-					}
-					15 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2849
+							set_country_flag = t45_sn_2848
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
 							}
+							country_event = { id = t45.2848 }
 						}
-						set_country_flag = t45_sn_2849
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
-						}
-						country_event = { id = t45.2849 }
-					}
-					15 = {
-						modifier = {
-							factor = 0
-							OR = {
-								has_country_flag = t45_sn_2850
+						15 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2849
+								}
 							}
+							set_country_flag = t45_sn_2849
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2849 }
 						}
-						set_country_flag = t45_sn_2850
-						if = {
-							limit = { date < 1947.1.1 }
-							set_country_flag = { flag = t45_ara days = 16 value = 1 }
-							else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+						15 = {
+							modifier = {
+								factor = 0
+								OR = {
+									has_country_flag = t45_sn_2850
+								}
+							}
+							set_country_flag = t45_sn_2850
+							if = {
+								limit = { date < 1947.1.1 }
+								set_country_flag = { flag = t45_ara days = 16 value = 1 }
+								else = { set_country_flag = { flag = t45_ara days = 45 value = 1 } }
+							}
+							country_event = { id = t45.2850 }
 						}
-						country_event = { id = t45.2850 }
 					}
 				}
 			}

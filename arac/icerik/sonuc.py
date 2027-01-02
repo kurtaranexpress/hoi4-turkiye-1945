@@ -32,8 +32,8 @@ def sonuc(karar_, dagitici, gun, liste, bos=0):
         dallar.append(f"{w} = {{\n\tmodifier = {{\n\t\tfactor = 0\n{gir(engel, 2)}\n\t}}\n\tset_country_flag = t45_sn_{no}\n{gir(ARA)}\n\tcountry_event = {{ id = t45.{no} }}\n}}")
         acik.append(f"AND = {{\n\tNOT = {{ {f} }}\n{gir(ko) if ko else ''}\n}}")
     if bos: dallar.append(f"{bos} = {{ }}")
-    govde = (f"if = {{\n\tlimit = {{ has_country_flag = t45_ara }}\n\tcountry_event = {{ id = t45.{dagitici} days = 12 }}\n"
-             f"\telse_if = {{\n\t\tlimit = {{\n\t\t\tOR = {{\n{gir(chr(10).join(acik), 4)}\n\t\t\t}}\n\t\t}}\n\t\trandom_list = {{\n{gir(chr(10).join(dallar), 3)}\n\t\t}}\n\t}}\n}}")
+    ic = f"if = {{\n\tlimit = {{\n\t\tOR = {{\n{gir(chr(10).join(acik), 3)}\n\t\t}}\n\t}}\n\trandom_list = {{\n{gir(chr(10).join(dallar), 2)}\n\t}}\n}}"
+    govde = f"if = {{\n\tlimit = {{ has_country_flag = t45_ara }}\n\tcountry_event = {{ id = t45.{dagitici} days = 12 }}\n\telse = {{\n{gir(ic, 2)}\n\t}}\n}}"
     dsl.OLAY.append((f"t45.{dagitici}", f"country_event = {{\n\tid = t45.{dagitici}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n{gir(govde, 2)}\n\t}}\n}}\n"))
 
 
