@@ -1601,4 +1601,8 @@ manset("1950.12.11", "1951.3.1", DPH, "11 Aralık 1950, Meclis. Başkan, grubu o
 manset("1952.5.9", "1952.7.10", DPH, "9 Mayıs 1952, Meclis. Osman Bölükbaşı saatlerdir kürsüde. Zonguldak mebusu Suat Başol, yerinden: “Bölükbaşı, bırak artık Kandil aşkına.” (Gülüşmeler.)")
 manset("1952.5.30", "1952.8.1", DPH, "30 Mayıs 1952, Meclis. Resmî ilan görüşmesinde Osman Bölükbaşı: “Deveye boynun eğri demişler de, mirim benim nerem doğru demiş.”")
 
+# Tutanak, beşinci parti (T49-39, T49-38)
+manset("1949.5.2", "1949.7.1", CHP, "2 Mayıs 1949, Meclis. Tıp Fakültesi binasının projesi eksiltmeye çıkarıldı: en ucuz teklifi veren çizecek. Rize mebusu Dr. Fahri Kurtuluş, mimar Vietti Violi'nin mektubunu kürsüde okudu: “Bir proje patates değildir ki, eksiltmeye konsun.”")
+manset("1949.6.10", "1949.8.10", CHP, "10 Haziran 1949, Meclis. Tekke kanununa ek fıkra görüşülüyor. Seyhan mebusu Yüregir listeyi okurken Sinan Tekelioğlu yerinden sordu: “Masonluk var mı? Onu da oraya koyalım.” Cevap: Hayır, masonluk yok.")
+
 bitir()

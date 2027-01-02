@@ -589,3 +589,133 @@ meclis(6644, "İlan Listesi", "1952.5.30", "1952.7.30", MEND,
        "Gerçekte soruşturma isteği reddedildi. Resmî ilan nasıl dağıtılacak?",
        [("Tiraja göre.", kurum(2) + pp(-10), 5), ("Takdir hükümettedir.", pp(5) + kurum(-1), 6), ("Küçük gazeteye açık destek kurulsun.", kurum(1) + borc(1), 4)],
        "Dönem 9, cilt 15, 78. birleşim, 30 Mayıs 1952, s. 20-28.")
+
+
+# ---- Beşinci parti: 1949'un kalanı (T49-23..39). Alıntıların sahibi ve bağlamı bulgunun "baglam" alanından.
+# T49-24: kadının adı yok. T49-26: bakan aklandı, adı ve firma adı yok. T49-29: parti yüzünden cezalandırma iddia olarak verildi. T49-35: yarım cümle tırnaksız.
+HANSIZ = "NOT = { has_country_flag = t45_yol_hanedan }\n"
+MUKSIZ = "NOT = { has_country_flag = t45_yol_mukaddes }\n"
+meclis(6645, "On Bin Parça Mal", "1949.4.18", "1949.6.15", CHP + HANSIZ,
+       zabit(8, 18, 72, "18 Nisan 1949") + " Kanun tasarısı." + PR +
+       "Dosya: sürgündeki hanedan mirasçılarının Hazine'ye açtığı sekiz dava. Konu: 10.228 parça taşınmaz. Tasarı, mirasçıların elindeki mahkeme ilamlarını hükümsüz bırakıyor." + S +
+       "Osman Nuri Koni (İstanbul): ilamları çiğnemeye hakkımız yoktur, dedi." + S +
+       "Hulki Karagülle (Konya), ona cevaben: “Türkiye Büyük Millet Meclisi hiçbir zaman hak çiğnemez, hak yapar.”" + S +
+       "Necati Erdem (Muğla): Abdülhamid'in kendi parasıyla aldığı malın, saray hazinesinin malından tapu kaydıyla ayrılmasını istedi." + S +
+       "Sahir Kurutluoğlu istenen malları sayarken salondan: memleketin hepsi! (Gülüşmeler.)" + PR +
+       "Gerçekte kanun 229 oyla geçti; 7 ret. Senin grubun ne diyecek?",
+       [("Kanun çıksın, dosya kapansın.", pp(5) + kurum(-1), 7), ("Mahkemenin ilamına uyulsun.", kurum(2) + borc(1) + pp(-10), 3), ("Hazine malı ile şahsi mal ayrılsın.", kurum(1) + pp(-5), 5)],
+       "Dönem 8, cilt 18, 72. birleşim, 18 Nisan 1949, s. 3-46. Kanun no. 5370.")
+
+meclis(6646, "Radyoda On Beş Dakika", "1949.5.24", "1949.7.20", DPM,
+       zabit(8, 19, 90, "24 Mayıs 1949") + " Basın Yayın kanunu." + PR +
+       "Madde: en az on ilde teşkilatı olan partilere, seçimden önce radyoda on beş dakika." + S +
+       "Osman Nuri Koni (İstanbul): iktidar partisinin dört yılda on bir bin saat konuştuğunu hesaplamıştı." + S +
+       "Yusuf Ziya Ortaç (Ordu): bu rakamın radyonun bütün yayınına denk geldiğini gösterdi. “Utlar, neyler, tamburlar, kanunlar hey Halk Partisinin türküsünü çağırmış.” (Gülüşmeler.)" + S +
+       "Emin Soysal (Maraş), on beş dakika için: “Âdeta, canım sizin de gönlünüz olsun der gibi bir kayıt taşıyor.” Metnin önceden savcıya gösterilmesine de karşı çıktı." + S +
+       "Hükümet adına Nihat Erim: İngiliz usulünü örnek verdi." + PR +
+       "Gerçekte madde olduğu gibi geçti. Muhalefetin radyosu ne kadar olacak?",
+       [("On beş dakika yeter.", pp(5) + kurum(-1), 6), ("Süre uzasın, metin sorulmasın.", kurum(2) + pp(-10), 5), ("Yalnız seçimde değil, her ay.", kurum(2) + pp(-15), 3)],
+       "Dönem 8, cilt 19, 90. birleşim, 24 Mayıs 1949, s. 29-44; 91. birleşim, s. 15-24.")
+
+meclis(6647, "Yüce Divan Yazılı Kâğıt", "1949.5.28", "1949.7.25", CHP,
+       zabit(8, 19, 95, "28 Mayıs 1949") + " Meclis soruşturması raporu." + PR +
+       "Konu: dışarıya satılan buğday, arpa, çavdar ve yulaf yüzünden eski bir Ticaret Bakanı soruşturuluyordu. Karma Komisyon beş satışta da, oy birliğiyle, cezai ya da mali sorumluluk gösteren delil bulmadı." + S +
+       "Şahin Lâçin (Afyon): ihmalin de sorumluluk olduğunu söyledi. Sinan Tekelioğlu (Seyhan), o günlerin ekmeği için: “Ben ekmekleri yiyemiyordum da sobada kurutup yemeye çalışıyordum.”" + S +
+       "Zehra Budunç (Bursa), bakan olacaklara: “Bakanlık iskemlesine oturmadan evvel bir kâğıdın üzerine «Soruşturma kovuşturma, Yüce Divan» yazın. Onu öpüp başınızın üstüne koyun ve işe öyle başlayın.”" + PR +
+       "Gerçekte rapor büyük çoğunlukla kabul edildi; bakan aklandı. Senin grubun ne diyecek?",
+       [("Komisyona güvenilsin, dosya kapansın.", "", 7), ("İhmal de sorulsun.", kurum(1) + pp(-5), 5), ("Genel müdür için de karar istensin.", kurum(1) + pp(-5), 3)],
+       "Dönem 8, cilt 19, 95. birleşim, 28 Mayıs 1949, s. 8-29, 78-85.")
+
+meclis(6648, "Aynı Gün Üç Şehirde Kabak", "1949.5.30", "1949.8.1", DPM,
+       zabit(8, 19, 96, "30 Mayıs 1949") + " Soru." + PR +
+       "Senihi Yürüten (İstanbul): fiyatları aynı gün üç şehirde tutturdu. Kuruş olarak, Adana, Ankara, İstanbul: kabak 45, 120, 170. Enginar 12, 30, 90. Satılmayan ıspanağın denize döküldüğünü gördüğünü, malın yedi elden geçtiğini anlattı. İstediği: günlük sebze treni, soğuk vagon, soğuk depo." + S +
+       "Ekonomi ve Ticaret Bakanı: sebebin üretim azlığı olduğunu söyledi; rakamlar gösterdi. Kabzımalın bir anda kaldırılamayacağını ekledi." + S +
+       "Yürüten: “İstatistik kimsenin gırtlağına girmez.” Bakanın “etüdünü yapıyoruz, kuracağız” cevabına: “Ben bu mışlardan bıktım. Allah aşkına yapsınlar da mesele hallolsun. İllâllah, illâllah.”" + PR +
+       "Pahalılığa hangi çare?",
+       [("Günlük sebze treni.", gecim(-1) + borc(1), 6), ("Soğuk depo ve kooperatif.", gecim(-1) + borc(1) + pp(-5), 6), ("Açık büyüsün, fiyat tutulsun.", gecim(-1) + borc(2), 4)],
+       "Dönem 8, cilt 19, 96. birleşim, 30 Mayıs 1949, s. 18-23.")
+
+meclis(6649, "Köyün Suyu Kasabaya", "1949.6.9", "1949.8.10", DPM,
+       zabit(8, 20, 105, "9 Haziran 1949") + " Soru." + PR +
+       "Yer: Soma'nın Tarhala köyü. 180 hane; dericilik ve çizmecilikle geçiniyor. Belediye kasabanın içme suyu için köyün kaynağını kamulaştırdı: saniyede 7,38 litrenin 5,80'i alınacak. Köy Danıştay'a ve mahkemeye gitti." + S +
+       "Yunus Muammer Alakant (Manisa): belediyenin köyü partisi yüzünden cezalandırdığını ileri sürdü." + S +
+       "İçişleri Bakanı: köyün hangi partiden olduğunu o an öğrendiğini, tahkik ettirdiğini, yolsuzluk bulunmadığını söyledi." + S +
+       "Alakant: “Biz nahiye müdüründen şikâyet ettiğimiz zaman dönüp dolaşıp nahiye müdüründen soruluyor diyorlar. Geldiler dediler ki, harcırahını da biz verelim, gönderin bir heyet.” (Gülüşmeler.)" + PR +
+       "Su kimin olacak?",
+       [("Kasaba kalabalık; su gitsin.", pp(5), 5), ("Ankara'dan müfettiş gitsin.", kurum(1), 6), ("Başka kaynak bulunsun, parasını Hazine versin.", gecim(-1) + borc(1), 5)],
+       "Dönem 8, cilt 20, 105. birleşim, 9 Haziran 1949, s. 17-20.")
+
+meclis(6650, "Bir Kelime: Telkin", "1949.6.10", "1949.8.5", DPM + _NKOM + MUKSIZ,
+       zabit(8, 20, 106, "10 Haziran 1949") + " Ceza Kanunu, 141, 142 ve 163. maddeler." + PR +
+       "Tasarı: üç maddenin cezaları ağırlaşıyor." + S +
+       "Hasan Dinçer (Afyon): “Komünizmle mücadele; Ceza Kanununun maddelerini ağırlaştırmadan ziyade komünizmi doğuran sebepleri ortadan kaldırmakla mümkündür.”" + S +
+       "Sinan Tekelioğlu (Seyhan), iki kişinin konuşmasını dinleyen polis ve ev içinden ihbar örneğinden sonra: “Zaten karıya söyledim; bu kanun çıkarsa artık sen benden ümidi kes dedim.” (Gülüşmeler.)" + S +
+       "İki kişinin anlaşmasını cemiyet sayan fıkra tepki üzerine çıkarıldı. “Telkin” kelimesi ise salondan gelen, girmezse oylarımızı geri alırız, sesleriyle maddeye kondu." + PR +
+       "Kelime ne olacak?",
+       [("Kelime kalsın.", kurum(-2) + pp(5), 6), ("“Telkin” çıkarılsın.", kurum(2) + pp(-10), 5), ("Cezaya değil, sefalete bakılsın.", gecim(-1) + borc(1) + pp(-10), 3)],
+       "Dönem 8, cilt 20, 104-106. birleşimler, 8-10 Haziran 1949.")
+
+meclis(6651, "Mebusun Evi Aranır mı?", "1949.12.5", "1950.2.1", DPM,
+       zabit(8, 22, 13, "5 Aralık 1949") + " Soru." + PR +
+       "Olay: bir suikast ihbarı üzerine, mahkeme kararıyla General Sadık Aldoğan'ın (Afyon) evi arandı. Anayasa, mebusun Meclis kararı olmadan sorguya çekilemeyeceğini yazıyor; aramadan söz etmiyor." + S +
+       "Adalet Bakanı: aynı maddede tutmanın ve yargılamanın ayrıca yazıldığını, aramanın yazılmadığını söyledi. Arama sırasında kahve ikram edildiğini ekledi." + S +
+       "Aldoğan, sorguya çekilmediği cevabına: “Cevabını da vesikalardan alıyor, vesikaları söyletiyor. Buna, isticvabın daniskası derler daniskası.” Yalnız ihbara bakarak karar veren hâkim için: “Şu halde ona hâkim değil, müftü derler, müftü!” (Gülüşmeler.)" + PR +
+       "Anayasa'nın sustuğu yerde hükümet ne diyecek?",
+       [("Arama yerindeydi.", pp(5) + kurum(-1), 6), ("Meclis izni olmadan aranamaz.", kurum(2) + pp(-10), 5), ("Anayasa'ya açıkça yazılsın.", kurum(2) + pp(-15), 3)],
+       "Dönem 8, cilt 22, 13. birleşim, 5 Aralık 1949, s. 5-11.")
+
+meclis(6652, "Keçi Fiyatına İnek", "1949.12.2", "1950.2.5", CHP,
+       zabit(8, 22, 12, "2 Aralık 1949") + " Soru." + PR +
+       "Durum: kuraklıkta yem bulamayan çiftçi hayvanını satıyor." + S +
+       "Bakanların saydığı tedbirler: kepek ihracı durduruldu. Demiryolunda yeme kolaylık gösterildi. Sığır ihracı 35 binden 55 bine çıkarıldı." + S +
+       "Ziya Ersin Cezaroğlu (Tekirdağ): Sivas'ta iki ay önce keçinin 30 lira olduğunu, şimdi yavrulu ineğin 30 lira olduğunu söyledi. “Rica ederim keçi ile ineğin fiyatı bir olur mu?” Ankara mezbahasında bir ayda 900'den çok dana kesildiğini bildirdi: “Demekki halk gelecek sene öküz olacak danalarını bugünden kestiriyor.”" + S +
+       "İsteği: ucuz kepek kasaplığa değil, damızlığa verilsin." + PR +
+       "Hayvan için ne yapılacak?",
+       [("İhracat açık kalsın.", borc(-1) + gecim(1), 5), ("Kepek damızlığa verilsin.", gecim(-1) + pp(-5), 7), ("Devlet hayvanı satın alsın.", gecim(-1) + borc(2), 4)],
+       "Dönem 8, cilt 22, 12. birleşim, 2 Aralık 1949, s. 4-7.")
+
+meclis(6653, "Gizli Ayaklılar", "1949.12.7", "1950.2.10", CHP + HANSIZ,
+       zabit(8, 22, 14, "7 Aralık 1949") + " Soru." + PR +
+       "Muhittin Baha Pars (Bursa): yeni yapılan kelimelerin okul kitaplarına zorla konup konmayacağını sordu. “Verim, gelenek, sağduyu” gibi buluşları övdü; “imge”yi istemedi." + S +
+       "Millî Eğitim Bakanı: kimi terimlerin sevimsiz olduğunu kabul etti. Eski biyoloji teriminden örnek verdi: “Zatülercülülhafiyye diyorduk, biz şimdi buna gizli ayaklılar diyoruz. Çocuk daha kelimeyi görür görmez mânasını anlıyor.” (“Çok güzel” sesleri.)" + S +
+       "Pars, bir şairden aktararak: “Bu dil, aslında annemin sütüdür. Bu anne sütüne hürmet etmek lâzımdır.” Aldığı imzasız bir karttan da söz etti." + S +
+       "Bakan herkesi 19 Aralık'taki Dil Kurultayı'na çağırdı." + PR +
+       "Ders kitabına hangi kelime girecek?",
+       [("Yeni terimler kalsın.", "", 6), ("Sevimsizleri ayıklansın.", "", 6), ("Öğretmen hangisini isterse.", kurum(1), 4)],
+       "Dönem 8, cilt 22, 14. birleşim, 7 Aralık 1949, s. 5-7.")
+
+meclis(6654, "Yirmi Dört Lira Yirmi Yedi Kuruş", "1949.12.28", "1950.2.25", CHP,
+       zabit(8, 22, 24, "28 Aralık 1949") + " Dilekçe Komisyonu." + PR +
+       "Dosya: bir binbaşı Sarıkamış'ta yaralanıp esir düştü, yıllar sonra Sibirya'da veremden öldü. Eşinin aylığı zamlarla 24 lira 27 kuruş. Kadın şehit ailesi hakkını istiyor. Sıhhiye Dairesi 1928'de hak vermiş; emeklilik şubesi yazıyı dikkate almamış. Dosya dört kez Meclis'e geldi." + S +
+       "Hamdi Şarlan (Ordu): bunun mahkeme işi olduğunu, Meclis'in yargıç yerine geçemeyeceğini söyledi." + S +
+       "Sinan Tekelioğlu (Seyhan), “atıfet kararı verilebilir” diyen bakana: “Bu bir atifet değil; bu kadının hakkıdır.”" + S +
+       "Hulki Karagülle (Konya): otuz beş yıl sonra tanık bulunamayacağını anlattı." + PR +
+       "Gerçekte Meclis aylığı kabul etti. Senin grubun ne diyecek?",
+       [("Aylığı Meclis bağlasın.", kurum(1), 7), ("Mahkemeye gitsin.", "", 3), ("Aynı durumdaki bütün dosyalar açılsın.", kurum(2) + borc(1), 5)],
+       "Dönem 8, cilt 22, 14. birleşim, s. 10-16 ve 24. birleşim, 28 Aralık 1949; cilt 18, 77. birleşim; cilt 19, 79. birleşim.")
+
+meclis(6655, "Tohumluk Kime Yetti?", "1949.11.23", "1950.1.20", DPM,
+       zabit(8, 21, 8, "23 Kasım 1949") + " Soru." + PR +
+       "Tarım Bakanı'nın verdiği sayı: kuraklıktan sonra 143 bin ton tohumluk, 658.378 aileye dağıtıldı." + S +
+       "Hasan Polatkan (Eskişehir): bunun aile başına iki yüz kilo kadar düştüğünü, ihtiyacın çok altında kaldığını söyledi. Dışarıdan buğday almanın başarı gibi anlatılmasına çıkıştı; asıl davanın ekilmemiş boş toprak bırakmamak olduğunu söyledi." + PR +
+       "Az tohum nasıl bölünecek?",
+       [("Herkese az.", "", 6), ("Kurak illere çok.", gecim(-1) + pp(-5), 6), ("Parası verilsin, tohumu çiftçi bulsun.", borc(1), 4)],
+       "Dönem 8, cilt 21, 8. birleşim, 23 Kasım 1949, s. 16-19.")
+
+meclis(6656, "Başkanı Kim Seçsin?", "1949.11.30", "1950.1.25", DPM,
+       zabit(8, 21, 11, "30 Kasım 1949") + " Soru." + PR +
+       "Durum: İstanbul'da valilik ile belediye başkanlığı aynı kişide. İçişleri Bakanı ikisinin ayrılacağını bildirdi." + S +
+       "Dr. Adnan Adıvar (İstanbul), teşekkür ederken: “Hiç olmazsa belediye reisini doğrudan doğruya şehir halkı seçsin, belediye meclisi seçmesin. Bunun faydaları çoktur.” (“Kanunda söylersin” sesleri.)" + PR +
+       "Belediye başkanını kim seçecek?",
+       [("Yalnız İstanbul'da denensin.", kurum(1) + pp(-5), 6), ("Bütün şehirlerde halk seçsin.", kurum(2) + pp(-15), 4), ("Vali kalsın.", pp(5), 5)],
+       "Dönem 8, cilt 21, 11. birleşim, 30 Kasım 1949, s. 3-4.")
+
+meclis(6657, "Yemin", "1949.11.23", "1950.1.15", DPM,
+       zabit(8, 21, 8, "23 Kasım 1949") + " Soru." + PR +
+       "Sebep: Cumhurbaşkanı ağustosta gazetelere, kanunları korumak için her mebustan ayrı yemin ettiğini söylemişti." + S +
+       "Ahmet Tahtakılıç (Kütahya): bu yetkiyi hangi yoldan kullanacağını sordu. Yemin metnini okumaya başladı." + S +
+       "Sedad Pek (Kocaeli), yerinden: “Tahtakılıç; sen bu yemini yüzünden okuyorsun. Biz onu ezbere biliriz.” Tahtakılıç: içimizde bu yemini Sedad Pek ezbere bilebilir. Dr. Saim Ali Dilemre (Rize), yerinden: “Tahtakılıç; sen kendini ne zannediyorsun yahu”" + S +
+       "Hükümet adına Nihat Erim: yeminin Devlet Başkanına görev yüklediğini; kararın sorumluluğunun ise imzalayan Başbakan ve bakanda olduğunu söyledi. (Gürültüler, sonunda alkışlar.)" + PR +
+       "Cumhurbaşkanlığı makamı için hükümetin görüşü ne?",
+       [("Yemin görev yükler; gereğini yapar.", pp(5), 6), ("Söz Meclis'indir; makam sussun.", kurum(1) + pp(-5), 5)],
+       "Dönem 8, cilt 21, 8. birleşim, 23 Kasım 1949, s. 5-11.")
