@@ -1582,4 +1582,9 @@ manset("1961.12.31", "1962.3.1", HER2 + _nb("t45_grev_erken"), "31 Aralık 1961,
 manset("1961.12.31", "1962.3.1", HER2 + _nb("t45_grev_erken"), "31 Aralık 1961, Saraçhane. Maden-İş başkanı Kemal Türkler: “En mühim hürriyet iktisadi hürriyettir.” Bahir Ersoy: “Biz iktisadi ve ekonomik grev istiyoruz, siyasi grevi reddediyoruz.”")
 
 
+# Meclis tutanaklarından satırlar (arastirma/tutanak/bulgu: T45-07, T46-06, T46-12). Doğrulanmamış söz dolaylı verildi.
+manset("1945.8.15", "1945.11.1", CHP, "15 Ağustos 1945, Meclis. Tarım Bakanı Hatipoğlu, suçlusu bulunan 78 orman yangınının dökümünü verdi: 26'sı ormanda yakılan ateş, 16'sı sigara, 15'i tarla açmak, 12'si çoban ateşi, 5'i kömür ocağı, 2'si lokomotif kıvılcımı.")
+manset("1946.12.16", "1947.2.15", CHP, "16 Aralık 1946, Meclis. Üniversite bütçesinde Rize mebusu Dr. Dilemre, İstanbul'a dağılmış fakülte ve hastaneleri anlatırken şehrin ortasını tarif etti: “Bunun topoğrafik merkezi Kızkulesidir, doğrusu budur.”")
+manset("1946.12.23", "1947.2.20", CHP, "23 Aralık 1946, Meclis. Millî Eğitim bütçesinde Çanakkale mebusu Nurettin Ünen, ipek böceği yetiştirmek için kurs açıldığını hatırlattı; çocuk yetiştirmek için de kurs açılmasını istedi.")
+
 bitir()

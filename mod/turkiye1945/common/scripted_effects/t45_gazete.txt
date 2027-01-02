@@ -4880,4 +4880,58 @@ t45_gazete_bas = {
 		set_variable = { t45_ms1 = 244 }
 		set_variable = { t45_mg1 = 0 }
 	}
+	if = {
+		limit = {
+			date > 1945.8.15
+			date < 1945.11.1
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ms_ay }
+			NOT = { has_country_flag = t45_ms_g245 }
+		}
+		set_country_flag = t45_ms_g245
+		set_country_flag = { flag = t45_ms_ay days = 12 value = 1 }
+		set_variable = { t45_ms3 = t45_ms2 }
+		set_variable = { t45_mg3 = t45_mg2 }
+		set_variable = { t45_ms2 = t45_ms1 }
+		set_variable = { t45_mg2 = t45_mg1 }
+		set_variable = { t45_ms1 = 245 }
+		set_variable = { t45_mg1 = 0 }
+	}
+	if = {
+		limit = {
+			date > 1946.12.16
+			date < 1947.2.15
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ms_ay }
+			NOT = { has_country_flag = t45_ms_g246 }
+		}
+		set_country_flag = t45_ms_g246
+		set_country_flag = { flag = t45_ms_ay days = 12 value = 1 }
+		set_variable = { t45_ms3 = t45_ms2 }
+		set_variable = { t45_mg3 = t45_mg2 }
+		set_variable = { t45_ms2 = t45_ms1 }
+		set_variable = { t45_mg2 = t45_mg1 }
+		set_variable = { t45_ms1 = 246 }
+		set_variable = { t45_mg1 = 0 }
+	}
+	if = {
+		limit = {
+			date > 1946.12.23
+			date < 1947.2.20
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_ms_ay }
+			NOT = { has_country_flag = t45_ms_g247 }
+		}
+		set_country_flag = t45_ms_g247
+		set_country_flag = { flag = t45_ms_ay days = 12 value = 1 }
+		set_variable = { t45_ms3 = t45_ms2 }
+		set_variable = { t45_mg3 = t45_mg2 }
+		set_variable = { t45_ms2 = t45_ms1 }
+		set_variable = { t45_mg2 = t45_mg1 }
+		set_variable = { t45_ms1 = 247 }
+		set_variable = { t45_mg1 = 0 }
+	}
 }
