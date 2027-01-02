@@ -1,6 +1,7 @@
 """Karar kategorileri ve kararlar."""
 import dsl
 from dsl import *
+from icerik.sonuc import BAGLA
 from icerik.komsu import PANO, KARAR_IZ, bk
 from icerik.odaklar import parti
 S = "has_global_flag = t45_active"
@@ -91,7 +92,14 @@ I = [
  ("jest_vasington", "Washington'a Jest: Solu Topla", "Büyükelçilik listeyi istemedi. İstemesine de gerek kalmadı.", 40, bati(9) + pop("communism", -0.04) + rejim(-0.06) + YARA, "NOT = { has_government = communism }\nNOT = { has_country_flag = t45_yol_sosyalist }", "", 0),
  ("subay_lojman", "Subay Lojmanları", "Ankara'da ve Erzurum'da sıra sıra taş ev. Anahtarı bir yüzbaşının eşi teslim alıyor.", 60, subay(-14) + gecim(3), "", "", 365),
 ]
-for k, a, d, b, e, g, ko, t in I: karar("t45_ic", "t45_i_" + k, a, d, b, e, g, ko, tekrar=t, bir_kez=(t == 0), ai=3)
+# Kararın sonucunu haftalar sonra anlatan olay (icerik/sonuc.py, BAGLA)
+def sonlu(id, e):
+    if id not in BAGLA: return e
+    o, gun = BAGLA[id]
+    return f"{e.rstrip()}\nhidden_effect = {{ country_event = {{ id = {o} days = {gun} }} }}"
+
+
+for k, a, d, b, e, g, ko, t in I: karar("t45_ic", "t45_i_" + k, a, d, b, sonlu("t45_i_" + k, e), g, ko, tekrar=t, bir_kez=(t == 0), ai=3)
 
 # --- Kültür
 C = [
@@ -104,7 +112,7 @@ C = [
  ("dogan_kardes", "Doğan Kardeş", "Kazım Taşkent'in oğlunun adını taşıyan çocuk dergisi. Vedat Nedim Tör her sayıyı elden geçiriyor.", 25, ist(0.02) + "add_tech_bonus = { name = t45_tercume bonus = 0.15 uses = 1 category = industry }\n", "", "", 365),
  ("fetih", "Fethin 500. Yılı", "1953 yaklaşıyor. Surlar onarılsın mı, top da dökülsün mü?", 60, ist(0.05) + sd(0.04) + bati(-1), "date > 1952.6.1", "", 0),
 ]
-for k, a, d, b, e, g, ko, t in C: karar("t45_kultur", "t45_c_" + k, a, d, b, e, g, ko, tekrar=t, bir_kez=(t == 0), ai=2)
+for k, a, d, b, e, g, ko, t in C: karar("t45_kultur", "t45_c_" + k, a, d, b, sonlu("t45_c_" + k, e), g, ko, tekrar=t, bir_kez=(t == 0), ai=2)
 
 # --- Savaş
 karar("t45_savas", "t45_s_bm", "Birleşmiş Milletler'e Başvur", "Güvenlik Konseyi'nde Sovyet sandalyesi dolu. Yine de konuş.", 30, bati(8) + sd(0.05), tekrar=90, ai=10)

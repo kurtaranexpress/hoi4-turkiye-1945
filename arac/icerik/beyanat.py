@@ -288,19 +288,19 @@ beyanat(2524, "Meclisin Yetmediği Yer", "kursu", "1960.4.27", "1960.5.24", KOMI
         [("Oylansın. Kürsüde söylenen kürsüde kalır.", rejim(-0.06) + kurum(-4) + subay(5) + pp(20), 8),
          ("Yetkileri daralt, kanunu öyle geçir.", rejim(0.04) + kurum(4) + subay(-4) + pp(-50), 3)], ESEN)
 
-manset("1960.5.27", "1960.8.1", _b("t45_cunta") + YENI_CUNTA, "27 Mayıs 1960, sabaha karşı, Ankara Radyosu. Kurmay Albay Alparslan Türkeş'in okuduğu bildiriden: “Türk Silahlı Kuvvetleri memleketin idaresini ele almıştır.”")
-beyanat(2526, "“Hiçbir Şahsa veya Zümreye”", "radyo", "1960.5.27", "1960.9.1", _b("t45_cunta") + YENI_CUNTA,
+manset("1960.5.27", "1960.8.1", _b("t45_cunta") + _b("t45_byn_27mayis"), "27 Mayıs 1960, sabaha karşı, Ankara Radyosu. Kurmay Albay Alparslan Türkeş'in okuduğu bildiriden: “Türk Silahlı Kuvvetleri memleketin idaresini ele almıştır.”")
+beyanat(2526, "“Hiçbir Şahsa veya Zümreye”", "radyo", "1960.5.27", "1960.9.1", _b("t45_cunta") + _b("t45_byn_27mayis"),
         "27 Mayıs 1960, Ankara Radyosu. Kurmay Albay Alparslan Türkeş'in sabaha karşı okuduğu bildiride bir söz de vardı:",
         "Girişilmiş olan bu teşebbüs hiçbir şahsa veya zümreye karşı değildir.",
         "Söz havaya verildi. Tutulup tutulmayacağı bundan sonra verilecek kararlarda belli olacak.",
         [("Söz sözdür. Yargılama olağan mahkemede olsun.", kurum(6) + rejim(0.06) + subay(6) + pp(-60), 3),
          ("Bildiri o sabahın bildirisiydi.", kurum(-5) + rejim(-0.05) + pp(30), 8)], TEKIN)
-beyanat(2527, "Elçiye Verilen Söz", "kulis", "1960.5.28", "1960.9.1", _b("t45_cunta") + YENI_CUNTA + _NKOM + "country_exists = USA\n",
+beyanat(2527, "Elçiye Verilen Söz", "kulis", "1960.5.28", "1960.9.1", _b("t45_cunta") + _b("t45_byn_27mayis") + _NKOM + "country_exists = USA\n",
         "28 Mayıs 1960, Genelkurmay. Amerikan Büyükelçisi Warren, tutuklu hükümet üyelerinin durumunu sordu. Elçinin raporuna göre Cemal Gürsel'in cevabı:",
         "Sizi temin ederim, kötü muamele olmadı ve olmayacak.", "",
         [("Söz elçiye verildi. Tutulsun.", bati(4) + kurum(3) + pp(-20), 6),
          ("Elçiye söylenen elçide kalır.", bati(-4) + kurum(-3) + pp(15), 5)], "FRUS 1958-60, X/2, belge 365", ceviri=True)
-manset("1960.5.27", "1960.9.1", _b("t45_cunta") + YENI_CUNTA + _b("t45_natoda"), "27 Mayıs 1960, Ankara Radyosu. Bildirinin dış siyaset cümlesi: “Bütün ittifaklarımıza ve taahhütlerimize sadığız.”")
+manset("1960.5.27", "1960.9.1", _b("t45_cunta") + _b("t45_byn_27mayis") + _b("t45_natoda"), "27 Mayıs 1960, Ankara Radyosu. Bildirinin dış siyaset cümlesi: “Bütün ittifaklarımıza ve taahhütlerimize sadığız.”")
 
 
 # ================================================================ Parti 02 (arastirma/beyanat/24-beyanat-02), 1945-49
@@ -682,6 +682,537 @@ manset("1955.8.14", "1955.11.13", DPH, "14 Ağustos 1955, Zafer. Muhalefetin bel
 manset("1955.11.12", "1956.2.1", DPH + _nb("t45_fren_ispat"), "12 Kasım 1955, Cumhuriyet. Demokrat Parti'den kopan Fethi Çelikbaş: “Bizim mücadelemiz şahıslarla değil, zihniyet iledir.”")
 manset("1955.12.1", "1956.3.1", DPH + _b("t45_byn_2583"), "Aralık 1955, Ulus. Hüseyin Cahit Yalçın: “Düşen bir kabine değildir. Bir zihniyet düşüyor. Bir felaket sona eriyor.”")
 manset("1955.12.10", "1956.3.1", DPH, "Aralık 1955, Meclis. İnönü hükümet programı üzerine: “…biz ciddi bir rejim buhranı ile karşı karşıyayız.”")
+
+
+# ================================================================ Parti 04 (arastirma/beyanat/24-beyanat-04), 1957-61
+# Atlananlar: B4-37 modda (t45.415); B4-47, B4-48 modda (t45.465); B4-17, B4-31, B4-40, B4-44, B4-67 küçük; B4-04 ve B4-21 yineleme.
+OZDURGUN = "Y. Özdurğun, 1957 seçimleri, Van YYÜ SBE Dergisi 51 (2021)"
+INCE = "D. İnce Erdoğan, Vatan Cephesi, Belgi 19 (2020)"
+ARSLAN = "Arslan, Türk Parlamento Tarihi XI. Dönem, C. 1"
+SANLI = "Sanlı, CTAD 27"
+EMEKDER = "Emekder, 1961 halkoylaması"
+TUGLU = "F. Tuğluoğlu, 1961 Anayasa Referandumu, Akademik Bakış 12/24"
+# 27 Mayıs 1960'ta kurulan yönetim (başka tarihli bir cuntayla karışmasın): bayrağı aylık denetim diker
+S_M.append("if = {\n\tlimit = {\n\t\tdate > 1960.5.26\n\t\tdate < 1960.8.1\n\t\thas_country_flag = { flag = t45_cunta days < 70 }\n\t\tNOT = { has_country_flag = t45_byn_27mayis }\n\t}\n\tset_country_flag = t45_byn_27mayis\n}")
+M27 = _b("t45_cunta") + _b("t45_byn_27mayis")
+MBK = M27 + "NOT = { has_idea = t45_dort_yil }\n"
+OYLAMA = MBK + _nb("t45_secim_61")      # anayasa halkoyuna gidiyor
+SECIM57 = DPH + "date < 1957.10.27\n"
+
+# ---- 1957 seçimi
+beyanat(2602, "Kahve ve Baraj", "meydan", "1957.9.25", "1957.10.15", SECIM57 + KL("bas", 5) + var_ust("t45_borc", 40),
+        "Ekim 1957, İzmir. Seçim haftaları. Çarşıda kahve bulunmuyor, döviz yok. Adnan Menderes meydanda, yapılmakta olan barajları göstererek cevap verdi:",
+        "Bize lazım olan kahve değil, bunlardır.",
+        "Söz ertesi gün kahvehanelerde tekrarlanıyor. Kimi gülerek, kimi gülmeyerek.",
+        [("Söz doğrudur. Döviz yatırıma gider.", borc(2) + gecim(3) + pp(20), 7),
+         ("Seçime kadar bir gemi kahve getirt.", borc(4) + gecim(-3) + pp(-20), 6),
+         ("İkisini de anlat: baraj bitince kahve de gelecek.", pp(-10) + ist(0.01), 4)], OZDURGUN, gun=12)
+beyanat(2600, "“Tahakkuk Etmiştir”", "meydan", "1957.5.26", "1957.8.15", MEND,
+        "26 Mayıs 1957, Sivas. Seçim öne alınacak. Muhalefet seçim güvenliği yok diyor. Adnan Menderes aksini söyledi:",
+        "Serbest seçim rejimi bütün şartları ve icapları ile tahakkuk etmiştir.", "",
+        [("Öyleyse seçim kanununa dokunulmaz.", rejim(-0.05) + kurum(-3) + pp(25), 8),
+         ("Söz doğru çıksın: sandık kurullarına muhalefet de girsin.", rejim(0.06) + kurum(5) + pp(-50), 3)], OZDURGUN)
+beyanat(2601, "Ortak Liste", "kursu", "1957.9.5", "1957.10.20", SECIM57,
+        "Eylül 1957, Meclis. Muhalefet partileri seçime ortak listeyle girmek istiyor; hükümetin tasarısı bunu yasaklıyor. Tasarıyı Demokrat Parti sıralarından Hikmet Bayur savundu:",
+        "İş birliği gayretleri son derece zararlı bir düşüncedir.",
+        "İnönü'nün cevabı da zabıtta: “…biz hakkı Millet Meclisi korusun diyoruz.”",
+        [("Kanun çıksın. (Tarihî)", rejim(-0.08) + kurum(-5) + pp(40) + subay(4), 8),
+         ("Tasarıyı geri çek. Kim kiminle isterse girsin.", rejim(0.08) + kurum(5) + pp(-60), 3)], INCE)
+manset("1957.3.1", "1957.9.1", DPH + _b("t45_kirsehir_ilce"), "1957, Meclis. Kırşehir milletvekili Osman Bölükbaşı sordu: “Rejimi bu hale getiren kindar adam kimdir?” Cevabını kendisi verdi: Bayar.")
+manset("1957.10.5", "1957.10.26", SECIM57 + KL("bas", 5), "Ekim 1957, Giresun. Menderes, altı ayda demokrasi vaat eden CHP'ye: “Bu iş madem bu kadar kolaydı da 27 sene neden yapmadın?”")
+manset("1957.10.13", "1957.12.1", DPH + KL("bas", 5), "13 Ekim 1957, Erzurum. Menderes: “İktisadi buhrandan bahsediyorlar, sebep göstermiyorlar… Pahalılıktan bahsediyorlar. Bunu nasıl gidereceklerini söylemiyorlar.”")
+manset("1957.10.13", "1957.12.1", DPH + KL("bas", 5), "13 Ekim 1957, Trabzon. Menderes İnönü için: “O hastalığın adı da ‘Daüliktidar' yani iktidar hastalığıdır.”")
+manset("1957.10.14", "1957.12.1", DPH + var_ust("t45_borc", 40), "14 Ekim 1957, Giresun ve Ordu. İnönü: “Ben para buhranını iktidarımızda dört beş defa geçirdim. Ömrüm boyunca ıstırabını unutamadım.”")
+manset("1957.10.15", "1957.12.1", DPH + var_ust("t45_hard", 40), "15 Ekim 1957, Samsun. İnönü: “…hayat pahalılığından bahsetmek kusur hale getirildi. Para değerinden bahsetmek resmi ithamlara maruz bırakıldı.”")
+manset("1957.10.17", "1957.12.1", DPH, "17 Ekim 1957, Urfa. Celâl Bayar: “Bize Demirkırat'ı çok koşturuyorsunuz diyorlar. Biz koşturmakta devam edeceğiz, korkmasınlar bu at çatlamaz idmanı yerindedir.”")
+manset("1957.10.21", "1957.12.1", DPH, "21 Ekim 1957, İstanbul mitingi. İnönü: “…yabancı sermayeye, yerli sermaye üzerinde imtiyaz verilmesin.”")
+manset("1957.10.22", "1957.12.15", DPH + _nb("t45_fren_ispat"), "22 Ekim 1957, Balıkesir. Demokrat Parti'nin kurucularından Fuad Köprülü, şimdi Hürriyet Partisi adına: “Bu seçim mücadelesi, tek parti, tek şef sistemini canlandırmak isteyen bir adama karşı koca bir milletin mücadelesidir.”")
+manset("1957.10.23", "1957.12.15", DPH + _nb("t45_fren_ispat"), "23 Ekim 1957, Vatan. Hürriyet Partili Fevzi Lütfi Karaosmanoğlu: “Türk milleti huzursuzdur. Bu memleket karanlıklar içindedir.”")
+manset("1957.10.23", "1957.12.15", DPH, "23 Ekim 1957, Balıkesir. İnönü iktidara: “1950'de aldığınız o seçimi ne hale getirdiniz?”")
+manset("1957.11.22", "1958.2.1", DPH, "22 Kasım 1957, Meclis. CHP'li Faik Ahmet Barutçu: “…17 günden beri memleket muvakkat bir Hükümetle idare edilmektedir.”")
+manset("1957.12.4", "1958.3.1", DPH, "4 Aralık 1957, Meclis. İnönü hükümet programı üzerine: “Bizim tarihten gelen tabiatımız odur ki, çok şikayet ettiğimiz bir idare altında bulunsak bile, vatan müdafaası günü, hudut boyunda, vazife uğrunda, can vermekten başka bir hareket bilmeyiz.”")
+beyanat(2603, "“Meclis Yıkılıyor”", "kursu", "1957.12.4", "1958.3.1", DPH,
+        "4 Aralık 1957, Meclis. Tartışmalı bir oylama, sıralar ayakta. Demokrat Parti'nin Manisa milletvekili Samet Ağaoğlu kendi sıralarına seslendi:",
+        "Meclis yıkılıyor, dikkat edin.. Biz yıkmayalım Meclisi",
+        "Aynı oturumda bir muhalefet milletvekili iki oturum için Meclis'ten çıkarıldı.",
+        [("Ağaoğlu haklı. Başkanlık usule dönsün.", rejim(0.05) + kurum(4) + pp(-30), 4),
+         ("Çoğunluk bizde. Usul de bizde.", rejim(-0.06) + kurum(-4) + pp(25) + subay(3), 8)], ARSLAN)
+
+# ---- 1958-59: Irak, Vatan Cephesi
+beyanat(2605, "“Asıl ve Esastan Âri”", "kursu", "1958.8.21", "1958.11.1", DPH + KL("dis", 7) + "country_exists = IRQ\n",
+        "21 Ağustos 1958, Meclis olağanüstü toplandı. Bağdat'ta darbe oldu, kral öldürüldü. Sınıra asker yığıldığı, Irak'a girileceği konuşuluyor. Fatin Rüştü Zorlu kürsüden yalanladı:",
+        "…bizim asker göndermemiz, Irak'a girmemiz ve saire hususundaki bütün haberler herhangi bir asıl ve esastan âridir.",
+        "Yaygın kanı başka: karar verilmişti, Washington durdurdu.",
+        [("Yalanlama yeter. Dosya kapansın.", kurum(-3) + pp(15), 8),
+         ("Muhalefete kapalı oturumda bilgi ver.", kurum(5) + rejim(0.04) + pp(-40), 4),
+         ("Sınırdaki birlikler geri çekilsin, bu da duyurulsun.", sd(-0.02) + bati(2) + subay(3) + pp(-20), 3)], ARSLAN)
+beyanat(2606, "İdam Sehpaları", "meydan", "1958.9.6", "1958.11.20", MEND,
+        "6 Eylül 1958, Balıkesir. Bağdat'taki darbenin üstünden iki ay geçmedi. Adnan Menderes, ihtilal kışkırtıcılığıyla suçladığı muhalefete seslendi:",
+        "Buna cüret edenlerin idam sehpalarında can verdiklerini hatırlasınlar onlardan ibret alsınlar.",
+        "Cümle bütün gazetelerde.",
+        [("Söz söylendi. Geri alınmaz.", rejim(-0.08) + kurum(-4) + subay(6) + pp(30), 7),
+         ("Ertesi gün yumuşat: kasıt tarihteki örneklerdi.", rejim(0.02) + pp(-20), 5),
+         ("Radyo bu cümleyi vermesin.", kurum(-2) + subay(3) + pp(-5), 3)], INCE)
+beyanat(2608, "Vatan Cephesi", "meydan", "1958.10.12", "1959.1.15", MEND,
+        "12 Ekim 1958, Manisa. Muhalefet partileri güç birliğine gidiyor. Adnan Menderes karşısına yeni bir ad koydu:",
+        "Aziz Vatandaşlarım, Vatan Cephesi'nde birleşerek eserlerimizi hep birlikte muhafaza edeceğiz.",
+        "Ertesi gün Zafer'in manşeti: “Nifak Cephesine Karşı, Vatan Cephesi'nin Teşkili Zaruridir!”",
+        [("Katılanların adını radyo her akşam okusun. (Tarihî)", rejim(-0.08) + kurum(-6) + pp(40) + subay(5), 8),
+         ("Cephe parti işidir. Radyo karışmasın.", rejim(-0.02) + pp(10), 5),
+         ("Cepheye cephe açılmaz. Sözü geri çek.", rejim(0.06) + kurum(4) + pp(-60), 2)], "Tunç, Vatan Cephesi (Eskişehir); " + INCE)
+beyanat(2607, "Paydos", "gazete", "1958.9.23", "1958.12.15", MEND,
+        "23 Eylül 1958, Ulus. İsmet İnönü, Başbakan'ın “demokrasiye paydos” dediğini öne sürerek yazdı:",
+        "…demokrasiye paydos demeğe D.P. Genel Başkanının gücü yetmiyecektir.",
+        "Adnan Menderes böyle bir söz söylemediğini açıkladı. Aydın il kongresinde şunu dedi: “Biz, demokrasiye paydos demek ve onu yıkmak değil, fitneyi yok etmek azmindeyiz.”",
+        [("Fitne lafının arkasında dur.", rejim(-0.05) + pp(25) + subay(3), 8),
+         ("Tekzip yeter. Fitne sözü tekrarlanmasın.", rejim(0.03) + pp(-15), 5)], ARSLAN)
+beyanat(2609, "Alpu'dan Bir Telgraf", "radyo", "1959.1.5", "1959.6.1", MEND + _b("t45_byn_2608"),
+        "1959. Vatan Cephesi'ne katılma telgrafları geliyor. Biri Eskişehir'in Alpu ilçesinden, CHP ilçe yöneticisi Resmi Tarhan'dan. Ailesi ve yirmi bir arkadaşıyla geçiyor; gerekçesi:",
+        "Mensubu bulunduğum Cumhuriyet Halk Partisinin inkârcı zihniyetini daha fazla taşımamak için…",
+        "Telgraflardaki rakam tartışmalı: iki yüz bin diyen var, bir milyon diyen var.",
+        [("Telgraf radyoda okunsun.", rejim(-0.04) + kurum(-3) + pp(20), 8),
+         ("Teşekkür yazılsın, radyoya verilmesin.", pp(5) + rejim(0.02), 5)], "Tunç, Vatan Cephesi (Eskişehir)")
+manset("1958.8.21", "1958.11.15", DPH + "country_exists = IRQ\n", "21 Ağustos 1958, Meclis. İnönü, Bağdat darbesi üzerine: “Bölgemizdeki memleketlerin demokratik rejim içinde insan haklarından istifade eden cemiyetler halinde bulunmalarının her bakımdan kuvvet ve itibar kaynağı olduğu bir kere daha anlaşılmıştır.”")
+manset("1958.9.21", "1958.12.1", MEND, "21 Eylül 1958, İzmir. Menderes il kongresinde: “Halk Partisi, ömrü boyunca dış tehlikeleri ileri sürerek içte tek parti, tek millet, tek şef idaresinin müdafaasını yapmış…”")
+manset("1958.10.5", "1959.1.1", MEND, "Ekim 1958. Menderes yurt gezisinde, muhalefetin güç birliği için: “Bir Ehli Salip Cephesi olarak karşımıza dikilecekler.”")
+manset("1958.11.28", "1959.3.1", DPH, "28 Kasım 1958, Çorum. Celâl Bayar: “Eğer bir mâni çıkarsa, bu milletin azim ve iradesi o mâniyi iyi bir karınca gibi ayağının altında ezmeye muktedirdir.”")
+manset("1959.1.12", "1959.5.1", DPH, "12 Ocak 1959, CHP Kurultayı. Kasım Gülek: “1957 seçimlerinden sonra anlaşılmıştır ki seçim Kanununda emniyet ve eşitlik şartları tesis olunmadıkça…”")
+manset("1959.11.1", "1960.3.1", DPH + _b("t45_kibris_gerginligi") + _nb("t45_kibris_formul") + _nb("t45_kibris_erken"), "1 Kasım 1959, Meclis. Celâl Bayar açış nutkunda: “…Kıbrıs meselesi, bu devre içinde halledilmiştir.”")
+
+# ---- 1960 baharı
+beyanat(2612, "Kore Milleti", "kursu", "1960.4.27", "1960.5.22", KOMISYON,
+        "27 Nisan 1960, Meclis. Tahkikat Encümeni'ne yetki veren kanun görüşülüyor. Seul'de öğrenciler günlerdir sokakta; dün Syngman Rhee çekildi. İsmet İnönü kürsüde:",
+        "Baskı tertipçileri bilsinler ki, Türk Milleti Kore Milletinden daha az haysiyetli değildir.",
+        "Çoğunluk ayakta. Başkanlık ceza istiyor.",
+        [("On iki oturum çıkarılsın, söz zabıttan silinsin. (Tarihî)", rejim(-0.1) + kurum(-6) + subay(10) + pp(30), 8),
+         ("Ceza verilmesin. Söz zabıtta kalsın.", rejim(0.05) + kurum(4) + subay(-4) + pp(-50), 3),
+         ("Oturumu kapat, kanunu bir hafta ertele.", rejim(0.03) + subay(-2) + pp(-30), 3)], ARSLAN)
+beyanat(2614, "Son Toplantı", "kursu", "1960.4.25", "1960.5.20", KOMISYON,
+        "25 Mayıs 1960, Meclis. Tatilden önceki son oturum. Sokakta öğrenci, caddede asker var. Osman Bölükbaşı iktidar sıralarına konuştu:",
+        "Bu memlekette gece uykularınızı kaçıran hâdiseler bir gün vukubulursa bunun mesulleri sizler olacaksınız. Zulmünüz olmazsa ayaklanma olmaz.",
+        "Meclis tatile giriyor.",
+        [("Meclis tatile girsin. (Tarihî)", rejim(-0.04) + subay(6) + pp(10), 8),
+         ("Tatili ertele. Komisyonun yetkileri yeniden konuşulsun.", rejim(0.08) + kurum(6) + subay(-10) + pp(-70), 2)], ARSLAN, gun=22)
+beyanat(2613, "Temelinin Altına", "kulis", "1960.4.29", "1960.5.24", KOMISYON + KL("bas", 5),
+        "29 Nisan 1960, Demokrat Parti grubunun kapalı oturumu. Dün İstanbul'da, bugün Ankara'da üniversite karıştı. Tutanak yıllarca açılmadı. Adnan Menderes grupta:",
+        "Üniversiteye girmek değil, temelinin altına gireceğiz.",
+        "Aynı oturumdan iki cümle daha: “Bugün fiilen ihtilal içindeyiz.” Ve: “Bu gazeteleri kapatacağız, bu adamları içeri tıkacağız.”",
+        [("Üniversiteler kapatılsın, gazeteler de. (Tarihî)", rejim(-0.1) + kurum(-8) + subay(10) + itibar(-4) + pp(30), 8),
+         ("Öfke grupta kalsın. Üniversiteyle konuşacak biri gitsin.", rejim(0.05) + kurum(4) + subay(-5) + pp(-50), 3)], "Sözcü, 22 Kasım 2022, DP grup tutanağı haberi")
+beyanat(2611, "“Yazıklar Olsun Paşa”", "kursu", "1960.4.18", "1960.5.20", KOMISYON,
+        "18 Nisan 1960, Meclis. Tahkikat önergesi görüşülüyor; İnönü bir ihtilalden söz etti. Demokrat Parti milletvekili Osman Kavrakoğlu cevap verdi:",
+        "Neden ve kime karşı isyan olacak? Bize karşı mı?.. Demokrat iktidara karşı mı? Yazıklar olsun Paşa!..", "",
+        [("Kavrakoğlu grubun sesidir.", rejim(-0.04) + pp(20) + subay(3), 8),
+         ("Soru yerinde: kime karşı? Cevabını sessizce ara.", kurum(3) + subay(-3) + pp(-20), 3)], ARSLAN)
+
+# ---- 27 Mayıs'tan sonra
+beyanat(2619, "Tebliğ", "radyo", "1960.11.25", "1961.2.1", MBK,
+        "13 Kasım 1960, radyo. Cemal Gürsel imzalı tebliğ Millî Birlik Komitesi'nin dağıtıldığını, yeniden kurulduğunu duyurdu. Gerekçe tek cümle:",
+        "MBK'nın çalışmaları, memleketin yüksek menfaatlerini tehlikeye sokacak bir duruma düşürdüğünden…",
+        "On dört üye yurt dışı görevlere gönderildi. Akis'in başlığı: “Hizmet ettiler ve bitti, sağ olsunlar!”",
+        [("Tebliğ yeter. Gerekçe ayrıca açıklanmasın.", kurum(-2) + subay(3) + pp(15), 8),
+         ("Gerekçe açıklansın: ayrılık neydi, millet bilsin.", kurum(4) + rejim(0.04) + subay(5) + pp(-40), 4),
+         ("Seçim tarihini şimdi ilan et, tebliğin yanına koy.", kurum(5) + rejim(0.08) + bati(4) + pp(-50), 4)], "Eryaman, Akis ve 14'ler")
+beyanat(2615, "Saat On Altı", "radyo", "1960.5.27", "1960.8.1", M27,
+        "27 Mayıs 1960, saat 16.00, radyo. Cemal Gürsel ilk kez kendi sesiyle konuştu:",
+        "…asla bir diktatörlük hevesinde değilim.", "",
+        [("Sözün yanına tarih koy: seçim en geç bir yıl içinde.", rejim(0.06) + kurum(4) + bati(4) + subay(4) + pp(-40), 5),
+         ("Söz yeter. Tarih vermek için erken.", rejim(-0.03) + pp(15), 8)], "Durmuş, Kırpık, Ondörtlerin Tasfiyesinde Madanoğlu'nun Rolü")
+beyanat(2618, "Komitenin İki Yakası", "kulis", "1960.8.1", "1960.11.10", MBK,
+        "1960 yazı, Millî Birlik Komitesi. Toplantılar kapalı, tartışma tek: ne zaman gidilecek? Cemal Madanoğlu'nun önerisi kısa:",
+        "Çağıralım İsmet Paşa'yı iktidarı devredelim, biz kenara çekilelim.",
+        "Karşı yakadan iki ses. Alparslan Türkeş: “…memleketi oy kaygusuna düşen politikacılara bırakamayız.” Muzaffer Özdağ: “Şunu bilin ki biz, İsmet Paşa'nın askerleri değiliz.”",
+        [("Madanoğlu'nun yakasına ağırlık koy.", rejim(0.05) + kurum(3) + subay(5) + pp(-30), 6),
+         ("Türkeş'in yakasına ağırlık koy.", rejim(-0.06) + kurum(-4) + pop("fascism", 0.02) + pp(20), 3),
+         ("Tartışma sürsün. Şimdilik taraf tutma.", subay(3), 6)], "Durmuş, Kırpık; Sanlı, CTAD 27; Tatlısu, MBK içindeki ayrılık")
+beyanat(2617, "Ordunun Başına Dönmek", "radyo", "1960.6.8", "1960.9.1", M27,
+        "8 Haziran 1960. Cemal Gürsel bir konuşmasında Komite'deki subaylara da işittirerek şunu söyledi:",
+        "Ordunun başına dönmeyi en büyük ülkü bilmeliyiz.",
+        "Aynı gün Akis'te Metin Toker yazdı: “Askeri ihtilaller çok zaman böyle iyi niyetlerle başlar…”",
+        [("Söz kışlalara da okunsun.", kurum(4) + rejim(0.04) + subay(4) + pp(-20), 6),
+         ("Söz söylendi. Dönüşün günü belli değil.", rejim(-0.03) + pp(15), 7)], SANLI)
+beyanat(2616, "Üçüncü Selim'den Beri", "gazete", "1960.7.17", "1960.11.10", MBK,
+        "1960 yazı, Cumhuriyet. Kurmay Albay Alparslan Türkeş bir mülakat verdi. 27 Mayıs'ı uzun bir çizginin ucuna koydu:",
+        "Bizim hürriyet mücadelemiz yeni değildir. III. Selimle beraber başlamıştır…", "",
+        [("Albaylar mülakat vermesin. Komite tek sesle konuşur.", subay(4) + kurum(2) + pp(-10), 7),
+         ("Konuşsun. Millet kimin ne düşündüğünü bilsin.", rejim(0.02) + subay(-2) + pop("fascism", 0.01), 5)], SANLI + ". Gazete tarihi kaynakta 17 Haziran ya da 17 Temmuz")
+beyanat(2620, "Babıâli'ye Kanun", "kulis", "1961.1.1", "1961.3.1", MBK,
+        "Ocak 1961. Gazetecinin iş güvencesini düzenleyen kanun hazırlanıyor. Babıâli'de gazeteciler arasında Komite üyesi Ahmet Yıldız'ın bir sözü dolaşıyor:",
+        "Öyle bir kanun getireceğiz ki, Babıali'deki patron hakimiyeti hemen son nefesini verecek.",
+        "Gazete sahipleri kanuna karşı birleşiyor.",
+        [("Kanun çıksın. Patron ne yaparsa yapsın. (Tarihî)", kurum(4) + gecim(-1) + pp(-20), 8),
+         ("Kanunu patronlarla konuşarak yumuşat.", kurum(-3) + pp(15), 4)], "Kaya, Avşar, 27 Mayıs ve basın")
+beyanat(2621, "İsim Değişikliği", "gazete", "1961.5.13", "1961.7.5", OYLAMA,
+        "13 Mayıs 1961. Partiler yeniden kuruluyor; kapatılan Demokrat Parti'nin seçmeni yeni bir adres arıyor. Cemal Gürsel bir açıklama yaptı:",
+        "İntikam almak isteyen gafiller bir partiyi isim değişikliği ile DP olarak kurmaya çalışıyorlar.", "",
+        [("Uyarı yeter. Partilere dokunulmasın.", rejim(0.04) + kurum(3) + subay(5) + pp(-20), 7),
+         ("Uyarının arkası gelsin: yeni partiler izlensin.", rejim(-0.06) + kurum(-4) + subay(-3) + pp(20), 5)], TUGLU)
+beyanat(2622, "Ne Evet Ne Hayır", "beyanname", "1961.6.27", "1961.7.8", OYLAMA,
+        "27 Haziran 1961. Anayasa oylamasına günler var. Adalet Partisi Genel Başkanı Ragıp Gümüşpala'nın bildirisi ne evet diyor ne hayır. Atatürk'ten bir cümleyle bitiyor:",
+        "Hiçbir kuvvet Türk milletinin kendi kaderini kendisinin tayin etmesine mâni olamayacaktır.", "",
+        [("Açık bir evet istensin.", rejim(-0.04) + kurum(-3) + pp(20), 7),
+         ("Susmak da bir haktır. Baskı yapılmasın.", rejim(0.05) + kurum(4) + subay(3) + pp(-30), 5)], EMEKDER, gun=27)
+beyanat(2623, "Hayır Diyene Hürmet", "radyo", "1961.7.17", "1961.9.15", M27 + _b("t45_secim_61"),
+        "Temmuz 1961, radyo. Anayasa kabul edildi ama hayır oyları beklenenden çok. Cemal Gürsel sonucu yorumladı:",
+        "Vatandaş kendi görüş, düşünüş ve araştırmasıyla hayır demek kararına varmışsa vazifemiz ona hürmet etmektir.",
+        "Konuşmanın devamında, vatandaş kandırıldıysa tahrikçileri lanetledi.",
+        [("Birinci cümle esas alınsın.", rejim(0.05) + kurum(4) + pp(-20), 7),
+         ("İkinci cümle esas alınsın: tahrikçiler aransın.", rejim(-0.06) + kurum(-4) + pp(20), 4)], EMEKDER)
+beyanat(2624, "Tatmin Olmayan Ordu", "kulis", "1961.10.16", "1962.1.1", M27 + _b("t45_secim_61"),
+        "Ekim 1961. Seçim yapıldı, sandıktan tek başına iktidar çıkmadı. Orhan Erkanlı'nın anlattığına göre Genelkurmay Başkanı Cevdet Sunay'dan yurt dışındaki on dörtlere bir mesaj gitti:",
+        "Seçim sonuçları ordunun büyük bir kısmını tatmin etmemiştir.",
+        "Mesaj özeldi. Meclis'in açılmasına günler var.",
+        [("Meclis açılacak. Ordunun tatmini sandıktan sonra gelir.", rejim(0.08) + kurum(6) + subay(10) + pp(-50), 6),
+         ("Partilere bir protokol imzalat, sonra Meclis açılsın.", rejim(-0.04) + kurum(-3) + subay(-8) + pp(20), 6)], "Eryaman, Akis ve 14'ler")
+manset("1960.6.5", "1960.9.1", M27, "Haziran 1960, Çankaya. Cemal Gürsel gazete sahiplerine: “Biz basının nurundan daimi olarak istifade edeceğiz.”")
+manset("1961.5.29", "1961.7.8", OYLAMA, "29 Mayıs 1961, Tercüman'ın manşeti, Cemal Gürsel'in sözüyle: “Milletin Çilesi Artık Yeter”")
+manset("1961.6.30", "1961.7.9", OYLAMA, "30 Haziran 1961, Hürriyet. Adalet Partili Tahsin Demiray yeni anayasa için: “Sosyal haklar bölümüne gelince burada bir an duraklıyoruz.”")
+manset("1961.7.1", "1961.7.9", OYLAMA, "1 Temmuz 1961, Hürriyet'in başlığı: “Anayasa: CHP Yürekten, AP ise üstünkörü ‘Evet' diyor”")
+manset("1961.7.3", "1961.7.9", OYLAMA, "3 Temmuz 1961, Milliyet. İnönü: “Hazırlanan bu Anayasa ızdırapların tecrübelerin mahsulüdür.”")
+manset("1961.6.20", "1961.7.9", OYLAMA, "Temmuz 1961, Konya. Komite üyesi Kadri Kaplan: “Biz bu Anayasanın yepyeni bir ışık getireceğine ve mükemmelliğine Allaha inanır gibi inanıyoruz.”")
+manset("1961.6.20", "1961.7.9", OYLAMA, "5 Temmuz 1961, Son Havadis. Turhan Feyzioğlu: “Anayasa vatanseverlerle işbirliğinin mahsulüdür. Anayasa hiçbir partinin eseri değildir.”")
+manset("1961.7.10", "1961.9.1", M27 + _b("t45_secim_61"), "10 Temmuz 1961, Demokrat İzmir'in manşeti: “Millet dimdik durmasını bildi”. İzmir'de hayır oyları evetten çok çıktı.")
+manset("1961.7.13", "1961.10.1", M27 + _b("t45_secim_61"), "13 Temmuz 1961, Ulus. Komite üyesi Kadri Kaplan: “Yüzde 60'ın üstünde evet ve gerisi de hayırdır. Bu muvazene ile demokrasiyi kuracağız.”")
+
+
+# ================================================================ Parti 05 (arastirma/beyanat/24-beyanat-05): sol, Türkçü, muhafazakâr sesler, Kıbrıs, taşra
+# Atlananlar: B5-01, 02, 03, 07, 09 gizli Sovyet ve Amerikan yazışması (Sovyet talepleri kendi akışında); B5-12, 14, 33 birebir değil; B5-19, 30, 38 küçük.
+GOK = "Gök, Büyük Doğu'da inkılap, JHF 9/1 (2023)"
+DUZENLI = "Düzenli, Mehmet Ali Aybar'ın Erken Dönem Yazıları"
+KIRMIT = "Ö. F. Kırmıt, Necip Fazıl'ın Menderes ile İlişkileri, Mukaddime (2021)"
+SAVRUN = "Savrun, Kıbrıs'ın BM'ye götürülmesi, Ufuk Üni. SBED 7/1"
+KESER55 = "U. Keser, 6/7 Eylül 1955 Olayları, ÇTTAD XII/25 (2012)"
+KESERKB = "U. Keser, Kıbrıs Türk basını, ÇTTAD XII/24 (2012)"
+ENST = "has_idea = t45_koy_enstituleri\n"
+KIBRIS = _b("t45_kibris_gerginligi") + _nb("t45_kibris_formul") + _nb("t45_kibris_erken")
+
+# ---- tek parti yıllarında dergiler ve Meclis'e gelen taşra
+beyanat(2652, "Zincir", "gazete", "1947.4.19", "1947.7.10", DPM + _NKOM,
+        "19 Nisan 1947, Zincirli Hürriyet. Amerikan yardımı Ankara'da bayram havasıyla karşılanıyor. Mehmet Ali Aybar haftalardır tersini yazıyor. Bu haftaki cümlesi:",
+        "Amerikan yardımını bir kere şimdiden istiklalimizden mahrum edeceği ve Amerikan himayesi altına koyacağı için istemiyorum.",
+        "Gazete küçük, sesi büyük. Başlığının üstünde zincir resmi var.",
+        [("Gazete kapatılsın.", rejim(-0.06) + kurum(-4) + bati(2) + pp(20), 7),
+         ("Cevabı kalemle ver: yardım antlaşmasının metni yayımlansın.", kurum(4) + rejim(0.03) + pp(-40), 4),
+         ("Okuyan az. Dokunma.", rejim(0.03) + pp(-5), 5)], DUZENLI)
+beyanat(2650, "Kulak", "gazete", "1946.11.15", "1947.3.1", DPM,
+        "1946 sonu. Büyük Doğu'nun 58. sayısı bayilerde. Kapakta kocaman bir kulak resmi var, altında tek satır:",
+        "Başımızda Kulak İstiyoruz",
+        "İşitmesi ağır olan İnönü'ye laf sayıldı.",
+        [("Dergi kapatılsın. (Tarihî)", rejim(-0.05) + kurum(-3) + pp(15) + pop("democratic", -0.01), 8),
+         ("Kapağa gülünür, dergi kapatılmaz.", rejim(0.04) + kurum(3) + pp(-20), 4)], "Şahin, Büyük Doğu")
+beyanat(2653, "İnanmıyoruz", "gazete", "1947.4.25", "1947.8.1", DPM,
+        "25 Nisan 1947, Büyük Doğu. Necip Fazıl Kısakürek'in başyazısının adı “İnanmıyoruz”. Muhatabını adıyla anmıyor, herkes anlıyor:",
+        "Sana inanan tek kişi kalmadığını bile anladığına inanmıyoruz.", "",
+        [("Sayı toplatılsın, yazarı mahkemeye.", rejim(-0.05) + kurum(-3) + pp(15), 7),
+         ("Hakaret davası yeter. Dergi çıksın.", rejim(0.02) + pp(-10), 6)], GOK)
+beyanat(2651, "Enstitü Kürsüde", "kursu", "1946.8.14", "1946.11.15", DPM + ENST,
+        "14 Ağustos 1946, Meclis. Yeni hükümetin programı görüşülüyor. Demokrat Parti'nin Denizli milletvekili Reşat Aydınlı, Köy Enstitülerine geldi:",
+        "Köy Enstitülerinde esaslı meslek bilgisi verildiğini iddia edemeyiz.", "",
+        [("Enstitüleri kürsüden savun.", itibar(2) + pp(-25), 5),
+         ("Program gözden geçirilecek de.", itibar(-3) + pp(15) + pop("democratic", -0.01), 7)], "Atmaca vd., Zabıt Ceridelerinde Köy Enstitüleri (2025)")
+beyanat(2654, "Ne Onların İstediği Gibi", "kursu", "1947.8.5", "1947.11.15", DPM + ENST + KL("egitim", 2),
+        "Ağustos 1947, Meclis. Milletvekili Emin Soysal enstitüleri sordu. Maarif adına Reşat Şemsettin Sirer cevap verdi:",
+        "Köy Enstitülerimiz ne Markopaşa'yı çıkaranların ne de benzerlerinin istedikleri gibi müesseseler olmayacaklardır.",
+        "Soysal bakana teşekkür etti.",
+        [("Bakanın çizgisi hükümetin çizgisidir.", itibar(-4) + pp(20) + pop("democratic", -0.01), 8),
+         ("Enstitü ile Markopaşa aynı cümlede anılmasın.", itibar(3) + pp(-30), 3)], "F. Çakmak, Köy Enstitülerine Yönelik Muhalefet, ÇTTAD VI/15 (2007)")
+beyanat(2655, "On Bin Lira", "kursu", "1947.9.3", "1947.12.15", DPM,
+        "3 Eylül 1947, Meclis. Köy okulları konuşuluyor. Elâzığ milletvekili Fahri Karakaya, salondan yükselen “kâfi” sesleri arasında bir rakam verdi:",
+        "Köylüden bir okul inşası için on bin lira alındı.", "",
+        [("Okulun parası bütçeden çıksın.", borc(3) + gecim(-3) + pp(-20), 5),
+         ("Okulu köylü yapar. Usul değişmez.", gecim(2) + pp(10), 7)], ZABIT + "3 Eylül 1947")
+beyanat(2656, "Pirinç Tarlası", "kursu", "1947.9.3", "1948.1.1", DPM,
+        "3 Eylül 1947, Meclis. CHP'nin Çanakkale milletvekili Ali Rıza Kırsever, Meriç kıyısındaki pirinç tarlalarında çalışan işçileri anlattı:",
+        "Hastalanıp da köylerine dönmek istiyenlere terki vazife ettikleri için işlemiş günlerin ücreti verilmiyor.",
+        "Çalışma Bakanı Sadi Irmak, İş Kanunu'nun tarım işçisini kapsamadığını söyledi.",
+        [("Kanun tarım işçisini de kapsasın. Tasarı hazırlansın.", gecim(-3) + kurum(3) + pp(-40), 4),
+         ("Kanun böyle. Valilik işverenle konuşsun.", pp(5), 8)], ZABIT + "3 Eylül 1947")
+beyanat(2657, "Laik Meclis", "kursu", "1949.2.1", "1949.12.1", _TEK + CUNTASIZ + KL("bas", 4),
+        "1949, Meclis. Din dersleri konuşulurken tartışma dinin kendisine kaydı. Şemsettin Günaltay kürsüden sınırı çizdi:",
+        "Laik bir devletin laik Meclisinde hiçbir dinin esası hakkında hiçbir ferdin konuşma hakkı yoktur. Biz burada din kurucu bir heyet değiliz.", "",
+        [("Sınır budur. Başkanlık da böyle yönetsin.", kurum(3) + pop("democratic", 0.01) + pp(10), 8),
+         ("Milletvekili dilediğini söyler. Sınırı başkanlık çizmez.", rejim(0.03) + pp(-15), 4)], SALIM)
+beyanat(2658, "Açık Mücadele", "gazete", "1950.3.29", "1950.5.12", SECIM50,
+        "29 Mart 1950, Gerçek. Türkiye Sosyalist Partisi yeniden açıldı. Lideri Esat Adil Müstecaplıoğlu, gizli çalışan solculara karşı yazdı:",
+        "Açık mücadele namuslu ve dürüst insanların sanatıdır.", "",
+        [("Açık çalışan parti açık kalsın.", rejim(0.04) + kurum(3) + bati(-1) + pp(-20), 5),
+         ("Açık da olsa izlensin.", rejim(-0.03) + pp(10), 7)], "Efe, TSP ve Gerçek gazetesi")
+manset("1945.11.29", "1946.4.1", CHP, "29 Kasım 1945, Büyük Doğu. Burhan Belge: “İnkılapları yaşatan fikirdir.”")
+manset("1945.12.24", "1946.5.1", CHP, "24 Aralık 1945, Meclis. Antalya milletvekili Hikmet Turhan Dağlıoğlu: “Binalarımız eksiktir, haraptır ve ilkokul hocalarımız muztariptir.”")
+manset("1946.7.12", "1946.10.1", DPM, "12 Temmuz 1946, Büyük Doğu, “Beklediğimiz İnkılap”: “Hiçbir ahmak taklit, ezbere tatbik, deri üstü ıslah ve yamalı bohça inkılabına inanmıyoruz.”")
+manset("1946.9.24", "1947.1.1", CHP + _NKOM + _nb("t45_talep_kapandi") + "country_exists = SOV\n", "24 Eylül 1946. Moskova'nın ikinci Boğazlar notasından, İngilizce metinden çeviriyle: “…Türk hükümeti kendi açıklamalarıyla tam bir çelişki içindedir…”")
+manset("1947.4.5", "1947.7.1", DPM + _NKOM, "5 Nisan 1947, Zincirli Hürriyet. Mehmet Ali Aybar: “Amerikan yardımı bedelini er geç kanımız ile ödeyeceğimiz bir esaret zinciridir…”")
+manset("1947.4.12", "1947.7.1", DPM + _NKOM, "12 Nisan 1947, Zincirli Hürriyet. Mehmet Ali Aybar: “Zincirde olduktan sonra ister Ağanın zincirinde ol ister karaborsacının ister Halk Partisinin ister Amerikalıların. Fark etmez. Zincir hep zincirdir.”")
+manset("1947.10.17", "1948.2.1", DPM, "17 Ekim 1947, Büyük Doğu'nun gençlik anketinden bir cevap: “İdealizm! Din istiyorum! Gerçek inkılabı bekliyorum!”")
+manset("1947.11.20", "1948.5.1", KURULTAY, "Kasım 1947, CHP Kurultayı. Ankara delegesi Muhterem Evinay: “Halkın elindeki kalem affınıza mağruren söylüyorum, biraz nankördür. İyilikleri yazarken tek uçla yazar…”")
+manset("1947.11.20", "1948.5.1", KURULTAY, "20 Kasım 1947, CHP Kurultayı. Kocaeli delegesi Enver Balkan: “CHP diye bir zümre vardı. Fakat hiç bir şeye karışmazdı. Atatürk ne dilerse, İsmet İnönü ne isterse o olurdu.”")
+manset("1948.12.13", "1949.4.1", KURULTAY, "13 Aralık 1948, Meclis. Yozgat milletvekili İhsan Olgun din dersleri için: “Bu hizmetin ifası biraz geç kalmıştır.”")
+manset("1949.2.1", "1949.12.1", KURULTAY + KL("egitim", 3), "1949, Meclis. Van milletvekili İbrahim Arvas, imam hatip kursları görüşülürken Tahsin Banguoğlu için: “Bu adam bu işi benimsemiyor. Bu zat bu işi yapmak istemiyor.”")
+manset("1949.4.6", "1949.8.1", DPM + ENST, "6 Nisan 1949, Her Gün'ün manşeti: “Köy Enstitülerinde Gizli Kızıl Faaliyet”")
+manset("1950.2.17", "1950.5.12", SECIM50, "17 Şubat 1950, Kayseri. Necip Fazıl Kısakürek, Büyük Doğu Cemiyeti şubesinin açılışında: “Laf inkılabı değil hakikat inkılabı.”")
+manset("1950.4.26", "1950.8.1", NU_ + CUNTASIZ + _NKOM, "26 Nisan 1950, Nuhun Gemisi: “30 sene evvel yüzbinlerce Türk'ün kanı pahasına memleketten kovulan yabancı sermaye emperyalizmin ta kendisidir.”")
+
+# ---- 1950-52: Büyük Doğu, Orkun, Konya
+beyanat(2661, "Kızıl Ruhlu Kara Kuvvet", "gazete", "1951.3.12", "1951.5.15", DPH,
+        "12 Mart 1951, Vatan. Ahmet Emin Yalman'ın başyazısının adı “Kızıl Ruhlu Kara Kuvvet”. Büst saldırılarını Konya'ya ve Moskova'ya bağlıyor:",
+        "Moskova tarafından tertip edilen irtica hareketinin son günlerde Konya'da, Demokrat Parti kongresinde bir feveran sahası bulması insana pek çok elem vermektedir.",
+        "Konya gazeteleri ayağa kalktı. Şehirde protesto mitingi hazırlanıyor.",
+        [("Konya'ya müfettiş gönder, raporu yayımla.", kurum(4) + pp(-25), 6),
+         ("Konya'da hadise yoktur. Yalman özür dilesin.", kurum(-3) + pp(20) + pop("neutrality", -0.01), 6)], "İ. Türkmen, B. Tekinsoy, TDA 250 (2021)")
+beyanat(2659, "Müshil ve Gıda", "gazete", "1950.8.18", "1950.11.15", DPH,
+        "18 Ağustos 1950, Büyük Doğu. Yeni iktidar üç aylık. Necip Fazıl Kısakürek ona bir görev biçti, bir de sınır:",
+        "DP bir müshil rolü oynamıştır. Gıda rolünü oynayamaz.", "",
+        [("Muhafazakâr basınla köprü kur. Gıdayı da veririz.", pop("neutrality", -0.02) + itibar(-2) + pp(20), 6),
+         ("Dergi dergidir. Hükümet ona göre ayar tutmaz.", pp(-5) + kurum(2), 6)], KIRMIT)
+beyanat(2660, "Türkçülere Teklif", "gazete", "1950.10.5", "1951.2.1", DPH,
+        "Ekim 1950, Orkun. Nihal Atsız yeniden dergi çıkarıyor. “Türkçülere Teklif” yazısında işin nereden başlayacağını söyledi:",
+        "İlk düşüneceğimiz şey Türkiye'de Türk kültürünü hâkim kılmak, yabancı tesirlerden silkip atmaktır.", "",
+        [("Dergi çıksın. Kimse dokunmasın.", rejim(0.02) + pop("fascism", 0.01), 7),
+         ("Dergi ve çevresi izlensin.", rejim(-0.03) + pop("fascism", -0.01) + pp(10), 5)], "H. Cin, Orkun dergisi")
+manset("1950.8.25", "1950.12.1", DPH + _b("t45_ezan_serbest"), "25 Ağustos 1950, Büyük Doğu. Necip Fazıl radyodaki Kur'an yayını için: “Evvelki iktidar Kur'an'a hürmetinden değil, nefretinden onu dinletmiyordu. Şimdikiyse nefreti olmadığını ilan ihtiyacıyla dinletiyor.”")
+manset("1950.12.5", "1951.4.1", DPH, "Aralık 1950, Orkun. 10 Kasım sayısında niçin Atatürk yazısı olmadığını soran okura cevap: “Biz hiçbir kimsenin putlaştırılmasını doğru bulmuyoruz.”")
+manset("1951.2.16", "1951.5.1", DPH + _b("t45_byn_2568"), "16 Şubat 1951, Büyük Doğu. Necip Fazıl, İzmir konuşması üzerine: “…Başbakanın kölesi olduğumuzu ilan etmekle şeref duyarız…”")
+manset("1951.3.30", "1951.7.1", DPH, "30 Mart 1951, Büyük Doğu. Necip Fazıl: “Uyanın Müslüman Türkler yetti artık uykumuz.” Sayı toplatıldı.")
+manset("1952.1.18", "1952.5.1", DPH, "18 Ocak 1952, Orkun, “Veda” başyazısı. Nihal Atsız: “Uzun konuşma, tartışma ve danışmalardan sonra yapılacak başka bir şey olmadığı için bu neticeye varılmıştır.”")
+
+# ---- Kıbrıs 1951-60
+beyanat(2662, "“Tamamı ile Kapanmıştır”", "gazete", "1954.12.18", "1955.3.1", MEND + _nb("t45_kibris_erken") + _nb("t45_kibris_formul"),
+        "Aralık 1954. Yunanistan Kıbrıs'ı Birleşmiş Milletler'e götürdü; Genel Kurul konuyu şimdilik görüşmeme kararı aldı. Adnan Menderes kararı şöyle okudu:",
+        "Bu mesele tamamı ile kapanmıştır.",
+        "Adadan gelen haberler aynı şeyi söylemiyor.",
+        [("Kapandı. Hariciye başka işlere baksın.", bati(2) + sd(-0.01) + pp(10), 6),
+         ("Kapanmış sayma. Hariciye'de bir Kıbrıs masası kurulsun.", pp(-30) + sd(0.01) + kurum(2), 6),
+         ("Londra ile sessizce konuş: statü değişirse biz de varız.", bati(-2) + pp(-20) + sd(0.01), 4)], SAVRUN)
+beyanat(2663, "Florya'da Bir Heyet", "kulis", "1954.9.5", "1954.12.15", MEND + _nb("t45_kibris_erken") + _nb("t45_kibris_formul"),
+        "Eylül 1954, Florya. Kıbrıs'tan bir Türk heyeti geldi; başlarında Faiz Kaymak var. Adanın Yunanistan'a bağlanmasından korkuyorlar. Adnan Menderes onları şöyle uğurladı:",
+        "Korkmayınız İlhak olmaz. Ben Amerika'ya başvurdum.", "",
+        [("Söz verildi. Washington'la temas sıklaşsın.", bati(2) + pp(-20), 7),
+         ("Heyete bir de okul ve gazete yardımı çıkar.", borc(1) + itibar(2) + pp(-20), 5)], SAVRUN)
+beyanat(2664, "Birinci Derecede Alakalı", "dis", "1955.8.28", "1955.10.5", DPH + KIBRIS + "country_exists = ENG\n",
+        "1 Eylül 1955, Londra. İngiltere, Yunanistan ve Türkiye Kıbrıs için aynı masada. Fatin Rüştü Zorlu Ankara'nın yerini tarif etti:",
+        "…Kıbrıs adası statüsünün şu veya bu şekilde değiştirilmesi mevzubahis olursa Türkiye kendisini bu meselede birinci derecede alakalı sayacaktır.",
+        "Konferans dağılmak üzere.",
+        [("Tarif yeter. Masadan kalkan biz olmayalım.", bati(2) + pp(-10), 7),
+         ("Tarifi sertleştir: ada eski sahibine döner.", sd(0.02) + bati(-3) + azinlik(3) + pp(15), 5)], KESER55)
+beyanat(2665, "Komutanın Toplantısı", "basin", "1955.9.10", "1955.12.1", DPH + EYLUL + "has_idea = t45_sansur\n",
+        "10 Eylül 1955, İstanbul. Sıkıyönetim ilan edildi. Komutan General Aknoz gazetecileri topladı:",
+        "Hükümeti tenkit etmek yasaktır. Böyle bir şey yaparsanız gazetenizi kapatırım.",
+        "Yasağın sınırı belli değil. Darlık, kıtlık haberi de tenkit sayılabilir.",
+        [("Komutan haklı. Yasağı o çizer.", kurum(-6) + rejim(-0.08) + pp(30) + subay(3), 7),
+         ("Yasak yalnız kışkırtmaya. Darlık haberi serbest.", kurum(3) + rejim(0.03) + pp(-30), 5),
+         ("Sıkıyönetim kısa tutulsun, tarihi şimdiden ilan et.", kurum(5) + rejim(0.06) + bati(3) + pp(-50), 3)], KESER55)
+beyanat(2666, "Kimin Darbesi", "kursu", "1955.9.12", "1955.11.20", MEND + EYLUL,
+        "12 Eylül 1955, Meclis. 6 ve 7 Eylül'ün hesabı kürsüde. Adnan Menderes suçluyu gösterdi:",
+        "Katiyetle ifade ediyorum ki şekilleriyle hazırlanmış olan büyük bir komünist darbesinin karşısında bulunuyoruz.",
+        "Aynı oturumda İsmet İnönü: “Hakikatlerin ne kadar acı, hatta ne kadar utandırıcı olsa bile olduğu gibi gösterilmesi büyük milletimize karşı temize çıkmanın tek çaresidir.”",
+        [("Solcu yazarlar toplansın. (Tarihî)", kurum(-6) + rejim(-0.06) + azinlik(3) + pp(25), 7),
+         ("Listeyi tutanlar, kamyonu getirenler bulunsun.", kurum(6) + azinlik(-5) + bati(3) + subay(4) + pp(-60), 4)], KESER55)
+beyanat(2669, "Tehlike Çanları", "dis", "1959.8.14", "1959.12.1", DPH + KIBRIS,
+        "14 Ağustos 1959, Lefkoşa, Nacak gazetesi. Antlaşmalar imzalandı, cumhuriyet henüz kurulmadı. Kıbrıs Türk Kurumları Federasyonu Başkanı Rauf Denktaş yazdı:",
+        "Kıbrıs'ta tehlike çanları çalıyor. Bunun farkındayız.",
+        "Aynı gazete bir kampanya yürütüyor: “Her Türk, bütün ihtiyacını Türk'ten temin edecek, yabancıya para vermeyecek.”",
+        [("Ankara sesini duydu: adaya gidecek birlik hazırlansın.", sd(0.02) + bati(-2) + pp(-20), 6),
+         ("Antlaşma imzalandı. Lefkoşa'ya sükûnet tavsiye et.", bati(2) + sd(-0.01) + pp(10), 6)], KESERKB)
+beyanat(2670, "Harfiyen Tatbik", "dis", "1960.6.5", "1960.8.15", M27 + KIBRIS,
+        "Haziran 1960, Ankara. Yönetim değişti; Kıbrıs Türk heyeti yeni muhatabını görmeye geldi. Cemal Gürsel onlara şunu söyledi:",
+        "Zürih ve Londra anlaşmalarının harfiyen tatbikinde sonuna kadar ısrar edeceğiz.", "",
+        [("Söz tutulur. Dış siyaset değişmedi.", bati(3) + pp(-10), 8),
+         ("Söz yeter. Adaya şimdilik ne para ne asker.", pp(10) + sd(-0.01), 4)], KESERKB)
+manset("1951.11.10", "1952.3.1", NU_ + _NKOM + "country_exists = ENG\ncountry_exists = GRE\n", "Kasım 1951. İngiltere Dışişleri Bakanı Eden, üs karşılığında ada isteyen Yunan meslektaşına: “İngiliz İmparatorluğu satılık değildir ve Kıbrıs sorunu diye bir sorun da yoktur.”")
+manset("1954.3.16", "1954.6.1", NU_ + "country_exists = ENG\ncountry_exists = GRE\n", "16 Mart 1954, Milliyet'in manşeti: “İngiltere, Kıbrıs hakkında Yunan teklifini reddetti”")
+manset("1954.3.20", "1954.7.1", NU_ + "country_exists = ENG\ncountry_exists = GRE\n", "20 Mart 1954. Rodos'ta İngiliz konsolosluğu taşlandı. Yunanistan Başbakanı Papagos: “Kıbrıs meselesi bulanık bir hava içinde İngiliz-Yunan dostluğuna zarar veren hareketlerle halledilemez.”")
+manset("1954.8.20", "1954.12.15", MEND + _nb("t45_kibris_erken"), "1954. Yunanistan Kıbrıs'ı Birleşmiş Milletler'e götürürken Menderes: “Kıbrıs asla Yunanistan'ın olmayacaktır.”")
+manset("1954.8.20", "1954.12.15", NU_ + "country_exists = GRE\n", "1954, Kıbrıs. Başpiskopos Makarios vaazında: “Tarih ispat etmiştir ki, Kıbrıs ezelden beri Yunandır.”")
+manset("1955.4.5", "1955.8.1", NU_ + _nb("t45_kibris_formul"), "1955, Kıbrıs. Bombalarla ortaya çıkan EOKA'nın bildirisinden: “Karşımızda iki düşman vardır: Birincisi İngilizler, ikincisi Türklerdir.”")
+manset("1955.8.24", "1955.9.5", DPH + KIBRIS, "24 Ağustos 1955. İnönü'nün demeci: “Kıbrıs'taki kardeşlerimizin can ve mallarını tehlikeden kurtarmak için hükümeti gayretlerinde destekleyeceğiz.”")
+manset("1955.8.27", "1955.9.6", DPH + _b("t45_byn_2522"), "27 Ağustos 1955, Atina. Acropolis'in manşeti, Menderes'in konuşması için: “Bu konuşma Başbakanın değil, İngiliz ajanının konuşmasıdır.”")
+manset("1960.8.23", "1960.12.1", NU_ + KIBRIS, "23 Ağustos 1960, Lefkoşa. Birlikte yaşamayı savunan Türkçe Cumhuriyet gazetesi: “Bu memlekette artık iki cemaat bir arada yaşayamaz gibi müfrit fikirlere yer yoktur.”")
+manset("1960.9.9", "1961.1.1", NU_ + KIBRIS, "9 Eylül 1960, Lefkoşa, Nacak: “Rum basınına şunu hatırlatmak isteriz ki 82 yıldan sonra tekrar Kıbrıs'a gelen Mehmetçiğin tuttuğu Türk bayrağı ebediyen bu semalarda dalgalanacaktır.”")
+
+# ---- Vatan Partisi ve 1959
+beyanat(2667, "Makina Yapan Fabrika", "meydan", "1957.10.15", "1957.12.20", DPH,
+        "15 Ekim 1957, İstanbul, Eyüp. Seçim meydanlarının en küçüğü. Vatan Partisi'nin kurucusu Doktor Hikmet Kıvılcımlı, iktidarın övündüğü şeker fabrikalarına baktı:",
+        "Bu memlekete şeker fabrikasından evvel, makina yapan fabrika lazım, vatandaşlarım.",
+        "Dinleyen az, polis notu uzun.",
+        [("Seçimden sonra partililer toplansın. (Tarihî)", rejim(-0.06) + kurum(-4) + bati(1) + pp(15), 7),
+         ("Adama dokunma. Söylediği şeyi Plan'a sor.", kurum(3) + rejim(0.03) + pp(-25), 4),
+         ("Miting mitingdir. Dosya açılmasın.", rejim(0.03) + pp(-5), 5)], "bianet, Kıvılcımlı'nın 1957 Eyüp konuşması")
+manset("1957.10.15", "1957.12.20", DPH, "15 Ekim 1957, Eyüp. Hikmet Kıvılcımlı, memurlukla mebusluğu birleştirenler için: “Bunlar yukarıdan, amirden emir almaya alışmış insanlar.”")
+manset("1959.3.1", "1959.10.1", MEND, "1959. Necip Fazıl Kısakürek, Menderes'e sesleniyor: “Tıkın içeriye tüm hak ve hakikat düşmanlarını!”")
+manset("1959.6.16", "1959.10.1", DPH, "16 Haziran 1959. Hikmet Kıvılcımlı mahkemede: “Vicdanım ‘Bu millete doğruyu söylemeye mecbursun!' diyor.” Dava beraatle bitti.")
+
+
+# ================================================================ Parti 06 (arastirma/beyanat/24-beyanat-06), 1951-60
+# Atlananlar: B6-15, 23, 32, 60 kapalı ya da günlük; B6-04, 28, 45, 46, 50, 56, 57, 62, 65, 85 küçük; B6-81 sahnesi modda (t45.426), söz manşete indi.
+GULEN52 = "A. Gülen, Demokrat Parti Döneminde Siyasal Şiddet"
+DURSUN = "S. Dursun, Menderes ile Bölükbaşı'nın Karşılaştırması"
+GENCKAYA = "Ö. F. Gençkaya, U. Ülger, Toplantı ve Gösteri Yürüyüşleri Kanunu"
+CETIN = "S. Göktürk Çetinkaya, Basına İspat Hakkı"
+AYDIN = "M. K. Aydın, Bağdat Paktı ve Türkiye'nin Yaklaşımları"
+KUBILAY = "Ç. Kubilay, Cevap ve Düzeltme Hakkı: Ulus Örneği"
+KILINC = "Ö. Kılınççeker, Kasım Gülek'in Sohbet Seyahati"
+SAGAN = "A. Şağan, Demokrat Parti İktidarı ve Grev Hakkı"
+BUTCE59 = "Ö. Yıldırım Kırış, 1959 Yılı Bütçe Tartışmaları"
+KARAYAMAN = "M. Karayaman, İnönü'nün Uşak'ta Taşlanması"
+PAKT = DPH + _NKOM + "country_exists = IRQ\n"
+
+# ---- 1951-53
+beyanat(2700, "İzmir Konuşması", "meydan", "1952.10.5", "1952.12.20", MEND,
+        "5 Ekim 1952, İzmir. İsmet İnönü Ege gezisinde. Yol boyunca iki partinin taraftarı birbirine girdi. Meydanda şunu söyledi:",
+        "Zulüm ile partizan ihtiraslarını tatmin etmek yanlış yoldur, Türklerin nihayete kadar zulme boyun eğeceklerini zannetmek yanlış hesaptır, nifak bir defa patlarsa çok uzun sürer ve derin yaralar açar",
+        "İki gün sonra Zafer'de Adnan Menderes'in cevabı: “İnönü ağır bir mesuliyet altına girdiğini bilmelidir”.",
+        [("Cevap yerindedir: bu bir ihtilal beyannamesi.", rejim(-0.06) + pp(25) + subay(4), 8),
+         ("Cevap verildi. Valilere yaz: gezi korunacak.", rejim(0.05) + kurum(4) + pp(-40), 4)], GULEN52)
+beyanat(2701, "Koparılanlar", "radyo", "1951.1.1", "1951.4.1", DPH + "country_exists = BUL\n",
+        "1 Ocak 1951, radyo. Bulgaristan'dan göç sürüyor; sınır kapısında her gün yeni kafileler. Meclis Başkanı Refik Koraltan yılbaşı konuşmasında onlara geldi:",
+        "Bulgaristan da yaşayan yüz binlerce Türk kardeşimiz, bilinen bir sistem ve rejimin kurbanı olarak asırlar boyunca yaşadıkları yurtlarından ve yuvalarından koparılarak…", "",
+        [("Radyo yardım seferberliğini her akşam duyursun.", gecim(2) + ist(0.01) + itibar(1) + pp(-15), 8),
+         ("Yardım yetmez. İskân için ayrı ödenek çıkar.", borc(3) + gecim(-2) + pp(-30), 5)], "N. Hayta, Ö. Yıldırım Kırış, Refik Koraltan")
+beyanat(2702, "Ayrılık Yoktur", "gazete", "1951.10.25", "1952.2.1", DPH + _NKOM,
+        "25 Ekim 1951. İç siyasette her gün kavga var. İsmet İnönü bir demeçte dış siyaseti kavganın dışında tuttu:",
+        "Dış mesele üzerinde esasen bizim memlekette fikir ve prensip ayrılığı yoktur.", "",
+        [("Karşılığını ver: muhalefete dış siyaset bilgisi düzenli gitsin.", kurum(4) + rejim(0.04) + pp(-25), 5),
+         ("Ayrılık yoksa danışmaya da gerek yok.", rejim(-0.02) + pp(10), 7)], "H. Alanoğlu, DP Dönemi Türk Dış Politikası")
+beyanat(2705, "Belkemiği", "kulis", "1953.5.26", "1953.8.20", MEND + _NKOM + "country_exists = USA\n",
+        "26 Mayıs 1953, Ankara. Amerikan Dışişleri Bakanı Dulles, Orta Doğu için bir savunma örgütü arıyor. Görüşme kapalı. Amerikan tutanağına göre Celâl Bayar açık konuştu:",
+        "Benim kanaatime göre, Orta Doğu Savunma Teşkilâtı kurulamaz. Bugünkü tutumları ile Arap ülkelerinin, yarın da bizim yanımızda olacağına inanmıyorum…",
+        "Aynı tutanakta Adnan Menderes'in cümlesi başka yöne bakıyor: “Orta Doğu'nun savunmasında Türkiye belkemiği … olmalıdır”.",
+        [("Bayar'ın ihtiyatı esas olsun.", bati(-2) + sov(-2) + pp(10), 5),
+         ("Menderes'in iddiası esas olsun: örgütü biz kuralım.", bati(4) + sov(3) + pp(-30), 7)], "F. Armaoğlu, Orta Doğu Komutanlığı'ndan Bağdat Paktı'na", ceviri=True)
+beyanat(2703, "“Diktatör!”", "kursu", "1953.7.8", "1953.10.20", MEND,
+        "8 Temmuz 1953, Meclis. Millet Partisi hakkında soruşturma var; parti kapatılabilir. Osman Bölükbaşı yerinden Adnan Menderes'e bağırdı:",
+        "Diktatör! ha şöyle kararını açıkla",
+        "Menderes'in cevabı: “Hükmü ben değil mahkeme verecektir.”",
+        [("Öyleyse hükümet sussun, dava bitene kadar.", kurum(5) + rejim(0.04) + pp(-30), 5),
+         ("Mahkeme karar verir, meydan da konuşur.", kurum(-4) + rejim(-0.05) + pp(25), 7)], DURSUN)
+beyanat(2704, "Sözden Korkmak", "kursu", "1953.7.23", "1953.10.20", DPH,
+        "23 Temmuz 1953, Meclis. Toplanma hürriyetini daraltan kanun görüşülüyor. Türkiye Köylü Partisi'nden Cezmi Türk iktidara eski günlerini hatırlattı:",
+        "Sözlerden bu kadar korkmayınız; Sözle kazandınız, büyük sözler söylediniz", "",
+        [("Kanun çıksın. (Tarihî)", kurum(-4) + rejim(-0.05) + pp(25), 8),
+         ("Kanun geri çekilsin.", kurum(4) + rejim(0.05) + pp(-40), 3)], GENCKAYA)
+manset("1951.11.17", "1952.3.1", DPH + "country_exists = BUL\n", "17 Kasım 1951, Mersin. Refik Koraltan ilk göçmen köyü Homurlu'da, tapuları dağıtırken: “Sizleri en insafsız şartlar içinde göçe mecbur edenler ağır bir siyasi suç işlemişlerdir.”")
+manset("1952.3.30", "1952.7.1", DPH, "30 Mart 1952, Zonguldak. Osman Bölükbaşı: “Bugünkü idarede düne göre olan değişiklik yalnız şahısların değişmesidir. Hiç olmazsa Halk Partisi, 27 senelik iktidarın verdiği bir çelebiliğe sahipti. Bunlarda şımarıklık var.”")
+manset("1952.10.3", "1952.12.1", DPH, "Ekim 1952, Turgutlu. Demokrat Partili Fevzi Lütfi Karaosmanoğlu, İnönü'nün Ege gezisi için: “Gelirse ağzının payını alır”")
+manset("1952.10.6", "1953.1.1", DPH, "6 Ekim 1952, Ulus. İnönü İzmir'de: “Hususî kanun yolu ile siyasî partileri kaldırmak sevdası meş'um maceradır”")
+manset("1952.10.8", "1953.1.1", DPH, "8 Ekim 1952, Balıkesir, Cumhuriyet'in haberi. Miting alanında bir Demokrat, yaşlı bir Halk Partiliye: “iktidara gelip gene milleti dinsiz mi yapacaksınız?” Kavga bu sözden sonra çıktı.")
+manset("1952.10.9", "1953.1.1", DPH, "9 Ekim 1952, Cumhuriyet. İnönü Bursa'da gezisini yarıda kesti: “Toplanma ve konuşma fiilen imkânsız hale geldi. Hükûmetten hakkımız olan himayeyi göremedik.”")
+manset("1952.10.9", "1953.1.1", DPH, "9 Ekim 1952, Zafer: “koyu Demokrat Parti merkezi olan Balıkesir'e giremeyen İnönü Bursa'ya kaçtı”")
+manset("1952.10.12", "1953.2.1", DPH, "Ekim 1952. Osman Bölükbaşı Ege olayları üzerine: “Siyasette zorbalık memlekette yangın çıkarmak demektir. Yangın bir kere başlayınca nerede duracağını ve kimlerin evinin yanacağını kimse tahmin edemez.”")
+manset("1953.1.18", "1953.5.1", MEND, "18 Ocak 1953, Zafer. Menderes Gaziantep'te: “Ortada sanki dinlerine dokunan varmış gibi maksadı mahsusla hareket eden bir avuç insanın şu yaygaralarına bakınız.”")
+manset("1953.10.27", "1954.1.20", MEND, "27 Ekim 1953, Mersin. Menderes, davası süren Millet Partisi için: “Bir Parti bütün Partiler için teminat istiyor. Hayır! Bu Parti bir Parti değil…Bir şekavet grubudur.”")
+
+# ---- 1954-55: basın, Bağdat Paktı, ispat hakkı
+beyanat(2707, "Dünya Emniyeti", "kursu", "1955.2.25", "1955.5.15", PAKT + KL("dis", 6),
+        "25 Şubat 1955, Meclis. Bağdat'ta imzalanan Türk-Irak antlaşması onaya geldi. Hariciye adına Fuad Köprülü savundu:",
+        "Bu Andlaşma ile, şimdiye kadar takib ettiğimiz gibi yalnız kendi emniyetimizi değil, kendi emniyetimizin en büyük mesnedini teşkil eden dünya emniyetini…",
+        "Oturumdaki 449 milletvekilinin hepsi kabul oyu verdi. Osman Bölükbaşı bile: “…Hükümeti bu başarıdan dolayı tebrik ettiğimizi ifadeden zevk duyarız.”",
+        [("Pakt genişlesin. Tahran ve Karaçi'ye heyet.", bati(4) + sov(4) + pp(-25), 8),
+         ("Burada dur. Kahire'yi büsbütün karşına alma.", bati(-2) + sov(-2) + itibar(2) + pp(10), 4)], AYDIN)
+beyanat(2708, "Şam'dan Gelen Haber", "gazete", "1955.3.6", "1955.5.15", MEND + _NKOM + "country_exists = SYR\ncountry_exists = EGY\n",
+        "6 Mart 1955, Akşam. Mısır, Bağdat'taki antlaşmaya karşı kendi paktını kuruyor; Suriye ona katıldı. Adnan Menderes bir demeç verdi:",
+        "Mısır idarecilerinin bize karşı hasmane hareket ve tasavvurlarına, Suriye'nin, anlaşma akdetmek suretiyle iltihak etmesi ciddiyetle karşılamamız lazım gelen bir hadisedir.",
+        "Şam'dan cevap: paktın tek amacı Arap dünyasını İsrail'e karşı korumak.",
+        [("Suriye'ye nota verilsin. (Tarihî)", bati(2) + sov(3) + itibar(-2) + pp(15), 8),
+         ("Nota yerine elçi: Şam'la konuş.", itibar(2) + bati(-2) + pp(-25), 4)], AYDIN)
+beyanat(2709, "Mağdurun Adı", "kursu", "1955.4.27", "1955.7.15", DPH,
+        "27 Nisan 1955, Meclis. Zonguldak milletvekili Edibe Sayar'ın teklifi: gazete, saldırıya uğrayan kadının ve çocuğun adını yazamayacak. Gerekçesi bir cümle:",
+        "Hadiseyi ve suçluyu yazacak, mağdurun ismini yazmayacaktır.", "",
+        [("Teklif kanun olsun. (Tarihî)", kurum(3) + ist(0.01) + pp(-10), 8),
+         ("Kanun değil, basının kendi ahlak yasası olsun.", rejim(0.02) + pp(-5), 4)], CETIN)
+beyanat(2706, "Kâfi Değildir", "gazete", "1955.3.1", "1955.8.1", DPH,
+        "1955, Forum dergisi. Siyasal Bilgiler'in genç profesörü Turhan Feyzioğlu, seçim kazanmış olmanın neye yetip neye yetmediğini yazdı:",
+        "Serbest seçim, hürriyetler için şüphesiz bir teminat teşkil eder; fakat asla kâfi değildir…", "",
+        [("Profesör yazar. Hükümet okur, geçer.", rejim(0.02) + kurum(2) + pp(-5), 6),
+         ("Hocalar siyaset yazmasın. Rektörlüğe bildirilsin.", rejim(-0.05) + kurum(-4) + itibar(-2) + pp(15), 6)], "A. Göbel, Turhan Feyzioğlu, DEÜ SBE Dergisi 27/2")
+manset("1954.11.5", "1955.3.1", DPH, "Kasım 1954, Uluslararası Basın Enstitüsü dergisi. Ahmet Emin Yalman: “Hürriyet yalnız bir hoşgörü havası içinde yaşayabilir.”")
+manset("1955.1.31", "1955.4.1", PAKT, "31 Ocak 1955, Bağdat, resmî tebliğ: “Bugün sabaha karşı, komünist veya Siyonist oldukları tahmin edilen kimseler tarafından Türk büyükelçiliği binasına bir bomba atılmıştır.” Ölen yok.")
+manset("1955.3.11", "1955.6.1", PAKT + "country_exists = SYR\n", "11 Mart 1955, Şam. Suriye Dışişleri Bakanı Halid el-Azm: “Mısır'ın teklif ettiği paktın tek gayesi Arap dünyasını İsrail'in tecavüzlerine karşı korumaktır.”")
+manset("1955.9.12", "1955.12.1", DPH + EYLUL, "12 Eylül 1955, Meclis. Demokrat Parti'nin İstanbul milletvekili Aleksandros Hacopulos: “Türk milletinin bütünlüğünü bozan, galeyana getiren maalesef bazı gazeteciler olmuştur.”")
+manset("1955.10.9", "1956.1.1", DPH + _nb("t45_fren_ispat"), "9 Ekim 1955, Cumhuriyet. Demokrat Partili Fethi Çelikbaş: “İspat hakkı memlekete lazımdır; ağızdan ağza bir sürü dedikodu dolaşmakta olduğu cihetle, bunları önlemek için ispat hakkına ihtiyaç vardır.”")
+manset("1955.10.14", "1956.1.1", DPH + _nb("t45_fren_ispat"), "14 Ekim 1955, Ankara Palas. Demokrat Partili Ekrem Hayri Üstündağ basın toplantısında: “Unutulmasın ki her şeyde olduğu gibi siyasette de en büyük silah hakikattir”")
+manset("1955.10.16", "1956.1.1", MEND + _nb("t45_fren_ispat"), "16 Ekim 1955, Demokrat Parti kongresi. Menderes ispat hakkını isteyenler için: “Bunlar asi çocuklardır, günün birinde gene haneye avdet edeceklerdir diye pek çok sabrettik; fakat olmadı.”")
+manset("1955.10.20", "1956.1.1", DPH + _nb("t45_fren_ispat"), "Ekim 1955. Fevzi Lütfi Karaosmanoğlu kongreden sonra: “Artık DP bana o kadar uzak ki açık olduğu söylenen kapıya varabilmem için yola çıksam ömrüm kifayet etmez…”")
+manset("1955.12.5", "1956.3.1", PAKT + "country_exists = RAJ\n", "5 Aralık 1955, The Times. Hindistan Başbakanı Nehru Bağdat Paktı için: “Anlaşmaya katılan ülkeler açısından bu anlaşmanın talihsiz ve üzücü olduğu kanaatindeyiz.”")
+manset("1956.1.8", "1956.4.1", PAKT + "country_exists = YUG\n", "8 Ocak 1956, Kahire. Tito'nun The Times'taki mülakatından: “Bağdat Paktı, ne herhangi birisine karşı bir ‘duvarı' temsil etmektedir ne de ona bağlı halkların ve ülkelerin çıkarlarına hizmet etmektedir”")
+
+# ---- 1956-57: toplantı kanunu, basın, üniversite, sendika
+beyanat(2712, "Mutlakıyetten Bugüne", "kursu", "1956.6.27", "1956.9.20", MEND,
+        "27 Haziran 1956, Meclis. Toplantı ve gösteri yürüyüşleri kanunu görüşülüyor: seçim dönemi dışında siyasi toplantı izne bağlanıyor, polise silah kullanma yetkisi veriliyor. İsmet İnönü kürsüde, sözü sık sık kesiliyor:",
+        "Biz mutlakıyetten bugüne geldik, siz ise bugünden mutlakiyete gidiyorsunuz",
+        "Adnan Menderes silah yetkisi için şunu söyledi: “Şurasını arz edeyim ki, bizim memleketimizde, kanun bu şekilde tedvin edildikten sonra, inşallah kanunun tatbikine lüzum kalmıyacaktır”.",
+        [("Kanun olduğu gibi çıksın. (Tarihî)", kurum(-7) + rejim(-0.1) + subay(6) + pp(40), 8),
+         ("Silah yetkisi çıkarılsın, gerisi kalsın.", kurum(-3) + rejim(-0.04) + pp(10), 5),
+         ("Tasarı geri çekilsin.", kurum(5) + rejim(0.07) + pp(-60), 2)], GENCKAYA)
+beyanat(2711, "Korkunç İfratlar", "kursu", "1956.6.6", "1956.8.20", MEND,
+        "6 Haziran 1956, Meclis. Basın kanunu yeniden sertleşiyor. İsmet İnönü tasarıyı şöyle adlandırdı:",
+        "kapalı ve karanlık bir rejime kati olarak dönmek kararının en kuvvetli delili",
+        "Adnan Menderes 1950'de basına tanınan serbestliği hatırlattı: “Matbuat Kanununda yaptığımız tadiller ve tashihler nelerdir? Korkunç ifratlar.” Ertesi gün Vatan'ın başlığı: “Karanlık devre başlıyor”.",
+        [("Kanun çıksın. (Tarihî)", kurum(-6) + rejim(-0.07) + pp(30), 8),
+         ("1950'nin kanununa dönülsün.", kurum(6) + rejim(0.06) + pp(-50), 3)], KUBILAY)
+beyanat(2713, "Denizden Çıkarılan Adam", "gazete", "1956.8.1", "1956.10.20", DPH,
+        "1 Ağustos 1956, Rize. CHP Genel Sekreteri Kasım Gülek Karadeniz'de “sohbet gezisi”nde. Toplantı kanunu yürürlükte; polis her iskelede. Gülek gazetecilere anlattı:",
+        "Vatandaşlar, coplarla dağıtıldı, denizde yüzen vatandaş, Gülek denize girdi diye sudan çıkarıldı.",
+        "İstanbul'a dönünce bir cümle daha: “El sıktığım için suçüstü mahkemesine verildim”.",
+        [("Kanun kanundur. Davalar açılsın. (Tarihî)", kurum(-4) + rejim(-0.05) + pp(20), 8),
+         ("Valilere yaz: el sıkmak toplantı değildir.", kurum(3) + rejim(0.04) + pp(-30), 4)], KILINC)
+beyanat(2714, "Politikanın Oyuncağı", "kursu", "1956.12.19", "1957.3.15", MEND,
+        "19 Aralık 1956, Meclis. Geçen ay Siyasal Bilgiler Fakültesi'nin dekanı Turhan Feyzioğlu açış konuşmasında şunu demişti: “…asla nabza göre şerbet sunan; kötüye, zararlıya fetva veren sözde münevver hâline gelmeyelim”. Bakanlık emrine alındı. Adnan Menderes kürsüden üniversiteye seslendi:",
+        "Üniversitelerimizi politikanın oyuncağı halinden çıkarmak mutlaka lâzımdır ve buna karar vermişizdir.",
+        "Genç hocalar birer birer istifa ediyor.",
+        [("Karar verildi. Bakanlık emri yetkisi kullanılsın.", kurum(-6) + rejim(-0.06) + itibar(-4) + pp(25), 7),
+         ("Rektörlerle otur. Yetki rafta kalsın.", kurum(4) + itibar(2) + pp(-30), 5),
+         ("Feyzioğlu görevine dönsün.", kurum(6) + rejim(0.05) + itibar(3) + pp(-50), 2)], "S. Göktürk Çetinkaya, 27 Mayıs'ın Akademik Eksenli Gerekçeleri; A. Göbel, DEÜ SBE Dergisi 27/2")
+beyanat(2710, "Yalnız Ücret mi", "gazete", "1956.2.5", "1956.5.15", DPH + var_ust("t45_hard", 35),
+        "Şubat 1956. Çalışma Bakanı pahalılığı ücret artışlarına bağladı. Tekstil ve Örme Sanayi İşçileri Sendikası Başkanı Bahir Ersoy cevap verdi:",
+        "Fiyatları yükselten sadece işçi ücretleri midir?",
+        "İstanbul sendikalarının grev komitesi de bakanı eleştiren bir tebliğ yayımladı.",
+        [("Altı yıldır söz verilen grev hakkı tasarısı hazırlansın.", gecim(-3) + kurum(4) + pp(-40), 4),
+         ("Sendikalar siyaset yapıyor. Komite dağıtılsın.", gecim(2) + kurum(-4) + rejim(-0.03) + pp(15), 7)], SAGAN)
+beyanat(2715, "Vasıtasız", "kongre", "1957.6.20", "1957.9.15", DPH,
+        "20 Haziran 1957, Ankara. Türk-İş'in üçüncü genel kurulu. Çalışma Bakanı Mümtaz Tarhan kürsüde:",
+        "Biz Türk işçisi ile vasıtasız bir şekilde, doğrudan doğruya görüşmek istiyoruz.",
+        "Salondan bir delege cevap verdi: “Bizler hakarete uğradığımızı, sendikalarımızın peş peşe kapatıldığını unutmadık, unutmayacağız.”",
+        [("Bakan doğru söyledi. Sendika aracıdır, şart değil.", gecim(2) + kurum(-3) + pp(15), 7),
+         ("Delege haklı. Kapatılan sendikalar açılsın.", gecim(-2) + kurum(4) + rejim(0.03) + pp(-30), 4)], SAGAN)
+manset("1956.3.24", "1956.6.1", DPH + var_ust("t45_hard", 35), "24 Mart 1956, Akis. Muhalefet toplantılarına akan kalabalık için: “İhtimal ki hiçbir şey halkın ciddi bir sıkıntı içinde bunaldığını bundan daha iyi ortaya koyamazdı”")
+manset("1956.6.1", "1956.8.1", DPH, "1 Haziran 1956, Ulus. Basın tasarısı için: “Bu tasarı namuslu insanların değil, gizli faaliyette bulunan insanların hamisi olacaktır”")
+manset("1956.6.27", "1956.9.1", DPH, "27 Haziran 1956, Meclis. Demokrat Partili Nurettin Ertürk, İnönü'nün sözünü keserek: “Vatandaşın hak ve hürriyeti lâfları, senin ağzına yakışmıyor, İsmet Paşa”")
+manset("1956.7.29", "1956.10.1", DPH, "29 Temmuz 1956, Samsun. Kasım Gülek CHP binasında: “Adalete inanıyorum. Af asla istemem. Hakkımı istiyorum”")
+manset("1956.7.30", "1956.10.1", DPH, "30 Temmuz 1956, Ordu. Bir CHP'linin “Kanuni haklarımızı sonuna kadar kullanacağız” sözüne Emniyet Müdürü'nün cevabı: “Ben de kanunu sonuna kadar tatbik edeceğim”. Topluluk konuşma yapılmadan dağıldı.")
+manset("1956.7.30", "1956.10.1", DPH, "30 Temmuz 1956, Giresun. Kasım Gülek: “Bizden korkuyorlar. Geceleri uykuları kaçıyor”")
+manset("1957.9.8", "1957.10.26", DPH, "8 Eylül 1957, Ulus, “Tekzip Hastalığı”: “cevap ve tekzip hakkının siperinde muhalefet partilerinin fikirlerine taarruzdan başka çare bulamayan iktidarın…”")
+
+# ---- 1958-60: bütçe, Irak, Uşak
+beyanat(2717, "Bahis Mevzuu Değildir", "basin", "1958.7.17", "1958.8.20", DPH + KL("dis", 7) + "country_exists = IRQ\n",
+        "17 Temmuz 1958. Bağdat'ta darbe üç günlük. Kral öldürüldü, Bağdat Paktı başkentsiz kaldı. Fatin Rüştü Zorlu gazetecilere konuştu:",
+        "Bize göre yeni bir Irak Hükûmeti bahis mevzuu değildir.", "",
+        [("Öyle kalsın. Yeni yönetim tanınmayacak.", bati(2) + sov(3) + sd(0.01) + pp(10), 4),
+         ("Söz söylendi, gerçek başka. İki hafta içinde tanı. (Tarihî)", bati(-1) + sov(-2) + pp(-15), 8)], "M. Bostancı, 1958 Irak Askerî Darbesi, TTK")
+beyanat(2716, "Veli Nimet", "kursu", "1958.2.21", "1958.5.15", DPH + _NKOM,
+        "21 Şubat 1958, Meclis, bütçe görüşmesi. Partisiz Manisa milletvekili Hikmet Bayur Amerikan yardımının dilini eleştirdi:",
+        "Böyle «veli nimet, veli nimet» diye … hava yaratmamak lâzımdır. Kimse kimsenin veli nimeti değildir.",
+        "Rakam da verdi: “Meselâ, biz istediğimiz 300 milyon doları alamadık, ama … Hindistan'a 400 milyon dolar verdiler.”",
+        [("Bayur haklı. Yardım dili ölçülü olsun.", itibar(2) + bati(-2) + pp(-10), 6),
+         ("Yardım yardımdır. Teşekkür ayıp değil.", bati(2) + itibar(-1) + pp(5), 6)], "TBMM Zabıt Ceridesi, 21 Şubat 1958")
+beyanat(2718, "Hâlâ İşbaşında", "kursu", "1959.2.20", "1959.5.15", DPH + var_ust("t45_borc", 40),
+        "20 Şubat 1959, Meclis, bütçe görüşmesi. Geçen yaz para değer kaybetti, dışarıdan kredi geldi. CHP grubu adına İsmail Rüştü Aksal konuştu:",
+        "Bir hükûmet ki, muhalefetin yıllarca bu kürsüden yaptığı ikaz ve tavsiyeleri hiçe sayar, sonra bir dış yardım olmaksızın kurtuluş çaresi bulamayınca bu yardımı temin için aynı tavsiyeleri kabul etmek zorunda kalır. Ve bu hükûmet hâlâ işbaşındadır",
+        "Ertesi gün iktidar adına Samet Ağaoğlu: “Evet, fiyat yükselmesi var. Fakat istihsal azalması yok. İşsizlik yok”.",
+        [("Cevap Ağaoğlu'nun cevabıdır.", pp(15) + rejim(-0.02), 8),
+         ("Bütçeye muhalefetin iki önergesini al.", kurum(4) + borc(-2) + pp(-35), 4)], BUTCE59)
+manset("1958.2.21", "1958.5.1", DPH, "Şubat 1958, Meclis. Demokrat Partili Himmet Ölçmen'in bütçe konuşmasından: “Cumhuriyet Halk Partisinin 27 yılda … oldukları bütün işleri bir tek barajımızın temeline gömer biliriz.”")
+manset("1958.2.21", "1958.5.1", DPH + var_ust("t45_borc", 40), "21 Şubat 1958, Meclis. CHP'li Sırrı Atalay: “Sizin iktidarınız maalesef gösterişçi bir zihniyettedir, memleketin imkânlarını son haddine kadar kullanmaktır.”")
+manset("1958.5.23", "1958.8.1", DPH, "23 Mayıs 1958, Ulus'un manşeti: “Atatürk'ün öğüdünü gömemezsiniz”. Gazetenin mesul müdürü sorgulandı.")
+manset("1958.7.10", "1958.8.4", DPH + var_ust("t45_borc", 40), "10 Temmuz 1958, Ulus. Devlet Bakanı Emin Kalafat'ın dört sütunluk tekzibinden: “İnönü'nün hesapları tamamiyle yanlıştır”")
+manset("1958.7.15", "1958.9.1", DPH + "country_exists = IRQ\n", "15 Temmuz 1958, Hürriyet. Adnan Semih Bağdat'ı yazdı: “Darbe indi. Bir gece içinde. Krallık yıkıldı.”")
+manset("1958.7.15", "1958.9.1", DPH + "country_exists = IRQ\n", "15 Temmuz 1958, Milliyet. Peyami Safa: “Arap milliyetçiliğinin bir feveranı gibi görünen bu hadisenin, sinsi bir ustalıkla evvelden hazırlandığı bellidir.”")
+manset("1959.2.23", "1959.5.1", DPH, "23 Şubat 1959, Akşam. CHP'li İbrahim Saffet Omay bütçe görüşmesinde: “Hürriyetleri prangaya vuruyorsunuz, ondan sonra da gelip burada müdafaasını yapıyorsunuz”")
+manset("1959.2.26", "1959.5.1", DPH + _NKOM, "26 Şubat 1959, Akşam. Maliye Bakanı Hasan Polatkan: “…yardımsız yaşayan millet var mı? Allah bir Amerika'ya vermiş. Demokrasi cephesindekiler hep ondan alıyorlar.”")
+manset("1959.4.30", "1959.7.1", DPH, "30 Nisan 1959, Uşak. İnönü CHP binasının balkonundan: “Ben otuz yedi yıl önce Uşak'a geldiğimde Yunan Başkumandanının kılıcını teslim alarak, Atatürk'e teslim ettim. Bu belde böyle bir beldedir.”")
+manset("1959.5.1", "1959.7.1", DPH, "1 Mayıs 1959, Uşak istasyonu. İnönü, yolunu kesen kalabalığa ve önüne geçen kendi milletvekillerine: “Siz çekilin ben yolumu açmasını bilirim”")
+manset("1959.5.1", "1959.7.1", DPH, "1 Mayıs 1959, Uşak istasyonu. Yaşlı köylüler ellerindeki pankartları yere attı: “Affet Paşam, dediler, bize başka söylediler”")
+manset("1960.4.27", "1960.5.26", KOMISYON, "27 Nisan 1960, Cumhuriyet. Profesör Tarık Zafer Tunaya, Meclis'in bir komisyona olağanüstü yetki veremeyeceğini yazdı: “…ona memlekette fevkalade tedbirler almak salahiyetini verecek bir kanun teklif edemez.”")
+manset("1960.4.29", "1960.5.26", KOMISYON, "29 Nisan 1960, Meclis. CHP'li Nüvit Yetkin: “Anayasanın cari olmadığı bir memlekette Anayasa dersine talebeler girmemiş, talebe bahçede toplanmış.” Kürsüde uyarıldı.")
 
 
 bitir()
