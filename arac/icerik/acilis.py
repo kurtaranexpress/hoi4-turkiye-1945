@@ -111,7 +111,7 @@ AD = {
     "t45_toprak_tuttu": "Dağıtılan toprak tuttu (öküz, tohum, kredi)", "t45_vakif_iade": "Çatı İzni verildi", "t45_varlik_hesabi": "1942'nin hesabı verildi", "t45_bitti_moskova": "Moskova derdi bitti", "t45_cunta": "Ülkeyi kışla yönetiyor",
     "t45_agabey": "Komşularla ağabey gibi konuşuldu", "t45_hatay_gerginligi": "Hatay gerginliği sürüyor", "t45_taht_yok": "Taht kapısı kapandı", "t45_truman_ret": "Truman yardımı reddedildi", "t45_f_savas": "Savaş yeni başladı",
 }
-for s, a in (("bas", "Başbakanlığa"), ("dis", "Dışişleri'ne"), ("ic", "İçişleri'ne"), ("egitim", "Millî Eğitim'e"), ("tarim", "Tarım ve Plan'a"), ("kurmay", "Genelkurmay'a")): AD[f"t45_kl_bekle_{s}"] = f"{a} son 300 günde atama yapıldı"
+for s, a in (("bas", "Başbakanlığa"), ("dis", "Dışişleri'ne"), ("ic", "İçişleri'ne"), ("egitim", "Millî Eğitim'e"), ("tarim", "Tarım ve Plan'a"), ("kurmay", "Genelkurmay'a")): AD[f"t45_kl_bekle_{s}"] = f"{a} son 180 günde atama yapıldı"
 DEG = {"t45_acik": ("Masada açık dosya sayısı", 0), "t45_west": ("Batı'nın Güveni", 0)} | {f"t45_kr_{k}": (a, 0) for k, a in zip(SIRA, ("Toprak Mahsulleri Ofisi", "Ziraat Bankası", "Devlet Demiryolları", "Hıfzıssıhha", "Sümerbank", "Merkez Bankası", "Etibank", "Halkevleri", "Dil ve Tarih Kurumları"))}
 def _bolum(m, ad):
     i = m.find(f"\n\t{ad} = {{")

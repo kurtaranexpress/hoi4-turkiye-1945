@@ -26,6 +26,14 @@ scripted_gui = {
 				}
 			}
 		}
+		triggers = {
+			t45_mk_sayi_visible = {
+				check_variable = { var = t45_mk_say value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_sayi_y_visible = {
+				check_variable = { var = t45_mk_say value = 1 compare = greater_than_or_equals }
+			}
+		}
 	}
 	t45_kb_gui = {
 		context_type = player_context
@@ -73,26 +81,70 @@ scripted_gui = {
 			}
 			t45_kb_koltuk_1_click = {
 				set_variable = { t45_kb_sec = 1 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_bas = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
 				t45_kb_doldur = yes
 			}
 			t45_kb_koltuk_2_click = {
 				set_variable = { t45_kb_sec = 2 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_dis = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
 				t45_kb_doldur = yes
 			}
 			t45_kb_koltuk_3_click = {
 				set_variable = { t45_kb_sec = 3 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_ic = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
 				t45_kb_doldur = yes
 			}
 			t45_kb_koltuk_4_click = {
 				set_variable = { t45_kb_sec = 4 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_egitim = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
 				t45_kb_doldur = yes
 			}
 			t45_kb_koltuk_5_click = {
 				set_variable = { t45_kb_sec = 5 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_tarim = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
 				t45_kb_doldur = yes
 			}
 			t45_kb_koltuk_6_click = {
 				set_variable = { t45_kb_sec = 6 }
+				if = {
+					limit = {
+						check_variable = { t45_kl_kurmay = 0 }
+					}
+					set_country_flag = t45_mk_aday
+				}
+				t45_kb_doldur = yes
+			}
+			t45_mk_gecis_click = {
+				if = {
+					limit = { has_country_flag = t45_mk_aday }
+					clr_country_flag = t45_mk_aday
+					else = { set_country_flag = t45_mk_aday }
+				}
 				t45_kb_doldur = yes
 			}
 			t45_kb_ata_click = {
@@ -120,6 +172,25 @@ scripted_gui = {
 			}
 			t45_kb_yok_visible = {
 				check_variable = { t45_kb_aday^num < 2 }
+				has_country_flag = t45_mk_aday
+			}
+			t45_mk_et_bas_visible = {
+				check_variable = { var = t45_mk_dos_bas value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_dis_visible = {
+				check_variable = { var = t45_mk_dos_dis value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_ic_visible = {
+				check_variable = { var = t45_mk_dos_ic value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_egitim_visible = {
+				check_variable = { var = t45_mk_dos_egitim value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_tarim_visible = {
+				check_variable = { var = t45_mk_dos_tarim value = 1 compare = greater_than_or_equals }
+			}
+			t45_mk_et_kurmay_visible = {
+				check_variable = { var = t45_mk_dos_kurmay value = 1 compare = greater_than_or_equals }
 			}
 			t45_kb_ata_visible = {
 				NOT = {

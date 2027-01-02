@@ -202,7 +202,7 @@ kategori("t45_koltuk", "Kabine: Kilit Koltuklar", "Altı makam, altı imza. Kimi
 for s, (kad, bedel) in KOLTUK.items():
     for n, ad, guc, zaaf, aylik, kim, tanit, z in ADAY[s]:
         S_M.append(f"if = {{\n\tlimit = {{\n{gir(ACIK + E(s, n), 2)}\n\t}}\n{gir(aylik_kod(aylik))}\n}}")
-        e = bayrak(f"t45_kl_sec_{s}") + f"set_country_flag = {{ flag = t45_kl_bekle_{s} days = 300 }}\n" + otur(s, n) + (ikiz(n) if s == "bas" and n in IKIZ else "")
+        e = bayrak(f"t45_kl_sec_{s}") + f"set_country_flag = {{ flag = t45_kl_bekle_{s} days = 180 }}\n" + otur(s, n) + (ikiz(n) if s == "bas" and n in IKIZ else "")
         if z: e += f"if = {{\n\tlimit = {{ NOT = {{ has_country_flag = t45_kls_{z} }} }}\n\tset_country_flag = t45_kls_{z}\n\thidden_effect = {{\n\t\tset_variable = {{ t45_p_kl{z} = 0 }}\n\t\tcountry_event = {{ id = t45.{z + 1000} days = 60 random_days = 30 }}\n\t}}\n}}\n"
         karar("t45_koltuk", f"t45_kl_{s}_{n}", f"{kad}: {ad}", (tanit + "\\n\\n" if tanit else "") + f"§GGücü:§! {guc}\\n§RZaafı:§! {zaaf}", bedel, e, ACIK + kim + f"NOT = {{\n\t{E(s, n).strip()}\n}}\n", _nb(f"t45_kl_bekle_{s}"), ai=0)
         if z: dsl.OLAY.append((f"t45.{z + 1000}", f"country_event = {{\n\tid = t45.{z + 1000}\n\thidden = yes\n\tis_triggered_only = yes\n\timmediate = {{\n\t\tif = {{\n\t\t\tlimit = {{\n{gir(E(s, n) + ACIK, 4)}\n\t\t\t}}\n\t\t\tcountry_event = {{ id = t45.{z} }}\n\t\t}}\n\t}}\n}}\n"))

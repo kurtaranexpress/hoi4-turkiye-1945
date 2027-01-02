@@ -140,7 +140,7 @@ def oyna(tohum, sec, kararlar, son=date(1962, 2, 1), her_gun=None):
             for f_, d_ in (("t45_karneli_yillar", .003), ("t45_hileli_sandik", .012)):
                 if f_ in s.i: s.pop["democratic"] += d_; s.pop["neutrality"] -= d_
             if s.t.month == 1: iz[s.t.year] = {k[4:]: round(s.v.get(k, 0)) for k in "t45_soviet t45_west t45_hard t45_borc t45_kurum t45_subay t45_dogu t45_azinlik t45_dpguc".split()} | dict(dem=round(s.pop["democratic"], 2), gov=s.gov[:3], rej=round(s.bop, 2), pp=round(s.pp), fab=round(s.fab))
-        if s.t > BAS: s.e(ETKI.get("t45_gunluk", [])); s.e(ETKI.get("t45_ir_gunluk", [])); s.e(ETKI.get("t45_sc_gunluk", []))
+        if s.t > BAS: s.e(ETKI.get("t45_gunluk", [])); s.e(ETKI.get("t45_ir_gunluk", [])); s.e(ETKI.get("t45_sc_gunluk", [])); s.e(ETKI.get("t45_mk_gunluk", []))
         if her_gun: her_gun(s)
         for k in kararlar:
             b = KARAR[k]
