@@ -47,7 +47,7 @@ kapi("t45_i_sikiyonetim", ay((11, 12))); kapi("t45_i_altin", t("1946.1.1"), ay((
 kapi("t45_i_takas", t("1946.1.1"), ay((9, 11))); kapi("t45_i_jest_moskova", t("1945.9.1"), ust("t45_soviet", 40)); kapi("t45_i_jest_vasington", t("1946.9.1"), alt("t45_west", 60)); kapi("t45_i_subay_lojman", t("1946.5.1"), ay((6, 9)), ust("t45_subay", 20))
 
 # ---------------------------------------------------------------- Kültür ve komşular: takvimin getirdiği
-for k, a in (("roman_yarismasi", (1, 3)), ("sergi", (9, 11)), ("plak", (7, 9)), ("gures", (4, 6)), ("besiktas_hurkus", (3, 5)), ("dogan_kardes", (10, 12))): kapi("t45_c_" + k, t("1945.7.1"), ay(a))
+for k, a in (("roman_yarismasi", (1, 3)), ("sergi", (9, 11)), ("plak", (6, 7)), ("gures", (4, 6)), ("besiktas_hurkus", (3, 5)), ("dogan_kardes", (10, 12))): kapi("t45_c_" + k, t("1945.7.1"), ay(a))
 for k, a in (("moskova_elci", (1, 3)), ("londra_elci", (4, 6)), ("vasington", (9, 11)), ("batitrakya", (7, 9)), ("sofya", (10, 12)), ("bagdat", (4, 8)), ("balkan_kurmay", (5, 9))): kapi("t45_n_" + k, t("1945.8.1"), ay(a))
 
 # ---------------------------------------------------------------- Millî kurumlar: dokuz müdürlük aynı gün boşalmaz. Her kurumun sırası on sekiz ayda bir gelir, masada dört ay kalır.

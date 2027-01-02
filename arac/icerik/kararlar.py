@@ -105,7 +105,7 @@ for k, a, d, b, e, g, ko, t in I: karar("t45_ic", "t45_i_" + k, a, d, b, sonlu("
 C = [
  ("roman_yarismasi", "CHP Roman ve Sanat Mükâfatı", "1942'de birinciliği Sinekli Bakkal almıştı. Bu yıl jüri birbirine girdi.", 30, ist(0.02) + pp(5), "", "", 365),
  ("sergi", "Yurdu Gezen Ressamlar", "On ressam, on il, bir aylık yolluk. Bedri Rahmi bavula önce yazmaları koydu.", 30, ist(0.03), "", "", 365),
- ("plak", "Derleme Gezisi", "Sarısözen'in ekibi bu kez Artvin'e. Plak makinesi katır sırtında.", 30, ist(0.02) + ulku(1), "", "", 300),
+ ("plak", "Derleme Gezisi", "Sarısözen'in ekibi yine yolda. Kayıt makinesi eşek sırtında.", 30, ist(0.02) + ulku(1), "", "", 300),
  ("gures", "Kırkpınar Yağlısı", "Edirne'de ağa seçildi, başpehlivan kim?", 25, sd(0.02) + ist(0.01), "", "", 365),
  ("besiktas_hurkus", "Hürkuş'un Uçağı", "Borcunu kapat, uçağı uçsun.", 50, "air_experience = 15\n" + ist(0.01), "", "", 540),
  ("markopasa_iade", "Markopaşa'yı Serbest Bırak", "Kapağında sen varsın. Burnun biraz büyük çizilmiş.", 30, rejim(0.05) + ist(0.03), "has_country_flag = t45_markopasa", "", 365),
