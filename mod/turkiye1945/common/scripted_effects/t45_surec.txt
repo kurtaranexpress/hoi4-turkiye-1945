@@ -11575,6 +11575,53 @@ t45_surec_ay = {
 		set_country_flag = t45_mkp_6752
 		country_event = { id = t45.6752 days = 2 random_days = 9 }
 	}
+	if = {
+		limit = {
+			date > 1945.10.31
+			date < 1946.5.25
+			NOT = { has_country_flag = t45_yol_aydinlanma }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_turan }
+			NOT = { has_country_flag = t45_yol_sosyalist }
+			NOT = { has_country_flag = t45_yol_devlet }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_enver }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			NOT = { has_country_flag = t45_yol_karabekir }
+			NOT = { has_country_flag = t45_yol_senato }
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_completed_focus = T45_dortlu_takrir }
+			NOT = { has_country_flag = t45_mkp_6754 }
+		}
+		set_country_flag = t45_mkp_6754
+		country_event = { id = t45.6754 days = 1 }
+	}
+	if = {
+		limit = {
+			date > 1946.5.31
+			date < 1947.6.1
+			NOT = { has_country_flag = t45_yol_aydinlanma }
+			NOT = { has_country_flag = t45_yol_demokrat }
+			NOT = { has_country_flag = t45_yol_mukaddes }
+			NOT = { has_country_flag = t45_yol_turan }
+			NOT = { has_country_flag = t45_yol_sosyalist }
+			NOT = { has_country_flag = t45_yol_devlet }
+			NOT = { has_country_flag = t45_yol_demirag }
+			NOT = { has_country_flag = t45_yol_enver }
+			NOT = { has_country_flag = t45_yol_hanedan }
+			NOT = { has_country_flag = t45_yol_karabekir }
+			NOT = { has_country_flag = t45_yol_senato }
+			has_government = neutrality
+			NOT = { has_country_flag = t45_cunta }
+			NOT = { has_country_flag = t45_utopya }
+			NOT = { has_country_flag = t45_mkp_6755 }
+		}
+		set_country_flag = t45_mkp_6755
+		country_event = { id = t45.6755 days = 1 }
+	}
 	set_variable = { t45_bitti_say = 0 }
 	if = {
 		limit = {

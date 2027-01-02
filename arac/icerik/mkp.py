@@ -177,3 +177,29 @@ O("t45.6753", "Son Yazı", "Millî Kalkınma Partisi İstanbul Valiliği'ne son 
   [("Kapandı. Arşive.", "hidden_effect = {\n\tset_country_flag = t45_mkp_kapandi\n\tclr_country_flag = t45_pt_mkp\n}\n" + DP_TOPLA, 8),
    ("Kapandı. Demirağ'a bir satır: fabrikayı konuşalım.", pp(-10) + itibar(1) + "hidden_effect = {\n\tset_country_flag = t45_mkp_kapandi\n\tset_country_flag = t45_mkp_fabrika\n\tclr_country_flag = t45_pt_mkp\n}\n" + DP_TOPLA, 4)], YAZ,
   {"n": "Bu kapanış kurgudur; bu oyunda parti erken dağıldı. Gerçekte Demirağ 1957'de ölünce genel kurul toplanamadı, parti 22 Mayıs 1958'de münfesih sayıldı. Kaynak: Özacun 2002; Ercivan 2025."})
+
+
+# ================================================================ Yola giriş (Cüneyt, 2 Ocak: "kuzu partisi yolunu seçme imkanı yok ki")
+# Yol, odak ağacının en sağında ve iki odağın arkasındaydı; kaydında o iki odağın ilki bile alınmamıştı. Partiler bölümündeki karar doğrudan açar.
+import dsl
+YOLSUZ = "".join(_nb("t45_yol_" + y) for y in "aydinlanma demokrat mukaddes turan sosyalist devlet demirag enver hanedan karabekir senato".split())
+_ODUL = next(f["odul"] for f in dsl.FOCUS if f["id"] == "T45_yol_demirag")
+def yola_karari():   # partiler.py çağırır, bölüm orada kuruluyor
+    karar("t45_partiler", "t45_mkp_yola", "Demirağ'la Yürü", "Ülken yönünü Millî Kalkınma Partisi'nin programından alacak. Odak ağacındaki “Ülkü: Göklerin Cumhuriyeti” yolu beklemeden başlar, öteki ülküler kapanır. Köşkten davetiye geldi; zarfın üstünde uçak resmi var.",
+      35, "complete_national_focus = T45_yol_demirag\nif = {\n\tlimit = { NOT = { has_country_flag = t45_yol_demirag } }\n" + gir(_ODUL + "hidden_effect = { mark_focus_tree_layout_dirty = yes }\n") + "\n}\n",
+      _b("t45_pt_mkp") + YOLSUZ + _TEK + _nb("t45_cunta") + "NOT = { has_completed_focus = T45_degismez_baskan }\n", "date > 1946.1.1\n", bir_kez=True, ai=0)
+
+
+def hatirlat(no, ad, bas, son, kosul_, metin, secenek):
+    O(f"t45.{no}", ad, metin, [(secenek, "", 1)], YAZ)
+    S_M.append(f"if = {{\n\tlimit = {{\n{gir(f'date > {bas}' + chr(10) + f'date < {son}' + chr(10) + YOLSUZ + _TEK + _nb('t45_cunta') + _nb('t45_utopya') + kosul_ + _nb(f't45_mkp_{no}'), 2)}\n\t}}\n\tset_country_flag = t45_mkp_{no}\n\tcountry_event = {{ id = t45.{no} days = 1 }}\n}}")
+
+
+hatirlat(6754, "Açılmamış Dosya", "1945.10.31", "1946.5.25", "NOT = { has_completed_focus = T45_dortlu_takrir }\n",
+         "ÖZEL KALEM'DEN HATIRLATMA. Masanda aylardır açılmamış bir dosya duruyor: Meclis." + PR +
+         "Memleketin hangi ülküye yürüyeceği bu dosyadan başlar. Odak ağacının üstündeki “Meclis” başlığına bas, “Dörtlü Takrir”i seç. Aydınlanmadan Turan'a, Demokratlardan hanedana kadar bütün yollar onun altındadır; ülkünün kendisi 1946 yazından sonra seçilir." + PR +
+         "Dosyaya bakmazsan hükümet yine yürür, yalnız nereye gittiğini başkaları söyler.", "Dosyayı açacağım.")
+hatirlat(6755, "Yol Ayrımı", "1946.5.31", "1947.6.1", "",
+         "ÖZEL KALEM'DEN HATIRLATMA. Savaştan çıkalı bir yıl oldu. Artık memleketin yönünü seçebilirsin." + PR +
+         "Odak ağacının üstündeki “Ülküler” başlığına bas. Adı “Ülkü:” ile başlayan her odak ayrı bir Türkiye'dir ve biri seçilince ötekiler kapanır. Bir ülkü sönük duruyorsa üstündeki odak eksiktir; hepsi “Dörtlü Takrir”den başlar." + PR +
+         "Acelesi yok. Seçmeden de hükümet edebilirsin.", "Bakacağım.")

@@ -139,5 +139,5 @@ for p, y in enumerate(YOLLAR):
         odak(f"yd_{key}_{AL[j]}", a, d, simge(SM[j]), 24 + 4 * (j % 3), 7 + j // 3, E(et), [f"yd_{key}_{AL[j - 3]}"] if j > 2 else [], sure=16, kosul_=ko, ai=6, filtre=("FOCUS_FILTER_RESEARCH", "FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY", "FOCUS_FILTER_STABILITY")[j])
         FOCUS[-1]["dal"] = gor
 S_M.append(f"clamp_variable = {{ var = {V} min = 0 max = 100 }}")
-dsl.KESTIRME[-1] = ("Ülküler: 1946 yazından sonra", "dortler_parti_kuruyor")
+dsl.KESTIRME[5] = ("Ülküler: 1946 yazından sonra", "dortler_parti_kuruyor")
 dsl.KESTIRME += [(a, h, g) for a, h, g in KISA] + [("Ülkenin Düzeni: " + y["ad"], f"yd_{y['key']}_egitim", GORUN.get(y["key"], _b("t45_yol_" + y["key"]))) for y in YOLLAR]
