@@ -82,7 +82,7 @@ SOZ = {
     2: ("koy", "İşleyenin tarlası bu yıl ölçülecek", 270, _b(V + "17"), "", (1,)),
     3: ("koy", "Tapuyla birlikte tohum ve öküz kredisi", 420, _b(V + "kredi"), "", ()),
     4: ("aga", "Tarım Bakanlığı onlardan birine", 150, KOL("tarim", 2), "", (5,)),
-    5: ("kadro", "Tarım Bakanlığı toprakçı kadroda kalacak", 540, "", degil(veya(KOL("tarim", 1), KOL("tarim", 3))), (4,)),
+    5: ("kadro", "Tarım Bakanlığı toprakçı kadroda kalacak", 540, "", vu("t45_kl_tarim", 1) + degil(veya(KOL("tarim", 1), KOL("tarim", 3))), (4,)),
     6: ("muh", "Takrir grupta reddedilmeyecek", 12, _b("t45_takrir_kabul"), "", ()),
     7: ("tic", "Toprak tahvilini bankalar teminat sayacak", 210, _b(V + "tahvil"), "", ()),
     8: ("tes", "Köy komisyonunda partinin bir sandalyesi", 400, "", veya(_b(V + "kom_kadro"), _b(V + "kom_aga")), ())}
@@ -141,15 +141,15 @@ def vade(i):
     return ise(es(f"z{i}", 1), ic)
 E_["sozler_gun"] = "".join(vade(i) for i in SOZ)
 
-# ---------------------------------------------------------------- Kabine: atama gerçek yetki devridir
+# ---------------------------------------------------------------- Kabine: atama gerçek yetki devridir. Boş koltuk (istifa, 0) değişiklik de söz bozma da sayılmaz; yeni bakan gelince sayılır
 TOPRAKCI = "OR = {\n" + gir(KOL("tarim", 1) + KOL("tarim", 3)) + "\n}\n"; SAHIPCI = "OR = {\n" + gir(KOL("tarim", 2) + KOL("tarim", 6)) + "\n}\n"
 def ses(**k): return "".join(ek("s_" + a, n) + sinir("s_" + a, -100, 100) + kur_("n_" + a, s) for a, (n, s) in k.items())
-E_["kabine"] = ise(f"NOT = {{ check_variable = {{ {V}bakan = t45_kl_tarim }} }}\n", f"set_variable = {{ {V}bakan = t45_kl_tarim }}\n" + bayrak(V + "degisti") + ise(SAHIPCI, ses(aga=(20, 13), kadro=(-20, 13), koy=(-8, 13))) + ise(TOPRAKCI, ses(aga=(-12, 13), kadro=(18, 13))))
+E_["kabine"] = ise(vu("t45_kl_tarim", 1) + f"NOT = {{ check_variable = {{ {V}bakan = t45_kl_tarim }} }}\n", f"set_variable = {{ {V}bakan = t45_kl_tarim }}\n" + bayrak(V + "degisti") + ise(SAHIPCI, ses(aga=(20, 13), kadro=(-20, 13), koy=(-8, 13))) + ise(TOPRAKCI, ses(aga=(-12, 13), kadro=(18, 13))))
 
 # ---------------------------------------------------------------- Saha: ayda bir. yer = gerçek, defter = Ankara'ya yazılan
 hiz = kur_("hiz", 1) + "".join(ise(k, ek("hiz", n)) for k, n in (
     (_b("t45_toprak_ciddi"), 1), (_b(V + "hazir"), 1), (_b(V + "kredi"), 1), (_b(V + "17"), 2), (_b(V + "kom_kadro"), 1), (_b(V + "kom_parti"), 1), (_b(V + "kom_aga"), -1), (_b(V + "ertelendi"), -1),
-    (TOPRAKCI, 1), (SAHIPCI, -1), (vu(V + "s_kadro", 30), 1), (va(V + "s_kadro", 0), -1), (va(V + "s_aga", -10), -1), (va(V + "s_aga", -50), -1), (va("t45_kurum", 20), -1), (vu("t45_kurum", 35), 1), (va(V + "bilgi", 35), -1),
+    (TOPRAKCI, 1), (SAHIPCI, -1), ("check_variable = { t45_mk_yon_tarim = 1 }\n", 1), (vu(V + "s_kadro", 30), 1), (va(V + "s_kadro", 0), -1), (va(V + "s_aga", -10), -1), (va(V + "s_aga", -50), -1), (va("t45_kurum", 20), -1), (vu("t45_kurum", 35), 1), (va(V + "bilgi", 35), -1),
     (vu(V + "yok", 125), -1), (vu(V + "yok", 145), -1), (_b(V + "zor"), -1)))   # 110 o yılın olağan sayısıdır (77-171), ceza ancak fazlasına; zorla getirilen de ağırdan alır
 E_["saha_ay"] = (hiz + sinir("hiz", 0, 8) + ek("yer", f"{V}hiz") + ek("defter", f"{V}hiz")
     + ise(va(V + "bilgi", 55), f"set_variable = {{ {V}h = 55 }}\nsubtract_from_variable = {{ {V}h = {V}bilgi }}\nmultiply_variable = {{ {V}h = 0.12 }}\n" + ek("defter", f"{V}h"))
