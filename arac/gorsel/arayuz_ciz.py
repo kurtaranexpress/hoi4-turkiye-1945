@@ -156,6 +156,9 @@ def kararlar():
         d.rectangle((i * 512 + 1, 0, i * 512 + 4, 38), fill=serit + (255,)); d.line((i * 512 + 1, 38, i * 512 + 510, 38), fill=(196, 184, 160, 255))
     r["decisionview/decision_item_bg"] = im
     im = kagit(48, 48, kenar=2, tohum=35); r["t45/kagit_kose"] = im
+    # odak ekranının zemini: mat koyu ceviz, damarsız (döşenince ek yeri görünmesin)
+    g = np.random.default_rng(37); b = np.array((50, 37, 29), float)[None, None, :] + g.normal(0, 2.0, (64, 64, 1)) + g.normal(0, 0.8, (64, 64, 3))
+    r["t45/koyu"] = Image.fromarray(np.dstack([b.clip(0, 255), np.full((64, 64, 1), 255.0)]).astype("uint8"), "RGBA")
     a = np.array(kagit(24, 24, tohum=36), float); a[:, :, :3] = (a[:, :, :3] * 1.02).clip(0, 255); im = Image.fromarray(a.astype("uint8"), "RGBA"); ImageDraw.Draw(im).rectangle((0, 0, 23, 23), outline=(196, 184, 160, 255)); r["t45/kagit_ic"] = im
     # baş şerit: ceviz, altında kilim; başlık dokuya gömülü (oyunun başlık yazısı Türkçe harfleri taşımıyor ve şeride biniyordu, metni boşaltıldı)
     for ad, s in (("karar_baslik", "OLAYLAR VE KARARLAR"), ("ilim_baslik", "FEN VE TEKNİK")):

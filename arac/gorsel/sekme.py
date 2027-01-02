@@ -13,7 +13,8 @@ SEKME = [
     ("kabine", None, "BAKANLAR KURULU", KABINE, False),
     ("partiler", None, "PARTİLER", 84, False),
     ("ilim", "technology_button", "İLİM", 52, False),
-    ("disisleri", "diplomacy_button", "DIŞİŞLERİ", 86, False),
+    ("disisleri", None, "DIŞİŞLERİ", 86, False),
+    ("ulkeler", "diplomacy_button", "ÜLKELER", 72, False),
     ("ticaret", "trade_button", "TİCARET", 74, False),
     ("imar", "construction_button", "İMAR", 56, False),
     ("uretim", "production_button", "ÜRETİM", 70, True),
@@ -52,7 +53,7 @@ def ust_cubuk(t):
 
     for ad, dugme, _, _, _ in SEKME:
         if dugme: oge(dugme, y[ad], Y, f"GFX_t45_sekme_{ad}")
-    k = y["kararlar"] + w["kararlar"] - 38  # sayaçlar yazının sağında, ayrı durur
+    k = y["kararlar"] + w["kararlar"] - 32  # sayaçlar yazının sağında, ayrı durur
     for ad, x, yy in (("decision_view_alert_glow", -9000, -9000), ("production_button_glow", -9000, -9000),
                       ("decisionview_amount_timeout_bg", k + 18, Y + 9), ("decisionview_amount_timeout_items", k + 16, Y + 9),
                       ("decisionview_amount_to_take_bg", k, Y + 9), ("decisionview_amount_to_take_items", k - 2, Y + 9),

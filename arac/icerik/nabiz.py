@@ -13,12 +13,13 @@ from icerik.temel import _nb, ARA
 from icerik.surec import S_M
 
 SESSIZ = (("1947.1.1", 6), ("1950.6.1", 11), ("1963.1.1", 18))   # bu tarihe kadar, son görünen olaydan kaç gün sonra
-GERI = 150   # takvimdeki küçük olay kaçtıysa kaç gün daha havuzda kalır
+GERI = 330   # takvimdeki küçük olay kaçtıysa kaç gün daha havuzda kalır
 
 
 def _yakin(s):
     """Havuzdan gelen olay beklemez: 1-4 gün içinde gelir."""
     s = re.sub(r"(country_event = \{ id = t45\.\d+) (?:days = \d+ )?(?:random_days = \d+ |random_hours = \d+ )?\}", r"\1 days = 1 random_days = 3 }", s)
+    s = s.replace("var = t45_kultur_say value = 9 compare", "var = t45_kultur_say value = 14 compare")
     s = re.sub(r"chance = \d+", "chance = 85", s)
     return re.sub(r"(?m)^(\s*)(?:36|55|35) = \{ \}$", r"\g<1>4 = { }", s)
 

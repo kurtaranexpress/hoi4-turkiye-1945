@@ -1,0 +1,358 @@
+guiTypes = {
+	containerWindowType = {
+		name = "t45_di_dugme_pencere"
+		position = { x = 494 y = 43 }
+		size = { width = 86 height = 36 }
+		orientation = UPPER_LEFT
+		buttonType = {
+			name = "t45_di_dugme"
+			spriteType = "GFX_t45_sekme_disisleri"
+			position = { x = 0 y = 0 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "t45_di_dugme_ipucu"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+	}
+	containerWindowType = {
+		name = "t45_di_pencere"
+		position = { x = 368 y = 100 }
+		size = { width = 800 height = 694 }
+		orientation = UPPER_LEFT
+		iconType = {
+			name = "t45_di_zemin"
+			spriteType = "GFX_t45_disisleri_pencere"
+			position = { x = 0 y = 0 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = no
+		}
+		buttonType = {
+			name = "t45_di_kapat"
+			spriteType = "GFX_t45_kabine_kapat"
+			position = { x = 744 y = 34 }
+			orientation = "UPPER_LEFT"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		instantTextBoxType = {
+			name = "t45_di_ozet"
+			position = { x = 300 y = 66 }
+			font = "t45_s16"
+			text = "t45_di_ozet"
+			format = right
+			maxWidth = 470
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_gre"
+			position = { x = 96 y = 128 }
+			font = "t45_m18"
+			text = "t45_di_ad_gre"
+			format = left
+			maxWidth = 360
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_gre"
+			position = { x = 470 y = 130 }
+			font = "t45_g16"
+			text = "[GetT45DiHgre]"
+			format = right
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_neden_gre"
+			position = { x = 96 y = 149 }
+			font = "t45_s16"
+			text = "[GetT45DiSgre0][GetT45DiSgre1][GetT45DiSgre2][GetT45DiSgre3][GetT45DiSgre4][GetT45DiSgre5][GetT45DiSgre6][GetT45DiSgre7][GetT45DiSgre8]"
+			format = left
+			maxWidth = 674
+			maxHeight = 38
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_bul"
+			position = { x = 96 y = 190 }
+			font = "t45_m18"
+			text = "t45_di_ad_bul"
+			format = left
+			maxWidth = 360
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_bul"
+			position = { x = 470 y = 192 }
+			font = "t45_g16"
+			text = "[GetT45DiHbul]"
+			format = right
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_neden_bul"
+			position = { x = 96 y = 211 }
+			font = "t45_s16"
+			text = "[GetT45DiSbul0][GetT45DiSbul1][GetT45DiSbul2][GetT45DiSbul3][GetT45DiSbul4][GetT45DiSbul5][GetT45DiSbul6]"
+			format = left
+			maxWidth = 674
+			maxHeight = 38
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_syr"
+			position = { x = 96 y = 252 }
+			font = "t45_m18"
+			text = "t45_di_ad_syr"
+			format = left
+			maxWidth = 360
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_syr"
+			position = { x = 470 y = 254 }
+			font = "t45_g16"
+			text = "[GetT45DiHsyr]"
+			format = right
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_neden_syr"
+			position = { x = 96 y = 273 }
+			font = "t45_s16"
+			text = "[GetT45DiSsyr0][GetT45DiSsyr1][GetT45DiSsyr2][GetT45DiSsyr3][GetT45DiSsyr4][GetT45DiSsyr5][GetT45DiSsyr6][GetT45DiSsyr7]"
+			format = left
+			maxWidth = 674
+			maxHeight = 38
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_irq"
+			position = { x = 96 y = 314 }
+			font = "t45_m18"
+			text = "t45_di_ad_irq"
+			format = left
+			maxWidth = 360
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_irq"
+			position = { x = 470 y = 316 }
+			font = "t45_g16"
+			text = "[GetT45DiHirq]"
+			format = right
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_neden_irq"
+			position = { x = 96 y = 335 }
+			font = "t45_s16"
+			text = "[GetT45DiSirq0][GetT45DiSirq1][GetT45DiSirq2][GetT45DiSirq3][GetT45DiSirq4][GetT45DiSirq5][GetT45DiSirq6][GetT45DiSirq7]"
+			format = left
+			maxWidth = 674
+			maxHeight = 38
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_per"
+			position = { x = 96 y = 376 }
+			font = "t45_m18"
+			text = "t45_di_ad_per"
+			format = left
+			maxWidth = 360
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_per"
+			position = { x = 470 y = 378 }
+			font = "t45_g16"
+			text = "[GetT45DiHper]"
+			format = right
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_neden_per"
+			position = { x = 96 y = 397 }
+			font = "t45_s16"
+			text = "[GetT45DiSper0][GetT45DiSper1][GetT45DiSper2][GetT45DiSper3][GetT45DiSper4][GetT45DiSper5][GetT45DiSper6]"
+			format = left
+			maxWidth = 674
+			maxHeight = 38
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_yug"
+			position = { x = 96 y = 438 }
+			font = "t45_m18"
+			text = "t45_di_ad_yug"
+			format = left
+			maxWidth = 360
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_yug"
+			position = { x = 470 y = 440 }
+			font = "t45_g16"
+			text = "[GetT45DiHyug]"
+			format = right
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_neden_yug"
+			position = { x = 96 y = 459 }
+			font = "t45_s16"
+			text = "[GetT45DiSyug0][GetT45DiSyug1][GetT45DiSyug2][GetT45DiSyug3][GetT45DiSyug4][GetT45DiSyug5][GetT45DiSyug6]"
+			format = left
+			maxWidth = 674
+			maxHeight = 38
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_sov"
+			position = { x = 96 y = 533 }
+			font = "t45_m18"
+			text = "t45_di_ad_sov"
+			format = left
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ek_sov"
+			position = { x = 380 y = 535 }
+			font = "t45_s16"
+			text = "[GetT45DiEsov]"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_sov"
+			position = { x = 570 y = 535 }
+			font = "t45_g16"
+			text = "[GetT45DiHsov]"
+			format = right
+			maxWidth = 200
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_usa"
+			position = { x = 96 y = 575 }
+			font = "t45_m18"
+			text = "t45_di_ad_usa"
+			format = left
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ek_usa"
+			position = { x = 380 y = 577 }
+			font = "t45_s16"
+			text = "t45_di_ek_bati"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_usa"
+			position = { x = 570 y = 577 }
+			font = "t45_g16"
+			text = "[GetT45DiHusa]"
+			format = right
+			maxWidth = 200
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ad_eng"
+			position = { x = 96 y = 617 }
+			font = "t45_m18"
+			text = "t45_di_ad_eng"
+			format = left
+			maxWidth = 300
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_ek_eng"
+			position = { x = 380 y = 619 }
+			font = "t45_s16"
+			text = "t45_di_ek_bati"
+			format = left
+			maxWidth = 220
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_hal_eng"
+			position = { x = 570 y = 619 }
+			font = "t45_g16"
+			text = "[GetT45DiHeng]"
+			format = right
+			maxWidth = 200
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "t45_di_alt"
+			position = { x = 30 y = 662 }
+			font = "t45_s16"
+			text = "t45_di_alt"
+			format = left
+			maxWidth = 740
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

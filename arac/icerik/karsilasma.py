@@ -26,7 +26,7 @@ def sahne(no, ad, bas, son, kosul_, metin, secenek, resim, not_):
     assert len(secenek) <= 3, no
     O(f"t45.{no}", ad, metin, secenek, resim, {"n": not_})
     k = f"date > {bas}\ndate < {son}\n" + kosul_ + _nb("t45_ara") + _nb(f"t45_kr_{no}")
-    S_M.append(f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n\tset_country_flag = t45_kr_{no}   # tek çekiliş: her oyunda üç sahneden ikisi gelir\n\trandom = {{\n\tchance = 65\n\t{ARA.strip()}\n\tcountry_event = {{ id = t45.{no} days = 3 random_days = 12 }}\n\t}}\n}}")
+    S_M.append(f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n\trandom = {{\n\tchance = 65\n\tset_country_flag = t45_kr_{no}\n\t{ARA.strip()}\n\tcountry_event = {{ id = t45.{no} days = 3 random_days = 12 }}\n\t}}\n}}")
 
 
 # ---------------------------------------------------------------- 1947
