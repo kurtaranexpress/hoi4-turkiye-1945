@@ -1047,3 +1047,223 @@ meclis(6692, "Depo Yarım", "1957.1.14", "1957.3.15", HERH + "country_exists = E
        "Eldeki yakıt önce kime?",
        [("Önce traktör.", gecim(-1), 6), ("Önce fabrika ve kamyon.", borc(-1) + gecim(1), 5), ("Önce evlerin gazı.", gecim(-1) + borc(1), 5)],
        "Dönem 10, cilt 16, 25. birleşim, 14 Ocak 1957, s. 13-15.", False)
+
+
+# ---- Sekizinci parti: Haziran 1958 - Mayıs 1960 (T58-02..09, T59-40..50, T60-01..09). Çoğu HERH. Öğretmenin, müteahhidin, firmanın adı yok.
+# T58-02: ölü sayısı tutanakta yok, yazılmadı; alıntılar üç ayrı oturumdan. T59-49: iki miktar iki tarafın iddiası. T59-43: ölüm sebebi mebusun anlattığı.
+meclis(6693, "Emzik", "1958.6.6", "1958.8.5", HERH,
+       zabit(11, 4, 77, "6 Haziran 1958") + " Soru." + PR +
+       "Sağlık Bakanı: beş ayda 10 milyon şişe antibiyotik dağıtıldığını, darlığın suni olduğunu söyledi. Kişi başına düşen şişeyi hesapladı. (Sağdan “nerede, hani” sesleri, gülüşmeler.)" + S +
+       "Vahap Dizdaroğlu (Mardin): sınır illerinde streptomisinin Suriye'den kaçak geldiğini, kat kat pahalıya satıldığını anlattı. “Memlekette yalnız antibiyotikler değil, ben kendi çocuğuma dahi emzik bulamıyorum.” Dövizin aspirin ve öksürük şurubu hammaddesine gittiğini söyledi: “Bugün ağzına kadar dolu olarak gördüğünüz eczaneler birer parfümeri mağazasından başka bir şey değildir.”" + PR +
+       "İlaç için ne yapılacak?",
+       [("Döviz antibiyotiğe ayrılsın.", gecim(-1) + borc(1), 7), ("Yerli üretici desteklensin.", borc(1) + kurum(1), 6), ("Darlık yok, densin.", gecim(1), 2)],
+       "Dönem 11, cilt 4, 77. birleşim, 6 Haziran 1958, s. 14-16.")
+
+meclis(6694, "Gemiyi Kim Durdurabilirdi?", "1958.6.13", "1958.8.15", HERH,
+       zabit(11, 4, 80, "13 Haziran 1958") + " Sorular." + PR +
+       "Olay: 1 Mart 1958'de İzmit Körfezi'nde Üsküdar vapuru battı. Nusret Safa Coşkun (Erzincan) on iki soru hazırladı." + S +
+       "Ulaştırma Bakanı: uyarı kaptanlara bildirilmişti. “Ancak havanın muhtemel muhalefetine dayanarak liman reislerinin gemilerin hareketlerine müdahale edebileceklerine dair mevzuatta bir hüküm mevcut değildir.”" + S +
+       "Bakanın anlattığı: kızı da o vapura binecek olan bir deniz binbaşısı askerî telefonla jandarmayı aradı, öğrencilerin bindirilmemesini istedi. Karşıdaki yanlış anladı, hat kapandı." + S +
+       "Coşkun, “boşalsın” diye seslenen bir mebusa: “Bu ihmalleri, tedbirsizlikleri takibetmezsek İzmit'te vapur batar, burada da Sergi Sarayı çöker!” (Sağdan alkışlar.)" + PR +
+       "Bundan sonrası için ne yapılacak?",
+       [("Liman reisine durdurma yetkisi verilsin.", kurum(2), 7), ("Eski gemiler hizmetten çekilsin.", borc(1) + gecim(1), 5), ("Meclis soruşturması açılsın.", kurum(2) + pp(-10), 4)],
+       "Dönem 11, cilt 4, 77, 80 ve 83. birleşimler, 6-20 Haziran 1958.")
+
+meclis(6695, "Petrol Vagonları", "1958.6.20", "1958.8.25", HERH,
+       zabit(11, 4, 83, "20 Haziran 1958") + " Soru." + PR +
+       "Olay: Batman istasyonunda beş çocuk bir kazada öldü. Petrol yüklü vagonlar kasabanın yanı başında bekliyor." + S +
+       "Ulaştırma Bakanı'nın bildirdikleri: istasyonla mahalle arasına duvar çekilecek. Üst geçitten kibrit ve sigara atılır diye alt geçit yapılacak. Masraf 250 bin lira; payını ödeyemeyen belediyenin yükünü de Demiryolları üstlenecek. Dolu vagonun başında bir bekçi duracak." + S +
+       "Mehmet Ali Arıkan (Mardin): vagonların komşu istasyonda bekletilmesini önerdi. İki taraf birbirine teşekkür etti." + PR +
+       "İstasyon için hangisi?",
+       [("Alt geçit ve duvar.", borc(1), 7), ("Vagonlar komşu istasyonda beklesin.", "", 6), ("Bekçiyle idare edilsin.", "", 2)],
+       "Dönem 11, cilt 4, 83. birleşim, 20 Haziran 1958, s. 11-12.", False)
+
+meclis(6696, "Radyoyu Dinlemeyenler Derneği", "1959.2.4", "1959.4.5", DPH,
+       zabit(11, 7, 33, "4 Şubat 1959") + " Yazılı soru." + PR +
+       "Olay: İstanbul'da, ajans haberlerini ve partizan yayını dinlemeyeceğine söz verenler bir dernek kurdu. Tüzüğünü 1 Aralık 1958'de valiliğe verdi. Tüzüğe göre üyelere tıbbi ve psikolojik yardım da yapılacak. Sulh ceza hâkimi 3 Aralık'ta faaliyeti durdurdu." + S +
+       "Soran: İbrahim Saffet Omay (Ankara)." + S +
+       "İçişleri Bakanı'nın yazılı cevabı, derneğin amacı için: “şahsiyete bağlı tabiî hak ve hürriyetlerden olan radyo dinleme serbestisini takyit ve men'e müteveccih”" + PR +
+       "Dernek ne olacak?",
+       [("Kapalı kalsın.", kurum(-1), 5), ("Bırakılsın; dinlemesinler.", kurum(1), 6), ("Muhalefete radyoda saat verilsin.", kurum(2) + pp(-10), 4)],
+       "Dönem 11, cilt 7, 33. birleşim, 4 Şubat 1959, s. 16.")
+
+meclis(6697, "Gasp mı, Soygun mu?", "1958.12.12", "1959.2.15", HERH,
+       zabit(11, 6, 14, "12 Aralık 1958") + " Soru." + PR +
+       "Mehmet Ali Arıkan (Mardin): 1954'ten beri Mardin yollarındaki silahlı soygunları sordu." + S +
+       "İçişleri Bakanı: “gasp” sayılarını verdi; önce yedi, sonra üç vaka." + S +
+       "Arıkan: soygunla gaspın ayrı şeyler olduğunu söyledi, soyulan yerleri saydı. Omzunda makineli tabancayla köy köy dolaşan eski bir valinin sebepsiz alındığını, yerine vekâleten bakıldığını, birçok kaymakamlığı jandarma çavuşlarının yürüttüğünü anlattı. (Soldan konuşmalar.)" + PR +
+       "Mardin yolları için ne yapılacak?",
+       [("Sert bir vali gitsin.", kurum(-1) + pp(5), 4), ("Boş kaymakamlıklar doldurulsun.", kurum(2) + borc(1), 7), ("Yollara karakol kurulsun.", borc(1), 5)],
+       "Dönem 11, cilt 6, 14. birleşim, 12 Aralık 1958, s. 4-5.", False)
+
+meclis(6698, "Çay Vesikayla", "1958.12.19", "1959.2.20", HERH,
+       zabit(11, 6, 17, "19 Aralık 1958") + " Soru." + PR +
+       "Halim Ateşalp (Sivas): Sivas'ta ve doğu illerinde çay yokluğunun ve vesikanın ne zaman biteceğini sordu." + S +
+       "Gümrük ve Tekel Bakanı'nın sayıları: tüketim 1950'de 1.741.000 kilo; şimdi yedi milyona yakın. Yerli üretim 207 tondan 3.500 tona çıktı. Ankara'da günlük satış iki üç tondan bir ara on tona fırladı. Dağıtımı valilere bırakan yazı 1955'te gitti; sınırlama 1 Aralık 1958'de kaldırıldı." + PR +
+       "Çay için ne yapılacak?",
+       [("Vesika kalksın.", gecim(-1), 6), ("Doğuya fazladan gönderilsin.", gecim(-1) + borc(1), 6), ("Rize'ye yeni çaylık açılsın.", borc(1) + kurum(1), 6)],
+       "Dönem 11, cilt 6, 17. birleşim, 19 Aralık 1958, s. 6-7.", False)
+
+meclis(6699, "Kasaplar Bankası", "1959.1.9", "1959.3.10", HERH,
+       zabit(11, 6, 22, "9 Ocak 1959") + " Soru." + PR +
+       "Ticaret Bakanı: et darlığını tüketimin artmasına, güneye hayvan kaçağına ve şap hastalığına bağladı. Kuzu kesimini sınırladıklarını, soğuk depoda stok kurduklarını, meselenin kesin çözüldüğünü söyledi." + S +
+       "Dursun Akçaoğlu (Çankırı): sabah yedide kuyruğa girip öğleden sonra eli boş dönenleri anlattı. Sonra bir gazete karikatürünü tarif etti: kalabalığın önünde bir Kasaplar Bankası; hesap açtırana et veriyor. (Soldan gülüşmeler.)" + S +
+       "23 Ocak: Bakan aynı cevabı yineledi." + PR +
+       "Et kuyruğuna hangi çare?",
+       [("Kuzu kesimi sınırlı kalsın.", "", 5), ("Et stoku büyüsün.", gecim(-1) + borc(1), 6), ("Kasap serbest bırakılsın.", gecim(1) + kurum(1), 4)],
+       "Dönem 11, cilt 6, 22. birleşim, 9 Ocak 1959, s. 9-11.", False)
+
+meclis(6700, "Sök İndir", "1959.2.13", "1959.4.10", HERH,
+       zabit(11, 7, 37, "13 Şubat 1959") + " Soru." + PR +
+       "Emin Soysal (Maraş): Ankara'da Atatürk Bulvarı'nın kaç kez sökülüp yapıldığını sordu." + S +
+       "İmar ve İskân Bakanı: bir kez yapıldığını, 1,5 milyon lira tuttuğunu söyledi. Araç sayısı 6.387'den 20.463'e çıktığı için yol genişletilmiş. Yirmi milyonluk söylentiyi yalanladı." + S +
+       "Soysal, kendi gördüğünü saydı: önce elektrik unutulmuş, sonra telefon, sonra su borusu. Her seferinde asfalt yeniden sökülmüş. “Ama iş hesapsız kitapsız başlamış sök indir, sök indir..” (Soldan “Plânsız iş olur mu?” sesleri.)" + S +
+       "Bayındırlık belediyeyi, belediye Bayındırlığı gösteriyor." + PR +
+       "Bulvar için ne yapılacak?",
+       [("Daireler tek plana bağlansın.", kurum(2), 7), ("Önce asfalt bitsin.", borc(1), 4), ("Müfettiş gitsin.", kurum(1), 5)],
+       "Dönem 11, cilt 7, 37. birleşim, 13 Şubat 1959, s. 10-13.")
+
+meclis(6701, "Kuyruk", "1959.2.16", "1959.4.15", HERH,
+       zabit(11, 7, 37, "13 Şubat 1959") + " Soru." + PR +
+       "Emin Soysal (Maraş), anlattı: bir öğretmen o gün dükkân dükkân dolaşmış; et kuyruğunda iki buçuk saate yakın beklerken güneş çarpmış; evinde beyin kanamasından ölmüş. Dünya savaşlarında bile kuyrukta böyle ölen olmadığını söyledi. “Bu, sizin kuyruklu iktisat devrinizde olmuştur.”" + S +
+       "Ölüm anlatılırken: soldan gülüşmeler. Bir mebus, yerinden: Devlet Tiyatrosuna git." + S +
+       "Ticaret Bakanı: “Şimdiye kadar kuyruğun öldürücü olduğunu iddia eden olmamıştır.” Dünyanın her yerinde kuyruk bulunduğunu ekledi." + PR +
+       "Ölümün sebebi mebusun anlattığıdır. Hükümet ne diyecek?",
+       [("Başsağlığı dilensin, kuyruk konuşulsun.", kurum(1), 7), ("Karneye geçilsin.", gecim(-1) + pp(-10), 4), ("İddia reddedilsin.", kurum(-1), 3)],
+       "Dönem 11, cilt 7, 37. birleşim, 13 Şubat 1959, s. 12-14.")
+
+meclis(6702, "Basılmamış Roman", "1959.2.20", "1959.4.20", HERH,
+       zabit(11, 7, 40, "20 Şubat 1959") + " Yazılı soru." + PR +
+       "Olay: Bedii Faik'in “Tekelonya Cumhuriyeti” adlı romanı Dünya gazetesinde 11 Mayıs 1958'de başlayacaktı. Bir gece önce savcı, yazarı ve sorumlu müdürü makamına çağırdı." + S +
+       "Soran: Bülent Ecevit (Ankara)." + S +
+       "Savcının yazdığı: yayını yasaklamadı, yalnız bilgi istedi." + S +
+       "Adalet Bakanı'nın cevabı: yayımlanmamış bir eser için böyle çağırmanın kanuna uymadığını kabul etti." + PR +
+       "Savcı için ne yapılacak?",
+       [("Savcı uyarılsın.", kurum(2) + pp(-5), 6), ("Görmezden gelinsin.", kurum(-1), 5), ("Roman basılsın; yargı sonra baksın.", kurum(1), 5)],
+       "Dönem 11, cilt 7, 40. birleşim, 20 Şubat 1959, s. 71-72.", False)
+
+meclis(6703, "Yedi Ton", "1959.12.18", "1960.2.10", HERH,
+       zabit(11, 10, 16, "18 Aralık 1959") + " Soru." + PR +
+       "Konu: Toprak Mahsulleri Ofisi'nin İzmir'deki kiralık depolarında hububat çürüdü." + S +
+       "Melih Kemal Küçüktepepınar (Adana): 150 tonun heder olduğunu, kokudan şikâyet edilince geceleyin kamyonlarla denize döküldüğünü ileri sürdü. Deponun altındaki kanalizasyon da patlamış." + S +
+       "Ticaret Bakanı: çürüyenin yedi ton çavdar olduğunu, değerinin 2.590 lira tuttuğunu söyledi. Yeni silo daha açılmadı." + S +
+       "Küçüktepepınar: “Değil yedi ton, bir ton dahi olsa” Sorumlunun aranmasını istedi." + PR +
+       "İki miktar iki tarafın iddiasıdır. Hükümet ne yapacak?",
+       [("Sorumlu mahkemeye verilsin.", kurum(1), 6), ("Silo yapımı öne alınsın.", borc(1) + gecim(-1), 7), ("Yedi tonda ısrar edilsin.", "", 3)],
+       "Dönem 11, cilt 10, 16. birleşim, 18 Aralık 1959, s. 10-12.")
+
+meclis(6704, "Bir Cümlelik Cevap", "1959.12.23", "1960.2.20", HERH,
+       zabit(11, 10, 18, "23 Aralık 1959") + " Yazılı soru." + PR +
+       "Mehmet Ali Arıkan (Mardin): Hasankeyf halkının mağaralarda, her an yıkılabilecek kayalıkların arasında yaşadığını yazdı. Nahiyenin düzlükte kurulmasını istedi." + S +
+       "Bakanlığın yazılı cevabının tamamı: “Bugüne kadar vekâletimize bu hususta her hangi bir müracaatte bulunulmadığı anlaşılmıştır.”" + S +
+       "Aynı gün sorulan: Mardin kalesinden düşen kayalar. Jeolog 1954'te bakmış; tahliye pahalı bulunmuş. Yeni afet kanunu çıkınca bir heyet programa alınmış." + PR +
+       "Hasankeyf için ne yapılacak?",
+       [("Düzlükte yeni nahiye kurulsun.", borc(2) + gecim(-1), 6), ("Yalnız tehlikeli yer boşaltılsın.", borc(1), 6), ("Başvuru beklensin.", "", 2)],
+       "Dönem 11, cilt 10, 18. birleşim, 23 Aralık 1959, s. 30-31.")
+
+meclis(6705, "Karın Kapattığı Köy", "1960.5.6", "1960.7.1", HERH,
+       zabit(11, 13, 65, "6 Mayıs 1960") + " Yazılı soru." + PR +
+       "Yer: Bingöl'ün Kiğı ilçesine bağlı bir köy. İnsanlar adı konmamış bir hastalıktan ölüyor." + S +
+       "Mustafa Nuri Okcuoğlu (Bingöl): 35 ölü duyduğunu yazdı. İlçeden gelen telgraf 16 diyor." + S +
+       "Sağlık Bakanlığı'nın cevabı: ekip kar ve tipi yüzünden yaya bile gidemedi; köye ancak 7 Nisan'da vardı. Kızamıktan ve yaşlılıktan 19 ölü saydı: 13 çocuk, 6 yaşlı. Yaz başında bir tabip gönderilecek." + PR +
+       "Gelecek kış için ne yapılacak?",
+       [("Askerî ekip ve kızak.", subay(1) + borc(1), 5), ("Köye tabip atansın.", gecim(-1) + borc(1), 6), ("Aşı seferi açılsın.", gecim(-1) + kurum(1), 7)],
+       "Dönem 11, cilt 13, 65. birleşim, 6 Mayıs 1960, s. 20-21.", False)
+
+meclis(6706, "Göl Geri Geldi", "1960.4.20", "1960.6.20", HERH,
+       zabit(11, 13, 59, "20 Nisan 1960") + " Yazılı soru." + PR +
+       "Olay: Burdur'un Bucak ilçesinde kurutulmuş olan Kestel gölü 1960 baharında yeniden doldu. 20.000 dönüm ekili arazi su altında kaldı. Arazinin bir kısmı geçen yıl toprak komisyonunca muhtaç çiftçiye dağıtılmıştı." + S +
+       "Soran: Osman Eroğlu (Burdur)." + S +
+       "Tarım Bakanlığı'nın bildirdiği: valilik boşaltma kanalının temizlenmesini istedi. Otuz ton arpa gönderildi." + PR +
+       "Göl için ne yapılacak?",
+       [("Kanal temizlensin.", borc(1), 7), ("Çiftçiye başka yerde toprak verilsin.", gecim(-1) + borc(1), 5), ("Göl göl kalsın.", "", 3)],
+       "Dönem 11, cilt 13, 59. birleşim, 20 Nisan 1960, s. 17.", False)
+
+meclis(6707, "On Bir Maddelik Söz", "1960.2.24", "1960.4.25", HERH,
+       zabit(11, 12, 46, "24 Şubat 1960") + " Yazılı soru." + PR +
+       "Konu: İstanbul'da bir metal fabrikası işçilere on bir maddelik bir taahhütname imzalatıyor. İşçi, işverenin yazılı izni olmadan sendikaya girmeyecek; üyeyse çekilecek; toplu iş anlaşmazlığı çıkarmayacak." + S +
+       "Soran: Kemal Sarıibrahimoğlu (Adana)." + S +
+       "Çalışma Bakanlığı: fabrikayı önce Adana'da aradı, bulamadı. Cevap on ay sonra geldi: taahhütnamenin dokuz maddesi düzelttirildi." + PR +
+       "Bu fabrika için ne yapılacak?",
+       [("İş müfettişi gitsin.", kurum(2) + pp(-5), 7), ("Maddeler düzeldi; geçilsin.", "", 5), ("İşverenle işçi anlaşsın.", kurum(-1) + pp(5), 3)],
+       "Dönem 11, cilt 12, 46. birleşim, 24 Şubat 1960, s. 121-122.", False)
+
+meclis(6708, "Tek Söz Alan Olmadı", "1960.2.24", "1960.4.20", HERH,
+       zabit(11, 12, 46, "24 Şubat 1960") + " Kanun tasarısı." + PR +
+       "Teklif: iki mebus, Rauf Orbay'a ayda iki bin lira bağlanmasını önerdi. Gerekçede yazılanlar: sonradan düzeltilen adli hatanın acısı; yurt dışındaki yokluk yıllarında memleketine sitem etmemesi." + S +
+       "Hükümet: tasarıyı, Birinci Meclis'te hükümet başkanlığı yapmış ve hayatta olan herkese genişletti." + S +
+       "Genel Kurul: aylığı üç bin lira olarak kabul etti. Söz alan olmadı." + PR +
+       "Senin grubun ne diyecek?",
+       [("Aylık bağlansın.", kurum(1), 8), ("Önce itibarı törenle geri verilsin.", kurum(2) + pp(-5), 5)],
+       "Dönem 11, cilt 12, 46. birleşim, 24 Şubat 1960, s. 10-11.", False)
+
+meclis(6709, "Kırk Yıllık Kanun", "1960.2.26", "1960.4.28", HERH,
+       zabit(11, 12, 48, "26 Şubat 1960") + " Yazılı soru." + PR +
+       "Konu: 1920'de çıkan, düğünde israfı yasaklayan kanun hâlâ yürürlükte." + S +
+       "Halim Ateşalp (Sivas): uygulanıp uygulanmadığını sordu." + S +
+       "İçişleri Bakanı'nın cevabı: uygulanıyor. Sürmesi de uygun bulunuyor." + PR +
+       "Kanun ne olacak?",
+       [("Uygulansın.", "", 4), ("Kalksın.", kurum(1), 6), ("Dursun; kimse bakmasın.", "", 6)],
+       "Dönem 11, cilt 12, 48. birleşim, 26 Şubat 1960, s. 142.", False)
+
+meclis(6710, "Kapatılan Pazarlar", "1959.6.5", "1959.8.5", HERH,
+       zabit(11, 9, 77, "5 Haziran 1959") + " Yazılı soru." + PR +
+       "Olay: Hatay'ın Altınözü ilçesinde dört köyün eski pazarı, kaçakçılığı önlemek için 19 Mart 1959'da kapatıldı." + S +
+       "İhsan Ada (Hatay): köylünün alışverişini bozmadan da önlem alınabileceğini yazdı." + S +
+       "İçişleri Bakanlığı'nın bildirdiği: pazarlar 5 Nisan'da yeniden açıldı." + PR +
+       "Sınır köylerinin pazarı için kural ne olacak?",
+       [("Kaçak varsa pazar kapanır.", gecim(1), 3), ("Pazara memur konsun.", kurum(1), 7), ("Pazara dokunulmasın.", "", 6)],
+       "Dönem 11, cilt 9, 77. birleşim, 5 Haziran 1959, s. 42-43.", False)
+
+meclis(6711, "Buğday Dağıtılırken", "1960.2.27", "1960.5.1", HERH,
+       zabit(11, 12, 46, "24 Şubat 1960") + " Yazılı soru." + PR +
+       "Olay: 27 Ekim 1959 sabahı Mardin'in Derik ilçesinde, aralarında eski husumet bulunan iki taraf buğday dağıtımı yüzünden birbirine girdi. Bir kişi öldü. Sekiz kişi tabanca, bıçak, taş ve sopayla yaralandı." + S +
+       "İçişleri Bakanlığı'nın cevabındaki sayı: o yıl ilçede 84 kişiye tabanca ruhsatı verilmiş." + S +
+       "Soran: Mehmet Ali Arıkan (Mardin)." + PR +
+       "Derik için ne yapılacak?",
+       [("Dağıtım memura verilsin.", kurum(1), 7), ("Ruhsatlar geri alınsın.", kurum(1) + pp(-5), 5), ("Taraflar barıştırılsın.", "", 5)],
+       "Dönem 11, cilt 12, 46. birleşim, 24 Şubat 1960, s. 122-123.", False)
+
+meclis(6712, "Kızılay'ın Kahvesi", "1958.11.17", "1959.1.5", HERH,
+       zabit(11, 5, 3, "17 Kasım 1958") + " Yazılı soru." + PR +
+       "Hesap: Tekel 300.000 kilo Rio kahvesi getirtti. Kilosunu 20 liradan Kızılay'a devretti. Kızılay aynı kahveyi kilosu 80 liradan illere dağıttı. Beklenen safi kâr: 18 milyon lira. Bu parayla Ankara'da ve İstanbul'da öğrenci yurdu kurulacak." + S +
+       "Soran: Recep Dengin (Ankara). Cevaplayan: Gümrük ve Tekel Bakanı." + PR +
+       "Kahvenin kârı ne olacak?",
+       [("Kâr yurda ayrılsın.", kurum(1), 7), ("Kahve ucuz satılsın.", gecim(-1), 5), ("Kâr Hazine'ye alınsın.", borc(-1), 4)],
+       "Dönem 11, cilt 5, 3. birleşim, 17 Kasım 1958, s. 7.", False)
+
+meclis(6713, "Üç Oy", "1959.1.23", "1959.3.20", DPH,
+       zabit(11, 6, 28, "23 Ocak 1959") + PR +
+       "Hasan Tez (Ankara): kasap esnafını savunurken iki ihtar aldı." + S +
+       "Başkan: o gün için konuşmaktan men edilmesini oya sundu. (“Reyler sayılsın” sesleri.)" + S +
+       "Sayım: 82 kabul, 85 ret. Çoğunluğu iktidar partisinden olan Meclis muhalif mebusu susturmadı. Başkan sözü geri verdi." + S +
+       "Tez, sözüne dönerken: “Yüksek Meclisin bu kararı demokrasinin işaretidir.”" + PR +
+       "Senin grubun böyle oylamalarda ne yapacak?",
+       [("Herkes vicdanıyla oy versin.", kurum(2) + pp(-5), 7), ("Grup kararı alınsın.", pp(5) + kurum(-1), 5)],
+       "Dönem 11, cilt 6, 28. birleşim, 23 Ocak 1959, s. 6.")
+
+meclis(6714, "Seksen Üç Kavga", "1960.2.20", "1960.4.15", HERH,
+       zabit(11, 12, 42, "20 Şubat 1960") + " Yazılı soru." + PR +
+       "Sayı: 1950'den beri Sivas'ta 83 mera, yaylak, kışlak, otlak ve su anlaşmazlığı çıktı." + S +
+       "İçişleri Bakanlığı'nın cevabı: idare bir kısmına karar verdi. Karar işi bitirmedi; sınır çizildikten sonra kullanma hakkı yeniden mahkemeye gidiyor. 28 dava mahkemeye taşındı, 18'i sürüyor." + S +
+       "Soran: Halim Ateşalp (Sivas)." + PR +
+       "Mera kavgasını kim çözecek?",
+       [("Sınırı idare çizsin.", kurum(1), 6), ("Mahkemeye bırakılsın.", "", 5), ("Köyler uzlaştırılsın.", gecim(-1), 5)],
+       "Dönem 11, cilt 12, 42. birleşim, 20 Şubat 1960, s. 34-35.", False)
+
+meclis(6715, "Bir Kuruş İçin", "1959.5.8", "1959.7.5", HERH,
+       zabit(11, 9, 65, "8 Mayıs 1959") + " Yazılı soru." + PR +
+       "Durum: Ankara'nın Bahçelievler semtinde tapu dairesi açıldı. Harcı alacak kimse konmadı. Vatandaş bazen üç, bazen bir kuruş yatırmak için Çankaya Malmüdürlüğü'ne gidip geliyor." + S +
+       "Hamdi Öner (Adana): makbuz kesecek bir memur istedi." + S +
+       "Maliye Bakanlığı'nın cevabı: kanun buna izin veriyor. Tapu idaresi ise memurunun paraya el sürmesini uygun bulmuyor." + PR +
+       "Bir kuruş nerede yatırılacak?",
+       [("Tapu dairesine bir veznedar.", kurum(1), 7), ("Tapu memuru makbuz kessin.", kurum(1), 6), ("Usul usuldür.", "", 2)],
+       "Dönem 11, cilt 9, 65. birleşim, 8 Mayıs 1959, s. 21.", False)
+
+meclis(6716, "İtfaiyesi Olmayan Kasabalar", "1959.11.11", "1960.1.10", HERH,
+       zabit(11, 10, 3, "11 Kasım 1959") + " Yazılı soru." + PR +
+       "Fethi Ülkü (Tunceli): hangi belediyelerde itfaiye bulunmadığını mayısta sordu. Cevap ekimde yazıldı." + S +
+       "İçişleri Bakanlığı'nın sayısı: itfaiye 59 il, 168 ilçe ve 9 bucak merkezinde var. Ötekilerin listesi cevaba eklendi. Bakanlık, oralarda da araç gereç bulunduğunu bildirdi." + PR +
+       "İtfaiyeyi kim kuracak?",
+       [("İller Bankası kredi versin.", borc(1) + kurum(1), 7), ("Büyük şehirden başlansın.", "", 5), ("Belediyeye bırakılsın.", "", 3)],
+       "Dönem 11, cilt 10, 3. birleşim, 11 Kasım 1959, s. 14-15.", False)
