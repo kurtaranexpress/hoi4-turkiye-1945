@@ -6,7 +6,7 @@ MANŞET : olay açmaz, oyunu durdurmaz. "Günün Gazetesi" karar başlığında 
 
 Kurallar: söz birebir alıntıdır ve kaynağı notta yazar (derleme: arastirma/ klasöründeki beyanat dosyaları). Her beyanat, sözün söylenebildiği
 gidişata bağlıdır (hükümet, bayrak, gösterge); koşul tutmuyorsa hiç gelmez. Alternatif gidişatta gerçek kişiye söz uydurulmaz.
-Olaylar ortak t45_ara aralığına ve kendi t45_byn_ara aralığına (90 gün) uyar; manşetler ayda en çok bir tane düşer.
+Olaylar ortak t45_ara aralığına ve kendi t45_byn_ara aralığına (1950'ye kadar 90, sonra 50 gün) uyar; uygun olanlar arasından kura çekilir; manşetler ayda en çok bir tane düşer.
 Kimlikler 2500-2799. icerik.milli'den önce içe aktarılır.
 """
 import dsl
@@ -29,7 +29,9 @@ YER = {"kursu": ("Meclis kürsüsü", P + "opposition_party"), "radyo": ("Radyo"
        "basin": ("Basın toplantısı", "GFX_report_event_generic_read_write")}
 def KL(s, n): return f"check_variable = {{ var = t45_kl_{s} value = {n} compare = equals }}\n"   # koltukta kim oturuyor (koltuk.py)
 SANSURSUZ = "NOT = { has_idea = t45_sansur }\n"
-BYN_ARA = "set_country_flag = { flag = t45_byn_ara days = 90 value = 1 }\n"
+# 1950'ye kadar olay zaten sık, sonrası seyrek: beyanat aralığı ona göre
+BYN_ARA = "if = {\n\tlimit = { date < 1950.1.1 }\n\tset_country_flag = { flag = t45_byn_ara days = 90 value = 1 }\n\telse = { set_country_flag = { flag = t45_byn_ara days = 50 value = 1 } }\n}\n"
+ADAY = []   # (no, koşul, gün, ağırlık): uygun olanlar arasından kura çekilir, listedeki ilk olan kazanmaz
 MANSET = []   # (sıra no, metin)
 
 
@@ -42,8 +44,7 @@ def beyanat(no, ad, yer, bas, son, kosul_, giris, alinti, baglam, secenek, kayna
     assert "“" not in alinti and '"' not in alinti, no
     govde = giris + PR + "“" + alinti + "”" + (PR + baglam if baglam else "")
     O(f"t45.{no}", ad, govde, secenek, resim or YER[yer][1], {"n": f"{YER[yer][0]}. " + ("Sözün aslı İngilizcedir, çeviridir. " if ceviri else "Söz birebirdir. ") + f"Kaynak: {kaynak}"})
-    k = _pencere(bas, son) + kosul_ + _nb("t45_ara") + _nb("t45_byn_ara") + _nb(f"t45_byn_{no}")
-    S_M.append(f"if = {{\n\tlimit = {{\n{gir(k, 2)}\n\t}}\n\tset_country_flag = t45_byn_{no}\n\t{ARA.strip()}\n\t{BYN_ARA.strip()}\n\tcountry_event = {{ id = t45.{no} days = {gun or 1} random_days = {3 if gun else 8} }}\n}}")
+    ADAY.append((no, _pencere(bas, son) + kosul_ + _nb(f"t45_byn_{no}"), gun, 30 if gun else 10))   # günü belli olan kurada öne geçer
 
 
 def manset(bas, son, kosul_, metin):
@@ -58,6 +59,10 @@ def manset(bas, son, kosul_, metin):
 
 def bitir():
     """Manşet başlığını ve seçici metinleri yazar; bütün beyanatlar tanımlandıktan sonra çağrılır."""
+    acik = "\n".join(f"AND = {{\n{gir(k)}\n}}" for _, k, _, _ in ADAY)
+    dal = "\n".join(f"{w} = {{\n\tmodifier = {{\n\t\tfactor = 0\n\t\tNOT = {{\n\t\t\tAND = {{\n{gir(k, 4)}\n\t\t\t}}\n\t\t}}\n\t}}\n\tset_country_flag = t45_byn_{no}\n"
+                    f"\tcountry_event = {{ id = t45.{no} days = {g or 1} random_days = {3 if g else 8} }}\n}}" for no, k, g, w in ADAY)
+    S_M.append(f"if = {{\n\tlimit = {{\n{gir(_nb('t45_ara') + _nb('t45_byn_ara'), 2)}\n\t\tOR = {{\n{gir(acik, 3)}\n\t\t}}\n\t}}\n{gir(ARA)}\n{gir(BYN_ARA)}\n\trandom_list = {{\n{gir(dal, 2)}\n\t}}\n}}")
     if not MANSET: return
     loc("t45_ms_bos", "")
     kategori("t45_gazete", "Günün Gazetesi", "Ankara'ya gelen gazetelerin son manşetleri. Okumak için durman gerekmez; cevap gerektiren söz ayrıca önüne gelir."
