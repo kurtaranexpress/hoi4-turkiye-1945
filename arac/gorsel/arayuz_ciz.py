@@ -157,7 +157,22 @@ def kararlar():
     r["decisionview/decision_item_bg"] = im
     im = kagit(48, 48, kenar=2, tohum=35); r["t45/kagit_kose"] = im
     a = np.array(kagit(24, 24, tohum=36), float); a[:, :, :3] = (a[:, :, :3] * 1.02).clip(0, 255); im = Image.fromarray(a.astype("uint8"), "RGBA"); ImageDraw.Draw(im).rectangle((0, 0, 23, 23), outline=(196, 184, 160, 255)); r["t45/kagit_ic"] = im
-    im = ahsap(540, 34, tohum=7); im.alpha_composite(kilim(540, 4).crop((0, 0, 540, 4)), (0, 30)); r["t45/karar_baslik"] = im
+    # baş şerit: ceviz, altında kilim; başlık dokuya gömülü (oyunun başlık yazısı Türkçe harfleri taşımıyor ve şeride biniyordu, metni boşaltıldı)
+    for ad, s in (("karar_baslik", "OLAYLAR VE KARARLAR"), ("ilim_baslik", "FEN VE TEKNİK")):
+        im = ahsap(540, 34, tohum=7); im.alpha_composite(kilim(540, 4).crop((0, 0, 540, 4)), (0, 30)); K = 4
+        b = Image.new("RGBA", (540 * K, 30 * K), (0, 0, 0, 0)); yaz(ImageDraw.Draw(b), 40 * K, 3 * K, s, yazi(15 * K, 500), FILDISI + (255,), 2.2 * K)
+        im.alpha_composite(b.resize((540, 30), Image.LANCZOS)); r["t45/" + ad] = im
+    # olay ayarları kutusu 515x83: oyunun yırtık parşömeni yerine düz kâğıt
+    im = Image.new("RGBA", (515, 83), (0, 0, 0, 0)); im.paste(kagit(507, 75, tohum=37), (4, 4)); d = ImageDraw.Draw(im); d.rectangle((4, 4, 510, 78), outline=(196, 184, 160, 255)); d.rectangle((4, 4, 510, 5), fill=MUREKKEP + (255,))
+    r["decisionview/event_header_bg"] = im
+    # kapatma düğmesi 32x32 (ceviz şeritte krem çarpı) ve bölüm aç/kapa oku, 2 kare 26x22
+    K = 4; im = Image.new("RGBA", (32 * K, 32 * K), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for a, b2 in (((10, 10), (22, 22)), ((22, 10), (10, 22))): d.line((a[0] * K, a[1] * K, b2[0] * K, b2[1] * K), fill=FILDISI + (255,), width=int(2.2 * K))
+    r["t45/kapat"] = im.resize((32, 32), Image.LANCZOS)
+    im = Image.new("RGBA", (52 * K, 22 * K), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for i, (u, o) in enumerate(((8, 14), (14, 8))):   # birinci kare açık bölüm (yukarı ok), ikinci kapalı (aşağı ok)
+        x = i * 26 * K; d.line(((x + 7 * K, o * K), (x + 13 * K, u * K), (x + 19 * K, o * K)), fill=MUREKKEP + (255,), width=int(2 * K), joint="curve")
+    r["t45/ac_kapa"] = im.resize((52, 22), Image.LANCZOS)
     r["t45/bos"] = Image.new("RGBA", (4, 4), (0, 0, 0, 0))
     return r
 

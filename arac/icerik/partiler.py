@@ -19,13 +19,13 @@ def degil(*k): return "NOT = {\n" + gir(ve(*k)) + "\n}\n"
 
 yaz("common/scripted_effects/t45_partiler.txt", "# Kuruluş yılı. Tarih koşulundan okunur.\nt45_parti_yili = {\n\tset_variable = { t45_yil = 1945 }\n" + "".join(f"\tif = {{\n\t\tlimit = {{ date > {y - 1}.12.31 }}\n\t\tset_variable = {{ t45_yil = {y} }}\n\t}}\n" for y in range(1946, 1963)) + "}\n")
 
-for k, a, u in (("muh", "Muhalefet", "Dörtlü Takrir'in çevresi"), ("muh2", "Muhalefet", "Milli Kalkınma Partisi ve Dörtlü Takrir'in çevresi"), ("solyasal", "Sosyalistler", "Türkiye Sosyalist Partisi ve Türkiye Sosyalist Emekçi ve Köylü Partisi"),
+for k, a, u in (("muh", "Muhalefet", "Dörtlü Takrir'in çevresi"), ("muh2", "Muhalefet", "Millî Kalkınma Partisi ve Dörtlü Takrir'in çevresi"), ("solyasal", "Sosyalistler", "Türkiye Sosyalist Partisi ve Türkiye Sosyalist Emekçi ve Köylü Partisi"),
                 ("tsekp", "TSEKP", "Türkiye Sosyalist Emekçi ve Köylü Partisi"), ("ap", "Adalet Partisi", "Adalet Partisi")): loc("T45_" + k, a); loc("T45_" + k + "_uzun", u)
 
 CUNTA60 = _b("t45_darbe60") + "date > 1960.9.29\n"
 # ad: (görünen ad, kurucusu, açık kalma şartı, ana parti değilken gücü)
 PARTI = {
-    "mkp": ("Milli Kalkınma Partisi", "Nuri Demirağ", yada("date < 1958.6.1\n", _b("t45_yol_demirag")), "küçük"),
+    "mkp": ("Millî Kalkınma Partisi", "Nuri Demirağ", yada("date < 1958.6.1\n", _b("t45_yol_demirag")), "küçük"),
     "dp": ("Demokrat Parti", "Celâl Bayar, Adnan Menderes, Fuat Köprülü, Refik Koraltan", _nb("t45_dp_yasak") + degil(CUNTA60), "büyük"),
     "dg": ("Doğan Güneş Partisi", "Celâl Bayar, Adnan Menderes, Fuat Köprülü, Refik Koraltan", _nb("t45_dp_yasak") + degil(CUNTA60), "büyük"),
     "tsp": ("Türkiye Sosyalist Partisi", "Esat Adil Müstecaplıoğlu", "", "küçük"),

@@ -6,11 +6,14 @@ Portre kurucunundur (başkan oyunda değişebilir); fotoğrafı olmayan kurucu i
 """
 from dsl import yaz, loc, gir
 from icerik.temel import _b, _nb
-from icerik.partiler import PARTI, GUC, ACIK_REJIM, gor, destek, _C
+from icerik.partiler import PARTI, GUC, ACIK_REJIM, gor, _C
 from icerik.cubuk import blok, dugme, resim, metin, pencere, yer, SEN, SENARYO
 from icerik.arayuz import sekme, SEKME_YER, X0
 import parti_ciz
 from parti_ciz import ROZET, PW, BAS, SAT
+
+def destek(i): return f"Destek: §Y%[?TUR.t45_pd_{i}|0]§!"   # Türkçe yazım: yüzde işareti önde. Oyun işareti sona koyduğu için değer ayrı değişkende yüzle çarpılır.
+
 
 CIZGI = {  # tek satırlık, tarihe uygun tarif. Kurgu cemiyetlerinde boş: çizgileri oyunda anlaşılır.
     "chp": "Altı ok: cumhuriyetçi, milliyetçi, halkçı, devletçi, laik, inkılâpçı.",
@@ -61,7 +64,7 @@ for n, k in enumerate(SIRA, 1):
     logo.append((n, "", loc(f"t45_pr_logo_{k}", f"GFX_t45_parti_logo_{k}"))); kisi.append((n, "", loc(f"t45_pr_kisi_{k}", f"GFX_t45_parti_kisi_{k}" if k in var_kisi else "GFX_t45_bos")))
 yaz("common/scripted_localisation/t45_parti_pencere.txt", secim("GetT45PrAd", ad) + secim("GetT45PrKur", kurulus) + secim("GetT45PrCizgi", cizgi) + secim("GetT45PrDurum", durum) + secim("GetT45PrLogo", logo) + secim("GetT45PrKisi", kisi))
 
-doldur = "clear_array = t45_pr\n" + "".join(f"if = {{\n\tlimit = {{\n{gir(D[k][0], 2)}\n\t}}\n\tadd_to_array = {{ t45_pr = {n} }}\n}}\n" for n, k in enumerate(SIRA, 1))
+doldur = "clear_array = t45_pr\n" + "".join(f"set_variable = {{ t45_pd_{i} = party_popularity@{i} }}\nmultiply_variable = {{ t45_pd_{i} = 100 }}\n" for i in ("neutrality", "democratic", "communism", "fascism")) + "".join(f"if = {{\n\tlimit = {{\n{gir(D[k][0], 2)}\n\t}}\n\tadd_to_array = {{ t45_pr = {n} }}\n}}\n" for n, k in enumerate(SIRA, 1))
 yaz("common/scripted_effects/t45_parti_pencere.txt", blok("t45_pr_doldur", doldur))
 yaz("common/on_actions/t45_parti_pencere.txt", blok("on_actions", blok("on_daily_TUR", blok("effect", f"if = {{\n\tlimit = {{\n\t\t{SENARYO}\n\t\thas_country_flag = t45_pr_acik\n\t}}\n\tt45_pr_doldur = yes\n}}"))))
 ac = "if = {\n\tlimit = { has_country_flag = t45_pr_acik }\n\tclr_country_flag = t45_pr_acik\n\telse = {\n\t\tset_country_flag = t45_pr_acik\n\t\tclr_country_flag = t45_kb_acik\n\t\tclr_country_flag = t45_cb_pano\n\t\tt45_pr_doldur = yes\n\t}\n}"

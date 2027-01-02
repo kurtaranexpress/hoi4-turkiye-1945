@@ -239,7 +239,7 @@ kurmay haki orbay omurtak cakmak abdurrahman_nafiz_gurman nuri_yamut"""
 KARARG = {f"t45_kl_{s}_{n}": ("p_" + k, r) for s, r, *v in map(str.split, _K.splitlines()) for n, k in enumerate(v, 1) if k != "-"}
 KATEGORI = {"t45_" + a: (k, r) for a, k, r in (x.split("/") for x in """duzen/meclis2/lacivert defter/meclis28/gri kuzey/leninakan/kizil dr_moskova/bogaz/kizil dr_ekmek/ziraatb/yesil dr_doviz/zonguldak/bakir dr_hurriyet/baski/lacivert
  dr_kisla/ulusgece/haki dr_dogu/kurtkoy/toprak dr_azinlik/kibrisbag/gok sandik/ulusmeclis/kirmizi dertler/ankaraev/gri koltuk/eskimeclis/altin kr_toprak/mulkgar/yesil kr_kasa/merkezbank/bakir kr_soz/radyoevi/gok
- hafiza/etnografya/mor durum/kayserimeydan/toprak anlatici/dizgi/gri ulku_kat/angorameclis/altin enver_kat/enver/zumrut komsular/disisleri/gok ic/ankgar/kirmizi kultur/opera52/mor savas/yamut52/haki""".split())}
+ hafiza/etnografya/mor durum/kayserimeydan/toprak anlatici/dizgi/gri ulku_kat/angorameclis/altin enver_kat/enver/zumrut komsular/disisleri/gok ic/ankgar/kirmizi kultur/opera52/mor savas/yamut52/haki ilk/saracoglu46/kirmizi""".split())}
 
 for _k in ("koc", "nesin"):  # bulunan serbest görsel mezar ve pano fotoğrafı, portre değil
     DANISMAN.pop(_k, None); LIDER.pop(_k, None); LIDER.pop(_k + "_l", None)
