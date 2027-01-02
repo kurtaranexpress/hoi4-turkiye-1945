@@ -32,7 +32,7 @@ def doseme(ad, boy, kenar): return blok("corneredTileSpriteType", f'name = "GFX_
 yaz("interface/t45_arayuz.gfx", blok("spriteTypes",
     "".join(sprite(f"sekme_{ad}", "noOfFrames = 2" if d else 'effectFile = "gfx/FX/buttonstate.lua"') for ad, d, _, _, _ in sekme.SEKME)
     + sprite("harp_kapak", 'effectFile = "gfx/FX/buttonstate.lua"') + sprite("harp_kapat", 'effectFile = "gfx/FX/buttonstate.lua"')
-    + doseme("kagit_kose", 48, 8) + doseme("kagit_ic", 24, 4) + sprite("karar_baslik", "") + sprite("ilim_baslik", "") + sprite("kapat", "") + sprite("ac_kapa", "noOfFrames = 2") + sprite("bos", "")))
+    + doseme("kagit_kose", 48, 8) + doseme("kagit_ic", 24, 4) + doseme("koyu", 64, 4) + sprite("karar_baslik", "") + sprite("ilim_baslik", "") + sprite("kapat", "") + sprite("ac_kapa", "noOfFrames = 2") + sprite("bos", "")))
 
 # --- Oyunun üç penceresi: dosyalar oyundan okunur, yalnız yazı tipi, zemin ve yer değişir. Depoya konmaz.
 import re, kaynak
@@ -62,6 +62,8 @@ oyundan("countrydecisionview.gui", DAKTILO + [
 def _ilim(m): return m[0].replace('"hoi_18mbs"', '"t45_m16"')
 oyundan("countrytechnologyview.gui", [(r'"GFX_tiled_plain_bg"', '"GFX_t45_kagit_kose"', 1), (r'"GFX_tiled_window2_1b_border"', '"GFX_t45_kagit_kose"', 1), (r'"GFX_tiled_generic_overlay_bg1"', '"GFX_t45_bos"', 1),
                                       (r'"GFX_header_bg"', '"GFX_t45_ilim_baslik"', 1), (r'"RESEARCH_RESEARCH"', '"t45_bosluk"', 1), (r'"GFX_closebutton"', '"GFX_t45_kapat"', 1), (r'(?s)name = "research_slot_entry".*', _ilim, 1)])
+# Odak ekranı: oyunun çelik çerçevesi ve defne çelengi kalkar, zemin mat koyu ceviz olur; odak levhaları ve bağ çizgileri oyunun kendi dokularıyla kalır.
+oyundan("nationalfocusview.gui", [(r'"GFX_tiled_plain_bg2"', '"GFX_t45_koyu"', 1), (r'"GFX_tiled_bg"', '"GFX_t45_koyu"', 1), (r'"GFX_tiled_focus_bg"', '"GFX_t45_bos"', 1), (r'"GFX_closebutton"', '"GFX_t45_kapat"', 1)])
 yaz("localisation/english/replace/t45_oyun_l_english.yml", '\ufeffl_english:\n DECISIONVIEW_TITLE:0 "Olaylar ve Kararlar"\n DECISIONSVIEW_EVENT_HEADER:0 "Olaylar"\n FE_SELECT_SCENARIO:0 "Senaryoyu Seç"\n BM_HISTORY_TITLE:0 "Kısa Tarihçe"\n BACK:0 "Geri"\n RESEARCH_RESEARCH:0 "Fen ve Teknik"\n t45_bosluk:0 " "\n')
 
 # Senaryo seçme ekranı: oyunun 1936 ve 1939 senaryoları boş gölge dosyayla kapanır, yalnız 7 Haziran 1945 kalır. Pencere dokuları arayuz_ciz.senaryo'dan.

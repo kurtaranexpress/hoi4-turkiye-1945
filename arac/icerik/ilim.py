@@ -60,7 +60,7 @@ AGAC = {KAL: [
         ("bcg", 4, "BCG: Koldaki İz", "Bir neslin omzunda aynı küçük iz. Aşı ekibi okul bahçesinde, sıranın başı ağlıyor, sonu kaçıyor.\\n\\nGerçekte 1953'te başlayan kampanyada milyonlarca çocuk aşılandı.", f"{HALK} = 0.05\n{S} = 0.01", "", 2),
         ("ilac", 5, "Yerli İlaç", "Şişeyi doldurmak kolay, içindekini yapmak zor. Önce ambalaj, sonra tablet, en sonra kimya.", f"{UR} = 0.01\n{TUK} = -0.01", borc(-1), 2),
         ("ocak", 6, "Sağlık Ocağı", "Hastayı beklemeyen hekim: nüfusu sayılmış köyler, defteri tutulan gebeler, kapısı çalınan evler.\\n\\nGerçekte bunun kanunu 1961'in ocağında, doğudan başlamak üzere çıktı.", f"{HALK} = 0.07\n{S} = 0.02", g("dogu", -3) + kurum(1), 2.5)]),
-    ("Mektep ve Üniversite", [
+    ("Mektep", [
         ("koymektebi", 0, "Köyde Mektep", "Duvarını talebesinin ördüğü okullar. Yirmi enstitü, binlerce köy, bir o kadar da kuşkulu kaymakam.", "", "", 1),
         ("ozerklik", 1, "Özerk Kürsü", "Rektörünü kendi seçen üniversite. Özgürlük kanunla başlar, ilk sınavını ise kanunu çıkaranlar yapar.\\n\\nÜniversiteler Kanunu haziran 1946'da çıktı.", f"{R} = 0.03", kurum(2), 2),
         ("teknikokul", 2, "Tornanın Başındaki Talebe", "Mühendis çizer, usta yapar; arada çizimi okuyan kimse yoktu. Sanat okulu o arayı doldurur.", f"{R} = 0.02\n{HIZ} = 0.05", "", 1.5),

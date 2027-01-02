@@ -149,8 +149,9 @@ def zemin(w, h, x0, ara, n, satir):
 
 def sekme_resmi(s):
     k = 4; im = Image.new("RGBA", (300 * k, 61 * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = yazi(17 * k, 500); t = en(s, f, 1.6 * k)
-    for i, (renk, zem) in enumerate(((SOLUK, (226, 214, 188)), (MUREKKEP, (246, 237, 214)))):
-        x = i * 150 * k; d.rectangle((x + 3 * k, (10 - 4 * i) * k, x + 147 * k, 61 * k), fill=zem + (255,), outline=MUREKKEP + (255,), width=int(1.5 * k))
+    for j, (renk, zem) in enumerate(((SOLUK, (226, 214, 188)), (MUREKKEP, (246, 237, 214)))):
+        i = j; x = (1 - j) * 150 * k  # oyun seçili sekmeye ilk kareyi gösterir: seçili görünüm solda durur
+        d.rectangle((x + 3 * k, (10 - 4 * i) * k, x + 147 * k, 61 * k), fill=zem + (255,), outline=MUREKKEP + (255,), width=int(1.5 * k))
         yaz(d, x + (150 * k - t) / 2, (22 - 2 * i) * k, s, f, renk + (255,), 1.6 * k)
         if i: d.rectangle((x + (150 * k - t) / 2, 50 * k, x + (150 * k + t) / 2, 53 * k), fill=KIRMIZI + (255,)); d.rectangle((x + 4.5 * k, 58 * k, x + 145.5 * k, 61 * k), fill=zem + (255,))
     return im.resize((300, 61), Image.LANCZOS)

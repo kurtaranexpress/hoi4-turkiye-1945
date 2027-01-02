@@ -67,7 +67,7 @@ yaz("common/scripted_localisation/t45_parti_pencere.txt", secim("GetT45PrAd", ad
 doldur = "clear_array = t45_pr\n" + "".join(f"set_variable = {{ t45_pd_{i} = party_popularity@{i} }}\nmultiply_variable = {{ t45_pd_{i} = 100 }}\n" for i in ("neutrality", "democratic", "communism", "fascism")) + "".join(f"if = {{\n\tlimit = {{\n{gir(D[k][0], 2)}\n\t}}\n\tadd_to_array = {{ t45_pr = {n} }}\n}}\n" for n, k in enumerate(SIRA, 1))
 yaz("common/scripted_effects/t45_parti_pencere.txt", blok("t45_pr_doldur", doldur))
 yaz("common/on_actions/t45_parti_pencere.txt", blok("on_actions", blok("on_daily_TUR", blok("effect", f"if = {{\n\tlimit = {{\n\t\t{SENARYO}\n\t\thas_country_flag = t45_pr_acik\n\t}}\n\tt45_pr_doldur = yes\n}}"))))
-ac = "if = {\n\tlimit = { has_country_flag = t45_pr_acik }\n\tclr_country_flag = t45_pr_acik\n\telse = {\n\t\tset_country_flag = t45_pr_acik\n\t\tclr_country_flag = t45_kb_acik\n\t\tclr_country_flag = t45_cb_pano\n\t\tt45_pr_doldur = yes\n\t}\n}"
+ac = "if = {\n\tlimit = { has_country_flag = t45_pr_acik }\n\tclr_country_flag = t45_pr_acik\n\telse = {\n\t\tset_country_flag = t45_pr_acik\n\t\tclr_country_flag = t45_kb_acik\n\t\tclr_country_flag = t45_cb_pano\n\t\tclr_country_flag = t45_di_acik\n\t\tt45_pr_doldur = yes\n\t}\n}"
 iktidar = blok("OR", "".join(blok("AND", f"check_variable = {{ t45_pi = {n} }}\n" + D[k][1]) for n, k in enumerate(SIRA, 1) if D[k][1]))
 loc("t45_pr_dugme_ipucu", "§YPartiler§!\\n\\nMemlekette bugün açık olan partiler: kim kurdu, neyi savunuyor, ne kadar güçlü.")
 yaz("common/scripted_guis/t45_parti_pencere.txt", blok("scripted_gui",
