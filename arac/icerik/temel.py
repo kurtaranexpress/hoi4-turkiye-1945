@@ -618,6 +618,9 @@ _ONLEM = "NOT = {\n\tAND = {\n\t\thas_country_flag = t45_hazirlik\n\t\tNOT = { h
 SART[407] += _ONLEM
 SART[486] = SART[483].replace(_nb("t45_bitti_azinlik"), "") + "OR = {\n\thas_country_flag = t45_bitti_azinlik\n\tAND = {\n\t\thas_country_flag = t45_hazirlik\n\t\tNOT = { has_country_flag = t45_izin_bekle }\n\t}\n\tNOT = {\n\t\tOR = {\n\t\t\thas_country_flag = t45_izin_salon\n\t\t\thas_country_flag = t45_izin_meydan\n\t\t\thas_country_flag = t45_izin_bekle\n\t\t}\n\t}\n}\n"
 SART[41] += _b("t45_dp_kuruldu"); SART[25] += _b("t45_dp_kuruldu"); SART[153] += _b("t45_dp_kuruldu")
+# Seçim dosyası (secim.py) açıkken 21 Temmuz oradan gelir; 153'ün metni mayıstaki belediye seçimine girilmediğini söylüyor
+SART[15] += _nb("t45_sc_sayildi") + "NOT = {\n\tAND = {\n\t\thas_country_flag = t45_sc_basladi\n\t\tcheck_variable = { var = t45_sc_asama value = 5 compare = less_than }\n\t}\n}\n"
+SART[153] += _nb("t45_sc_bel_gec") + _nb("t45_sc_bel_girdi")
 # Küçük iç olaylar: her oyunda bir bölümü gelir, üst üste gelmez. Ana olaylar bu sınıra girmez.
 KUCUK = {240, 232, 46, 158, 241, 163, 162, 221, 229, 242, 231, 179, 222, 246, 383, 490, 491, 492, 463, 236, 301, 306, 300, 277, 264, 265, 278, 234, 356, 228, 360, 375, 425, 464, 348, 354, 42, 58, 304, 305, 312, 341, 343, 345, 347, 350, 358, 290, 7, 40, 41, 174, 183, 340, 346, 349, 352, 353, 494}
 # İlk bir buçuk yılda küçük olaylar sıklaşır (oyuncu daha uzun süreli işler başlatmamıştır), sonra seyrelir.

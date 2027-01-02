@@ -110,7 +110,7 @@ mkp(6746, "Kendi İçinden", "1946.3.22", "1946.5.10", "",
      ("Ulus iki mektubu yan yana bassın.", pp(10) + rejim(-0.02) + G(-1), 4)], E_ + "journalists_speech",
     "İstanbul Valiliği Demirağ'ı haklı buldu, Atilhan üyelikten çıkarıldı (24 Mart 1946). Atilhan 1934'te Millî İnkılâp dergisinde Yahudi düşmanı yayın yapmıştı. Ulaş aynı günlerde Demirağ'ın parti başkanı olacak olgunlukta olmadığını söyledi." + KAYNAK)
 
-mkp(6747, "Saat On Bir", "1946.5.27", "1946.6.25", "",
+mkp(6747, "Saat On Bir", "1946.5.27", "1946.6.25", _nb("t45_sc_bel_gec"),
     "26 Mayıs 1946, belediye seçimi. Demirağ seçim kanununu beğenmediğini Başbakan'a telgrafla bildirmiş, yine de gireceklerini yazmıştı. Başbakanlık memnuniyetle karşılamıştı." + PR +
     "Sandık günü işler karıştı. Millî Kalkınma listesindeki birkaç aday gazetelere yazdı: biz Halk Partiliyiz, bu listede işimiz yok. Saat on birde Demirağ'ın bildirisi geldi: Halk Partililerin müdahalesi yüzünden parti İstanbul'da seçimden çekiliyor. İstanbul'da iki seçmenden biri sandığa gitmedi." + PR +
     "Şimdi cumartesi için miting izni istiyorlar. Dilekçe Sıkıyönetim Komutanlığı'nda." + PR +

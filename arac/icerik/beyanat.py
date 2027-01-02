@@ -365,7 +365,7 @@ manset("1946.4.10", "1946.8.1", _NKOM + "country_exists = GRE\n", "Nisan 1946, P
 manset("1946.4.15", "1946.8.1", "country_exists = GRE\n", "15 Nisan 1946, Cumhuriyet, Selanik'ten. Yunanistan Komünist Partisi lideri Zahariadis: “İngilizlerin yaşamlarını imkansız hale getirmek için elimizden geleni yapmalıyız.”")
 
 # ---- 1946 seçim kampanyası
-beyanat(2531, "Öne Alınan Sandık", "beyanname", "1946.5.8", "1946.7.1", DPM,
+beyanat(2531, "Öne Alınan Sandık", "beyanname", "1946.5.8", "1946.7.1", DPM + _nb("t45_sc_basladi"),   # seçim dosyası (secim.py) açıkken aynı konu oradan gelir
         "8 Mayıs 1946. Belediye seçimleri öne alındı. Demokrat Parti Genel İdare Kurulu bir bildiri yayımladı; metin ertesi gün Yeni Sabah'ta:",
         "Hiçbir mucip sebep yokken seçim tarihinin geri alınması Halk partisinin bir devir daha siyasî hayatta fiilen tek kalmak istediğini gösterir.",
         "Demokrat Parti belediye seçimine girmiyor.",
@@ -377,7 +377,7 @@ beyanat(2532, "Adana'da Bir Soru", "meydan", "1946.6.25", "1946.7.18", DPM,
         "Biz ne mütareke devrinin Sait Mollasıyız, ne de Stalin kırıntısıyız.", "",
         [("Bu suçlama parti ağzından düşsün.", rejim(0.04) + kurum(2) + pp(-20), 5),
          ("Kampanya kampanyadır. Herkes bildiğini söyler.", rejim(-0.04) + pp(20), 7)], GULEN, gun=2)
-beyanat(2533, "Radyo Kimin", "mektup", "1946.6.25", "1946.7.15", DPM + KL("bas", 1),
+beyanat(2533, "Radyo Kimin", "mektup", "1946.6.25", "1946.7.15", DPM + KL("bas", 1) + _nb("t45_sc_basladi"),
         "7 Temmuz 1946. Seçime iki hafta var. Celâl Bayar, Şükrü Saraçoğlu'na bir yazı gönderdi. Şikâyeti:",
         "Radyo idaresi C.H.P'nin propagandasını yapmakta…", "",
         [("Radyo Basın Yayın'a bağlıdır. Cevap budur. (Tarihî)", rejim(-0.05) + kurum(-3) + pp(25), 8),
