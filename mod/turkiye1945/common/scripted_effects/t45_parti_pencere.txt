@@ -1,0 +1,184 @@
+t45_pr_doldur = {
+	clear_array = t45_pr
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_pa_sark }
+			NOT = { has_country_flag = t45_pa_hanedan }
+			NOT = { has_country_flag = t45_pa_nobet }
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_mkp
+			OR = {
+				date < 1958.6.1
+				has_country_flag = t45_yol_demirag
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 2 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_dp
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = {
+				AND = {
+					has_country_flag = t45_darbe60
+					date > 1960.9.29
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_dg
+			NOT = { has_country_flag = t45_dp_yasak }
+			NOT = {
+				AND = {
+					has_country_flag = t45_darbe60
+					date > 1960.9.29
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_tsp
+		}
+		add_to_array = { t45_pr = 5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_tsekp
+		}
+		add_to_array = { t45_pr = 6 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_tkp
+		}
+		add_to_array = { t45_pr = 7 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_mp
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 8 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_bd
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 9 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_koylu
+			NOT = {
+				AND = {
+					has_country_flag = t45_pt_cmp
+					date > 1958.10.16
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 10 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_cmp
+			NOT = {
+				AND = {
+					has_country_flag = t45_pt_koylu
+					date > 1958.10.16
+				}
+			}
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 11 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_vatan
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 12 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_hp
+			date < 1958.11.24
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 13 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_ap
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 14 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_ytp
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 15 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_sark
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 16 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_hanedan
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 17 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_nobet
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+		}
+		add_to_array = { t45_pr = 18 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_pt_koylu
+			has_country_flag = t45_pt_cmp
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			date > 1958.10.16
+		}
+		add_to_array = { t45_pr = 19 }
+	}
+}
