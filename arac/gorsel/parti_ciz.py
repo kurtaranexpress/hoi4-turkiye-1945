@@ -23,7 +23,7 @@ ROZET = {
     "sark": ("ŞC", SOLUK, None), "hanedan": ("TM", SOLUK, None), "nobet": ("MN", SOLUK, None), "ckmp": ("CKMP", HARDAL, None),
 }
 N, K = 56, 6
-PW, BAS, SAT = 800, 96, 72   # pencere genişliği, baş kısmın ve bir satırın yüksekliği
+PW, BAS, SAT = 800, 96, 64   # pencere genişliği, baş kısmın ve bir satırın yüksekliği
 
 
 def muhur(harf, renk):
