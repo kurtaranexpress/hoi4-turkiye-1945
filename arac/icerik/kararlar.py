@@ -1,13 +1,14 @@
 """Karar kategorileri ve kararlar."""
 import dsl
 from dsl import *
+from icerik.komsu import PANO, KARAR_IZ, bk
 from icerik.odaklar import parti
 S = "has_global_flag = t45_active"
 kategori("t45_durum", "Memleketin Hâli", "Sovyet Baskısı: §Y[?TUR.t45_soviet|0]§! / 100\\nBatı'nın Güveni: §Y[?TUR.t45_west|0]§! / 100\\nGeçim Sıkıntısı: §Y[?TUR.t45_hard|0]§! / 100\\nÜlküye Yürüyüş: §Y[?TUR.t45_ulku|0]§! / 100\\n\\nBaskı 45'te sınır olayı, 65'te yığınak, 85'te ültimatom getirir. Batı'nın güveni 50'yi aşınca Moskova temkinli davranır, 75'i aşınca iyice. Geçim 70'i geçerse çarşı, 85'i geçerse fabrika karışır.", oncelik=200)
 kategori("t45_anlatici", "Anlatıcı", "Olaylar aynı kalır, altındaki not değişir. Seçim oyunun gidişini etkilemez.", oncelik=40)
 kategori("t45_ulku_kat", "Ülkü ve Mücadele", "Her görüşün kendi ülküsü, her ülkünün kendi engeli var. Buradaki kararlar yürüyüşü hızlandırır ama bedelsiz değildir.", oncelik=180, gorunur="OR = { " + " ".join(f"has_country_flag = t45_yol_{y}" for y in "aydinlanma demokrat mukaddes turan sosyalist devlet demirag enver hanedan karabekir senato".split()) + " }")
 kategori("t45_enver_kat", "Enver Bey mi, Enver Paşa mı?", "Enver Paşa'ya Kayış: §Y[?TUR.t45_pasa|0]§! / 100\\n\\n50'nin altında örgüt sağlam, haber doğru, masa açık. 50'nin üstünde yalnız dağ yolu kalır. Sansür her ay biraz daha iter.", oncelik=170, gorunur="has_country_flag = t45_yol_enver NOT = { has_country_flag = t45_utopya }")
-kategori("t45_komsular", "Komşular", "Her komşunun her ay göstergelerine etkisi var.\\n\\n§YSovyetler:§! baskının kaynağı. §YYunanistan:§! iç savaş sürerse ya da komünistler kazanırsa baskı artar. §Yİran:§! Azerbaycan bunalımı sürdükçe baskı artar. §YBulgaristan:§! göç ve sınır. §YSuriye:§! Hatay gerginliği ticareti ve itibarı kemirir. §YIrak:§! antlaşma geçimi rahatlatır. §YKıbrıs ve İngiltere:§! ada gerginleşirse Batı'nın güveni düşer.", oncelik=150)
+kategori("t45_komsular", "Komşular", "Her komşunun her ay göstergelerine etkisi var.\\n\\n§YSovyetler:§! baskının kaynağı. §YYunanistan:§! iç savaş sürerse ya da komünistler kazanırsa baskı artar. §Yİran:§! Azerbaycan bunalımı sürdükçe baskı artar. §YBulgaristan:§! göç ve sınır. §YSuriye:§! Hatay gerginliği ticareti ve itibarı kemirir. §YIrak:§! antlaşma geçimi rahatlatır. §YKıbrıs ve İngiltere:§! ada gerginleşirse Batı'nın güveni düşer." + PANO, oncelik=150)
 kategori("t45_ic", "Ankara", "Hükümetin günlük işleri.", oncelik=120)
 kategori("t45_kultur", "Kültür ve Cemiyet", "Kitap, sahne, minder, türkü.", oncelik=100)
 kategori("t45_savas", "Vatan Savunması", "Yalnız savaşta.", oncelik=250, gorunur="has_war_with = SOV")
@@ -65,7 +66,7 @@ N = [
  ("kibris_yatistir", "Kıbrıs'ta Sükûnet", "Lefkoşa'ya öğretmen ve kitap. Ankara'da mitinge izin yok.", 50, "clr_country_flag = t45_kibris_gerginligi\n" + bati(4) + sd(-0.03), "has_country_flag = t45_kibris_gerginligi", "", 0),
  ("ege_kapisi", "Dağdakilerin Yaralıları", "Ege kıyısına gece bir kayık. İçinde üç yaralı, bir hemşire. Karar senin.", 20, ist(0.02) + bati(-3) + pop("communism", 0.01), "has_country_flag = t45_ege_kapisi\n" + V("GRE"), "", 200),
 ]
-for k, a, d, b, e, g, ko, t in N: karar("t45_komsular", "t45_n_" + k, a, d, b, e, g, ko, tekrar=t, bir_kez=(t == 0), ai=2)
+for k, a, d, b, e, g, ko, t in N: karar("t45_komsular", "t45_n_" + k, a, d, b, e + (bk(*KARAR_IZ[k]) if k in KARAR_IZ else ""), g, ko, tekrar=t, bir_kez=(t == 0), ai=2)
 
 # --- Ankara
 YARA = """if = {

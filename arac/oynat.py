@@ -30,7 +30,7 @@ def gun(s): y, a, g = (list(map(int, s.split("."))) + [1, 1])[:3]; return date(y
 class D:
     def __init__(s, tohum):
         s.r = random.Random(tohum); s.t = BAS; s.v = {}; s.f = {}; s.g = {"t45_active"}; s.i = {}; s.pp = 120.; s.bop = -.6; s.fab = 24.
-        s.pop = dict(democratic=.24, neutrality=.62, fascism=.07, communism=.07); s.gov = "neutrality"; s.kuy = []; s.gor = []; s.yapilan = {}
+        s.pop = dict(democratic=.24, neutrality=.62, fascism=.07, communism=.07); s.gov = "neutrality"; s.kuy = []; s.gor = []; s.yapilan = {}; s.odak = {}  # odak: bittiği gün
         T = "".join(f.read_text("utf-8-sig") for f in (M / "history").rglob("*.txt")) + "".join(f.read_text("utf-8-sig") for f in (M / "common/bookmarks").glob("*.txt")) + "".join(f.read_text("utf-8-sig") for f in (M / "common/scripted_effects").glob("*.txt") if "t45_dogu = " in f.read_text("utf-8-sig"))
         for a, b in re.findall(r"set_variable = \{ (t45_\w+) = ([\d.]+) \}", T): s.v[a] = float(b)
         s.e(ETKI["t45_surec_kur"])
@@ -48,6 +48,7 @@ class D:
         if k == "NOT": return not s.k(v, False)
         if k == "has_country_flag": return (v if isinstance(v, str) else al(v, "flag")) in s.f
         if k == "has_global_flag": return v in s.g
+        if k == "has_completed_focus": return v in s.odak and s.odak[v] <= s.t
         if k == "has_idea": return v in s.i
         if k == "has_government": return s.gov == v
         if k == "date": return kr((s.t, gun(v)))[o]
