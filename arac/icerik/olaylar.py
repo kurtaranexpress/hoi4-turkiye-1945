@@ -200,7 +200,7 @@ O("t45.30", "Haziran 1950: Ezan", "Yeni Meclis 16 Haziran'da Arapça ezanı suç
 HAZIR = "if = {\n\tlimit = { has_country_flag = t45_kore_hazir }\n\tarmy_experience = 15\n" + gir(bati(3)) + "\n}\n"  # Kunuri odağı yapıldıysa
 O("t45.31", "Kore'ye Asker", "25 Temmuz 1950'de hükümet, Meclis'e sormadan Kore'ye 4.500 kişilik bir tugay göndereceğini açıkladı. Behice Boran'ın Barışseverler Cemiyeti karşı çıktı, tutuklandılar.", [
     ("Tugay gitsin.", HAZIR + bati(18) + sov(3) + "add_manpower = -4500\n" + bayrak("t45_korede"), 14),
-    ("Önce Meclis'e sor, sonra gönder.", HAZIR + bati(14) + rejim(0.08) + pp(-50) + "add_manpower = -4500\n" + bayrak("t45_korede"), 5),
+    ("Önce Meclis'e sor, sonra gönder.", HAZIR + bati(14) + rejim(0.08) + pp(-50) + "add_manpower = -4500\n" + bayrak("t45_korede") + bayrak("t45_kore_meclis"), 5),
     ("Hastane gemisi gönder, asker değil.", bati(3) + ist(0.03), 3)], P + "turkish_soldiers", {
     "n": "Tugay, Atlantik kapısının bedeli; karar alanlar bunu saklamıyor. Hükümetin Meclis'e sormaması ise ayrı bir hesap.",
     "k": "“Zorunlu olmadıkça savaş cinayettir” diyenin ülkesi, Meclis kararı olmadan savaşa gitti.",

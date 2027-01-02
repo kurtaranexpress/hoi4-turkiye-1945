@@ -197,6 +197,7 @@ def olay_tanim(id, baslik, metin, secenek, resim="GFX_report_event_generic_read_
         d.insert(0, f"desc = {{\n\ttext = {k}_d_baska\n\ttrigger = {{\n{gir(ko, 2)}\n\t}}\n}}")
     s = [f"id = {id}", f"title = {k}_t", *d, f"picture = {resim}", "is_triggered_only = yes"]
     if haber: s.append("major = yes")
+    else: s.append("timeout_days = 60")   # oyunda 13 gün: saat akarken okunmayan olayı oyun kendi seçiyordu
     if oncelik: s.append(oncelik)
     for i, o in enumerate(secenek):
         h = "abcdefghij"[i]

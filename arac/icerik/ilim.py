@@ -127,7 +127,7 @@ for f, dallar in AGAC.items():
         for i, (k, sira, ad, acik, mod, etki, mal) in enumerate(l):
             kim = f"t45_i_{k}"; loc(kim, ad); loc(kim + "_desc", acik)
             b = [mod] if mod else []
-            if etki: b += ["on_research_complete = {\n" + gir(etki) + "\n}", "show_effect_as_desc = yes"]
+            if etki: b += ["on_research_complete = {\n" + gir(etki) + "\n}"]
             if i == 0: b.append("allow_branch = {\n" + gir(TR) + "\n}")
             b.append("allow = {\n" + gir(TR) + "\n}")
             if i + 1 < len(l): b.append(f"path = {{\n\tleads_to_tech = t45_i_{l[i + 1][0]}\n\tresearch_cost_coeff = 1\n}}")
@@ -151,7 +151,7 @@ def klasor(f):
     ic = (f'name = "{f}"\nposition = {{ x=0 y=47 }}\nsize = {{ width = 100%% height = 100%% }}\nmargin = {{ top = 13 left = 13 bottom = 24 right = 25}}\ndrag_scroll = {{ left middle }}\n'
           'verticalScrollbar = "right_vertical_slider"\nhorizontalScrollbar = "bottom_horizontal_slider"\nscroll_wheel_factor = 40\n'
           + blok("background", 'name = "Background"\nquadTextureSprite ="GFX_tiled_window_2b_border"'))
-    yy = "".join(yazi(f"{f}_yil_{i}", str(y), 8, UST + i * SATIR + 20, 62, 32, "hoi_24header") for i, y in enumerate(YIL[f]))
+    yy = "".join(yazi(f"{f}_yil_{i}", str(y), 8, UST + i * SATIR + 20, 62, 32, "t45_d22") for i, y in enumerate(YIL[f]))
     yy += "".join(yazi(f"{f}_bas_{i}", loc(f"{f}_bas_{i}", ad), x0 + i * ara, 44, ara - 10, 40, "t45_d22") for i, (ad, _) in enumerate(AGAC[f]))
     for i, (_, l) in enumerate(AGAC[f]):
         for k, sira, *_ in l: yy += yazi(f"{f}_ad_{k}", f"t45_i_{k}", x0 + i * ara + 76, UST + sira * SATIR + 5, ara - 82, 70, "t45_m16")
