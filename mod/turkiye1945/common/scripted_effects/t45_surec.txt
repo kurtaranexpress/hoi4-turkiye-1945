@@ -2436,6 +2436,12 @@ t45_surec_ay = {
 	}
 	if = {
 		limit = {
+			has_country_flag = t45_bitti_sehir
+		}
+		add_to_variable = { var = t45_bitti_say value = 1 }
+	}
+	if = {
+		limit = {
 			check_variable = { var = t45_bitti_say value = 4 compare = greater_than_or_equals }
 			date > 1950.1.1
 			NOT = { has_country_flag = t45_refah_acik }
@@ -2960,6 +2966,333 @@ t45_surec_ay = {
 		# sayılmaz
 		set_variable = { t45_p_duman = 0 }
 		country_event = { id = t45.2190 days = 6 random_days = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = t45_sehir_acik }
+			date > 1948.6.1
+			NOT = { has_war = yes }
+		}
+		set_country_flag = t45_sehir_acik
+		set_variable = { t45_sehir = 24 }
+		country_event = { id = t45.2340 days = 6 random_days = 20 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+		}
+		add_to_variable = { var = t45_sehir value = 0.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			date > 1950.6.1
+		}
+		add_to_variable = { var = t45_sehir value = 0.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			date > 1954.6.1
+		}
+		add_to_variable = { var = t45_sehir value = 0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = {
+				OR = {
+					has_country_flag = t45_cozum_ekmek
+					has_country_flag = t45_toprak_tuttu
+				}
+			}
+		}
+		add_to_variable = { var = t45_sehir value = 0.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			OR = {
+				has_idea = t45_marshall
+				has_idea = t45_bolluk
+			}
+		}
+		add_to_variable = { var = t45_sehir value = 0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			num_of_factories > 42
+		}
+		add_to_variable = { var = t45_sehir value = 0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			has_country_flag = t45_kolay_tapu
+		}
+		add_to_variable = { var = t45_sehir value = 0.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			date > 1956.9.1
+			has_government = democratic
+			NOT = { has_country_flag = t45_cozum_sehir }
+		}
+		add_to_variable = { var = t45_sehir value = 0.4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			has_country_flag = t45_sh_boru
+		}
+		add_to_variable = { var = t45_sehir value = -0.5 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			has_country_flag = t45_sh_dolmus
+		}
+		add_to_variable = { var = t45_sehir value = -0.3 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			has_country_flag = t45_sh_muhur
+		}
+		add_to_variable = { var = t45_sehir value = -0.4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			has_country_flag = t45_rf_mahalle
+		}
+		add_to_variable = { var = t45_sehir value = -0.4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			has_country_flag = t45_cozum_sehir
+		}
+		add_to_variable = { var = t45_sehir value = -1 }
+	}
+	clamp_variable = { var = t45_sehir min = 0 max = 100 }
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			check_variable = { var = t45_sehir value = 21 compare = less_than }
+			has_country_flag = t45_cozum_sehir
+			has_country_flag = t45_sh_boru
+			has_country_flag = t45_sh_dolmus
+			has_country_flag = t45_sh_muhur
+			date > 1954.1.1
+		}
+		add_to_variable = { var = t45_say_sehir value = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = {
+				AND = {
+					check_variable = { var = t45_sehir value = 21 compare = less_than }
+					has_country_flag = t45_cozum_sehir
+					has_country_flag = t45_sh_boru
+					has_country_flag = t45_sh_dolmus
+					has_country_flag = t45_sh_muhur
+					date > 1954.1.1
+				}
+			}
+		}
+		set_variable = { t45_say_sehir = 0 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			check_variable = { var = t45_say_sehir value = 18 compare = greater_than_or_equals }
+		}
+		set_country_flag = t45_bitti_sehir
+		country_event = { id = t45.2348 days = 4 }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			check_variable = { var = t45_sehir value = 50 compare = greater_than_or_equals }
+		}
+		add_stability = -0.002
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			check_variable = { var = t45_sehir value = 68 compare = greater_than_or_equals }
+			NOT = { has_idea = t45_sehir_agir }
+		}
+		add_ideas = t45_sehir_agir
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = t45_bitti_sehir
+				check_variable = { var = t45_sehir value = 60 compare = less_than }
+			}
+		}
+		if = { limit = { has_idea = t45_sehir_agir } remove_ideas = t45_sehir_agir }
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = { has_country_flag = t45_sh_ara }
+			NOT = { has_country_flag = t45_sh_o2341 }
+			date > 1948.12.1
+			date < 1953.1.1
+		}
+		random = {
+			chance = 30
+			set_country_flag = t45_sh_o2341
+			set_country_flag = { flag = t45_sh_ara days = 150 value = 1 }
+			country_event = { id = t45.2341 days = 3 random_days = 20 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = { has_country_flag = t45_sh_ara }
+			NOT = { has_country_flag = t45_sh_o2342 }
+			date > 1949.6.1
+			NOT = { has_country_flag = t45_sh_boru }
+		}
+		random = {
+			chance = 30
+			set_country_flag = t45_sh_o2342
+			set_country_flag = { flag = t45_sh_ara days = 150 value = 1 }
+			country_event = { id = t45.2342 days = 3 random_days = 20 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = { has_country_flag = t45_sh_ara }
+			NOT = { has_country_flag = t45_sh_o2343 }
+			date > 1950.9.1
+			NOT = { has_country_flag = t45_sh_muhur }
+		}
+		random = {
+			chance = 30
+			set_country_flag = t45_sh_o2343
+			set_country_flag = { flag = t45_sh_ara days = 150 value = 1 }
+			country_event = { id = t45.2343 days = 3 random_days = 20 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = { has_country_flag = t45_sh_ara }
+			NOT = { has_country_flag = t45_sh_o2344 }
+			date > 1951.3.1
+			NOT = { has_country_flag = t45_sh_dolmus }
+		}
+		random = {
+			chance = 30
+			set_country_flag = t45_sh_o2344
+			set_country_flag = { flag = t45_sh_ara days = 150 value = 1 }
+			country_event = { id = t45.2344 days = 3 random_days = 20 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = { has_country_flag = t45_sh_ara }
+			NOT = { has_country_flag = t45_sh_o2345 }
+			date > 1953.8.1
+			date < 1957.1.1
+		}
+		random = {
+			chance = 40
+			set_country_flag = t45_sh_o2345
+			set_country_flag = { flag = t45_sh_ara days = 150 value = 1 }
+			country_event = { id = t45.2345 days = 3 random_days = 20 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = { has_country_flag = t45_sh_ara }
+			NOT = { has_country_flag = t45_sh_o2346 }
+			date > 1954.1.1
+			check_variable = { var = t45_sehir value = 40 compare = greater_than_or_equals }
+		}
+		random = {
+			chance = 30
+			set_country_flag = t45_sh_o2346
+			set_country_flag = { flag = t45_sh_ara days = 150 value = 1 }
+			country_event = { id = t45.2346 days = 3 random_days = 20 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			NOT = { has_country_flag = t45_sh_ara }
+			NOT = { has_country_flag = t45_sh_o2347 }
+			date > 1956.9.1
+			check_variable = { var = t45_sehir value = 30 compare = greater_than_or_equals }
+		}
+		random = {
+			chance = 40
+			set_country_flag = t45_sh_o2347
+			set_country_flag = { flag = t45_sh_ara days = 150 value = 1 }
+			country_event = { id = t45.2347 days = 3 random_days = 20 }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			check_variable = { var = t45_sehir value = 78 compare = greater_than_or_equals }
+			NOT = { has_country_flag = t45_sh_kriz }
+		}
+		set_country_flag = { flag = t45_sh_kriz days = 1100 value = 1 }
+		country_event = { id = t45.2350 days = 4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_government = communism }
+			NOT = { has_government = fascism }
+			has_country_flag = t45_sehir_acik
+			NOT = { has_country_flag = t45_bitti_sehir }
+			date > 1949.9.1
+			date < 1957.6.1
+			check_variable = { var = t45_acik value = 2 compare = less_than }
+			NOT = { has_country_flag = t45_sr_kamyon }
+		}
+		set_country_flag = t45_sr_kamyon
+		add_to_variable = { var = t45_acik value = 1 }
+		set_variable = { t45_p_kamyon = 0 }
+		country_event = { id = t45.2360 days = 6 random_days = 12 }
 	}
 	set_variable = { t45_bk_dost = 0 }
 	set_variable = { t45_bk_kusku = 0 }

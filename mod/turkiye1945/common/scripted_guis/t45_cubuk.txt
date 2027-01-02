@@ -76,6 +76,14 @@ scripted_gui = {
 					limit = { check_variable = { t45_c = 10 } }
 					set_country_flag = t45_cb_gizli_10
 				}
+				if = {
+					limit = { check_variable = { t45_c = 11 } }
+					set_country_flag = t45_cb_gizli_11
+				}
+				if = {
+					limit = { check_variable = { t45_c = 12 } }
+					set_country_flag = t45_cb_gizli_12
+				}
 				t45_cubuk_tazele = yes
 			}
 		}
@@ -178,6 +186,22 @@ scripted_gui = {
 				}
 				t45_cubuk_tazele = yes
 			}
+			t45_cubuk_satir_11_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_11 }
+					clr_country_flag = t45_cb_gizli_11
+					else = { set_country_flag = t45_cb_gizli_11 }
+				}
+				t45_cubuk_tazele = yes
+			}
+			t45_cubuk_satir_12_click = {
+				if = {
+					limit = { has_country_flag = t45_cb_gizli_12 }
+					clr_country_flag = t45_cb_gizli_12
+					else = { set_country_flag = t45_cb_gizli_12 }
+				}
+				t45_cubuk_tazele = yes
+			}
 		}
 		triggers = {
 			t45_cubuk_tik_1_visible = {
@@ -209,6 +233,12 @@ scripted_gui = {
 			}
 			t45_cubuk_tik_10_visible = {
 				NOT = { has_country_flag = t45_cb_gizli_10 }
+			}
+			t45_cubuk_tik_11_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_11 }
+			}
+			t45_cubuk_tik_12_visible = {
+				NOT = { has_country_flag = t45_cb_gizli_12 }
 			}
 		}
 	}

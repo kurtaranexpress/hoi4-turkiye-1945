@@ -48,6 +48,7 @@ GOSTERGE = {
     "itibar": ("t45_itibar", "Kültürel Ağırlık", False),
     "dogu": ("t45_dogu", "Doğu'nun Kırgınlığı", True),
     "azinlik": ("t45_azinlik", "Azınlıkların Güvensizliği", True),
+    "sehir": ("t45_sehir", "Şehrin Yükü", True),
     "pasa": ("t45_pasa", "Enver Paşa'ya Kayış", True),
 }
 
